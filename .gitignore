@@ -25,7 +25,7 @@ dashboard/data_bundle.js
 *.jpeg
 *.webp
 !reports/**
-!vendor/**
+!vendor/leaflet/**
 
 # OS / Editor
 .DS_Store
