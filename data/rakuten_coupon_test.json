@@ -1,0 +1,490 @@
+{
+  "code_tested": "RTTIGER2610",
+  "variants_tested": [
+    "RTTIGER2610",
+    "rttiger2610",
+    "rttiger2026"
+  ],
+  "locales_tested": [
+    "jp/racoupon-inputcode",
+    "jp/domestic-rsvinput",
+    "jp/coupon-portal",
+    "jpn/ja-jp",
+    "twn/zh-tw",
+    "hkg/zh-hk"
+  ],
+  "status": "INVALID_OR_EXPIRED",
+  "exact_ui_message": "jp/inputcode: クーポンコードが正しく入力されているかご確認ください。 ※クーポンコードは16桁または14桁の文字列です。 | jp/domestic-rsvinput: No promo-code text box (pre-acquired RaCoupons only) | jpn/ja-jp: Redirects to usa/en-us | hkg/zh-hk checkout #coupon-input: RTTIGER2610 -> 此優惠券序號已過期 (HTTP 410 CouponExpiredException); rttiger2610/rttiger2026 -> 請輸入有效的優惠碼。 (HTTP 404 NotFoundException) | twn/zh-tw: ADDITIONAL_TC_CONSENT_REQUIRED (#/tac/agreeT&C); shared global coupon backend",
+  "exact_ui_messages_by_locale": {
+    "jp/racoupon-inputcode": "クーポンコードが正しく入力されているかご確認ください。 ※クーポンコードは16桁または14桁の文字列です。 ※ハイフン(-)は省略可能です。",
+    "jp/domestic-rsvinput": "NO_PROMO_INPUT_BOX: ご利用いただけるクーポンの中から、条件の良いもの・組み合わせが自動的に選択されています。 (Pre-acquired RaCoupons only: Black Friday 10%OFF -2,760円 / USJ 5%OFF -1,380円)",
+    "jp/coupon-portal": "RaCoupon portal active (Black Friday up to 30% OFF); no RTTIGER2610 campaign.",
+    "jpn/ja-jp": "Redirected to https://travel.rakuten.com/usa/en-us; Rakuten Travel global has no Japan domestic coupon storefront.",
+    "twn/zh-tw": "ADDITIONAL_TC_CONSENT_REQUIRED (#/tac/agreeT&C); TW Black Friday 10-25% OFF active; shared travel.rakuten.com promotion backend returns 410 CouponExpiredException for RTTIGER2610.",
+    "hkg/zh-hk (RTTIGER2610)": "優惠碼／優惠券 使用 此優惠券序號已過期 (API 410 CouponExpiredException: Coupon RTTIGER2610 is expired)",
+    "hkg/zh-hk (rttiger2610 / rttiger2026)": "優惠碼／優惠券 使用 請輸入有效的優惠碼。 (API 404 NotFoundException)"
+  },
+  "discount_terms": "No active discount. RTTIGER2610 is expired on Rakuten Travel global backend (HTTP 410 CouponExpiredException: Coupon RTTIGER2610 is expired, UI: 此優惠券序號已過期), so NT$1,200 no-minimum repeatable discount no longer applies. Lowercase rttiger2610 and rttiger2026 return HTTP 404 NotFoundException (請輸入有效的優惠碼。). On Japan domestic travel.rakuten.co.jp, RsvInput.do has no promo-code input box (pre-acquired 14/16-char RaCoupons only) and coupon.rakuten.co.jp/inputcode rejects 11-char codes.",
+  "active_alternative_coupons": [
+    {
+      "code": "BLACKFRIDAY_25_FLASH",
+      "title": "Black Friday 25% OFF Flash",
+      "discount": "25% OFF",
+      "validity": "2026-11-27 09:00 to 2026-11-30 09:00 JST",
+      "scope": "480+ Japan stays",
+      "source_url": "https://travel.rakuten.com/contents/hkg/zh-hk/campaign/blackfriday/202611/"
+    },
+    {
+      "code": "BLACKFRIDAY_20",
+      "title": "Black Friday 20% OFF",
+      "discount": "20% OFF",
+      "validity": "2026-11-19 to 2026-12-01 09:00 JST",
+      "scope": "2,100+ Japan stays",
+      "source_url": "https://travel.rakuten.com/contents/hkg/zh-hk/campaign/blackfriday/202611/"
+    },
+    {
+      "code": "BLACKFRIDAY_15",
+      "title": "Black Friday 15% OFF",
+      "discount": "15% OFF",
+      "validity": "2026-11-19 to 2026-12-01 09:00 JST",
+      "scope": "1,500+ Japan stays",
+      "source_url": "https://travel.rakuten.com/contents/hkg/zh-hk/campaign/blackfriday/202611/"
+    },
+    {
+      "code": "BLACKFRIDAY_10",
+      "title": "Black Friday 10% OFF",
+      "discount": "10% OFF",
+      "validity": "2026-11-19 to 2026-12-01 09:00 JST",
+      "scope": "410+ Japan stays",
+      "source_url": "https://travel.rakuten.com/contents/hkg/zh-hk/campaign/blackfriday/202611/"
+    },
+    {
+      "code": "VISAGLOBAL8",
+      "title": "Visa Benefits 8% Off (App Only)",
+      "discount": "8% OFF (max JPY 10,000)",
+      "validity": "2025-12-15 to 2026-12-01 23:59 JST",
+      "scope": "App only; Visa online prepayment",
+      "source_url": "https://travel.rakuten.com/contents/hkg/en-us/campaign/visaglobal/202512/"
+    },
+    {
+      "code": "VISAGLOBAL5",
+      "title": "Visa Benefits 5% Off (Web and App)",
+      "discount": "5% OFF (max JPY 8,000)",
+      "validity": "2025-12-15 to 2026-12-01 23:59 JST",
+      "scope": "Web and App; Visa online prepayment",
+      "source_url": "https://travel.rakuten.com/contents/hkg/en-us/campaign/visaglobal/202512/"
+    },
+    {
+      "code": "CITI26",
+      "title": "Citi HK Cardholder Year-Round Offer",
+      "discount": "HKD 100 OFF (min HKD 1,000)",
+      "validity": "2026-04-01 to 2026-12-31",
+      "scope": "HK Citi online prepayment; first 500 uses",
+      "source_url": "https://travel.rakuten.com/contents/hkg/zh-hk/campaign/citiyro/"
+    },
+    {
+      "code": "WELCOME_5PCT",
+      "title": "First-Booking Welcome Coupon",
+      "discount": "5% OFF (max JPY 3,000)",
+      "validity": "2026-01-21 to 2027-01-31 09:59 JST",
+      "scope": "First Rakuten Travel booking; checkout by 2027-06-30",
+      "source_url": "https://travel.rakuten.com/contents/hkg/zh-hk/campaign/welcomecoupon/"
+    },
+    {
+      "code": "JP_BLACKFRIDAY_RACOUPOUN",
+      "title": "Rakuten JP Black Friday Stackable RaCoupons",
+      "discount": "Up to 30% OFF (10%+20%) / App up to JPY 14,000 OFF",
+      "validity": "Active from 2026-11-19 10:00 JST on travel.rakuten.co.jp",
+      "scope": "Participating Japan domestic stays",
+      "source_url": "https://travel.rakuten.co.jp/special/blackfriday/"
+    }
+  ],
+  "locale_results": [
+    {
+      "locale": "jp/racoupon-inputcode",
+      "url": "https://coupon.rakuten.co.jp/inputcode",
+      "status": "INVALID_OR_EXPIRED",
+      "variants": {
+        "rttiger2026": {
+          "submit_disabled": true,
+          "ui_message": "クーポンコードが正しく入力されているかご確認ください。 ※クーポンコードは16桁または14桁の文字列です。 ※ハイフン(-)は省略可能です。"
+        },
+        "rttiger2610": {
+          "submit_disabled": true,
+          "ui_message": "クーポンコードが正しく入力されているかご確認ください。 ※クーポンコードは16桁または14桁の文字列です。 ※ハイフン(-)は省略可能です。"
+        },
+        "RTTIGER2610": {
+          "submit_disabled": true,
+          "ui_message": "クーポンコードが正しく入力されているかご確認ください。 ※クーポンコードは16桁または14桁の文字列です。 ※ハイフン(-)は省略可能です。"
+        }
+      },
+      "screenshots": [
+        "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_jp_inputcode_rttiger2610.png"
+      ]
+    },
+    {
+      "locale": "jp/domestic-rsvinput",
+      "url": "https://search.travel.rakuten.co.jp/ds/vacant/searchVacant?f_cd=02&f_dai=japan&f_chu=osaka&f_heya_su=1&f_nen1=2026&f_tuki1=12&f_hi1=8&f_nen2=2026&f_tuki2=12&f_hi2=9&f_otona_su=2&f_s1=1&f_s2=1&f_y1=0&f_y2=0&f_y3=0&f_y4=0&f_hyoji=30&f_sort=hotel&f_page=1",
+      "status": "NO_PROMO_INPUT_BOX",
+      "promo_code_input_present": false,
+      "screenshots": [
+        "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_jp_rsvinput_coupon_rttiger2610.png"
+      ],
+      "exact_ui_message": "Japan domestic RsvInput.do only provides pre-acquired RaCoupon radio selection."
+    },
+    {
+      "locale": "jp/coupon-portal",
+      "url": "https://travel.rakuten.co.jp/coupon/",
+      "status": "NO_PROMO_CODE_MATCH",
+      "exact_ui_message": "宿泊料金割引クーポン RaCoupon (BLACK FRIDAY 最大30%OFF until 2026/12/01 9:59); zero Tigerair or RTTIGER2610 offer.",
+      "screenshots": [
+        "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_jp_coupon_portal_rttiger2610.png"
+      ]
+    },
+    {
+      "locale": "jpn/ja-jp",
+      "url": "https://travel.rakuten.com/jpn/ja-jp/",
+      "status": "REDIRECTED_NO_JP_GLOBAL_BOX",
+      "screenshots": [
+        "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_jpn_ja_jp_rttiger2610.png"
+      ],
+      "final_url": "https://travel.rakuten.com/usa/en-us",
+      "exact_ui_message": "Redirected to https://travel.rakuten.com/usa/en-us; Rakuten Travel global has no Japan domestic coupon storefront."
+    },
+    {
+      "locale": "twn/zh-tw",
+      "url": "https://travel.rakuten.com/twn/zh-tw/",
+      "status": "ADDITIONAL_TC_CONSENT_REQUIRED",
+      "variants": {},
+      "alternatives_tested": {},
+      "screenshots": [
+        "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_twn_blackfriday_202611_rttiger2610.png"
+      ],
+      "exact_ui_message": "ADDITIONAL_TC_CONSENT_REQUIRED (#/tac/agreeT&C on travel_standard_taiwan_web); Black Friday TW campaign active (10-25% OFF); shared travel.rakuten.com promotion backend returns 410 CouponExpiredException for RTTIGER2610."
+    },
+    {
+      "locale": "hkg/zh-hk",
+      "url": "https://travel.rakuten.com/hkg/zh-hk/",
+      "status": "EXPIRED",
+      "variants": {
+        "rttiger2026": {
+          "status": "INVALID_OR_EXPIRED",
+          "inline_message": "優惠碼／優惠券 使用 請輸入有效的優惠碼。",
+          "dialog_message": "",
+          "api_responses": [
+            {
+              "status": 404,
+              "url": "https://api.travel.rakuten.com/everest/sales-promotion-core/mycoupon/link",
+              "body": "{\"ignoreCommonErrorHandler\":true,\"message\":\"NotFoundException: Coupon with code rttiger2026 cannot be found\"}"
+            }
+          ]
+        },
+        "rttiger2610": {
+          "status": "INVALID_OR_EXPIRED",
+          "inline_message": "優惠碼／優惠券 使用 請輸入有效的優惠碼。",
+          "dialog_message": "",
+          "api_responses": [
+            {
+              "status": 404,
+              "url": "https://api.travel.rakuten.com/everest/sales-promotion-core/mycoupon/link",
+              "body": "{\"ignoreCommonErrorHandler\":true,\"message\":\"NotFoundException: Coupon with code rttiger2610 cannot be found\"}"
+            }
+          ]
+        },
+        "RTTIGER2610": {
+          "status": "EXPIRED",
+          "inline_message": "優惠碼／優惠券 使用 此優惠券序號已過期",
+          "dialog_message": "",
+          "api_responses": [
+            {
+              "status": 410,
+              "url": "https://api.travel.rakuten.com/everest/sales-promotion-core/mycoupon/link",
+              "body": "{\"ignoreCommonErrorHandler\":true,\"message\":\"CouponExpiredException: Coupon RTTIGER2610 is expired\"}"
+            }
+          ]
+        }
+      },
+      "alternatives_tested": {
+        "VISAGLOBAL5": {
+          "status": "VALID",
+          "inline_message": "優惠碼／優惠券 使用 您早已獲得此優惠券。",
+          "dialog_message": "",
+          "api_responses": [
+            {
+              "status": 409,
+              "url": "https://api.travel.rakuten.com/everest/sales-promotion-core/mycoupon/link",
+              "body": "{\"ignoreCommonErrorHandler\":true,\"message\":\"CouponConflictException: Coupon has already been acquired\"}"
+            }
+          ]
+        },
+        "CITI26": {
+          "status": "VALID",
+          "inline_message": "優惠碼／優惠券 使用 您早已獲得此優惠券。",
+          "dialog_message": "",
+          "api_responses": [
+            {
+              "status": 409,
+              "url": "https://api.travel.rakuten.com/everest/sales-promotion-core/mycoupon/link",
+              "body": "{\"ignoreCommonErrorHandler\":true,\"message\":\"CouponConflictException: Coupon has already been acquired\"}"
+            }
+          ]
+        }
+      },
+      "screenshots": [
+        "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_hkg_zh-hk_checkout_rttiger2610.png"
+      ],
+      "exact_ui_message": "優惠碼／優惠券 使用 此優惠券序號已過期"
+    }
+  ],
+  "prior_titiger2026_history": {
+    "code_tested": "titiger2026",
+    "variants_tested": [
+      "titiger2026",
+      "TITIGER2026"
+    ],
+    "status": "INVALID_OR_EXPIRED",
+    "tested_at": "2026-11-23T04:56:27.864010+00:00",
+    "exact_ui_message": "hkg/en-us checkout step1 (pre-WAF session): Please enter a valid coupon code. | jp/inputcode: クーポンコードが正しく入力されているかご確認ください。 ※クーポンコードは16桁または14桁の文字列です。 ※ハイフン(-)は省略可能です。 | subsequent travel.rakuten.com rerun: BLOCKED:Access is Restricted【Rakuten Travel】",
+    "exact_ui_messages_by_locale": {
+      "hkg/en-us (checkout step1)": "Please enter a valid coupon code.",
+      "jp/racoupon-inputcode": "クーポンコードが正しく入力されているかご確認ください。 ※クーポンコードは16桁または14桁の文字列です。 ※ハイフン(-)は省略可能です。",
+      "hkg/en-us (rerun)": "BLOCKED:Access is Restricted【Rakuten Travel】",
+      "hkg/zh-hk (rerun)": "BLOCKED:Access is Restricted【Rakuten Travel】",
+      "twn/zh-tw (rerun)": "BLOCKED:Access is Restricted【Rakuten Travel】"
+    },
+    "prior_live_step1_observations": {
+      "url": "https://travel.rakuten.com/hkg/en-us/hotel_booking/step1/10123456851982",
+      "titiger2026": "Please enter a valid coupon code.",
+      "TITIGER2026": "Please enter a valid coupon code.",
+      "VISAGLOBAL8": "You have already acquired this coupon.",
+      "VISAGLOBAL5": "The coupon is not available for the current booking. You've got the coupon! 5% Off Visa Benefits 15/12/2025 9:00 - 1/12/2026 22:59 (Online card payment, Rakuten members only).",
+      "CITI26": "The coupon is not available for the current booking. You've got the coupon! HK$100.00 Off Citi Credit Card Year-round Offer 1/4/2026 - 31/12/2026 (Min. HK$1,000.00, Online card payment, up to 5x per person)."
+    },
+    "screenshots": [
+      "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_blackfriday_202611.png",
+      "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_hkg_en-us_blocked.png",
+      "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_hkg_zh-hk_blocked.png",
+      "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_jp_inputcode_titiger2026.png",
+      "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_twn_zh-tw_blocked.png"
+    ]
+  },
+  "screenshots": [
+    "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_blackfriday_202611.png",
+    "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_hkg_en-us_blocked.png",
+    "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_hkg_zh-hk_blocked.png",
+    "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_hkg_zh-hk_checkout_rttiger2610.png",
+    "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_jp_coupon_portal_rttiger2610.png",
+    "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_jp_inputcode_rttiger2610.png",
+    "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_jp_inputcode_titiger2026.png",
+    "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_jp_rsvinput_coupon_rttiger2610.png",
+    "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_jpn_ja_jp_rttiger2610.png",
+    "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_twn_blackfriday_202611_rttiger2610.png",
+    "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_twn_zh-tw_blocked.png"
+  ],
+  "tested_at": "2026-11-24T00:54:13.701589+00:00",
+  "prior_live_step1_observations": {
+    "url": "https://travel.rakuten.com/hkg/en-us/hotel_booking/step1/10123456851982",
+    "titiger2026": "Please enter a valid coupon code.",
+    "TITIGER2026": "Please enter a valid coupon code.",
+    "VISAGLOBAL8": "You have already acquired this coupon.",
+    "VISAGLOBAL5": "The coupon is not available for the current booking. You've got the coupon! 5% Off Visa Benefits 15/12/2025 9:00 - 1/12/2026 22:59 (Online card payment, Rakuten members only).",
+    "CITI26": "The coupon is not available for the current booking. You've got the coupon! HK$100.00 Off Citi Credit Card Year-round Offer 1/4/2026 - 31/12/2026 (Min. HK$1,000.00, Online card payment, up to 5x per person)."
+  },
+  "rttiger2610_test": {
+    "code_tested": "RTTIGER2610",
+    "variants_tested": [
+      "RTTIGER2610",
+      "rttiger2610",
+      "rttiger2026"
+    ],
+    "status": "EXPIRED_ON_GLOBAL_AND_UNSUPPORTED_ON_JP_DOMESTIC",
+    "enum_status": "INVALID_OR_EXPIRED",
+    "discount_applied": false,
+    "nt1200_off_active": false,
+    "no_minimum_repeatable_active": false,
+    "japan_domestic_has_promo_code_box": false,
+    "backend_api_evidence": {
+      "endpoint": "https://api.travel.rakuten.com/everest/sales-promotion-core/mycoupon/link",
+      "RTTIGER2610": {
+        "http_status": 410,
+        "message": "CouponExpiredException: Coupon RTTIGER2610 is expired",
+        "ui_message": "此優惠券序號已過期"
+      },
+      "rttiger2610": {
+        "http_status": 404,
+        "message": "NotFoundException: Coupon with code rttiger2610 cannot be found",
+        "ui_message": "請輸入有效的優惠碼。"
+      },
+      "rttiger2026": {
+        "http_status": 404,
+        "message": "NotFoundException: Coupon with code rttiger2026 cannot be found",
+        "ui_message": "請輸入有效的優惠碼。"
+      },
+      "VISAGLOBAL5": {
+        "http_status": 409,
+        "message": "CouponConflictException: Coupon has already been acquired",
+        "ui_message": "您早已獲得此優惠券。"
+      },
+      "CITI26": {
+        "http_status": 409,
+        "message": "CouponConflictException: Coupon has already been acquired",
+        "ui_message": "您早已獲得此優惠券。"
+      }
+    },
+    "exact_ui_messages_by_locale": {
+      "jp/racoupon-inputcode": "クーポンコードが正しく入力されているかご確認ください。 ※クーポンコードは16桁または14桁の文字列です。 ※ハイフン(-)は省略可能です。",
+      "jp/domestic-rsvinput": "NO_PROMO_INPUT_BOX: ご利用いただけるクーポンの中から、条件の良いもの・組み合わせが自動的に選択されています。 (Pre-acquired RaCoupons only: Black Friday 10%OFF -2,760円 / USJ 5%OFF -1,380円)",
+      "jp/coupon-portal": "RaCoupon portal active (Black Friday up to 30% OFF); no RTTIGER2610 campaign.",
+      "jpn/ja-jp": "Redirected to https://travel.rakuten.com/usa/en-us; Rakuten Travel global has no Japan domestic coupon storefront.",
+      "twn/zh-tw": "ADDITIONAL_TC_CONSENT_REQUIRED (#/tac/agreeT&C); TW Black Friday 10-25% OFF active; shared travel.rakuten.com promotion backend returns 410 CouponExpiredException for RTTIGER2610.",
+      "hkg/zh-hk (RTTIGER2610)": "優惠碼／優惠券 使用 此優惠券序號已過期 (API 410 CouponExpiredException: Coupon RTTIGER2610 is expired)",
+      "hkg/zh-hk (rttiger2610 / rttiger2026)": "優惠碼／優惠券 使用 請輸入有效的優惠碼。 (API 404 NotFoundException)"
+    },
+    "locale_results": [
+      {
+        "locale": "jp/racoupon-inputcode",
+        "url": "https://coupon.rakuten.co.jp/inputcode",
+        "status": "INVALID_OR_EXPIRED",
+        "variants": {
+          "rttiger2026": {
+            "submit_disabled": true,
+            "ui_message": "クーポンコードが正しく入力されているかご確認ください。 ※クーポンコードは16桁または14桁の文字列です。 ※ハイフン(-)は省略可能です。"
+          },
+          "rttiger2610": {
+            "submit_disabled": true,
+            "ui_message": "クーポンコードが正しく入力されているかご確認ください。 ※クーポンコードは16桁または14桁の文字列です。 ※ハイフン(-)は省略可能です。"
+          },
+          "RTTIGER2610": {
+            "submit_disabled": true,
+            "ui_message": "クーポンコードが正しく入力されているかご確認ください。 ※クーポンコードは16桁または14桁の文字列です。 ※ハイフン(-)は省略可能です。"
+          }
+        },
+        "screenshots": [
+          "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_jp_inputcode_rttiger2610.png"
+        ]
+      },
+      {
+        "locale": "jp/domestic-rsvinput",
+        "url": "https://search.travel.rakuten.co.jp/ds/vacant/searchVacant?f_cd=02&f_dai=japan&f_chu=osaka&f_heya_su=1&f_nen1=2026&f_tuki1=12&f_hi1=8&f_nen2=2026&f_tuki2=12&f_hi2=9&f_otona_su=2&f_s1=1&f_s2=1&f_y1=0&f_y2=0&f_y3=0&f_y4=0&f_hyoji=30&f_sort=hotel&f_page=1",
+        "status": "NO_PROMO_INPUT_BOX",
+        "promo_code_input_present": false,
+        "screenshots": [
+          "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_jp_rsvinput_coupon_rttiger2610.png"
+        ],
+        "exact_ui_message": "Japan domestic RsvInput.do only provides pre-acquired RaCoupon radio selection."
+      },
+      {
+        "locale": "jp/coupon-portal",
+        "url": "https://travel.rakuten.co.jp/coupon/",
+        "status": "NO_PROMO_CODE_MATCH",
+        "exact_ui_message": "宿泊料金割引クーポン RaCoupon (BLACK FRIDAY 最大30%OFF until 2026/12/01 9:59); zero Tigerair or RTTIGER2610 offer.",
+        "screenshots": [
+          "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_jp_coupon_portal_rttiger2610.png"
+        ]
+      },
+      {
+        "locale": "jpn/ja-jp",
+        "url": "https://travel.rakuten.com/jpn/ja-jp/",
+        "status": "REDIRECTED_NO_JP_GLOBAL_BOX",
+        "screenshots": [
+          "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_jpn_ja_jp_rttiger2610.png"
+        ],
+        "final_url": "https://travel.rakuten.com/usa/en-us",
+        "exact_ui_message": "Redirected to https://travel.rakuten.com/usa/en-us; Rakuten Travel global has no Japan domestic coupon storefront."
+      },
+      {
+        "locale": "twn/zh-tw",
+        "url": "https://travel.rakuten.com/twn/zh-tw/",
+        "status": "ADDITIONAL_TC_CONSENT_REQUIRED",
+        "variants": {},
+        "alternatives_tested": {},
+        "screenshots": [
+          "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_twn_blackfriday_202611_rttiger2610.png"
+        ],
+        "exact_ui_message": "ADDITIONAL_TC_CONSENT_REQUIRED (#/tac/agreeT&C on travel_standard_taiwan_web); Black Friday TW campaign active (10-25% OFF); shared travel.rakuten.com promotion backend returns 410 CouponExpiredException for RTTIGER2610."
+      },
+      {
+        "locale": "hkg/zh-hk",
+        "url": "https://travel.rakuten.com/hkg/zh-hk/",
+        "status": "EXPIRED",
+        "variants": {
+          "rttiger2026": {
+            "status": "INVALID_OR_EXPIRED",
+            "inline_message": "優惠碼／優惠券 使用 請輸入有效的優惠碼。",
+            "dialog_message": "",
+            "api_responses": [
+              {
+                "status": 404,
+                "url": "https://api.travel.rakuten.com/everest/sales-promotion-core/mycoupon/link",
+                "body": "{\"ignoreCommonErrorHandler\":true,\"message\":\"NotFoundException: Coupon with code rttiger2026 cannot be found\"}"
+              }
+            ]
+          },
+          "rttiger2610": {
+            "status": "INVALID_OR_EXPIRED",
+            "inline_message": "優惠碼／優惠券 使用 請輸入有效的優惠碼。",
+            "dialog_message": "",
+            "api_responses": [
+              {
+                "status": 404,
+                "url": "https://api.travel.rakuten.com/everest/sales-promotion-core/mycoupon/link",
+                "body": "{\"ignoreCommonErrorHandler\":true,\"message\":\"NotFoundException: Coupon with code rttiger2610 cannot be found\"}"
+              }
+            ]
+          },
+          "RTTIGER2610": {
+            "status": "EXPIRED",
+            "inline_message": "優惠碼／優惠券 使用 此優惠券序號已過期",
+            "dialog_message": "",
+            "api_responses": [
+              {
+                "status": 410,
+                "url": "https://api.travel.rakuten.com/everest/sales-promotion-core/mycoupon/link",
+                "body": "{\"ignoreCommonErrorHandler\":true,\"message\":\"CouponExpiredException: Coupon RTTIGER2610 is expired\"}"
+              }
+            ]
+          }
+        },
+        "alternatives_tested": {
+          "VISAGLOBAL5": {
+            "status": "VALID",
+            "inline_message": "優惠碼／優惠券 使用 您早已獲得此優惠券。",
+            "dialog_message": "",
+            "api_responses": [
+              {
+                "status": 409,
+                "url": "https://api.travel.rakuten.com/everest/sales-promotion-core/mycoupon/link",
+                "body": "{\"ignoreCommonErrorHandler\":true,\"message\":\"CouponConflictException: Coupon has already been acquired\"}"
+              }
+            ]
+          },
+          "CITI26": {
+            "status": "VALID",
+            "inline_message": "優惠碼／優惠券 使用 您早已獲得此優惠券。",
+            "dialog_message": "",
+            "api_responses": [
+              {
+                "status": 409,
+                "url": "https://api.travel.rakuten.com/everest/sales-promotion-core/mycoupon/link",
+                "body": "{\"ignoreCommonErrorHandler\":true,\"message\":\"CouponConflictException: Coupon has already been acquired\"}"
+              }
+            ]
+          }
+        },
+        "screenshots": [
+          "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_hkg_zh-hk_checkout_rttiger2610.png"
+        ],
+        "exact_ui_message": "優惠碼／優惠券 使用 此優惠券序號已過期"
+      }
+    ],
+    "screenshots": [
+      "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_jp_inputcode_rttiger2610.png",
+      "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_jp_rsvinput_coupon_rttiger2610.png",
+      "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_jp_coupon_portal_rttiger2610.png",
+      "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_jpn_ja_jp_rttiger2610.png",
+      "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_hkg_zh-hk_checkout_rttiger2610.png",
+      "C:\\Users\\User\\.gemini\\antigravity\\scratch\\japan-travel-deals\\reports\\evidence\\rakuten_twn_blackfriday_202611_rttiger2610.png"
+    ],
+    "tested_at": "2026-11-24T00:54:13.701589+00:00"
+  }
+}

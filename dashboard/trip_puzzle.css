@@ -1,0 +1,267 @@
+/* Trip Puzzle Planner layout, coverage bar, swap dialog, and sticky bottom dock. */
+
+.puzzle-shell { display: flex; flex-direction: column; gap: 14px; padding-bottom: 72px; }
+.puzzle-card {
+  background: var(--bg-surface); border: 1px solid var(--border-subtle);
+  border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+}
+.puzzle-plan-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+.puzzle-plan-tabs { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 280px; }
+.puzzle-plan-btn {
+  flex: 1 1 180px; min-height: 48px; padding: 8px 12px; border-radius: 8px;
+  border: 1px solid var(--border-control); background: var(--bg-surface);
+  color: var(--ink-primary); font-family: inherit; text-align: left;
+  display: flex; flex-direction: column; gap: 2px;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.puzzle-plan-btn:hover { background: var(--navy-soft); border-color: var(--navy); }
+.puzzle-plan-btn.is-active { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+.puzzle-plan-btn-title { font-size: 0.92rem; font-weight: 800; }
+.puzzle-plan-btn-sub { font-size: 0.78rem; opacity: 0.92; }
+
+.puzzle-toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.puzzle-compare-banner {
+  background: var(--bg-recessed); border: 1px solid var(--border-subtle);
+  border-radius: 8px; padding: 10px 12px; font-size: 0.86rem; color: var(--ink-primary);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px;
+}
+
+/* Date-Coverage Visual Puzzle Bar */
+.pz-cov-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 0.9rem; font-weight: 700; color: var(--navy); }
+.pz-cov-bar {
+  display: flex; align-items: stretch; gap: 4px; width: 100%; min-height: 40px;
+  padding: 4px; border-radius: 8px; background: var(--bg-canvas); border: 1px solid var(--border-subtle);
+}
+.pz-seg {
+  min-width: 28px; padding: 6px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.pz-seg-onsen { background: var(--onsen); color: #FFFFFF; }
+.pz-seg-city { background: var(--navy); color: #FFFFFF; }
+.pz-seg-empty {
+  background: var(--bg-surface); color: var(--ink-primary);
+  border: 2px dashed var(--border-control);
+}
+.pz-warn-box {
+  background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 8px;
+  padding: 10px 12px; color: var(--accent); font-size: 0.88rem; font-weight: 700;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+}
+
+/* Flight / Date Config Row */
+.pz-date-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 10px; align-items: end;
+}
+.pz-input {
+  min-height: 44px; width: 100%; padding: 8px 10px; border-radius: 8px;
+  border: 1px solid var(--border-control); background: var(--bg-surface);
+  color: var(--ink-primary); font-family: inherit; font-size: 0.92rem;
+}
+
+/* Stop Timeline & Inter-Stop Transit */
+.pz-stops-list { display: flex; flex-direction: column; gap: 10px; }
+.pz-stop-card {
+  background: var(--bg-surface); border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--navy); border-radius: 12px; padding: 14px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.pz-stop-card.is-onsen { border-left-color: var(--onsen); }
+.pz-stop-top { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+.pz-stop-thumb { flex: 0 0 132px; max-width: 132px; }
+.pz-stop-thumb .stay-photo-box { margin: 0; }
+.pz-stop-main { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.pz-stop-dates { font-size: 0.9rem; font-weight: 700; color: var(--emerald); }
+
+.pz-controls-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 8px 10px; align-items: end; padding-top: 8px; border-top: 1px solid var(--bg-recessed);
+}
+.pz-stepper { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pz-step-btn {
+  min-height: 44px; min-width: 44px; padding: 6px 12px; border-radius: 8px;
+  border: 1px solid var(--border-control); background: var(--bg-surface);
+  color: var(--navy); font-family: inherit; font-size: 0.86rem; font-weight: 700;
+}
+.pz-step-btn:hover:not(:disabled) { background: var(--navy-soft); border-color: var(--navy); }
+.pz-btn-danger { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.pz-btn-danger:hover:not(:disabled) { background: var(--accent); color: #FFFFFF; }
+
+.pz-transit-leg {
+  background: var(--emerald-soft); border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--emerald); border-radius: 8px; padding: 8px 12px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 0.84rem; color: var(--ink-primary);
+}
+.pz-transit-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.pz-mini-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 44px; padding: 6px 10px; border-radius: 8px;
+  border: 1px solid var(--navy); background: var(--bg-surface); color: var(--navy);
+  font-size: 0.8rem; font-weight: 700; text-decoration: none;
+}
+.pz-mini-link:hover { background: var(--navy); color: #FFFFFF; }
+
+/* Starter Presets */
+.pz-presets-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 10px;
+}
+.pz-preset-btn {
+  min-height: 52px; padding: 10px 14px; border-radius: 10px;
+  border: 1px solid var(--navy); background: var(--navy-soft); color: var(--navy);
+  font-family: inherit; text-align: left; display: flex; flex-direction: column; gap: 3px;
+}
+.pz-preset-btn:hover { background: var(--navy); color: #FFFFFF; }
+
+/* Card Add Button Active State */
+.puzzle-add-btn.is-in-puzzle {
+  background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald);
+}
+.puzzle-add-btn.is-in-puzzle:hover { background: var(--emerald); color: #FFFFFF; }
+
+/* Swap Dialog */
+dialog.puzzle-swap-dialog { width: min(94vw, 720px); max-width: 720px; }
+.pz-swap-list { display: flex; flex-direction: column; gap: 8px; max-height: 60vh; overflow-y: auto; }
+.pz-swap-item {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px; border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--bg-canvas);
+}
+.pz-swap-img { width: 88px; height: 56px; object-fit: cover; border-radius: 6px; flex: 0 0 88px; }
+.pz-swap-info { flex: 1 1 180px; min-width: 0; }
+.pz-swap-name { font-weight: 700; font-size: 0.92rem; color: var(--ink-primary); overflow-wrap: anywhere; }
+.pz-swap-meta { font-size: 0.82rem; color: var(--ink-muted); }
+
+/* Map Overlay Markers & Clear Banner */
+.pz-map-pin { background: transparent; border: 0; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
+.pz-map-pin-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #FFFFFF;
+  border: 2px solid #FFFFFF; font-size: 15px; font-weight: 800;
+  box-shadow: 0 2px 8px rgba(20, 24, 31, 0.4);
+}
+.pz-spot-map-pin { background: transparent; border: 0; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
+.pz-spot-pin-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 50%; background: var(--emerald); color: #FFFFFF;
+  border: 2px solid #FFFFFF; font-size: 13px; box-shadow: 0 2px 6px rgba(20, 24, 31, 0.35);
+}
+.pz-map-clear-btn { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.pz-map-clear-btn:hover { background: var(--accent); color: #FFFFFF; }
+
+/* Sticky Bottom Dock */
+body.has-puzzle-dock { padding-bottom: 68px; }
+.puzzle-dock {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 950;
+  background: var(--navy); color: #FFFFFF; border-top: 2px solid var(--accent);
+  box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.25); padding: 8px 14px;
+}
+.puzzle-dock[hidden] { display: none !important; }
+.puzzle-dock-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+}
+.puzzle-dock-text { font-size: 0.88rem; font-weight: 700; line-height: 1.35; }
+.puzzle-dock-btn {
+  min-height: 44px; min-width: 44px; padding: 8px 16px; border-radius: 8px;
+  border: 1px solid #FFFFFF; background: #FFFFFF; color: var(--navy);
+  font-family: inherit; font-size: 0.88rem; font-weight: 800;
+}
+.puzzle-dock-btn:hover { background: var(--navy-soft); }
+
+/* Bidirectional Spot <-> Hotel Workbench & Stop Spot Checklist */
+.pz-mode-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pz-mode-btn {
+  min-height: 48px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border-control);
+  background: var(--bg-surface); color: var(--ink-primary); font-family: inherit; font-size: 0.9rem; font-weight: 800;
+}
+.pz-mode-btn:hover { background: var(--navy-soft); border-color: var(--navy); }
+.pz-mode-btn.is-active { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+.pz-mode-body { display: flex; flex-direction: column; gap: 10px; }
+.pz-sub-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.pz-wishlist-box {
+  background: var(--bg-canvas); border: 1px solid var(--border-subtle);
+  border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px;
+}
+.pz-wish-item {
+  background: var(--bg-surface); border: 1px solid var(--border-subtle);
+  border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px;
+}
+.pz-wish-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.pz-match-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 8px; }
+.pz-match-card {
+  background: var(--bg-canvas); border: 1px solid var(--border-subtle); border-radius: 8px;
+  padding: 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+}
+.pz-match-title { font-size: 0.9rem; font-weight: 700; color: var(--ink-primary); overflow-wrap: anywhere; }
+.pz-match-price { font-size: 0.88rem; font-weight: 800; color: var(--emerald); }
+.pz-spot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 10px; }
+.pz-spot-card {
+  background: var(--bg-canvas); border: 1px solid var(--border-subtle); border-radius: 10px;
+  padding: 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+}
+.pz-spot-card.is-selected { border-color: var(--emerald); background: var(--emerald-soft); }
+.pz-spot-title { margin: 0; font-size: 0.96rem; font-weight: 800; color: var(--ink-primary); overflow-wrap: anywhere; }
+.pz-spot-photo-box {
+  position: relative; border-radius: 8px; overflow: hidden;
+  border: 1px solid var(--border-subtle); background: var(--bg-recessed);
+}
+.pz-spot-photo-btn { display: block; width: 100%; min-height: 44px; min-width: 44px; padding: 0; border: 0; background: transparent; }
+.pz-spot-photo-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.pz-spot-rating-badge {
+  position: absolute; left: 8px; bottom: 8px; padding: 3px 8px; border-radius: 6px;
+  background: rgba(15, 45, 82, 0.92); color: #FFFFFF; font-size: 0.76rem; font-weight: 700;
+  line-height: 1.3; pointer-events: none;
+}
+.pz-jp-review {
+  background: var(--bg-surface); border: 1px solid var(--border-subtle);
+  border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px;
+}
+.pz-jp-review.is-compact { margin-top: 6px; background: var(--bg-canvas); }
+.pz-review-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px;
+  font-size: 0.8rem; color: var(--navy);
+}
+.pz-review-score { font-weight: 700; color: var(--onsen); font-size: 0.78rem; }
+.pz-review-zh { margin: 0; font-size: 0.82rem; font-weight: 600; color: var(--ink-primary); line-height: 1.4; overflow-wrap: anywhere; }
+.pz-review-ja { margin: 0; font-size: 0.78rem; color: var(--ink-muted); line-height: 1.42; overflow-wrap: anywhere; }
+.pz-review-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-top: 2px; }
+.pz-review-meta { font-size: 0.76rem; color: var(--ink-muted); }
+.pz-review-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 44px; padding: 6px 10px; border-radius: 8px;
+  border: 1px solid var(--navy); background: var(--navy-soft); color: var(--navy);
+  font-size: 0.78rem; font-weight: 700; text-decoration: none;
+}
+.pz-review-link:hover { background: var(--navy); color: #FFFFFF; }
+.pz-wish-spot-left { display: flex; align-items: flex-start; gap: 10px; flex: 1 1 220px; min-width: 0; }
+.pz-spot-sub { font-size: 0.76rem; color: var(--ink-muted); line-height: 1.35; padding: 0 4px; overflow-wrap: anywhere; }
+.pz-spot-pill-col { display: flex; flex-direction: column; gap: 2px; max-width: 100%; }
+.pz-stop-spots {
+  padding: 10px; border-radius: 8px; background: var(--bg-canvas); border: 1px solid var(--border-subtle);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.pz-stop-spot-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.pz-spot-pill-wrap { display: inline-flex; align-items: stretch; gap: 4px; max-width: 100%; }
+.pz-spot-check {
+  min-height: 44px; min-width: 44px; padding: 6px 12px; border-radius: 8px;
+  border: 1px solid var(--border-control); background: var(--bg-surface); color: var(--navy);
+  font-family: inherit; font-size: 0.82rem; font-weight: 700; text-align: left; overflow-wrap: anywhere;
+}
+.pz-spot-check:hover { background: var(--navy-soft); border-color: var(--navy); }
+.pz-spot-check.is-checked { background: var(--emerald); border-color: var(--emerald); color: #FFFFFF; }
+
+@media (max-width: 640px) {
+  .pz-mode-bar { grid-template-columns: 1fr; }
+  .pz-stop-thumb { flex: 1 1 100%; max-width: 100%; }
+  .puzzle-dock { padding: 6px 10px; }
+  .puzzle-dock-inner { flex-wrap: nowrap; gap: 8px; }
+  .puzzle-dock-text { flex: 1 1 auto; min-width: 0; font-size: 0.78rem; line-height: 1.25; }
+  .puzzle-dock-btn { flex: 0 0 auto; width: auto; padding: 6px 12px; font-size: 0.82rem; white-space: nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .puzzle-plan-btn, .puzzle-add-btn { transition: none; }
+}

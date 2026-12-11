@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="zh-HK" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F2D52">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="日本親子格價">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230F2D52'/%3E%3Ccircle cx='64' cy='54' r='24' fill='%23D63B2F'/%3E%3Cpath d='M22 86h84v8H22zm10-16h64v7H32zm10 24h10v16H42zm34 0h10v16H76z' fill='%23FFF'/%3E%3C/svg%3E">
+  <title>日本親子機票＋酒店格價站 (2大2小 · 聖誕跨年及淡旺季)</title>
+  <!-- __INLINE_CSS__ -->
+</head>
+<body>
+  <a href="#main-content" class="skip-link">跳至主要內容</a>
+
+  <input type="radio" name="main-tab" id="tab-combos" class="tab-radio" checked>
+  <input type="radio" name="main-tab" id="tab-routes" class="tab-radio">
+  <input type="radio" name="main-tab" id="tab-flights" class="tab-radio">
+  <input type="radio" name="main-tab" id="tab-hotels" class="tab-radio">
+  <input type="radio" name="main-tab" id="tab-coupons" class="tab-radio">
+  <input type="radio" name="main-tab" id="tab-puzzle" class="tab-radio">
+
+  <header class="app-header">
+    <div class="container header-top">
+      <div class="brand-wrap">
+        <h1>日本親子機票＋酒店格價站</h1>
+        <p class="brand-sub">2大2小 (10歲及7歲) · 聖誕跨年多組日期 (12/20-1/3) 及 12月至2月淡旺季 · 7大酒店來源 (樂天 / JTB / じゃらん / 一休 / 公式HP / Google Hotels / Booking.com) · 更新：<span id="brand-updated-at">__SCRAPED_HKT__</span></p>
+      </div>
+
+      <div class="quick-toggles js-only">
+        <label class="bag-switch" for="global-bag-toggle">
+          <input type="checkbox" id="global-bag-toggle" checked>
+          <span class="bag-check" aria-hidden="true">✓</span>
+          <span>計埋寄艙行李 (FSC包23kg / 廉航加計2件20kg)</span>
+        </label>
+        <div class="seg-group" role="group" aria-label="顯示貨幣">
+          <button type="button" id="curr-hkd" class="seg-btn is-active" aria-pressed="true">HK$</button>
+          <button type="button" id="curr-jpy" class="seg-btn" aria-pressed="false">¥ 日圓</button>
+        </div>
+      </div>
+    </div>
+    <div class="container header-refresh-bar">
+      <span id="freshness-badge" class="freshness-badge">🕒 每日 06:00 / 10:00 / 14:00 / 19:00 自動更新 · 最近更新：__SCRAPED_HKT__</span>
+    </div>
+  </header>
+
+  <nav class="tab-bar-wrap" aria-label="主要分類">
+    <div class="container tab-bar">
+      <label for="tab-combos" class="tab-btn">機＋酒 <span class="tab-count" id="nav-count-combos">__COMBOS_COUNT__</span></label>
+      <label for="tab-routes" class="tab-btn">溫泉地圖 <span class="tab-count" id="nav-count-routes">__ROUTES_COUNT__</span></label>
+      <label for="tab-flights" class="tab-btn">平機票 <span class="tab-count" id="nav-count-flights">__FLIGHTS_COUNT__</span></label>
+      <label for="tab-hotels" class="tab-btn">酒店溫泉 <span class="tab-count" id="nav-count-hotels">__HOTELS_COUNT__</span></label>
+      <label for="tab-coupons" class="tab-btn">優惠碼 <span class="tab-count" id="nav-count-coupons">__COUPONS_COUNT__</span></label>
+      <label for="tab-puzzle" class="tab-btn">行程拼圖 <span class="tab-count" id="nav-count-puzzle">0</span></label>
+    </div>
+  </nav>
+
+  <main id="main-content" tabindex="-1" class="container app-main">
+    <div id="live-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <section id="app-error" class="empty-state" role="alert" hidden>
+      <h2>未能讀取離線數據</h2>
+      <p id="app-error-msg">請雙擊專案資料夾內 RUN_SCAN.bat 重新整理數據後再開啟此頁。</p>
+      <button type="button" id="retry-btn" class="btn-primary">重新載入</button>
+    </section>
+
+    <!-- TAB 1: MATCHED PACKAGES -->
+    <section id="panel-combos" class="tab-panel" aria-labelledby="heading-combos">
+      <h2 id="heading-combos" class="sr-only">機票加酒店精選套票</h2>
+
+      <div class="filter-shell js-only" role="region" aria-label="套票篩選">
+        <div class="chip-row" id="pkg-city-chips" role="group" aria-label="選擇城市">
+          <button type="button" class="chip-btn is-active" data-city="ALL">全部城市</button>
+          <button type="button" class="chip-btn" data-city="Osaka">大阪</button>
+          <button type="button" class="chip-btn" data-city="Tokyo">東京</button>
+          <button type="button" class="chip-btn" data-city="Kyoto">京都</button>
+          <button type="button" class="chip-btn" data-city="Nagoya">名古屋</button>
+          <button type="button" class="chip-btn" data-city="Nagano">長野 (信州)</button>
+          <button type="button" class="chip-btn" data-city="Fukuoka">福岡</button>
+          <button type="button" class="chip-btn" data-city="Okinawa (Naha)">沖繩</button>
+          <button type="button" class="chip-btn" data-city="Sapporo">札幌</button>
+        </div>
+
+        <div class="chip-row stay-chip-row" id="pkg-stay-chips" role="group" aria-label="住宿類型">
+          <button type="button" class="chip-btn is-active" data-stay="ALL">全部類型</button>
+          <button type="button" class="chip-btn" data-stay="onsen_scenic">♨️ 溫泉旅館 · 郊區靚景</button>
+          <button type="button" class="chip-btn" data-stay="city">🏙️ 市區酒店</button>
+        </div>
+
+        <div class="select-row">
+          <div class="field">
+            <label for="pkg-period">出發時段</label>
+            <select id="pkg-period">
+              <option value="ALL">全部時段</option>
+              <option value="XMAS_ALL">全部聖誕跨年組合 (12/20-1/3)</option>
+              <option value="XMAS_03">聖誕跨年 12/23-1/3 (11晚)</option>
+              <option value="XMAS_02">聖誕早一日返 12/23-1/2 (10晚)</option>
+              <option value="XMAS_22_02">早去早返 12/22-1/2 (11晚)</option>
+              <option value="XMAS_20_30">避開元旦高峰 12/20-12/30 (10晚)</option>
+              <option value="XMAS_24_03">平安夜出發 12/24-1/3 (10晚)</option>
+              <option value="DEC_OFF">12月平日淡季 (12月中旬)</option>
+              <option value="JAN_DIP">1月雪季平價 (1/14-1/19)</option>
+              <option value="FEB_CNY">2月農曆年 (2/4-2/9)</option>
+              <option value="FEB_POST">2月年後平價 (2/15-2/20)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pkg-source">酒店預訂平台</label>
+            <select id="pkg-source">
+              <option value="ALL">全部平台</option>
+              <option value="Ikyu.com">一休.com 日本站</option>
+              <option value="Rakuten Travel JP">樂天旅遊日本站</option>
+              <option value="JTB Japan">JTB 日本本土</option>
+              <option value="Jalan.net">じゃらん Jalan 日本站</option>
+              <option value="Booking.com">Booking.com</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pkg-align">酒店住法</label>
+            <select id="pkg-align">
+              <option value="ALL">全部住法</option>
+              <option value="EXACT">全程日期完全配合</option>
+              <option value="SPLIT">分段住 / 部分重疊</option>
+              <option value="NGO_TYO">名古屋入 · 東京走 (玩長野)</option>
+              <option value="NGO_KMQ">名古屋 ↔ 小松 (中部北陸順路)</option>
+              <option value="HOKURIKU">🦀 北陸 (小松KMQ / 富山TOY)</option>
+              <option value="TW_AIRLINE">🇹🇼 台灣航空轉機 / 台灣過夜 (華航/長榮/星宇/虎航)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pkg-transit">免自駕車程</label>
+            <select id="pkg-transit">
+              <option value="ALL">不限車程</option>
+              <option value="60">市區 ≤60分</option>
+              <option value="90">市區 ≤90分</option>
+              <option value="120">市區 ≤2小時</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pkg-onsen-area">一休溫泉分區</label>
+            <select id="pkg-onsen-area">
+              <option value="ALL">全部溫泉及市區</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pkg-meal">餐飲安排</label>
+            <select id="pkg-meal">
+              <option value="ALL">全部餐飲</option>
+              <option value="two_meals">🍱 一泊二食</option>
+              <option value="breakfast">🥐 包早餐</option>
+              <option value="room_only">🛏️ 素泊無餐</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pkg-flt-budget">4人機票預算</label>
+            <select id="pkg-flt-budget">
+              <option value="17000" selected>≤ HK$17,000 (預設上限)</option>
+              <option value="13000">≤ HK$13,000</option>
+              <option value="15000">≤ HK$15,000</option>
+              <option value="20000">≤ HK$20,000</option>
+              <option value="25000">≤ HK$25,000</option>
+              <option value="ALL">不限 (顯示全部機票)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pkg-htl-budget">酒店每晚價位</label>
+            <select id="pkg-htl-budget">
+              <option value="ALL">全部每晚價位</option>
+              <option value="LE_1000">≤ HK$1,000 / 晚</option>
+              <option value="LE_1500">≤ HK$1,500 / 晚</option>
+              <option value="LE_2000">≤ HK$2,000 / 晚</option>
+              <option value="LE_2500">≤ HK$2,500 / 晚</option>
+              <option value="LE_3000">≤ HK$3,000 / 晚</option>
+              <option value="LE_3500">≤ HK$3,500 / 晚</option>
+              <option value="GT_3500">&gt; HK$3,500 / 晚</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pkg-sort">排序方式</label>
+            <select id="pkg-sort">
+              <option value="flt_asc" selected>✈️ 機票4人價最低優先</option>
+              <option value="price_asc">4人全包總價最低</option>
+              <option value="value">最抵綜合推介</option>
+              <option value="save_desc">比市面慳最多</option>
+              <option value="transit_asc">市區車程最短</option>
+            </select>
+          </div>
+        </div>
+        <div class="school-safe-row">
+          <label class="school-safe-switch is-checked" id="pkg-school-safe-wrap" for="pkg-school-safe">
+            <input type="checkbox" id="pkg-school-safe" checked>
+            <span class="bag-check" aria-hidden="true">✓</span>
+            <span>✅ 只顯示趕及返學安全班次（當日抵港 / 🌙台灣過夜瞓1晚 · 過濾跨夜+1日）</span>
+            <span id="pkg-trap-count" class="school-safe-count">安全班次篩選開啟</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="result-bar">
+        <span id="pkg-summary-text">顯示精選一家四口機票＋酒店組合</span>
+      </div>
+
+      <div id="featured-combo">__SSR_FEATURED_COMBO__</div>
+
+      <div id="pkg-empty" class="empty-state" hidden>
+        <h3>找不到符合條件的機＋酒套票</h3>
+        <p>可試下放寬「住宿類型」、「酒店住法」或改選其他時段／城市。</p>
+        <button type="button" id="pkg-reset" class="btn-secondary">重設套票篩選</button>
+      </div>
+
+      <div id="combos-grid" class="cards-grid">__SSR_COMBOS_GRID__</div>
+
+      <div class="more-wrap js-only" id="pkg-more-wrap">
+        <button type="button" id="pkg-more-btn" class="btn-secondary">顯示更多機＋酒組合</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: REGIONAL MAP & 2-ONSEN + CITY ROUTES -->
+    <section id="panel-routes" class="tab-panel" aria-labelledby="heading-routes">
+      <div id="map-card" class="map-card js-only" role="region" aria-label="日本地區位置圖與免自駕交通">
+        <div class="map-header">
+          <div>
+            <h2 id="heading-routes" class="section-heading">日本真實地圖與免自駕鐵路 / 巴士轉乘</h2>
+            <p class="card-meta">按真實 WGS84 經緯度顯示機場、鐵路幹線、高速巴士及溫泉區，點擊地標即睇 3 步免自駕接駁及 Google Maps / NAVITIME 路線。</p>
+          </div>
+        </div>
+
+        <div class="chip-row" id="map-region-chips" role="group" aria-label="選擇地區地圖">
+          <button type="button" class="chip-btn" data-region="ALL_JAPAN">全國總覽</button>
+          <button type="button" class="chip-btn is-active" data-region="TOKYO">關東·東京</button>
+          <button type="button" class="chip-btn" data-region="KANSAI">關西·阪京</button>
+          <button type="button" class="chip-btn" data-region="CHUBU">中部·名古屋</button>
+          <button type="button" class="chip-btn" data-region="NAGANO">長野·搖曳露營</button>
+          <button type="button" class="chip-btn" data-region="KYUSHU">九州·福岡</button>
+          <button type="button" class="chip-btn" data-region="HOKKAIDO">北海道·札幌</button>
+          <button type="button" class="chip-btn" data-region="OKINAWA">沖繩·那霸</button>
+        </div>
+
+        <div class="map-toolbar">
+          <div class="seg-group" id="map-basemap-toggle" role="group" aria-label="地圖底圖風格">
+            <button type="button" class="seg-btn is-active" data-basemap="street" aria-pressed="true">街道交通圖 (OSM)</button>
+            <button type="button" class="seg-btn" data-basemap="gsi" aria-pressed="false">日本國土地理院鐵路圖</button>
+          </div>
+          <div class="map-layer-toggles" role="group" aria-label="地圖圖層控制">
+            <button type="button" id="map-fullscreen-btn" class="chip-btn btn-map-fs" aria-pressed="false">⛶ 全螢幕地圖</button>
+            <button type="button" id="map-detail-toggle" class="chip-btn" aria-pressed="false" hidden>收起詳情面板</button>
+            <button type="button" id="map-reset-view" class="chip-btn">重設視野</button>
+            <button type="button" id="map-toggle-yuru" class="chip-btn is-active" aria-pressed="true">🏕️ 顯示《搖曳露營△》聖地</button>
+            <button type="button" id="map-toggle-hotels" class="chip-btn" aria-pressed="false">🏨 顯示實時旅館位置</button>
+          </div>
+        </div>
+
+        <div class="chart-legend">
+          <span><i class="legend-dot" style="background:#B83227"></i>✈️ 機場樞紐</span>
+          <span><i class="legend-dot" style="background:#0F2D52"></i>🚉 市區鐵路圈</span>
+          <span><i class="legend-dot" style="background:#14633A"></i>♨️ 溫泉 ≤60分</span>
+          <span><i class="legend-dot" style="background:#8A3600"></i>♨️ 溫泉 60-120分</span>
+          <span><i class="legend-dot" style="background:#596270"></i>♨️ 溫泉 &gt;2小時</span>
+          <span><i class="legend-dot" style="background:#6B21A8"></i>🏕️ 搖曳露營△聖地</span>
+          <span><i class="legend-dot" style="background:#2D3748"></i>🏨 實時旅館</span>
+          <span><i class="legend-line-solid"></i>JR / 新幹線 / 私鐵</span>
+          <span><i class="legend-line-dash"></i>高速巴 / 送迎巴</span>
+        </div>
+
+        <div class="map-layout">
+          <div id="region-leaflet-map" class="leaflet-map-box" role="region" aria-label="日本地區機場、鐵路與溫泉互動地圖"></div>
+          <aside id="map-node-detail" class="map-detail" aria-live="polite"></aside>
+        </div>
+      </div>
+
+      <div class="filter-shell js-only" role="region" aria-label="雙溫泉三段行程篩選">
+        <div class="routes-intro">
+          <h3 class="section-heading">免自駕「雙溫泉 ＋ 返市區」三段式順路行程</h3>
+          <p class="card-meta">搭火車／新幹線串連兩個順路溫泉區後返市區搭機；改動「晚數分配」會即時重算總價及每段訂房連結日期 (預設 2大2小)。</p>
+        </div>
+        <div class="select-row" style="margin-top:10px">
+          <div class="field">
+            <label for="route-region">旅遊地區</label>
+            <select id="route-region">
+              <option value="ALL">全部地區</option>
+              <option value="TOKYO">關東 · 東京</option>
+              <option value="KANSAI">關西 · 大阪 / 京都</option>
+              <option value="CHUBU">中部 · 名古屋</option>
+              <option value="NAGANO">長野信州 · 搖曳露營聖地</option>
+              <option value="NGO_TYO">名古屋入 · 東京走 (跨區順路線)</option>
+              <option value="KYUSHU">九州 · 福岡</option>
+              <option value="HOKKAIDO">北海道 · 札幌</option>
+              <option value="OKINAWA">沖繩 · 那霸</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="route-period">出發時段</label>
+            <select id="route-period">
+              <option value="ALL">全部時段</option>
+              <option value="XMAS_ALL">全部聖誕跨年組合 (12/20-1/3)</option>
+              <option value="XMAS_03">聖誕跨年 12/23-1/3 (11晚)</option>
+              <option value="XMAS_02">聖誕早一日返 12/23-1/2 (10晚)</option>
+              <option value="XMAS_22_02">早去早返 12/22-1/2 (11晚)</option>
+              <option value="XMAS_20_30">避開元旦高峰 12/20-12/30 (10晚)</option>
+              <option value="XMAS_24_03">平安夜出發 12/24-1/3 (10晚)</option>
+              <option value="DEC_OFF">12月平日淡季 (12月中旬)</option>
+              <option value="JAN_DIP">1月雪季平價 (1/14-1/19)</option>
+              <option value="FEB_CNY">2月農曆年 (2/4-2/9)</option>
+              <option value="FEB_POST">2月年後平價 (2/15-2/20)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="route-split">晚數分配</label>
+            <select id="route-split">
+              <option value="even">均衡分配 (推薦)</option>
+              <option value="city_more">市區住多啲</option>
+              <option value="onsen_more">溫泉住多啲</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="route-max-leg">單程車程上限</label>
+            <select id="route-max-leg">
+              <option value="ALL">不限車程</option>
+              <option value="120">每段車程 ≤2小時</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="route-flt-budget">4人機票預算</label>
+            <select id="route-flt-budget">
+              <option value="17000" selected>≤ HK$17,000 (預設上限)</option>
+              <option value="13000">≤ HK$13,000</option>
+              <option value="15000">≤ HK$15,000</option>
+              <option value="ALL">不限 (顯示全部機票)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-bar">
+        <span id="routes-summary-text">精選免自駕 2 個溫泉區 ＋ 1 個市區組合</span>
+      </div>
+
+      <div id="routes-empty" class="empty-state" hidden>
+        <h3>找不到符合車程條件的三段行程</h3>
+        <p>可試下將「旅遊地區」改回「全部地區」或放寬「單程車程上限」。</p>
+        <button type="button" id="routes-reset" class="btn-secondary">重設行程篩選</button>
+      </div>
+
+      <div id="routes-grid" class="cards-grid">__SSR_ROUTES_GRID__</div>
+
+      <details class="details-box" id="yurucamp-box" open style="margin-top:20px">
+        <summary id="yurucamp-summary">《搖曳露營△》全系列聖地巡禮大全：山梨・靜岡伊豆・大井川・濱名湖・長野・群馬・犬山 (第1-3季＋へやキャン＋電影版 __YURU_COUNT__ 大聖地 · 含 __YURU_ONSEN_COUNT__ 個登場溫泉)</summary>
+        <div class="details-body">
+          <div class="chip-row js-only" id="yurucamp-chips" role="group" aria-label="搖曳露營聖地篩選">
+            <button type="button" class="chip-btn is-active" data-yuru="ALL">全部聖地 (__YURU_COUNT__)</button>
+            <button type="button" class="chip-btn" data-yuru="ONSEN">♨️ 聖地溫泉 (__YURU_ONSEN_COUNT__)</button>
+            <button type="button" class="chip-btn" data-yuru="YAMANASHI">🗻 山梨·身延·早川·富士五湖</button>
+            <button type="button" class="chip-btn" data-yuru="SHIZUOKA_IZU">🌊 靜岡·伊豆·大井川·濱名湖</button>
+            <button type="button" class="chip-btn" data-yuru="NAGANO">🏔️ 長野·信州·碓氷峠</button>
+            <button type="button" class="chip-btn" data-yuru="CHUBU_TOKYO">🏯 愛知·犬山·名古屋</button>
+            <button type="button" class="chip-btn" data-yuru="WINTER_OK">✅ 冬季免自駕直達</button>
+          </div>
+          <div class="select-row js-only" style="margin-top:10px">
+            <div class="field">
+              <label for="yurucamp-search">快速搜尋《搖曳露營△》溫泉名稱 / 動畫集數 / 車站</label>
+              <input type="search" id="yurucamp-search" placeholder="例如：ほったらかし、沢田公園、SL、美女づくりの湯、片倉館、第3季...">
+            </div>
+          </div>
+          <div class="result-bar">
+            <span id="yurucamp-count">顯示 __YURU_COUNT__ 個《搖曳露營△》聖地（包含全系列 __YURU_ONSEN_COUNT__ 個溫泉聖地）</span>
+          </div>
+          <div id="yurucamp-grid" class="cards-grid">__SSR_YURUCAMP_GRID__</div>
+        </div>
+      </details>
+    </section>
+
+    <!-- TAB 3: FLIGHTS -->
+    <section id="panel-flights" class="tab-panel" aria-labelledby="heading-flights">
+      <h2 id="heading-flights" class="sr-only">香港往返日本平機票</h2>
+
+      <div class="filter-shell js-only" role="region" aria-label="機票篩選">
+        <div class="chip-row" id="flt-city-chips" role="group" aria-label="機票目的地">
+          <button type="button" class="chip-btn is-active" data-hub="ALL">全部航點</button>
+          <button type="button" class="chip-btn" data-hub="TYO">東京 (成田/羽田)</button>
+          <button type="button" class="chip-btn" data-hub="KIX">大阪關西</button>
+          <button type="button" class="chip-btn" data-hub="NGO">名古屋</button>
+          <button type="button" class="chip-btn" data-hub="NGO_TYO">名古屋入·東京走</button>
+          <button type="button" class="chip-btn" data-hub="NGO_KMQ">名古屋↔小松 (順路)</button>
+          <button type="button" class="chip-btn" data-hub="HOKURIKU">🦀 北陸 (小松KMQ/富山TOY)</button>
+          <button type="button" class="chip-btn" data-hub="FUK">福岡</button>
+          <button type="button" class="chip-btn" data-hub="OKA">沖繩</button>
+          <button type="button" class="chip-btn" data-hub="CTS">札幌</button>
+          <button type="button" class="chip-btn" data-hub="OTHER">四國/仙台</button>
+        </div>
+
+        <div class="select-row">
+          <div class="field">
+            <label for="flt-period">出發時段</label>
+            <select id="flt-period">
+              <option value="ALL">全部時段</option>
+              <option value="XMAS_ALL">全部聖誕跨年組合 (12/20-1/3)</option>
+              <option value="XMAS_03">聖誕跨年 12/23-1/3 (11晚)</option>
+              <option value="XMAS_02">聖誕早一日返 12/23-1/2 (10晚)</option>
+              <option value="XMAS_22_02">早去早返 12/22-1/2 (11晚)</option>
+              <option value="XMAS_20_30">避開元旦高峰 12/20-12/30 (10晚)</option>
+              <option value="XMAS_24_03">平安夜出發 12/24-1/3 (10晚)</option>
+              <option value="DEC_OFF">12月平日淡季 (12月中旬)</option>
+              <option value="JAN_DIP">1月雪季平價 (1/14-1/19)</option>
+              <option value="FEB_CNY">2月農曆年 (2/4-2/9)</option>
+              <option value="FEB_POST">2月年後平價 (2/15-2/20)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="flt-type">機票買法</label>
+            <select id="flt-type">
+              <option value="ALL">全部買法</option>
+              <option value="round_trip">傳統同航空來回</option>
+              <option value="split_mixed_airline">去回程拆買不同航空</option>
+              <option value="split_open_jaw">不同機場進出 (不走回頭路)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="flt-airline">航空公司</label>
+            <select id="flt-airline">
+              <option value="ALL">全部航空公司</option>
+              <option value="TW_ALL">🇹🇼 全部台灣航空 (中華/長榮/星宇/虎航)</option>
+              <option value="CI">🇹🇼 中華航空 China Airlines</option>
+              <option value="BR">🇹🇼 長榮航空 EVA Air</option>
+              <option value="JX">🇹🇼 星宇航空 STARLUX</option>
+              <option value="IT">🇹🇼 台灣虎航 Tigerair Taiwan</option>
+              <option value="HK_FSC">🇭🇰 國泰 / 港航 (傳統包行李)</option>
+              <option value="HK_LCC">🇭🇰 HK Express / 大灣區</option>
+              <option value="JP_ALL">🇯🇵 全日空 ANA / 日航 JAL / 樂桃 / Jetstar</option>
+              <option value="KR_ALL">🇰🇷 大韓 / 韓亞 (首爾仁川轉機)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="flt-stops">直航 / 轉機</label>
+            <select id="flt-stops">
+              <option value="ALL">全部合格航班 (直航＋台/韓/日轉機)</option>
+              <option value="DIRECT">只睇直航</option>
+              <option value="TRANSIT_FAST">順暢轉機 (台/韓/日本內陸 ≤6h)</option>
+              <option value="TAIWAN_SLEEP">🌙 台灣過夜瞓 1 晚 (6-36h 入境順玩)</option>
+              <option value="TAIWAN_PLAY">🇹🇼 台灣過夜玩多日 (12-36h 瞓1晚＋玩半日/全日)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="flt-budget">4人機票預算</label>
+            <select id="flt-budget">
+              <option value="17000" selected>≤ HK$17,000 (預設上限)</option>
+              <option value="13000">≤ HK$13,000</option>
+              <option value="15000">≤ HK$15,000</option>
+              <option value="20000">≤ HK$20,000</option>
+              <option value="25000">≤ HK$25,000</option>
+              <option value="ALL">不限 (顯示全部機票)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="flt-sort">排序方式</label>
+            <select id="flt-sort">
+              <option value="price_asc">4人總價最低</option>
+              <option value="value">性價比最高</option>
+              <option value="disc_desc">低於中位價幅度最大</option>
+            </select>
+          </div>
+        </div>
+        <div class="school-safe-row">
+          <label class="school-safe-switch is-checked" id="flt-school-safe-wrap" for="flt-school-safe">
+            <input type="checkbox" id="flt-school-safe" checked>
+            <span class="bag-check" aria-hidden="true">✓</span>
+            <span>✅ 只顯示趕及返學安全班次（當日抵港 / 🌙台灣過夜瞓1晚 · 過濾跨夜+1日）</span>
+            <span id="flt-trap-count" class="school-safe-count">安全班次篩選開啟</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="chart-card js-only">
+        <h3 class="chart-title">計埋 2 件 20kg 寄艙行李後，邊班機 4 人總價真正最平？</h3>
+        <div class="chart-legend">
+          <span><i class="legend-swatch" style="background:#14633A"></i>已包寄艙行李票價</span>
+          <span><i class="legend-swatch" style="background:#0F2D52"></i>廉航基本票價</span>
+          <span><i class="legend-swatch" style="background:#B83227"></i>2件20kg行李估算加購費</span>
+        </div>
+        <svg id="flights-chart" class="chart-svg" role="img" aria-label="最平航班4人總價與行李費對比圖"></svg>
+      </div>
+
+      <div class="result-bar">
+        <span id="flt-summary-text">全部顯示 4 人合共票價 (2大2小)</span>
+      </div>
+
+      <div id="flt-empty" class="empty-state" hidden>
+        <h3>沒有符合篩選條件的航班</h3>
+        <p>預設只顯示 4 人總價 ≤ HK$17,000 班次；如想睇旺季更高價位或轉機選擇，可將「4人機票預算」改為「不限」或重設篩選。</p>
+        <button type="button" id="flt-reset" class="btn-secondary">重設並顯示全部預算航班</button>
+      </div>
+
+      <div id="flights-grid" class="flights-stack">__SSR_FLIGHTS_GRID__</div>
+
+      <div class="more-wrap js-only" id="flt-more-wrap" hidden>
+        <button type="button" id="flt-more-btn" class="btn-secondary">顯示更多平機票 (+60班)</button>
+        <button type="button" id="flt-all-btn" class="btn-secondary">顯示全部符合航班</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: HOTELS -->
+    <section id="panel-hotels" class="tab-panel" aria-labelledby="heading-hotels">
+      <h2 id="heading-hotels" class="sr-only">日本親子酒店及溫泉旅館格價 (樂天旅遊、JTB 日本、じゃらん Jalan、一休.com、公式HP官網、Google Hotels 與 Booking.com)</h2>
+
+      <div class="filter-shell js-only" role="region" aria-label="酒店篩選">
+        <div class="chip-row" id="htl-city-chips" role="group" aria-label="酒店城市">
+          <button type="button" class="chip-btn is-active" data-city="ALL">全部城市</button>
+          <button type="button" class="chip-btn" data-city="Osaka">大阪</button>
+          <button type="button" class="chip-btn" data-city="Tokyo">東京</button>
+          <button type="button" class="chip-btn" data-city="Kyoto">京都</button>
+          <button type="button" class="chip-btn" data-city="Nagoya">名古屋</button>
+          <button type="button" class="chip-btn" data-city="Nagano">長野 (信州)</button>
+          <button type="button" class="chip-btn" data-city="Fukuoka">福岡</button>
+          <button type="button" class="chip-btn" data-city="Okinawa (Naha)">沖繩 (那霸)</button>
+          <button type="button" class="chip-btn" data-city="Sapporo">札幌</button>
+        </div>
+
+        <div class="chip-row stay-chip-row" id="htl-stay-chips" role="group" aria-label="住宿類型">
+          <button type="button" class="chip-btn is-active" data-stay="ALL">全部類型</button>
+          <button type="button" class="chip-btn" data-stay="onsen_scenic">♨️ 溫泉旅館 · 郊區靚景</button>
+          <button type="button" class="chip-btn" data-stay="city">🏙️ 市區酒店</button>
+        </div>
+
+        <div class="select-row">
+          <div class="field">
+            <label for="htl-source">預訂平台</label>
+            <select id="htl-source">
+              <option value="ALL">全部平台</option>
+              <option value="Ikyu.com">一休.com 日本站</option>
+              <option value="Rakuten Travel JP">樂天旅遊日本站</option>
+              <option value="JTB Japan">JTB 日本本土</option>
+              <option value="Jalan.net">じゃらん Jalan 日本站</option>
+              <option value="Booking.com">Booking.com</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="htl-period">入住時段</label>
+            <select id="htl-period">
+              <option value="ALL">全部時段</option>
+              <option value="XMAS_ALL">全部聖誕跨年 (12/20-1/3)</option>
+              <option value="XMAS_03">聖誕跨年 12/23-1/3 (11晚)</option>
+              <option value="XMAS_02">聖誕早一日返 12/23-1/2 (10晚)</option>
+              <option value="DEC_OFF">12月平日淡季 (12月中旬)</option>
+              <option value="JAN_DIP">1月雪季平價 (1/14-1/19)</option>
+              <option value="FEB_CNY">2月農曆年 (2/4-2/9)</option>
+              <option value="FEB_POST">2月年後平價 (2/15-2/20)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="htl-transit">免自駕車程</label>
+            <select id="htl-transit">
+              <option value="ALL">不限車程</option>
+              <option value="60">市區 ≤60分</option>
+              <option value="90">市區 ≤90分</option>
+              <option value="120">市區 ≤2小時</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="htl-meal">餐飲安排</label>
+            <select id="htl-meal">
+              <option value="ALL">全部餐飲</option>
+              <option value="two_meals">🍱 一泊二食</option>
+              <option value="breakfast">🥐 包早餐</option>
+              <option value="room_only">🛏️ 素泊無餐</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="htl-budget">每晚房價 (2大2小)</label>
+            <select id="htl-budget">
+              <option value="ALL">全部每晚價位</option>
+              <option value="LE_1000">≤ HK$1,000 / 晚</option>
+              <option value="LE_1500">≤ HK$1,500 / 晚</option>
+              <option value="LE_2000">≤ HK$2,000 / 晚</option>
+              <option value="LE_2500">≤ HK$2,500 / 晚</option>
+              <option value="LE_3000">≤ HK$3,000 / 晚</option>
+              <option value="LE_3500">≤ HK$3,500 / 晚</option>
+              <option value="GT_3500">&gt; HK$3,500 / 晚</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="htl-search">搜尋酒店 / 溫泉區</label>
+            <input type="search" id="htl-search" placeholder="例如：箱根、下呂、有馬、由布院...">
+          </div>
+          <div class="field">
+            <label for="htl-sort">排序方式</label>
+            <select id="htl-sort">
+              <option value="value">最抵親子推介</option>
+              <option value="night_asc">每晚均價最低</option>
+              <option value="save_desc">比其他平台慳最多 (%)</option>
+              <option value="rating_desc">住客評分最高</option>
+              <option value="transit_asc">市區車程最短</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <section id="ikyu-onsen-nav" class="onsen-nav-box js-only" aria-label="一休.com 溫泉區域分類導覽">
+        <div class="onsen-nav-head">
+          <h3 class="onsen-nav-title">一休.com 溫泉區域分類導覽</h3>
+          <a id="ikyu-onsen-ref-link" href="https://www.ikyu.com/onsen/" data-base-url="https://www.ikyu.com/onsen/" target="_blank" rel="noopener noreferrer" class="onsen-ref-link">一休溫泉官方分區 ↗</a>
+        </div>
+        <div class="chip-row onsen-macro-row" id="ikyu-macro-chips" role="group" aria-label="一休溫泉大區"></div>
+        <div class="onsen-area-wrap">
+          <div class="field">
+            <label for="htl-onsen-area">選擇官方溫泉細分區 (40+ 溫泉及市區)</label>
+            <select id="htl-onsen-area"><option value="ALL">全部溫泉及市區</option></select>
+          </div>
+          <div class="chip-row onsen-area-chips" id="ikyu-area-chips" role="group" aria-label="一休溫泉細分區"></div>
+        </div>
+      </section>
+
+      <div class="result-bar">
+        <span id="htl-summary-text">全部房價已按 2 成人 + 2 小學生 (10歲及7歲) 實測計算</span>
+      </div>
+
+      <div id="htl-empty" class="empty-state" hidden>
+        <h3>找不到符合條件的親子酒店</h3>
+        <p>可清除搜尋字眼，或改選「全部類型」、「全部時段」及「全部平台」查看。</p>
+        <button type="button" id="htl-reset" class="btn-secondary">重設酒店篩選</button>
+      </div>
+
+      <div id="hotels-grid" class="cards-grid">__SSR_HOTELS_GRID__</div>
+
+      <div class="more-wrap js-only" id="htl-more-wrap" hidden>
+        <div class="more-actions-row">
+          <button type="button" id="htl-more-btn" class="btn-primary">顯示更多不重複住宿</button>
+          <button type="button" id="htl-all-btn" class="btn-secondary">一次過顯示全部</button>
+          <button type="button" id="htl-collapse-btn" class="btn-secondary" hidden>收起至首 48 間住宿</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: COUPONS -->
+    <section id="panel-coupons" class="tab-panel" aria-labelledby="heading-coupons">
+      <div class="result-bar">
+        <strong id="heading-coupons">現正有效訂房優惠碼與折扣攻略</strong>
+        <span>一休.com 免入碼結帳直接揀「ポイント即時利用」即減 · JTB 日本本土直訂免手續費</span>
+      </div>
+
+      <div id="coupons-grid" class="cards-grid">__SSR_COUPONS_GRID__</div>
+
+      <details class="details-box">
+        <summary>查看網上流傳但已失效優惠碼實測結果 (RTTIGER2610 / titiger2026)</summary>
+        <div class="details-body" id="expired-proof-box">__SSR_EXPIRED_PROOF__</div>
+      </details>
+    </section>
+
+    <!-- TAB 6: TRIP PUZZLE PLANNER -->
+    <section id="panel-puzzle" class="tab-panel" aria-labelledby="heading-puzzle">
+      <h2 id="heading-puzzle" class="sr-only">自訂行程拼圖規劃器</h2>
+      <div class="empty-state no-js-only">
+        <h3>行程拼圖規劃器需要啟用 JavaScript</h3>
+        <p>請開啟瀏覽器 JavaScript 以使用多站加減晚數、同區替換、方案比較及地圖路線功能；您仍可於上方分頁瀏覽所有離線機票、雙溫泉路線及酒店實時格價。</p>
+      </div>
+      <div id="puzzle-root" class="js-only"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <details class="details-box" style="margin-top:0">
+        <summary id="footer-summary">資料更新時間、匯率及價格計算說明</summary>
+        <div class="details-body">
+          <p id="footer-fx-line">最新機票抓取：__FLT_SCRAPED_HKT__ · 最新酒店抓取：__HTL_SCRAPED_HKT__ · 實時匯率參考：100 日圓 = HK$__FX_100JPY__。所有價格均來自實時抓取數據，絕無虛構數字。</p>
+          <p>廉航（HK Express、Jetstar、Peach 等）基本票價未包寄艙行李；開啟上方「計埋寄艙行李」後，系統會自動加上各航空公司標準 2 件 20kg 寄艙費估算，方便公平對比已包行李之傳統航空公司。</p>
+          <p>酒店數據整合 7 大預訂來源（樂天旅遊日本站、JTB 日本本土、じゃらん Jalan 日本站、一休.com 日本站、酒店公式HP官網、Google Hotels 及 Booking.com），涵蓋東京、大阪、京都、名古屋、北陸（金澤／加賀／蘆原／富山）、長野、福岡、札幌及沖繩之市區親子酒店與溫泉旅館。</p>
+          <p>機票數據結合 Google Flights HK 與 Kayak HK 航空公司官網及一線平台報價（支援直航、台／韓／日本內陸順暢轉機、🌙 台灣過夜瞓 1 晚及北陸小松 KMQ／富山 TOY 進出）。系統每日 <strong>06:00 / 10:00 / 14:00 / 19:00</strong> 自動排程更新並同步至雲端。</p>
+        </div>
+      </details>
+    </div>
+  </footer>
+
+  <dialog id="photo-lightbox" class="photo-lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-shell">
+      <div class="lightbox-head">
+        <h2 id="lightbox-title" class="lightbox-title">實景相片</h2>
+        <span id="lightbox-counter" class="lightbox-counter">1 / 5</span>
+        <button type="button" id="lightbox-close" class="lightbox-btn" aria-label="關閉相片燈箱">關閉</button>
+      </div>
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" class="lightbox-img" alt="" width="960" height="600">
+        <figcaption id="lightbox-caption" class="lightbox-caption"></figcaption>
+      </figure>
+      <div class="lightbox-foot">
+        <button type="button" id="lightbox-prev" class="lightbox-btn">← 上一張</button>
+        <button type="button" id="lightbox-next" class="lightbox-btn lightbox-btn-primary">下一張 →</button>
+      </div>
+    </div>
+  </dialog>
+
+  <aside id="puzzle-dock" class="puzzle-dock js-only" hidden></aside>
+  <dialog id="puzzle-swap-dialog" class="photo-lightbox puzzle-swap-dialog" aria-labelledby="puzzle-swap-title"></dialog>
+
+  <!-- __INLINE_DATA__ -->
+  <!-- __INLINE_JS__ -->
+</body>
+</html>

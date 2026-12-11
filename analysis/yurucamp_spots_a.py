@@ -1,0 +1,340 @@
+"""Yuru Camp spots part A: Yamanashi (9 spots) and Mt. Fuji / Izu (3 spots)."""
+
+from __future__ import annotations
+
+import os
+from typing import Any
+from urllib.parse import quote_plus
+
+MAPS_SEARCH_BASE = os.environ.get("GOOGLE_MAPS_SEARCH_URL", "https://www.google.com/maps/search/")
+MAPS_DIR_BASE = os.environ.get("GOOGLE_MAPS_DIR_URL", "https://www.google.com/maps/dir/")
+NAVITIME_ROUTE_URL = os.environ.get("NAVITIME_ROUTE_URL", "https://japantravel.navitime.com/en/area/jp/route/")
+
+
+def mk_spot(
+    raw: dict[str, Any], gmap_from: str, gmap_to: str, nearby: tuple[tuple[str, str, str, str], ...]
+) -> dict[str, Any]:
+    """Build a normalized Yuru Camp spot record with transit URLs and 3 nearby attractions."""
+    maps_q = str(raw.pop("maps_query"))
+    return {
+        **raw,
+        "maps_url": f"{MAPS_SEARCH_BASE}?api=1&query={quote_plus(maps_q)}",
+        "google_maps_transit_url": (
+            f"{MAPS_DIR_BASE}?api=1&origin={quote_plus(gmap_from)}"
+            f"&destination={quote_plus(gmap_to)}&travelmode=transit"
+        ),
+        "navitime_url": NAVITIME_ROUTE_URL,
+        "nearby_spots": [
+            {
+                "name_zh": n,
+                "tag_zh": tag,
+                "access_zh": acc,
+                "maps_url": f"{MAPS_SEARCH_BASE}?api=1&query={quote_plus(q)}",
+            }
+            for n, tag, acc, q in nearby
+        ],
+    }
+
+
+YURU_CAMP_SPOTS_A: tuple[dict[str, Any], ...] = (
+    mk_spot(
+        {
+            "spot_id": "YC-KOAN", "pin_short_zh": "本栖湖浩庵",
+            "title_zh": "本栖湖 浩庵露營場 (千円鈔票富士山)",
+            "kind_zh": "第1季第1話起點 ＋ 富士五湖聖地",
+            "episode_zh": "《搖曳露營△》第1季第1話 撫子×志摩凜初遇露營地",
+            "summary_zh": "日本千円紙幣背面富士山取景地！冬天清晨湖面呈現清晰「逆富士」倒影，帶小朋友打卡湖畔松林後可順路搭巴士往河口湖溫泉過夜。",
+            "yuru_region": "YAMANASHI", "map_regions": ["ALL_JAPAN", "TOKYO"],
+            "has_onsen": False, "winter_ok": True, "lat": 35.4733, "lng": 138.5750,
+            "nearest_station_zh": "富士急 河口湖站 / JR 下部溫泉站",
+            "step1_trunk_zh": "新宿搭特急富士回遊 113 分或高速巴 105 分直達河口湖站",
+            "step2_local_zh": "河口湖站轉乘富士急路線巴士 (本栖湖/下部溫泉方向)",
+            "step3_last_mile_zh": "本栖湖觀光案內所或浩庵前巴士停下車步行約 5-15 分鐘",
+            "transit_zh": "新宿搭富士回遊/高速巴到河口湖站，轉富士急路線巴士約 45 分直達本栖湖。",
+            "filter_city": "Tokyo", "filter_query": "河口湖",
+            "navitime_hint_zh": "NAVITIME 搜「Shinjuku」->「Kawaguchiko」轉巴士往本栖湖",
+            "maps_query": "浩庵キャンプ場 本栖湖 山梨",
+        },
+        "Kawaguchiko Station", "Koan Campground Motosuko",
+        (
+            ("本栖湖展望公園 (逆富士)", "富士山絕景", "浩庵露營場旁步行約 5 分", "Motosuko Observation Park"),
+            ("富岳風穴 · 鳴澤冰穴", "熔岩奇觀", "河口湖路線巴士約 20 分", "Fugaku Wind Cave"),
+            ("富士山全景纜車 (天上山公園)", "親子展望", "河口湖站步行約 15 分", "Mt. Fuji Panoramic Ropeway Kawaguchiko"),
+        ),
+    ),
+    mk_spot(
+        {
+            "spot_id": "YC-MOTOSU-HIGH", "pin_short_zh": "本栖高校(甲斐常葉)",
+            "title_zh": "舊下部中學校 (本栖高校原型) ＆ 甲斐常葉站",
+            "kind_zh": "野活部校舍聖地 ＋ 鐵道巡禮",
+            "episode_zh": "《搖曳露營△》第1-3季「本栖高校」校舍原型",
+            "summary_zh": "撫子、千明與葵所屬「野外活動社團」學校原型！校庭保留紀念銅像與聖地繪馬，從 JR 身延線甲斐常葉站步行過去沿途輕鬆好影。",
+            "yuru_region": "YAMANASHI", "map_regions": ["ALL_JAPAN", "TOKYO", "CHUBU"],
+            "has_onsen": False, "winter_ok": True, "lat": 35.4481, "lng": 138.4903,
+            "nearest_station_zh": "JR 身延線 甲斐常葉站",
+            "step1_trunk_zh": "新宿搭特急あずさ至甲府站 (或靜岡搭特急ふじかわ)",
+            "step2_local_zh": "甲府站轉乘 JR 身延線普通列車約 58 分鐘到甲斐常葉站",
+            "step3_last_mile_zh": "JR 甲斐常葉站出站沿常葉川步行約 15 分鐘即達校舍",
+            "transit_zh": "甲府搭 JR 身延線約 58 分到甲斐常葉站，步行 15 分即達本栖高校原型。",
+            "filter_city": "Tokyo", "filter_query": "河口湖",
+            "navitime_hint_zh": "NAVITIME 搜「Kofu」->「Kai-Tokiwa」",
+            "maps_query": "旧下部中学校 本栖高校 山梨",
+        },
+        "Kofu Station", "Kai-Tokiwa Station Yamanashi",
+        (
+            ("富士川工藝公園", "親子公園", "JR 身延線甲斐岩間站步行約 15 分", "Fujikawa Craft Park"),
+            ("下部溫泉 黃金之足湯", "免費足湯", "JR 身延線 1 站至下部溫泉", "Shimobe Onsen Ashiyu"),
+            ("本栖湖展望公園 (逆富士)", "富士山絕景", "甲斐常葉/下部轉巴士約 30 分", "Motosuko Observation Park"),
+        ),
+    ),
+    mk_spot(
+        {
+            "spot_id": "YC-MINOBU", "pin_short_zh": "身延山·しょうにん通",
+            "title_zh": "身延山久遠寺 ＆ しょうにん通り商店街 (榮昇堂身延饅頭)",
+            "kind_zh": "聖地門前町 ＋ 溫泉旅館區",
+            "episode_zh": "《搖曳露營△》第1季第8話「身延饅頭」＆第3季門前町聖地",
+            "summary_zh": "千明、葵與撫子掃貨熱辣辣身延饅頭嘅百年老店「榮昇堂」就在站前！帶小朋友搭身延山纜車遠眺富士山，再逛聖地商店街。",
+            "yuru_region": "YAMANASHI", "map_regions": ["ALL_JAPAN", "TOKYO", "CHUBU"],
+            "has_onsen": True, "winter_ok": True, "lat": 35.3670, "lng": 138.4485,
+            "nearest_station_zh": "JR 身延線 身延站",
+            "step1_trunk_zh": "靜岡站搭 JR 特急ふじかわ約 65 分 (或甲府約 65 分) 直達身延站",
+            "step2_local_zh": "站前即商店街；往久遠寺搭山梨交通巴士約 12 分鐘",
+            "step3_last_mile_zh": "榮昇堂與商店街由 JR 身延站步行 1-3 分鐘即達",
+            "transit_zh": "JR 身延站出站即達榮昇堂商店街，轉巴士 12 分直達久遠寺及纜車站。",
+            "filter_city": "Tokyo", "filter_query": "河口湖",
+            "navitime_hint_zh": "NAVITIME 搜「Shizuoka」或「Kofu」->「Minobu」",
+            "maps_query": "身延駅 栄昇堂 身延山久遠寺",
+        },
+        "Shizuoka Station", "Minobusan Kuonji Temple",
+        (
+            ("身延山久遠寺 · 奧之院纜車", "千年名剎", "JR 身延站搭巴士約 12 分", "Minobusan Kuonji Temple"),
+            ("榮昇堂 (身延饅頭本舖)", "聖地和菓子", "JR 身延站步行約 2 分鐘", "Eishodo Minobu"),
+            ("セルバみのぶ店 (聖地超市)", "打卡巡禮", "身延町巴士約 10 分鐘", "Selva Minobu"),
+        ),
+    ),
+    mk_spot(
+        {
+            "spot_id": "YC-SHIMOBE", "pin_short_zh": "下部溫泉·下部ホテル",
+            "title_zh": "下部溫泉鄉 ＆ 下部ホテル (武田信玄隱藏名湯)",
+            "kind_zh": "信玄公秘湯 ＋ 聖地親子溫泉",
+            "episode_zh": "《搖曳露營△》劇中多次登場 · 武田信玄養傷千年名湯",
+            "summary_zh": "就在本栖高校 (甲斐常葉) 下一站！下部ホテル擁有 12 個庭園露天風呂與晚間免費太鼓演出，落火車行 1 分鐘即達，親子極方便。",
+            "yuru_region": "YAMANASHI", "map_regions": ["ALL_JAPAN", "TOKYO", "CHUBU"],
+            "has_onsen": True, "winter_ok": True, "lat": 35.4219, "lng": 138.4744,
+            "nearest_station_zh": "JR 身延線 下部溫泉站",
+            "step1_trunk_zh": "甲府搭 JR 身延線約 60 分 (或靜岡特急約 75 分) 直達下部溫泉站",
+            "step2_local_zh": "無需支線轉乘，JR 下部溫泉站正對溫泉街入口",
+            "step3_last_mile_zh": "JR 下部溫泉站步行 1-5 分鐘即達下部ホテル及黃金之足湯",
+            "transit_zh": "JR 身延線下部溫泉站步行 1 分鐘即達下部ホテル，完全免自駕。",
+            "filter_city": "Tokyo", "filter_query": "河口湖",
+            "navitime_hint_zh": "NAVITIME 搜「Kofu」或「Shizuoka」->「Shimobe-Onsen」",
+            "maps_query": "下部温泉郷 下部ホテル 山梨",
+        },
+        "Kofu Station", "Shimobe Hotel Yamanashi",
+        (
+            ("下部溫泉 黃金之足湯", "免費足湯", "JR 下部溫泉站步行約 3 分", "Shimobe Onsen Ashiyu"),
+            ("富士川工藝公園", "親子公園", "JR 飯富/身延方向約 15 分", "Fujikawa Craft Park"),
+            ("舊下部中學校 (本栖高校原型) ＆ 甲斐常葉站", "動漫聖地", "JR 身延線 1 站至甲斐常葉", "Former Shimobe Junior High School"),
+        ),
+    ),
+    mk_spot(
+        {
+            "spot_id": "YC-HOTTARAKASHI", "pin_short_zh": "ほったらかし",
+            "title_zh": "ほったらかし溫泉 (山梨市 · 富士山絕景露天風呂)",
+            "kind_zh": "日歸富士山絕景露天風呂",
+            "episode_zh": "《搖曳露營△》第1季第4-5話「ほっとけや温泉」神回",
+            "summary_zh": "正正位於「上諏訪 -> 新宿」JR 中央本線上！浸住露天溫泉睇富士山與甲府盆地，再食脆卜卜半熟炸溫泉蛋「温玉あげ」。",
+            "yuru_region": "YAMANASHI", "map_regions": ["ALL_JAPAN", "TOKYO", "NAGANO"],
+            "has_onsen": True, "winter_ok": True, "lat": 35.7022, "lng": 138.6611,
+            "nearest_station_zh": "JR 山梨市站",
+            "step1_trunk_zh": "新宿搭 JR 特急かいじ約 90 分 (或上諏訪過來約 65 分) 到山梨市站",
+            "step2_local_zh": "車站山腰無路線巴士上山，請於站前乘排班的士",
+            "step3_last_mile_zh": "JR 山梨市站乘短程的士約 10 分鐘上山 (不建議徒步上坡)",
+            "transit_zh": "JR 中央線山梨市站落車轉 10 分的士上山，串聯新宿或上諏訪超順路。",
+            "filter_city": "Tokyo", "filter_query": "河口湖",
+            "navitime_hint_zh": "NAVITIME 搜「Shinjuku」或「Kami-Suwa」->「Yamanashishi」",
+            "maps_query": "ほったらかし温泉 山梨市",
+        },
+        "Shinjuku Station", "Hottarakashi Onsen Yamanashi",
+        (
+            ("笛吹川水果公園", "親子公園", "JR 山梨市站搭巴士/的士 7 分", "Fuefukigawa Fruit Park"),
+            ("武田神社 (甲府)", "歷史名社", "JR 甲府站搭巴士約 8 分鐘", "Takeda Shrine Kofu"),
+            ("勝沼葡萄之丘 (天空溫泉)", "眺望葡萄園", "JR 勝沼葡萄鄉站步約 20 分", "Katsunuma Budonooka"),
+        ),
+    ),
+    mk_spot(
+        {
+            "spot_id": "YC-MITAMA", "pin_short_zh": "みたまの湯·四尾連",
+            "title_zh": "みたまの湯 ＆ 四尾連湖 (夜景百選名湯 · 水明莊)",
+            "kind_zh": "夜景百選溫泉 ＋ 聖地湖畔",
+            "episode_zh": "《搖曳露營△》第1季第6-7話 四尾連湖「水明莊」＆第2季みたまの湯",
+            "summary_zh": "入選「日本夜景百選」嘅高台名湯みたまの湯，浸完湯順遊四尾連湖「水明莊」飲熱朱古力茶，重現志摩凜同撫子湖畔烤肉名場面！",
+            "yuru_region": "YAMANASHI", "map_regions": ["ALL_JAPAN", "TOKYO"],
+            "has_onsen": True, "winter_ok": True, "lat": 35.5621, "lng": 138.5284,
+            "nearest_station_zh": "JR 身延線 甲斐上野站",
+            "step1_trunk_zh": "甲府站搭 JR 身延線普通列車約 25 分鐘直達甲斐上野站",
+            "step2_local_zh": "車站轉乘短程的士或社區巴士前往山腰溫泉或四尾連湖",
+            "step3_last_mile_zh": "JR 甲斐上野站乘的士約 8 分到みたまの湯 (四尾連湖約 15 分)",
+            "transit_zh": "甲府搭 JR 身延線 25 分到甲斐上野站，轉短程的士 8 分上みたまの湯。",
+            "filter_city": "Tokyo", "filter_query": "河口湖",
+            "navitime_hint_zh": "NAVITIME 搜「Kofu」->「Kai-Ueno」",
+            "maps_query": "みたまの湯 四尾連湖 山梨",
+        },
+        "Kofu Station", "Mitama no Yu Yamanashi",
+        (
+            ("四尾連湖 (水明莊聖地)", "秘境湖泊", "甲斐上野/市川大門的士 15 分", "Lake Shibireko Suimeiso"),
+            ("石和源泉足湯ひろば", "免費足湯", "甲府轉 JR 中央線 2 站至石和溫泉站", "Isawa Gensen Ashiyu Hiroba"),
+            ("昇仙峽溪谷 · 仙娥瀑布", "日本最美溪谷", "甲府站搭巴士約 30 分鐘", "Shosenkyo Gorge Kofu"),
+        ),
+    ),
+    mk_spot(
+        {
+            "spot_id": "YC-YAMANAKAKO", "pin_short_zh": "山中湖·紅富士の湯",
+            "title_zh": "山中湖 紅富士の湯 ＆ みさき露營場 (犬山姊妹·富士絕景)",
+            "kind_zh": "富士山近距離名湯 ＋ 山中湖過夜",
+            "episode_zh": "《搖曳露營△》第2季第5-6話 山中湖紅富士の湯 ＆ 犬山姊妹冰湖回",
+            "summary_zh": "全富士五湖望富士山最大最震撼嘅名湯！千明、葵同惠那浸到唔願走，帶小朋友住山中湖畔溫泉旅館仲可坐白鳥號遊覽船。",
+            "yuru_region": "YAMANASHI", "map_regions": ["ALL_JAPAN", "TOKYO"],
+            "has_onsen": True, "winter_ok": True, "lat": 35.4148, "lng": 138.8552,
+            "nearest_station_zh": "富士山站 / 紅富士の湯巴士停",
+            "step1_trunk_zh": "新宿搭中央高速巴約 135 分直達山中湖或富士山站",
+            "step2_local_zh": "富士急「富士っ湖號」周遊巴士直停紅富士の湯門口",
+            "step3_last_mile_zh": "「紅富士の湯」巴士停步行 1 分即達；山中湖旭日丘步約 5 分",
+            "transit_zh": "新宿高速巴士直達山中湖/富士山站，轉富士っ湖號巴士直停溫泉門口。",
+            "filter_city": "Tokyo", "filter_query": "山中湖",
+            "navitime_hint_zh": "NAVITIME 搜「Shinjuku」->「Yamanakako」或「Mt. Fuji」",
+            "maps_query": "山中湖 紅富士の湯",
+        },
+        "Shinjuku Station", "Benifuji no Yu Yamanakako",
+        (
+            ("山中湖遊覽船 (白鳥之湖)", "富士山遊船", "旭日丘棧橋步行約 5 分鐘", "Lake Yamanaka Swan Boat"),
+            ("忍野八海", "湧泉古村", "山中湖搭富士急巴士約 15 分", "Oshino Hakkai Yamanashi"),
+            ("山中湖花之都公園", "富士山花海", "山中湖路線巴士直達", "Yamanakako Hananomiyako Park"),
+        ),
+    ),
+    mk_spot(
+        {
+            "spot_id": "YC-MINOBU-MOVIE", "pin_short_zh": "みのぶ自然之里",
+            "title_zh": "みのぶ自然の里 (劇場版松ぼっくり露營地) ＆ 甲府城",
+            "kind_zh": "電影版大團圓聖地 (冬遊建議改逛甲府城/住下部)",
+            "episode_zh": "《搖曳露營△ 劇場版》主角五人開墾露營場原型",
+            "summary_zh": "電影版最感動嘅廢校改建露營場原型！高地營區冬季較冷兼需預約接駁，不自駕親子可先訪甲府城跡或住下部溫泉鄉感受電影情懷。",
+            "yuru_region": "YAMANASHI", "map_regions": ["ALL_JAPAN", "TOKYO"],
+            "has_onsen": False, "winter_ok": False, "lat": 35.4055, "lng": 138.4068,
+            "nearest_station_zh": "JR 身延線 身延站 / JR 甲府站",
+            "step1_trunk_zh": "新宿搭特急あずさ 90 分到甲府，或靜岡搭ふじかわ 65 分到身延",
+            "step2_local_zh": "身延站無常規巴士上高地營區，需乘站前的士上山",
+            "step3_last_mile_zh": "JR 身延站轉乘的士約 18 分鐘 (親子冬遊推薦改訪甲府城跡步 5 分)",
+            "transit_zh": "高地營區冬季寒冷且需的士 18 分；親子冬遊建議先訪甲府城跡或住下部溫泉。",
+            "filter_city": "Tokyo", "filter_query": "河口湖",
+            "navitime_hint_zh": "NAVITIME 搜「Shinjuku」->「Kofu」或「Minobu」",
+            "maps_query": "みのぶ自然の里 山梨",
+        },
+        "Shinjuku Station", "Kofu Castle Maizuru Castle Park",
+        (
+            ("甲府城跡 (舞鶴城公園)", "歷史城跡", "JR 甲府站南口步行約 5 分", "Maizuru Castle Park Kofu"),
+            ("甲州夢小路", "復古商街", "JR 甲府站北口步行約 1 分", "Koshu Yumekoji Kofu"),
+            ("富士川工藝公園", "親子公園", "身延町路線巴士約 15 分", "Fujikawa Craft Park"),
+        ),
+    ),
+    mk_spot(
+        {
+            "spot_id": "YC-MIZUGAKI", "pin_short_zh": "瑞牆山·增富の湯",
+            "title_zh": "瑞牆山自然公園 ＆ 增富の湯 (冬季避雷 -> 改住蓼科送迎)",
+            "kind_zh": "冬季山區避雷 ＋ 增富/蓼科溫泉替代",
+            "episode_zh": "《搖曳露營△》第3季北杜瑞牆山 ＆ 第1季夜叉神峠回",
+            "summary_zh": "瑞牆山露營地冬季 12-3 月積雪且山區巴士停駛，不適合帶小學生露營；想要山岳森林溫泉體驗，改住茅野站免費送迎嘅蓼科溫泉最安全！",
+            "yuru_region": "YAMANASHI", "map_regions": ["ALL_JAPAN", "TOKYO", "NAGANO"],
+            "has_onsen": True, "winter_ok": False, "lat": 35.8706, "lng": 138.5167,
+            "nearest_station_zh": "JR 韮崎站 / 茅野站 (冬季安全樞紐)",
+            "step1_trunk_zh": "新宿搭 JR 特急あずさ 100 分到韮崎 (或 122 分直達茅野站)",
+            "step2_local_zh": "冬季往瑞牆山巴士停駛，增富溫泉路線亦大幅減班",
+            "step3_last_mile_zh": "冬季親子建議於茅野站搭飯店免費接駁 25 分住蓼科，勿強行上山",
+            "transit_zh": "瑞牆山冬季積雪封山且巴士停開！建議搭あずさ至茅野站轉免費接駁住蓼科。",
+            "filter_city": "Nagano", "filter_query": "蓼科",
+            "navitime_hint_zh": "NAVITIME 搜「Shinjuku」->「Chino」改住蓼科送迎旅館",
+            "maps_query": "瑞牆山自然公園 北杜市",
+        },
+        "Shinjuku Station", "Nirasaki Station Yamanashi",
+        (
+            ("清里高原 清泉寮", "親子牧場", "JR 清里站短程的士約 8 分", "Seisenryo Kiyosato"),
+            ("八ヶ岳自然文化園", "雪景公園", "JR 茅野站搭巴士或接駁約 30 分", "Yatsugatake Nature and Culture Park"),
+            ("增富の湯 (冬季僅限接駁)", "山間ラジウム湯", "韮崎站搭季節巴士約 50 分", "Masutomi no Yu Hokuto"),
+        ),
+    ),
+    mk_spot(
+        {
+            "spot_id": "YC-FUMOTOPPARA", "pin_short_zh": "ふもとっぱら·牧場",
+            "title_zh": "ふもとっぱら朝霧高原 ＆ 馬飼野牧場 (巨大富士山聖地)",
+            "kind_zh": "第1季第2-3話神回 ＋ 親子動物牧場",
+            "episode_zh": "《搖曳露營△》第1季第2-3話 撫子煮擔擔餃子鍋 ＆ 第2季牧場雪糕",
+            "summary_zh": "《搖曳露營△》最經典無遮擋巨大富士山大草原！隔離「馬飼野牧場」有羊駝、小羊同超濃富士雪糕，由河口湖搭巴士就可以免自駕去到。",
+            "yuru_region": "SHIZUOKA_IZU", "map_regions": ["ALL_JAPAN", "TOKYO", "CHUBU"],
+            "has_onsen": False, "winter_ok": True, "lat": 35.3996, "lng": 138.5625,
+            "nearest_station_zh": "河口湖站 / JR 富士宮站 (朝霧高原巴士停)",
+            "step1_trunk_zh": "新宿搭高速巴或富士回遊到河口湖站 (或新幹線至新富士轉富士宮)",
+            "step2_local_zh": "河口湖站搭富士急巴士往富士宮方向約 50 分鐘到まかいの牧場",
+            "step3_last_mile_zh": "まかいの牧場巴士停下車即達牧場；往ふもとっぱら步約 15-20 分",
+            "transit_zh": "河口湖站搭富士急巴士約 50 分直達まかいの牧場與朝霧高原，免自駕超方便！",
+            "filter_city": "Tokyo", "filter_query": "河口湖",
+            "navitime_hint_zh": "NAVITIME 搜「Kawaguchiko」->「Makaino Bokujo」",
+            "maps_query": "ふもとっぱらキャンプ場 富士宮",
+        },
+        "Kawaguchiko Station", "Fumotoppara Campground Shizuoka",
+        (
+            ("馬飼野牧場 (まかいの牧場)", "親子動物牧場", "富士急巴士直停牧場正門", "Makaino Farm Fujinomiya"),
+            ("白絲瀑布 (世界遺產)", "自然瀑布", "富士急巴士白絲瀑布入口下車", "Shiraito Falls Fujinomiya"),
+            ("道之驛 朝霧高原", "富士山美食", "富士急巴士直停門口", "Michi no Eki Asagiri Kogen"),
+        ),
+    ),
+    mk_spot(
+        {
+            "spot_id": "YC-SHUZENJI-DARUMA", "pin_short_zh": "修善寺·達磨山",
+            "title_zh": "修善寺溫泉竹林小徑 ＆ だるま山高原 (伊豆小京都)",
+            "kind_zh": "伊豆最古名湯 ＋ 第2季伊豆露營路線",
+            "episode_zh": "《搖曳露營△》第2季第10-12話 達磨山營地 ＆ 修善寺溫泉街",
+            "summary_zh": "擁有 1200 年歷史嘅伊豆小京都！帶小朋友喺竹林小徑散步、飲熱湯浸足湯，仲可搭巴士上「だるま山高原」展望台影駿河灣＋富士山。",
+            "yuru_region": "SHIZUOKA_IZU", "map_regions": ["ALL_JAPAN", "TOKYO"],
+            "has_onsen": True, "winter_ok": True, "lat": 34.9715, "lng": 138.9272,
+            "nearest_station_zh": "伊豆箱根鐵道 修善寺站",
+            "step1_trunk_zh": "東京站搭特急踊り子 125 分直達修善寺站 (或三島轉私鐵 35 分)",
+            "step2_local_zh": "修善寺站轉乘東海巴士約 8 分鐘到修善寺溫泉總站",
+            "step3_last_mile_zh": "修善寺溫泉巴士總站步行 3-8 分鐘即達竹林小徑、獨鈷之湯與旅館",
+            "transit_zh": "東京搭特急踊り子直達修善寺站，轉東海巴士 8 分直進溫泉街及竹林小徑。",
+            "filter_city": "Tokyo", "filter_query": "伊豆",
+            "navitime_hint_zh": "NAVITIME 搜「Tokyo」->「Shuzenji」",
+            "maps_query": "修善寺温泉 竹林の小径 伊豆",
+        },
+        "Tokyo Station", "Shuzenji Onsen Izu",
+        (
+            ("修善寺竹林小徑 · 獨鈷之湯", "溫泉古街", "修善寺溫泉巴士站步行約 4 分", "Shuzenji Bamboo Forest Path"),
+            ("達磨山高原展望台", "富士山海景", "修善寺站搭東海巴士約 25 分", "Darumayama Kogen Rest House"),
+            ("修善寺虹之鄉", "親子花園", "修善寺站搭東海巴士約 18 分", "Shuzenji Niji no Sato"),
+        ),
+    ),
+    mk_spot(
+        {
+            "spot_id": "YC-OMUROYAMA-ITO", "pin_short_zh": "大室山·伊東溫泉",
+            "title_zh": "大室山登山吊椅 ＆ 伊豆仙人掌動物公園 ＆ 伊東溫泉",
+            "kind_zh": "《搖曳露營△》第2季第9話 伊豆大室山聖地",
+            "episode_zh": "《搖曳露營△》第2季第9話 志摩凜×野活部伊東巡禮回",
+            "summary_zh": "帶小朋友坐雙人吊椅上大室山抹茶山火山口行一圈睇富士山，落山即去《搖曳露營△》登場嘅「水豚浸柚子溫泉」仙人掌動物公園！",
+            "yuru_region": "SHIZUOKA_IZU", "map_regions": ["ALL_JAPAN", "TOKYO"],
+            "has_onsen": True, "winter_ok": True, "lat": 34.9032, "lng": 139.0945,
+            "nearest_station_zh": "JR 伊東站 / 伊豆急 伊豆高原站",
+            "step1_trunk_zh": "東京站搭特急踊り子約 100 分直達伊東站 (或 120 分到伊豆高原站)",
+            "step2_local_zh": "伊東站或伊豆高原站轉乘東海巴士「仙人掌公園」線",
+            "step3_last_mile_zh": "東海巴士直停「伊豆シャボテン公園」正門，對面即大室山纜車站",
+            "transit_zh": "東京搭特急踊り子直達伊東站/伊豆高原站，轉東海巴士 20-35 分直停大室山。",
+            "filter_city": "Tokyo", "filter_query": "伊豆",
+            "navitime_hint_zh": "NAVITIME 搜「Tokyo」->「Ito」或「Izu-Kogen」",
+            "maps_query": "大室山 リフト 伊豆シャボテン動物公園",
+        },
+        "Tokyo Station", "Mount Omuro Ito Shizuoka",
+        (
+            ("伊豆仙人掌動物公園 (水豚浸溫泉)", "親子動物", "大室山纜車站對面步行 1 分", "Izu Shaboten Zoo"),
+            ("城崎海岸 · 門脇吊橋", "海岸奇岩", "伊豆高原站搭巴士/步約 25 分", "Jogasaki Coast Kadowaki Suspension Bridge"),
+            ("伊東溫泉 東海館", "昭和木造湯", "JR 伊東站步行約 7 分鐘", "Tokaikan Ito Onsen"),
+        ),
+    ),
+)
