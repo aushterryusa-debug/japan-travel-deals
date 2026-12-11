@@ -123,6 +123,14 @@ def _parse_gf_itinerary(item: list[Any], fallback_date: str) -> tuple[dict[str, 
     bag_inc, addon = fm.compute_leg_baggage(leg_base, "INCLUDED" if leg_base["all_fsc_operated"] else "FEE")
     return fm.finalize_leg(leg_base, bag_inc, addon, fm.AIRLINE_NAMES.get(leg_base["primary_code"], leg_base["marketing_airline"])), price_raw
 
+async def _is_gf_captcha(page: Page) -> bool:
+    if "/sorry/" in page.url.lower():
+        return True
+    try:
+        return (await page.locator("#captcha-form").count()) > 0
+    except PlaywrightError:
+        return False
+
 async def _query_gf_page(page: Page, url: str, expected_date: str, expand_more: bool = False) -> tuple[list[tuple[dict[str, Any], int]], str]:
     rpc_texts: list[str] = []
 
@@ -136,21 +144,23 @@ async def _query_gf_page(page: Page, url: str, expected_date: str, expand_more: 
     page.on("response", on_resp)
     try:
         await page.goto(url, wait_until="domcontentloaded", timeout=20000)
+        if await _is_gf_captcha(page):
+            return [], "BLOCKED_CAPTCHA"
         nodes: list[list[Any]] = []
         for tick in range(14):
             await page.wait_for_timeout(360)
+            if await _is_gf_captcha(page):
+                return [], "BLOCKED_CAPTCHA"
             if any(len(t) > 45000 for t in rpc_texts) or (tick >= 6 and rpc_texts):
                 await page.wait_for_timeout(320)
                 break
             if tick >= 5 and not rpc_texts:
                 b_txt = await page.evaluate("() => (document.body && document.body.innerText) ? document.body.innerText.slice(0, 600) : ''")
-                if any(m in b_txt.lower() for m in CAPTCHA_MARKERS):
+                if "unusual traffic" in b_txt.lower() or "異常流量" in b_txt:
                     return [], "BLOCKED_CAPTCHA"
                 if "找不到任何結果" in b_txt or "沒有符合" in b_txt:
                     return [], "EMPTY"
         html_end = await page.evaluate("() => document.documentElement ? document.documentElement.outerHTML : ''")
-        if any(m in html_end.lower() for m in CAPTCHA_MARKERS):
-            return [], "BLOCKED_CAPTCHA"
         nodes = _extract_trees(html_end, rpc_texts)
         if expand_more:
             for sel in ('button[aria-label*="更多航班"]', "li.zISZ5c"):
@@ -372,7 +382,8 @@ def _enqueue_gf_tasks(windows: list[tuple[str, str, str]], include_tw: bool) -> 
     return q
 
 async def _run_gf_worker(wid: int, page: Page, q_queue: asyncio.Queue[tuple[str, str, str, str, str, Any]], store: dict[str, Any]) -> None:
-    await asyncio.sleep(wid * 0.75)
+    if wid > 0:
+        await asyncio.sleep(wid * 3.2)
     while not q_queue.empty() and not store["blocked"]:
         kind, url, exp_d, exp_o, exp_dst, arg = await q_queue.get()
         try:
@@ -395,7 +406,7 @@ async def _run_gf_worker(wid: int, page: Page, q_queue: asyncio.Queue[tuple[str,
                     if sg not in by_sig or e["true_4pax_hkd"] < by_sig[sg]["true_4pax_hkd"]:
                         by_sig[sg] = e
                 store[kind][arg] = list(by_sig.values())
-        await asyncio.sleep(0.28)
+        await asyncio.sleep(0.45)
 
 async def scrape_google_flights_bundle(
     xmas_dates: tuple[tuple[str, str, str], ...], offpeak_dates: tuple[tuple[str, str, str], ...], scraped_at: str, mode: str = "full",
@@ -409,7 +420,7 @@ async def scrape_google_flights_bundle(
     await probe_p.close()
     ctx = await browser.new_context(locale="zh-HK", timezone_id="Asia/Hong_Kong", viewport={"width": 1366, "height": 900}, user_agent=clean_ua)
     store: dict[str, Any] = {"blocked": False, "ok": 0, "rt": {}, "ow_out": {}, "ow_ret": {}, "tw1": {}, "tw2": {}, "tw_ret1": {}, "tw_ret2": {}}
-    pages = [await ctx.new_page() for _ in range(3)]
+    pages = [await ctx.new_page() for _ in range(2)]
     try:
         await asyncio.gather(*(_run_gf_worker(idx, p, q_queue, store) for idx, p in enumerate(pages)))
     finally:
