@@ -13,7 +13,7 @@ import threading
 from typing import Any
 
 from scrapers.config import DATA_DIR, PROJECT_ROOT, load_json
-from scrapers.daily_refresh import fmt_hkt, resolve_python_cli
+from scrapers.daily_refresh import _is_within_hours, fmt_hkt, resolve_python_cli
 
 logger = logging.getLogger(__name__)
 
@@ -23,19 +23,20 @@ DAEMON_LOG_PATH = DATA_DIR / "live_refresh_server.log"
 
 
 def _read_disk_timestamps() -> dict[str, Any]:
-    flt_data = load_json(DATA_DIR / "flights_deals.json") if (DATA_DIR / "flights_deals.json").is_file() else {}
-    htl_data = load_json(DATA_DIR / "hotels_deals.json") if (DATA_DIR / "hotels_deals.json").is_file() else {}
-    matched = load_json(DATA_DIR / "matched_packages.json") if (DATA_DIR / "matched_packages.json").is_file() else {}
-    flt_ts = str(flt_data.get("scrape_timestamp") or "")
-    htl_ts = str(htl_data.get("scrape_timestamp") or "")
-    gen_ts = str(matched.get("generated_at") or flt_ts)
+    public = PROJECT_ROOT / "public" / "deals_live.json"
+    payload = load_json(public) if public.is_file() else {}
+    meta = payload.get("refresh_meta") or {}
+    flt_ts = str(meta.get("flights_scraped_at_utc") or "")
+    htl_ts = str(meta.get("hotels_scraped_at_utc") or "")
+    gen_ts = str(payload.get("generated_at") or "")
+    now = datetime.now(timezone.utc)
     return {
         "last_refresh_utc": gen_ts,
         "last_refresh_hkt": fmt_hkt(gen_ts),
         "flights_scraped_at_utc": flt_ts,
         "flights_scraped_at_hkt": fmt_hkt(flt_ts),
         "hotels_scraped_at_hkt": fmt_hkt(htl_ts),
-        "flights_count": int(flt_data.get("deals_count") or len(flt_data.get("deals", []))),
+        "flights_count": sum(_is_within_hours(row.get("scraped_at"), now) for row in payload.get("flights", [])),
     }
 
 

@@ -16,6 +16,8 @@ from scrapers.ikyu_onsen_areas import (
     QUAD_TERMS, RAKUTEN_AREAS, resolve_scenic_area,
 )
 
+from scrapers.hotel_coverage import HK_TZ, http_failure, make_report, run_checked_tasks
+
 logger = logging.getLogger(__name__)
 JTB_BASE = os.environ.get("JTB_BASE_URL", "https://www.jtb.co.jp")
 RAKUTEN_SEARCH_URL = os.environ.get("RAKUTEN_SEARCH_URL", "https://search.travel.rakuten.co.jp/ds/vacant/searchVacant")
@@ -44,10 +46,9 @@ def _extract_state(html: str) -> dict[str, Any] | None:
 
 
 def _check_block(resp: httpx.Response) -> str:
-    if resp.status_code in (403, 429):
-        return "BLOCKED_WAF"
-    head = resp.text[:1200].lower()
-    return "BLOCKED_CAPTCHA" if any(k in head for k in ("captcha", "verify you are human", "turnstile", "access denied")) else ""
+    failure = http_failure(resp.status_code, resp.text, resp.url.path)
+    return failure if failure in ("BLOCKED_ACCESS", "BLOCKED_CAPTCHA") else ""
+
 
 
 def _parse_rating(review: dict[str, Any]) -> tuple[float, int]:
@@ -99,6 +100,8 @@ def _fetch_list_spec(client: httpx.Client, spec: tuple[str, str, str, str, str, 
         params["kodawari"] = kodawari
     try:
         resp = client.get(f"{JTB_BASE}/kokunai-hotel/list/{slug}/", params=params, timeout=22.0)
+    except httpx.TimeoutException:
+        return [], "TIMEOUT"
     except httpx.HTTPError as exc:
         logger.warning("JTB list failed %s %s: %s", slug, ci, exc)
         return [], "ERROR"
@@ -109,10 +112,16 @@ def _fetch_list_spec(client: httpx.Client, spec: tuple[str, str, str, str, str, 
         return [], f"HTTP_{resp.status_code}" if resp.status_code != 200 else "NO_NEXT_DATA"
     hl_obj = state.get("hotelList") or {}
     view = hl_obj.get("view") or {}
-    if str(view.get("roomassign") or "") != "m2a2" or str(view.get("staynight") or "") != str(nights):
+    if (str(view.get("roomassign") or "") != "m2a2" or str(view.get("staynight") or "") != str(nights)
+            or resp.url.params.get("godate") != params["godate"]):
         return [], "PARAM_MISMATCH"
+    rows = ((hl_obj.get("result") or {}).get("hotels") or {}).get("hotelList")
+    if not isinstance(rows, list):
+        return [], "ERROR"
+    if not rows:
+        return [], "EMPTY"
     cands: list[dict[str, Any]] = []
-    for hotel in ((hl_obj.get("result") or {}).get("hotels") or {}).get("hotelList") or []:
+    for hotel in rows:
         if not _passes_filters(hotel, spec):
             continue
         rating, reviews = _parse_rating(hotel.get("review") or {})
@@ -147,19 +156,26 @@ def _pick_best_plan(plans: list[dict[str, Any]]) -> dict[str, Any] | None:
     return best
 
 
-def _enrich_plan_detail(client: httpx.Client, cand: dict[str, Any]) -> dict[str, Any] | None:
+def _enrich_plan_detail(client: httpx.Client, cand: dict[str, Any]) -> tuple[dict[str, Any] | None, str]:
     """Fetch JTB hotel plan page to verify exact 2A+2C room, meal, capacity, and tax-included total."""
     try:
         resp = client.get(cand["booking_url"], timeout=22.0)
-    except httpx.HTTPError:
-        return None
-    state = _extract_state(resp.text) if (resp.status_code == 200 and not _check_block(resp)) else None
-    if not state:
-        return None
-    groups = ((((state.get("planList") or {}).get("result") or {}).get("plans") or {}).get("planListGroup")) or []
+    except httpx.TimeoutException:
+        return None, "TIMEOUT"
+    except httpx.HTTPError as exc:
+        logger.warning("JTB quote verification failed: %s", exc)
+        return None, "ERROR"
+    if blocked := _check_block(resp):
+        return None, blocked
+    state = _extract_state(resp.text) if resp.status_code == 200 else None
+    if not state or resp.url.params.get("roomassign") != "m2a2" or resp.url.params.get("godate") != cand["checkin"].replace("-", ""):
+        return None, "ERROR"
+    groups = (((state.get("planList") or {}).get("result") or {}).get("plans") or {}).get("planListGroup")
+    if not isinstance(groups, list):
+        return None, "ERROR"
     picked = _pick_best_plan([p for g in groups for p in (g.get("planList") or []) if isinstance(p, dict)])
     if picked is None:
-        return None
+        return None, "EMPTY" if not groups else "OK"
     total_jpy, unit_p = _price_pair(picked)
     icons = picked.get("planFacilityIcon") or {}
     meal = _norm_text(((icons.get("mealTypeInfo") or {}).get("name")) or "食事なし")
@@ -171,8 +187,8 @@ def _enrich_plan_detail(client: httpx.Client, cand: dict[str, Any]) -> dict[str,
         **cand, "list_total_jpy": total_jpy, "unit_adult_jpy": unit_p,
         "room_type": f"{' '.join(x for x in (ralias, rdesc, meal) if x)} | {pname[:65]}".strip(" |"),
         "meal_name": meal, "is_timesale": bool(icons.get("isTimesale") or "タイムセール" in pname),
-        "is_quad_or_apt": is_quad or cand["stay_type"] == "onsen_scenic", "capacity_max": int(picked.get("capacityMax") or 4),
-    }
+        "is_quad_or_apt": is_quad or cand["stay_type"] == "onsen_scenic", "capacity_max": int(picked.get("capacityMax") or 4), "scraped_at": datetime.now(timezone.utc).isoformat(),
+    }, "OK"
 
 
 def _select_shortlist(cands: list[dict[str, Any]], target: int = 240) -> list[dict[str, Any]]:
@@ -224,7 +240,7 @@ def _rakuten_quotes(client: httpx.Client, city: str, stay_type: str, ci: str, co
                 rname = _norm_text(re.sub(r"<[^>]+>", " ", unescape(nm.group(1))))
                 if not any(b.lower() in rname.lower() for b in BAD_TERMS):
                     tot = int(pm.group(1))
-                    out.append((rname, tot - min(round(tot * 0.05), 8000)))
+                    out.append((rname, tot))
     return out
 
 
@@ -252,7 +268,7 @@ def _build_deal(cand: dict[str, Any], seq: int, bench_src: str, bench_hkd: float
     if cand["meal_name"] and cand["meal_name"] != "食事なし":
         rate_tag = f"{rate_tag} ({cand['meal_name']})"
     unit_note = f" (adult JPY {cand['unit_adult_jpy']:,}/pax vs 4-pax total JPY {list_jpy:,})" if cand["unit_adult_jpy"] > 0 else ""
-    return {"deal_id": f"HTL-JTB-{city3}-{cand['checkin'].replace('-', '')}-{seq:03d}", "primary_source": "JTB Japan", "stay_type": cand["stay_type"], "scenic_area": cand["scenic_area"], "hotel_name": cand["hotel_name"], "city": cand["city"], "area": cand["area"], "checkin": cand["checkin"], "checkout": cand["checkout"], "nights": cand["nights"], "period": cand["period"], "room_type": cand["room_type"], "child_policy_note": f"Explicitly priced for 2A+2C on JTB Japan (roomassign=m2a2: 2 adults + 2 elementary childA with bed/meal for ages 10 & 7; max {cand['capacity_max']} pax){unit_note}.", "list_total_jpy": list_jpy, "list_total_hkd": list_hkd, "rakuten_total_jpy": list_jpy, "rakuten_total_hkd": list_hkd, "per_night_hkd": per_night, "coupon_applied": rate_tag, "post_coupon_total_hkd": list_hkd, "benchmark_source": bench_src, "benchmark_total_hkd": bench_hkd, "savings_vs_benchmark_pct": savings, "deep_value_score": score, "rating": cand["rating"], "review_count": cand["review_count"], "booking_url": cand["booking_url"], "scraped_at": datetime.now(timezone.utc).isoformat()}
+    return {"deal_id": f"HTL-JTB-{city3}-{cand['checkin'].replace('-', '')}-{seq:03d}", "primary_source": "JTB Japan", "stay_type": cand["stay_type"], "scenic_area": cand["scenic_area"], "hotel_name": cand["hotel_name"], "city": cand["city"], "area": cand["area"], "checkin": cand["checkin"], "checkout": cand["checkout"], "nights": cand["nights"], "period": cand["period"], "room_type": cand["room_type"], "child_policy_note": f"Explicitly priced for 2A+2C on JTB Japan (roomassign=m2a2: 2 adults + 2 elementary childA with bed/meal for ages 10 & 7; max {cand['capacity_max']} pax){unit_note}.", "list_total_jpy": list_jpy, "list_total_hkd": list_hkd, "rakuten_total_jpy": list_jpy, "rakuten_total_hkd": list_hkd, "per_night_hkd": per_night, "coupon_applied": rate_tag, "post_coupon_total_hkd": list_hkd, "benchmark_source": bench_src, "benchmark_total_hkd": bench_hkd, "savings_vs_benchmark_pct": savings, "deep_value_score": score, "rating": cand["rating"], "review_count": cand["review_count"], "booking_url": cand["booking_url"], "scraped_at": cand["scraped_at"]}
 
 
 def _jtb_code_of(deal: dict[str, Any]) -> str:
@@ -278,28 +294,44 @@ def _balance_final(deals: list[dict[str, Any]], cap: int = 210) -> list[dict[str
     return chosen
 
 
-def run_jtb_scraper(mode: str = "full") -> dict[str, Any]:
-    """Run live JTB Japan 2A+2C family & onsen scrape across all hubs and save hotels_jtb.json."""
-    os.makedirs(DATA_DIR, exist_ok=True)
-    today_s = datetime.now(timezone.utc).date().isoformat()
+def _search_tasks(today_s: str, mode: str = "full") -> list:
     sel_wins = (ALL_WINDOWS[0], ALL_WINDOWS[2], ALL_WINDOWS[3], ALL_WINDOWS[6], ALL_WINDOWS[8])
     valid_windows = [w for w in sel_wins if w[0] > today_s and validate_window_date(w[0]) and validate_window_date(w[1])]
     specs = [s for s in JTB_AREA_SPECS if s[0] == "Nagano"] if mode == "nagano-append" else list(JTB_AREA_SPECS)
-    tasks = [(spec, win) for win in valid_windows for spec in specs if not win[2].startswith("full_") or spec[5]]
-    all_cands, jtb_status = [], "OK"
+    return [(spec, win) for win in valid_windows for spec in specs if not win[2].startswith("full_") or spec[5]]
+
+
+def _search_key(task: tuple) -> list[str]:
+    (city, kind, scenic, slug, selector, _), (ci, co, _) = task
+    return ["search", city, kind, scenic, slug, selector, ci, co]
+
+
+def required_search_keys(today_s: str, mode: str = "full") -> list[list[str]]:
+    return [_search_key(task) for task in _search_tasks(today_s, mode)]
+
+
+def run_jtb_scraper(mode: str = "full") -> dict[str, Any]:
+    """Run JTB's bounded family search and check selected room quotes."""
+    today_s = datetime.now(HK_TZ).date().isoformat()
+    tasks = _search_tasks(today_s, mode)
+    expected = [_search_key(task) for task in tasks]
+    enriched, rk_cache = [], {}
     with httpx.Client(headers=HEADERS, follow_redirects=True) as client:
-        with ThreadPoolExecutor(max_workers=8) as pool:
-            for cands, st in pool.map(lambda t: _fetch_list_spec(client, t[0], t[1]), tasks):
-                if st in ("BLOCKED_WAF", "BLOCKED_CAPTCHA"):
-                    jtb_status = st
-                all_cands.extend(cands)
-        shortlist = _select_shortlist(all_cands, target=40 if mode == "nagano-append" else 240)
-        logger.info("JTB list candidates=%d, shortlisted=%d", len(all_cands), len(shortlist))
-        with ThreadPoolExecutor(max_workers=8) as pool:
-            enriched = [item for item in pool.map(lambda c: _enrich_plan_detail(client, c), shortlist) if item]
-        rk_keys = sorted({(c["city"], c["stay_type"], c["checkin"], c["checkout"]) for c in enriched})
-        with ThreadPoolExecutor(max_workers=8) as pool:
-            rk_cache = dict(zip(rk_keys, pool.map(lambda k: _rakuten_quotes(client, *k), rk_keys)))
+        replies = run_checked_tasks(tasks, lambda t: _fetch_list_spec(client, *t), workers=8)
+        outcomes = [(key, status) for key, (_, status) in zip(expected, replies)]
+        report = make_report(expected, outcomes)
+        if report["status"] == "OK":
+            all_cands = [candidate for rows, _ in replies for candidate in rows or []]
+            shortlist = _select_shortlist(all_cands, target=40 if mode == "nagano-append" else 240)
+            detail_keys = [["detail", c["hotel_id"], c["checkin"], c["checkout"]] for c in shortlist]
+            details = run_checked_tasks(shortlist, lambda c: _enrich_plan_detail(client, c), workers=8)
+            outcomes.extend((key, status) for key, (_, status) in zip(detail_keys, details))
+            report = make_report(expected + detail_keys, outcomes)
+            if report["status"] == "OK":
+                enriched = [item for item, _ in details if item]
+                rk_keys = sorted({(c["city"], c["stay_type"], c["checkin"], c["checkout"]) for c in enriched})
+                with ThreadPoolExecutor(max_workers=8) as pool:
+                    rk_cache = dict(zip(rk_keys, pool.map(lambda k: _rakuten_quotes(client, *k), rk_keys)))
     raw_deals = [_build_deal(c, idx, *_match_benchmark(c, rk_cache.get((c["city"], c["stay_type"], c["checkin"], c["checkout"]), []))) for idx, c in enumerate(enriched, start=1)]
     out_path = DATA_DIR / "hotels_jtb.json"
     if mode == "nagano-append" and out_path.exists():
@@ -307,8 +339,9 @@ def run_jtb_scraper(mode: str = "full") -> dict[str, Any]:
         final_deals = sorted(_balance_final(raw_deals, cap=25) + prev, key=lambda d: float(d["deep_value_score"]), reverse=True)
     else:
         final_deals = _balance_final(raw_deals, cap=210)
-    payload = {"scrape_timestamp": datetime.now(timezone.utc).isoformat(), "fx_rate_jpy_to_hkd": JPY_TO_HKD, "fx_source": FX_SOURCE, "fx_timestamp": FX_TIMESTAMP, "party": PARTY, "pricing_verification": "Verified roomassign=m2a2 (2 adults + 2 elementary childA with bed/meal) and totalPriceInfo.minTotalPrice >= 2.2x minTotalUnitPrice on list and plan detail pages.", "sources_status": {"jtb_jp": "OK" if final_deals else jtb_status}, "total_deals": len(final_deals), "deals": final_deals}
-    save_json(payload, out_path)
+    payload = {"scrape_timestamp": datetime.now(timezone.utc).isoformat(), "fx_rate_jpy_to_hkd": JPY_TO_HKD, "fx_source": FX_SOURCE, "fx_timestamp": FX_TIMESTAMP, "party": PARTY, "pricing_verification": "Verified roomassign=m2a2 (2 adults + 2 elementary childA with bed/meal) and totalPriceInfo.minTotalPrice >= 2.2x minTotalUnitPrice on list and plan detail pages.", "coverage_day_hkt": today_s, "query_coverage": report, "sources_status": {"jtb_jp": report["status"]}, "total_deals": len(final_deals), "deals": final_deals}
+    if report["status"] == "OK" or DATA_DIR.parent.name.startswith(".refresh-"):
+        save_json(payload, out_path)
     logger.info("Saved %d verified JTB deals to %s", len(final_deals), out_path)
     return payload
 

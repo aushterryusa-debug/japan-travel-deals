@@ -596,3 +596,54 @@ All Purpose-Gate techniques were checked against `dashboard/styles.css` and rend
   - **`2,808` live-verified `<= HK$17,000` flights** (`2,988` total; `581` `short_transit <=6h`, `657` `tw_sleep 6-12h`, `1,079` `tw_play 12-36h`, `491` `direct`; `CI=551`, `BR=543`, `JX=312`, `IT=606`, `NGO<->KMQ=32`).
   - **Xmas (`12/20-1/3`) `<= HK$17,000`**: **`774` flights** (`600` transit/Taiwan-sleepover, up from `9`!), including `OKA HK$12,717` (`34h55m` Taipei play) / `HK$13,115` (`4h30m` smooth transit), `KIX->TAK BR HK$13,920` (`1h30m` smooth transit), `TYO NRT->NRT HK$14,144` & `NRT->HND HK$14,435` (`22h20m` Taipei play), `NGO UO+CI Step-2 HK$14,330` (`2h10m` transit), `KIX CI Step-2 RT HK$15,602` (`2h15m` transit, 23kg bags incl.), `KIX->KMQ BR+UO HK$15,751`, `FUK BR+UO HK$16,003`.
   - `tfsLinks = 0`, `manualRefreshBtns = 0`, `emDashCount = 0`, `MOBILE_OVERFLOW = -15`, `ERRORS = []`, **`CHROME_COUNT = 0`**.
+
+## Section 27: Quote integrity and expiry, local verification (2026-12-11)
+
+Release status: **Not approved for hosting.** The browser scenarios use controlled test records and do not establish live query coverage, fares, or booking availability. Neither the waiting-state fixture nor partial results replace the deployed feed.
+
+### Live source and hosting status
+
+- A normal Kayak HKG–NRT search for December 23 to January 3 returned HTTP 302 to `/sitecaptcha.html` with the title “Please verify that you are a real user.” No fares were returned. The browser was closed without challenge interaction or retry. Required Kayak coverage is missing.
+- One Google Flights HKG–NRT family query for December 23 returned 17 exact records. This observation does not establish completion of the 520-query Google coverage plan. No complete flight candidate was verified.
+- `npx --yes firebase-tools@latest hosting:sites:list --project ai-agent-platform-hk --non-interactive` exited 1 with “Failed to authenticate, have you run firebase login?” The cloud workspace had no bound GCP identity. No deploy was attempted.
+- The public `deals_live.json` returned HTTP 200 and SHA-256 `adc6af27481b5c2aff817251ef1c7affcef1e477374cbdf0efaadbfa7f39b212`, byte-identical to the original `a6e2b0e` snapshot. No generated public HTML or JSON was changed during local verification.
+
+### Hard gate
+
+| Rule | Status and evidence |
+| --- | --- |
+| R-02 | PASS for changed code and copy. `rg -n '\x{2014}' dashboard analysis scrapers tests public/sw.js -g '!*.json'` found no matches. |
+| R-03 | PASS in scoped fixture. Playwright Chromium at widths 390, 768 and 1440 confirmed no document overflow on the flight panel. |
+| R-17, R-18 | PASS in scoped build. The production builder's SSR fare areas show no prices. Temporary fixture records were not written to tracked public assets. The waiting-state builder emits no offers, package prices, rates, or timestamps from legacy records. |
+| R-23 | PASS for the changes. No new visual assets were created. |
+| R-24 | PASS for the touched flight panel. Tab label opens the real `#panel-flights` panel and booking actions have complete per-ticket dates. A route-wide link inventory was not performed. |
+| R-25 | PASS for sampled flight badges and planner states. `contrast-check.py` measured flight text ratios 9.13:1, 10.35:1, 9.37:1, 7.73:1, 14.30:1 and 9.23:1, plus planner ratios 13.84:1, 17.79:1 and 5.16:1. Site-wide contrast not re-audited. |
+| R-26 | PASS for tested flight filters, transfer disclosure, and ticket links' labels and hrefs. No external booking action submitted. |
+| R-27 | PASS for exercised cases. Flight results clear on expiry, waiting state names the unavailable feed, no-JS names the need for a runtime age check, and offline reload gives a price-free reconnect message. |
+| R-28 | Not applicable. No FAQ was added. |
+| R-32 | PASS for the Taiwan disclosure. Keyboard Enter expands and restores focus to the corresponding control. Other tabs not exhaustively keyboard-tested. |
+| R-33 | PASS. Changes are in source and test files. The normal builder compiled a temporary bundle without editing generated tracked files. |
+| R-34 | Not applicable. No theme toggle was added. |
+| R-35 | NOT PASSED for release. Real Chromium fixture scenarios passed, but a fresh complete live build and full-site live control audit were not run. |
+| R-36 | PASS for the new verification evidence. No real fare, performance, security, or completeness claim comes from fixture results. |
+| R-37 | Existing design retained. The declared workbench uses `ENERGY 2 / RHYTHM 2 / MOTION 1`, documented at the top of `dashboard/styles.css`. |
+| R-38 | PASS for the temporary build. Wait mode has no stand-in quote cards and fixture fares are confined to tests. |
+| R-39 | PASS for the tested flight disclosure's name, 44px height, expanded state and keyboard focus. Full-site accessibility is not re-certified here. |
+| R-40 | PASS for the change scope. No media or render-blocking head script was added and no performance metric is reported. Existing media not re-audited. |
+
+### Purpose, liveliness and craftsmanship
+
+- Purpose (R-31). The transfer disclosure separates 4 to 18 hour waits from the main decision list while retaining access. Visible target size and keyboard focus support touch and keyboard operation. The established accent stays reserved for actions and focus, and the flight timetable and local transfer times remain the focal content.
+- Liveliness. Retained the warm editorial utility workbench, structural separation between controls and results, established accent and family-travel voice. The planner is a family booking ledger at `ENERGY 1 / RHYTHM 2 / MOTION 1`. The known family subtotal is its focal point. The dated grid labels each night's status in text, with the existing navy and warm accent marking planned nights and actionable exceptions. No additional animation was introduced.
+- C-1 through C-5. The tested controls serve date, budget, and connection decisions. Incomplete and expired quotes do not become priced offers. Tested desktop and mobile flows work with mouse and keyboard. No site-wide re-certification of unrelated controls or media is claimed.
+- Quality locks. No new typographic system, palette, card layout, generic call to action, or visual motif was added. Expanded controls retain contextual labels and regular reading order.
+
+### Runtime and static evidence
+
+- `python -m unittest discover -s tests -p test_browser_release.py -v` ran normal bundled Chromium fixtures at 390, 768 and 1440 pixels, headless because no desktop display was configured. The fixture verifies the actual 12/23 departure and 1/3 Hong Kong arrival, eligible 3 and 19 hour Taiwan connections, the keyboard-revealed 4 hour result, permanent exclusion above 20 hours, expiration at 14 hours in an already open tab, exclusion of an already expired quote and wrong arrival date, known-budget treatment of unknown baggage, and separately dated ticket actions. The tested panels had no console or page errors. The actual service worker auto-registered on local HTTP, cleared the seeded legacy HTML cache and showed a price-free offline page.
+- In the six-scenario Chromium suite, the planner exercises two independently selected, exact-total hotel stays, a gap and overlap, an out-of-trip stay, backup exclusion, manual subtotal, and automatic removal of expired sourced prices. The manually entered amount remains after expiry. A nightly-only Booking.com card stays unpriced even with a fresh-looking timestamp. The flight control fixture also exercises airport chips, ticket type, carrier, sorting, connection presets, baggage toggle, school-safe override, budget release and reset, plus a 61-record pagination case at mobile and desktop widths.
+- `python -m unittest discover -s tests -p test_snapshot_release.py -v` exercises omission of old fare history, matching inline and JSON payloads, partial and failed refreshes, byte-level hosted-content comparison, reviewed-digest mismatch and failed publish not committing a candidate. All hosting responses in those tests are mocked.
+- Hotel regression tests cover explicit-empty versus invalid or blocked responses, per-date and per-region source manifests, preservation of the last good source file, and a single partial provider stopping a build even when the other providers report success. Booking.com fixtures preserve the exact HKD total for the quoted dates, reject nightly and subtotal amounts as stay totals, and prevent legacy estimates from satisfying the hotel budget. These are fixture results, not evidence of live room availability.
+- `node --test tests/*.cjs` passed 12 flight/planner tests covering date, local transfer, budget, expiry, dated purchase-route behavior, repricing and stay coverage. `git diff --check` and `python -m compileall -q analysis scrapers tests` passed.
+- Pinned scanner `aislop` 0.22.3, commit `8f39dbab907d0f41c9f0e259c6718bb739e45885`. Canonical command `node vendor/aislop/dist/cli.js scan . --exclude 'vendor,.antislop,data,reports' --json`. Clean `a6e2b0e` baseline: 97/100, 48 files, 0 errors, 3 warnings. Baseline findings were size in `app.js` and `google_flights_scraper.py`, plus depth in the Google Taiwan split builder. Worktree after extracting Taiwan split-flight logic: 100/100, 63 files, 0 errors and 0 warnings. Python Ruff was unavailable to the scanner in this environment.
+- Entire Python suite `python -m unittest discover -s tests -v`: 50 passed in 21.336 seconds, including all six Chromium workflows. JS suite: 12 passed in 224 milliseconds. A temporary waiting build from the original snapshot retained 8 map regions and 32 Yuru Camp places, no quote rows, and exact inline/JSON parity. The preview builder refuses to write into the deployable `public/` tree.

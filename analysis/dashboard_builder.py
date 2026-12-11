@@ -10,16 +10,31 @@ from typing import Any
 
 from analysis.ssr_cards import (
     nfkc,
-    render_ssr_combos,
     render_ssr_coupons,
-    render_ssr_flights,
-    render_ssr_hero,
-    render_ssr_hotels,
-    render_ssr_routes,
     render_ssr_yurucamp,
 )
 
 HK_TZ = timezone(timedelta(hours=8))
+QUOTE_TTL = timedelta(hours=14)
+
+
+def is_fresh_quote(record: dict[str, Any], now: datetime) -> bool:
+    def parse(value: Any) -> datetime:
+        ts = datetime.fromisoformat(str(value or "").replace("Z", "+00:00"))
+        if ts.tzinfo is None:
+            raise ValueError("Quote timestamp has no offset")
+        return ts
+
+    try:
+        age = now - parse(record.get("scraped_at"))
+        expires = record.get("expires_at")
+        return (
+            timedelta() <= age < QUOTE_TTL
+            and (not expires or now < parse(expires))
+            and record.get("expired") is not True
+        )
+    except ValueError:
+        return False
 
 
 def is_school_safe_flight(flight: dict[str, Any]) -> bool:
@@ -30,6 +45,12 @@ def is_school_safe_flight(flight: dict[str, Any]) -> bool:
         return False
     ret_d = str(flight.get("return_date") or "")
     arr_d = str(flight.get("return_arrival_date") or ret_d)
+    if is_xmas and (not arr_d or arr_d > "2027-01-03"):
+        return False
+    if flight.get("long_layover_trap") is True:
+        return False
+    if flight.get("taiwan_transfers"):
+        return flight.get("school_safe_arrival") is True
     if is_tw_sleep:
         if is_xmas:
             return flight.get("school_safe_arrival") is not False and (not arr_d or arr_d <= "2027-01-03")
@@ -54,12 +75,12 @@ _XMAS_DATE_BUCKETS = {
 
 def ui_flight_window(flight: dict[str, Any]) -> str:
     """Map a flight deal to its exact UI period selector key."""
-    tag = str(flight.get("period_tag") or "")
-    if tag in _XMAS_TAG_BUCKETS:
-        return _XMAS_TAG_BUCKETS[tag]
-    od, rd = str(flight.get("outbound_date") or ""), str(flight.get("return_date") or "")
+    od = str(flight.get("outbound_date") or "")
+    rd = str(flight.get("return_arrival_date") or "")
     if (od, rd) in _XMAS_DATE_BUCKETS:
         return _XMAS_DATE_BUCKETS[(od, rd)]
+    if str(flight.get("period_tag") or "") in _XMAS_TAG_BUCKETS:
+        return "XMAS_ALL"
     if od <= "2026-12-19":
         return "DEC_OFF"
     if od <= "2027-01-26":
@@ -68,10 +89,10 @@ def ui_flight_window(flight: dict[str, Any]) -> str:
 
 
 _TW_CARRIER_PATTERNS = (
-    ("CI", ("china airlines", "mandarin", "中華航空", "華航", "ci", "ae")),
-    ("BR", ("eva air", "uni air", "長榮", "br", "b7")),
-    ("JX", ("starlux", "星宇", "jx")),
-    ("IT", ("tigerair", "台灣虎航", "虎航", "it")),
+    ("CI", ("china airlines", "mandarin", "中華航空", "華航"), ("ci", "ae")),
+    ("BR", ("eva air", "uni air", "長榮"), ("br", "b7")),
+    ("JX", ("starlux", "星宇"), ("jx",)),
+    ("IT", ("tigerair", "台灣虎航", "虎航"), ("it",)),
 )
 
 
@@ -79,8 +100,8 @@ def _tw_carrier_slots(f: dict[str, Any]) -> list[str]:
     names = f"{f.get('outbound_airline', '')} {f.get('return_airline', '')} {f.get('outbound_operating_airline', '')} {f.get('return_operating_airline', '')}".lower()
     fnums = f" {f.get('outbound_flight_numbers', '')} {f.get('return_flight_numbers', '')} ".lower()
     out: list[str] = []
-    for code, kws in _TW_CARRIER_PATTERNS:
-        if any(k in names for k in kws[:4]) or any(f" {p}" in fnums or f"+{p}" in fnums or f"/{p}" in fnums for p in kws[4:]):
+    for code, names_for_code, prefixes in _TW_CARRIER_PATTERNS:
+        if any(k in names for k in names_for_code) or any(f" {p}" in fnums or f"+{p}" in fnums or f"/{p}" in fnums for p in prefixes):
             out.append(f"tw_air:{code}")
     return out
 
@@ -110,22 +131,26 @@ def pool_multiwindow_packages(
         packages,
         key=lambda p: (
             0 if is_school_safe_flight(p["flight"]) else 1,
-            0 if int(p["flight"].get("true_total_4pax_hkd") or 999999) <= 17000 else 1,
-            int(p["flight"].get("true_total_4pax_hkd") or 999999),
+            0 if int(p["flight"].get("all_in_total_4pax_hkd") or 999999) <= 17000 else 1,
             -float(p["package_value_score"]),
             -int(p["date_alignment"]["overlap_nights"]),
             float(p["pricing"]["combined_true_hkd"]),
+            int(p["flight"].get("all_in_total_4pax_hkd") or 999999),
         ),
     )
-    best: dict[tuple[str, str, bool, bool], dict[str, Any]] = {}
+    best: dict[tuple[Any, ...], dict[str, Any]] = {}
     for pkg in ordered:
         h, f = pkg["hotel"], pkg["flight"]
         cid = str(h.get("canonical_id") or h.get("deal_id") or "")
-        key = (cid, ui_flight_window(f), f.get("outbound_dest") != f.get("return_origin"), is_school_safe_flight(f))
+        key = (
+            cid, ui_flight_window(f), f.get("outbound_dest"), f.get("return_origin"),
+            is_school_safe_flight(f), pkg["date_alignment"]["status"],
+            h.get("primary_source"), tuple(_tw_carrier_slots(f)),
+        )
         best.setdefault(key, pkg)
 
-    safe_pool = [p for k, p in best.items() if k[3]]
-    trap_pool = sorted([p for k, p in best.items() if not k[3]], key=lambda p: (float(p["pricing"]["combined_true_hkd"]), -float(p["package_value_score"])))
+    safe_pool = [p for p in best.values() if is_school_safe_flight(p["flight"])]
+    trap_pool = sorted([p for p in best.values() if not is_school_safe_flight(p["flight"])], key=lambda p: (float(p["pricing"]["combined_true_hkd"]), -float(p["package_value_score"])))
     picked: list[dict[str, Any]] = []
     picked_ids: set[str] = set()
     counts: dict[str, int] = {}
@@ -183,7 +208,7 @@ def _fmt_hkt(iso_str: Any) -> str:
         return raw[:16]
 
 
-_CLIENT_DROP_KEYS = frozenset({"photo_candidates", "ikyu_area_hint", "scraped_at", "child_policy_note", "same_period_ota_quotes"})
+_CLIENT_DROP_KEYS = frozenset({"photo_candidates", "ikyu_area_hint", "child_policy_note", "same_period_ota_quotes"})
 _ZONE_TRANSIT_KEYS = (
     "zone_label_zh", "lat", "lng", "from_city_route_zh", "from_airport_route_zh",
     "nearest_station_zh", "step1_trunk_zh", "step2_local_zh", "navitime_url", "navitime_hint_zh", "region_id",
@@ -264,6 +289,8 @@ def _pkg_hotel_quote(h: dict[str, Any]) -> dict[str, Any]:
         "google_hotels_url": h.get("google_hotels_url"),
         "booking_com_url": h.get("booking_com_url"),
         "jalan_url": h.get("jalan_url"),
+        "scraped_at": h.get("scraped_at"), "expires_at": h.get("expires_at"), "expired": h.get("expired", False),
+        "hotel_price_basis": h.get("hotel_price_basis"), "hotel_quote_total_hkd": h.get("hotel_quote_total_hkd"),
     }
 
 
@@ -281,11 +308,10 @@ def build_compact_client_data(
             "rank": p["rank"],
             "city": p["city"],
             "package_value_score": p["package_value_score"],
-            "date_alignment": {
-                "status": p["date_alignment"]["status"],
-                "overlap_nights": p["date_alignment"]["overlap_nights"],
-                "checkin_offset_days": p["date_alignment"]["checkin_offset_days"],
-            },
+            "date_alignment": {k: p["date_alignment"][k] for k in (
+                "status", "overlap_nights", "checkin_offset_days", "trip_start", "trip_end",
+                "covered_nights", "missing_nights", "outside_nights",
+            ) if k in p["date_alignment"]},
             "pricing": {
                 "combined_true_hkd": p["pricing"]["combined_true_hkd"],
                 "combined_base_no_bag_hkd": p["pricing"]["combined_base_no_bag_hkd"],
@@ -335,7 +361,8 @@ def _bundle_assets(project_root: Path) -> tuple[str, str, str]:
     js_text = _read_joined((
         leaflet_dir / "leaflet.js", dash_dir / "gallery_spots.js", dash_dir / "onsen_catalog.js",
         dash_dir / "leaflet_map.js", dash_dir / "map_routes.js", dash_dir / "puzzle_spots.js",
-        dash_dir / "app_enhancements.js", dash_dir / "flight_refresh_ui.js", dash_dir / "trip_puzzle.js", dash_dir / "app.js",
+        dash_dir / "trip_quote_math.js", dash_dir / "app_enhancements.js", dash_dir / "flight_refresh_ui.js",
+        dash_dir / "trip_puzzle.js", dash_dir / "flight_results_ui.js", dash_dir / "app.js",
     ))
     return css_text, js_text, (dash_dir / "template.html").read_text(encoding="utf-8")
 
@@ -348,7 +375,7 @@ def _build_refresh_meta(
         "flights_scraped_at_utc": flt_ts, "flights_scraped_at_hkt": _fmt_hkt(flt_ts),
         "hotels_scraped_at_utc": htl_ts, "hotels_scraped_at_hkt": _fmt_hkt(htl_ts),
         "flights_count": len(flights), "hotels_count": len(hotels), "packages_count": len(packages),
-        "schedule_desc_zh": "每日 06:00 / 10:00 / 14:00 / 19:00 自動更新",
+        "schedule_desc_zh": "報價按各來源的實際擷取時間計算",
     }
 
 
@@ -363,7 +390,6 @@ def write_standalone_html(
     css_text, js_text, tpl = _bundle_assets(project_root)
 
     flt_ts, htl_ts = str(bundle_payload["flights"].get("scrape_timestamp") or ""), str(bundle_payload["hotels"].get("scrape_timestamp") or "")
-    latest_ts = max(flt_ts, htl_ts) or generated_at
     refresh_meta = _build_refresh_meta(generated_at, flt_ts, htl_ts, flights, hotels, packages)
     compact_data = build_compact_client_data(
         packages, flights, hotels, fx_rate, generated_at,
@@ -376,36 +402,24 @@ def write_standalone_html(
     )
     raw_json_str = json.dumps(compact_data, ensure_ascii=False, separators=(",", ":"))
     coupons_html, proof_html = render_ssr_coupons(rakuten_data)
-    ssr_pkgs_u17 = sorted(
-        [p for p in packages if is_school_safe_flight(p["flight"]) and int(p["flight"].get("true_total_4pax_hkd") or 999999) <= 17000],
-        key=lambda p: (int(p["flight"].get("true_total_4pax_hkd") or 999999), float(p["pricing"]["combined_true_hkd"])),
+    # Static hosting cannot expire a rendered amount after the quote's lifetime.
+    quote_placeholder = (
+        '<p class="no-js-only card-meta">請啟用 JavaScript 檢查報價時效，只會顯示擷取未滿 14 小時的價格。</p>'
     )
-    ssr_pkgs = ssr_pkgs_u17 or [p for p in packages if is_school_safe_flight(p["flight"])] or packages
-    ssr_flights = sorted(
-        [f for f in flights if is_school_safe_flight(f) and int(f.get("true_total_4pax_hkd") or 999999) <= 17000],
-        key=lambda f: int(f.get("true_total_4pax_hkd") or 999999),
-    ) or flights
-    ssr_routes = [
-        r for r in routes
-        if any(f["deal_id"] == r.get("flight_id") and int(f.get("true_total_4pax_hkd") or 999999) <= 17000 for f in flights)
-    ] or routes
-    uniq_combo_hotels = len({p["hotel"].get("canonical_id") or p["hotel"].get("deal_id") for p in ssr_pkgs})
     replacements = {
         "<!-- __INLINE_CSS__ -->": f"<style>\n{css_text}\n</style>",
         "<!-- __INLINE_DATA__ -->": f"<script>\nwindow.DEALS_DATA = {raw_json_str.replace('</', '<\\/')};\n</script>",
         "<!-- __INLINE_JS__ -->": f"<script>\n{js_text}\n</script>",
-        "__COMBOS_COUNT__": str(uniq_combo_hotels), "__ROUTES_COUNT__": str(len(ssr_routes)),
-        "__FLIGHTS_COUNT__": str(len(ssr_flights)), "__HOTELS_COUNT__": str(len(hotels)),
+        "__COMBOS_COUNT__": "0", "__ROUTES_COUNT__": "0",
+        "__FLIGHTS_COUNT__": "0", "__HOTELS_COUNT__": str(len(hotels)),
         "__COUPONS_COUNT__": str(len(rakuten_data.get("active_alternative_coupons", []))),
         "__YURU_COUNT__": str(len(yuru_spots)), "__YURU_ONSEN_COUNT__": str(sum(1 for s in yuru_spots if s.get("has_onsen"))),
-        "__SSR_FEATURED_COMBO__": render_ssr_hero(ssr_pkgs[0] if ssr_pkgs else None, spot_media),
-        "__SSR_COMBOS_GRID__": render_ssr_combos(ssr_pkgs, spot_media),
-        "__SSR_ROUTES_GRID__": render_ssr_routes(ssr_routes, flights, hotels, spot_media),
+        "__SSR_FEATURED_COMBO__": "",
+        "__SSR_COMBOS_GRID__": quote_placeholder,
+        "__SSR_ROUTES_GRID__": quote_placeholder,
         "__SSR_YURUCAMP_GRID__": render_ssr_yurucamp(yuru_spots, spot_media),
-        "__SSR_FLIGHTS_GRID__": render_ssr_flights(ssr_flights), "__SSR_HOTELS_GRID__": render_ssr_hotels(hotels, spot_media),
+        "__SSR_FLIGHTS_GRID__": quote_placeholder, "__SSR_HOTELS_GRID__": quote_placeholder,
         "__SSR_COUPONS_GRID__": coupons_html, "__SSR_EXPIRED_PROOF__": proof_html,
-        "__FX_100JPY__": f"{fx_rate * 100:.2f}", "__SCRAPED_HKT__": _fmt_hkt(latest_ts),
-        "__FLT_SCRAPED_HKT__": _fmt_hkt(flt_ts), "__HTL_SCRAPED_HKT__": _fmt_hkt(htl_ts),
     }
     html_out = tpl
     for marker, val in replacements.items():

@@ -188,3 +188,12 @@
   flex-direction: column;
   gap: 8px;
 }
+
+.flt-results-btn {
+  margin-inline-start: 8px;
+  margin-block: 4px;
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+  text-align: start;
+}

@@ -1,4 +1,4 @@
-/* Trip Puzzle Planner layout, coverage bar, swap dialog, and sticky bottom dock. */
+/* Planner fields, dated stays, coverage, map, and dock. */
 
 .puzzle-shell { display: flex; flex-direction: column; gap: 14px; padding-bottom: 72px; }
 .puzzle-card {
@@ -22,34 +22,17 @@
 .puzzle-plan-btn-sub { font-size: 0.78rem; opacity: 0.92; }
 
 .puzzle-toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.puzzle-compare-banner {
-  background: var(--bg-recessed); border: 1px solid var(--border-subtle);
-  border-radius: 8px; padding: 10px 12px; font-size: 0.86rem; color: var(--ink-primary);
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px;
-}
-
-/* Date-Coverage Visual Puzzle Bar */
-.pz-cov-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 0.9rem; font-weight: 700; color: var(--navy); }
-.pz-cov-bar {
-  display: flex; align-items: stretch; gap: 4px; width: 100%; min-height: 40px;
-  padding: 4px; border-radius: 8px; background: var(--bg-canvas); border: 1px solid var(--border-subtle);
-}
-.pz-seg {
-  min-width: 28px; padding: 6px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 700;
-  display: flex; align-items: center; justify-content: center; text-align: center;
-  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
-}
-.pz-seg-onsen { background: var(--onsen); color: #FFFFFF; }
-.pz-seg-city { background: var(--navy); color: #FFFFFF; }
-.pz-seg-empty {
-  background: var(--bg-surface); color: var(--ink-primary);
-  border: 2px dashed var(--border-control);
-}
+.pz-cov-head { display: grid; gap: 4px; font-size: 0.9rem; color: var(--ink-primary); }
+.pz-cov-head strong { color: var(--navy); font-size: clamp(1.1rem, 2vw, 1.4rem); }
+.pz-night-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr)); gap: 6px; list-style: none; padding: 0; margin: 0; }
+.pz-night-grid li { border: 1px solid var(--border-control); border-radius: 6px; background: var(--bg-surface); color: var(--ink-primary); display: grid; justify-items: center; gap: 2px; padding: 6px; font-size: 0.85rem; }
+.pz-night-grid .is-covered { background: var(--navy); color: #fff; }
 .pz-warn-box {
   background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 8px;
   padding: 10px 12px; color: var(--accent); font-size: 0.88rem; font-weight: 700;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
 }
+.pz-quote-notices { display: grid; padding-inline-start: 1.75rem; }
 
 /* Flight / Date Config Row */
 .pz-date-grid {
@@ -59,7 +42,7 @@
 .pz-input {
   min-height: 44px; width: 100%; padding: 8px 10px; border-radius: 8px;
   border: 1px solid var(--border-control); background: var(--bg-surface);
-  color: var(--ink-primary); font-family: inherit; font-size: 0.92rem;
+  color: var(--ink-primary); font-family: inherit; font-size: 1rem; min-width: 0; max-width: 100%;
 }
 
 /* Stop Timeline & Inter-Stop Transit */
@@ -104,17 +87,6 @@
   font-size: 0.8rem; font-weight: 700; text-decoration: none;
 }
 .pz-mini-link:hover { background: var(--navy); color: #FFFFFF; }
-
-/* Starter Presets */
-.pz-presets-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 10px;
-}
-.pz-preset-btn {
-  min-height: 52px; padding: 10px 14px; border-radius: 10px;
-  border: 1px solid var(--navy); background: var(--navy-soft); color: var(--navy);
-  font-family: inherit; text-align: left; display: flex; flex-direction: column; gap: 3px;
-}
-.pz-preset-btn:hover { background: var(--navy); color: #FFFFFF; }
 
 /* Card Add Button Active State */
 .puzzle-add-btn.is-in-puzzle {

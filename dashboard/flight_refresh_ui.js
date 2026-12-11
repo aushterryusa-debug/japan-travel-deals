@@ -3,13 +3,14 @@
   "use strict";
 
   const SCHEDULE_TEXT_ZH = "每日 06:00 / 10:00 / 14:00 / 19:00 自動更新";
+  const QUOTE_MAX_AGE_MS = 14 * 60 * 60 * 1000;
+  const TAIWAN_AIRPORTS = new Set(["TPE", "TSA", "KHH", "RMQ"]);
   const PERIOD_RANGES = { DEC_OFF: ["2026-12-01", "2026-12-19"], JAN_DIP: ["2027-01-06", "2027-01-26"], FEB_CNY: ["2027-01-27", "2027-02-11"], FEB_POST: ["2027-02-12", "2027-02-28"] };
   const XMAS_EXACT = {
     XMAS_03: ["xmas_23dec_03jan", "2026-12-23", "2027-01-03"], XMAS_02: ["xmas_23dec_02jan", "2026-12-23", "2027-01-02"],
     XMAS_22_02: ["xmas_22dec_02jan", "2026-12-22", "2027-01-02"], XMAS_20_30: ["xmas_20dec_30dec", "2026-12-20", "2026-12-30"],
     XMAS_24_03: ["xmas_24dec_03jan", "2026-12-24", "2027-01-03"],
   };
-  const HUB_QUERY_ZH = { HND: "東京羽田", NRT: "東京成田", NGO: "名古屋", KIX: "大阪", KMQ: "小松", TOY: "富山", FUK: "福岡", OKA: "沖繩", CTS: "札幌", TAK: "高松", SDJ: "仙台" };
   const AIRLINE_META = [
     ["hk express", "HK Express", "HK Express", "https://www.hkexpress.com/zh-hk/"],
     ["香港快運", "HK Express", "HK Express", "https://www.hkexpress.com/zh-hk/"],
@@ -66,7 +67,38 @@
   }
 
   function isTaiwanOvernight(f) {
-    return Boolean(f && (f.transit_category === "taiwan_overnight" || f.taiwan_sleepover === true));
+    return (f?.taiwan_transfers || []).some((t) => t.arrival_date !== t.departure_date);
+  }
+
+  function taiwanVisibility(f) {
+    if (!f || f.flight_integrity_version !== 2 || !Array.isArray(f.taiwan_transfers)) return "excluded";
+    const airports = [...(f.outbound_layover_airports || []), ...(f.return_layover_airports || [])].filter((a) => TAIWAN_AIRPORTS.has(a));
+    const transfers = f.taiwan_transfers;
+    if (airports.length !== transfers.length || !transfers.every((t, i) =>
+      t && t.airport === airports[i] &&
+      Number.isInteger(t.minutes) && t.minutes > 0 && t.minutes <= 1200 &&
+      /^\d{4}-\d{2}-\d{2}$/.test(t.arrival_date) && /^\d{4}-\d{2}-\d{2}$/.test(t.departure_date) &&
+      /^\d{2}:\d{2}$/.test(t.arrival_time) && /^\d{2}:\d{2}$/.test(t.departure_time) &&
+      Date.parse(`${t.departure_date}T${t.departure_time}:00+08:00`) - Date.parse(`${t.arrival_date}T${t.arrival_time}:00+08:00`) === t.minutes * 60000
+    )) return "excluded";
+    return transfers.some(({ minutes }) => minutes >= 240 && minutes <= 1080) ? "collapsed" : "main";
+  }
+
+  function flightExpiry(f) {
+    if (taiwanVisibility(f) === "excluded") return NaN;
+    const stamp = String(f.scraped_at || "");
+    return /(?:Z|[+-]\d{2}:\d{2})$/i.test(stamp) ? Date.parse(stamp) + QUOTE_MAX_AGE_MS : NaN;
+  }
+
+  function isAvailableFlight(f, now = Date.now()) {
+    const expiry = flightExpiry(f);
+    return Number.isFinite(expiry) && now <= expiry && now >= expiry - QUOTE_MAX_AGE_MS;
+  }
+
+  function flightTotal(f, includeBag, now = Date.now()) {
+    if (!isAvailableFlight(f, now) || (includeBag && (f.baggage_cost_known !== true || !["included", "estimated"].includes(f.baggage_status)))) return NaN;
+    const price = Number(includeBag ? f.all_in_total_4pax_hkd : f.total_4pax_base_hkd);
+    return Number.isFinite(price) && price > 0 ? price : NaN;
   }
 
   function flightCarrierHaystack(f) {
@@ -114,36 +146,33 @@
 
   function hasNextDayReturn(f) {
     if (!f) return false;
-    if (isTaiwanOvernight(f)) return isXmasTrip(f) ? f.school_safe_jan3 === false : f.school_safe_arrival === false;
     if (f.return_next_day_arrival) return true;
     const ret = String(f.return_date || ""), arr = String(f.return_arrival_date || (f.return_leg && f.return_leg.arr_date) || ret);
     return Boolean(arr && ret && arr > ret);
   }
 
   function hasLayoverTrap(f) {
-    if (!f || isTaiwanOvernight(f)) return false;
-    return Boolean(f.long_layover_trap || Number(f.max_layover_mins || 0) > 360);
+    return f?.long_layover_trap === true;
   }
 
   function isSchoolSafeFlight(f) {
-    if (!f) return false;
-    if (isXmasTrip(f) && f.school_safe_jan3 === false) return false;
-    if (isTaiwanOvernight(f)) {
-      const arr = String(f.return_arrival_date || (f.return_leg && f.return_leg.arr_date) || f.return_date || "");
-      return f.school_safe_arrival !== false && (!isXmasTrip(f) || !arr || arr <= "2027-01-03");
-    }
-    if (typeof f.school_safe_arrival === "boolean" && !f.school_safe_arrival) return false;
-    return !hasNextDayReturn(f) && !hasLayoverTrap(f);
+    if (!f || f.school_safe_arrival === false || hasLayoverTrap(f)) return false;
+    if (isXmasTrip(f) && (!f.return_arrival_date || f.return_arrival_date > "2027-01-03" || f.school_safe_jan3 === false)) return false;
+    const hasTaiwanTransfer = (f.taiwan_transfers || []).length > 0;
+    return hasTaiwanTransfer ? f.school_safe_arrival === true : !hasNextDayReturn(f);
   }
 
   function matchesStopsFilter(f, mode) {
     if (!mode || mode === "ALL") return true;
+    const transfers = f.taiwan_transfers || [];
+    if (mode === "TAIWAN_ALL") return transfers.length > 0;
+    if (mode === "TAIWAN_FAST") return transfers.length > 0 && transfers.every((t) => t.minutes < 240);
+    if (mode === "TAIWAN_PLAY") return taiwanVisibility(f) === "main" && transfers.some((t) => t.minutes > 1080);
     const twSleep = isTaiwanOvernight(f);
     const nonstop = Number(f.outbound_stops || 0) === 0 && Number(f.return_stops || 0) === 0 && !twSleep;
     if (mode === "DIRECT") return f.transit_category === "direct" || nonstop;
     if (mode === "TAIWAN_SLEEP") return twSleep;
-    if (mode === "TAIWAN_PLAY") return twSleep && Number(f.max_layover_mins || 0) >= 720;
-    if (mode === "TRANSIT_FAST") return !twSleep && !nonstop && (f.transit_category === "short_transit" || Number(f.max_layover_mins || 0) <= 360);
+    if (mode === "TRANSIT_FAST") return !nonstop && Number.isFinite(f.max_layover_mins) && f.max_layover_mins <= 360;
     return true;
   }
 
@@ -161,65 +190,55 @@
     if (!period || period === "ALL") return true;
     if (period.startsWith("XMAS_")) {
       if (isHotel) return matchHotelXmas(start, end, period);
-      if (period === "XMAS_ALL") return String(periodTag || "").startsWith("xmas_") || (start >= "2026-12-20" && start <= "2026-12-26" && end <= "2027-01-05");
+      if (period === "XMAS_ALL") return start >= "2026-12-20" && start <= "2026-12-26" && retArr >= start && retArr <= "2027-01-03";
       const spec = XMAS_EXACT[period];
       if (!spec) return true;
-      const arr = String(retArr || end || "");
-      return periodTag === spec[0] || (start === spec[1] && (end === spec[2] || arr === spec[2]));
+      return start === spec[1] && retArr === spec[2];
     }
     const rng = PERIOD_RANGES[period];
     return rng ? (start >= rng[0] && start <= rng[1]) : true;
   }
 
-  function googleFlightsUrl(f) {
-    const direct = String((f && f.google_flights_url) || "").trim();
-    if (/^https?:\/\//.test(direct) && !/Flights(%20|\+)from/i.test(direct) && !/\/travel\/flights\/search\?tfs=/i.test(direct)) return direct;
-    const outD = (f && f.outbound_dest) || "TYO", retO = (f && f.return_origin) || outD, destZh = HUB_QUERY_ZH[outD] || outD;
-    const d1 = (f && f.outbound_date) || "2026-12-23", d2 = (f && f.return_date) || "2027-01-03";
-    const q = outD === retO ? `香港 去 ${destZh} ${d1} 至 ${d2} 2位成人 2位兒童` : `香港 去 ${destZh} ${d1} 單程 2位成人 2位兒童`;
-    return `https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=${encodeURIComponent(q)}`;
+  function ticketSearchUrl(ticket, singleTicket) {
+    const out = `${ticket.origin} 去 ${ticket.destination} ${ticket.departure_date}`;
+    const back = singleTicket ? ` ${ticket.return_origin} 去 ${ticket.origin} ${ticket.return_departure_date}` : " 單程";
+    const query = `${out}${back} ${ticket.flight_numbers || ""} 2位成人 2位兒童`;
+    return `https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=${encodeURIComponent(query)}`;
   }
 
-  function resolveAirlineBrand(carrier, explicitUrl, fallbackHref) {
-    const uLow = String(explicitUrl || "").toLowerCase();
-    if (uLow) {
-      for (const [, shortLabel, , fallbackUrl] of AIRLINE_META) {
-        const host = fallbackUrl.split("/")[2].replace(/^www\./, "");
-        if (host && uLow.includes(host)) return { label: shortLabel, href: explicitUrl };
-      }
+  function datedTicketUrl(ticket) {
+    if (ticket.url_kind !== "booking") return null;
+    try {
+      const url = new URL(ticket.url);
+      return url.protocol === "https:" ? url.href : null;
+    } catch (error) {
+      if (error instanceof TypeError) return null;
+      throw error;
     }
-    const raw = String(carrier || "").trim(), low = raw.toLowerCase();
-    for (const [kw, shortLabel, , fallbackUrl] of AIRLINE_META) {
-      if (low.includes(kw)) return { label: shortLabel, href: explicitUrl || fallbackUrl };
-    }
-    return { label: raw || "航空", href: explicitUrl || fallbackHref };
   }
 
   function buildVerifyButtons(el, f, primary) {
-    const cls1 = primary ? "btn-primary" : "btn-ota";
-    const mk = (href, txt, cls) => el("a", { href: href || "#", target: "_blank", rel: "noopener noreferrer", className: cls, textContent: txt });
-    const gfHref = googleFlightsUrl(f);
-    const outInfo = resolveAirlineBrand(f.outbound_airline, String(f.official_airline_url || "").trim(), gfHref);
-    const btns = [mk(outInfo.href, `去 ${outInfo.label} 官網直訂`, cls1)];
-    const usedHosts = new Set([(outInfo.href.split("/")[2] || "").replace(/^www\./, "")]);
-    String(f.outbound_airline || "").split(/\s*\+\s*/).forEach((part) => {
-      const pInfo = resolveAirlineBrand(part, "", "");
-      const h = (pInfo.href.split("/")[2] || "").replace(/^www\./, "");
-      if (pInfo.href && h && !usedHosts.has(h)) { usedHosts.add(h); btns.push(mk(pInfo.href, `去 ${pInfo.label} 官網直訂`, "btn-secondary")); }
+    if (!isAvailableFlight(f)) return [];
+    const raw = Array.isArray(f.booking_tickets) ? f.booking_tickets : [];
+    const [out, back] = raw;
+    const tickets = f.booking_type === "through_ticket" && out && back ? [{
+      ...out, return_origin: back.origin, return_departure_date: back.departure_date,
+      flight_numbers: [out.flight_numbers, back.flight_numbers].filter(Boolean).join(" / "),
+    }] : raw;
+    return tickets.map((t, i) => {
+      const actualUrl = datedTicketUrl(t);
+      const label = tickets.length === 1 ? "機票" : `機票 ${i + 1}`;
+      const dates = t.return_departure_date ? `${t.departure_date} / ${t.return_departure_date}` : t.departure_date;
+      const airports = !t.return_departure_date ? `${t.origin} → ${t.destination}` : t.return_origin === t.destination ?
+        `${t.origin} ⇄ ${t.destination}` : `${t.origin} → ${t.destination} / ${t.return_origin} → ${t.origin}`;
+      const route = `${airports} · ${dates} · ${t.flight_numbers}`;
+      return el("a", {
+        href: actualUrl || ticketSearchUrl(t, tickets.length === 1 && Boolean(t.return_departure_date)),
+        target: "_blank", rel: "noopener noreferrer",
+        className: primary && i === 0 ? "btn-primary" : "btn-secondary",
+        textContent: `${actualUrl ? "查看訂票" : "按日期搜尋"}：${label} ${route}`,
+      });
     });
-    const retUrl = String(f.return_official_airline_url || "").trim();
-    const retHost = (retUrl.split("/")[2] || "").replace(/^www\./, "");
-    if (retUrl && retHost && !usedHosts.has(retHost)) {
-      usedHosts.add(retHost);
-      const retInfo = resolveAirlineBrand(f.return_airline, retUrl, gfHref);
-      btns.push(mk(retInfo.href, `去 ${retInfo.label} 訂回程`, "btn-secondary"));
-    }
-    btns.push(mk(gfHref, "Google Flights 核實", "btn-secondary"));
-    const bk = String(f.booking_url || f.outbound_booking_url || "").trim();
-    if (/^https?:\/\//.test(bk) && !bk.includes("google.com/travel/flights") && bk !== outInfo.href && bk !== gfHref) {
-      btns.push(mk(bk, "Kayak 一線比價", "btn-secondary"));
-    }
-    return btns;
   }
 
   function extractOtaProvider(f) {
@@ -230,12 +249,11 @@
   }
 
   function extractBaggageTruth(f, includeBag, moneyFn) {
-    const rawNote = String((f && f.baggage_note_zh) || "").trim();
-    if (f && f.baggage_included) return rawNote || "已包每人1件23kg寄艙";
-    if (!includeBag) return "0件寄艙基本票價 · 未加計寄艙行李費";
-    if (rawNote) return rawNote;
-    const addon = moneyFn ? moneyFn(f.est_family_baggage_addon_hkd) : `HK$${Math.round(Number((f && f.est_family_baggage_addon_hkd) || 0))}`;
-    return `0件寄艙票價 · 已加計家庭2件20kg估算 +${addon}`;
+    if (f.baggage_status === "included") return "票價已包寄艙行李";
+    if (f.baggage_status === "unknown" || !f.baggage_cost_known) return "2件20kg寄艙費未有報價 · 暫不能計算連行李總價";
+    if (!includeBag) return "僅基本票價 · 未計寄艙行李";
+    const addon = moneyFn ? moneyFn(f.est_family_baggage_addon_hkd) : `HK$${Number(f.est_family_baggage_addon_hkd).toLocaleString("en-US")}`;
+    return `家庭2件20kg寄艙費估算 +${addon} · 非航空公司即時報價`;
   }
 
   function formatCodeshareDetail(rawFnum, opAir, mktAir) {
@@ -251,7 +269,6 @@
     const rawFnum = String(leg.flight_numbers || (isOut ? f.outbound_flight_numbers : f.return_flight_numbers) || "").trim();
     const depT = String(leg.dep_time || (isOut ? f.outbound_dep_time : f.return_dep_time) || "").trim();
     const arrT = String(leg.arr_time || (isOut ? f.outbound_arr_time : f.return_arr_time) || "").trim();
-    const off = Number(leg.arr_day_offset !== undefined ? leg.arr_day_offset : (isOut ? f.outbound_arr_day_offset : f.return_arr_day_offset) || 0);
     const stops = Number(leg.stops !== undefined ? leg.stops : (isOut ? f.outbound_stops : f.return_stops) || 0);
     const dur = String(leg.duration || (isOut ? f.outbound_duration : f.return_duration) || "").trim();
     const layZh = String(leg.layover_zh || (isOut ? f.outbound_layover_zh : f.return_layover_zh) || (stops === 0 ? "直航" : `轉機${stops}站`)).trim();
@@ -261,9 +278,11 @@
 
     const cs = isCs ? formatCodeshareDetail(rawFnum, opAir, mktAir) : { code: rawFnum, note: "" };
     const codePart = cs.code || mktAir || "航班";
-    const timePart = depT && arrT ? `${depT}→${arrT}${off > 0 ? `+${off}` : ""}` : (dur ? `航程 ${dur}` : "");
+    const arrDate = fmtShortSlash(leg.arr_date || (isOut ? f.outbound_arrival_date : f.return_arrival_date));
+    const timePart = depT && arrT ? `${depT} → ${arrDate} ${arrT}` : "";
     const bracketParts = cs.note ? [cs.note, layZh] : [layZh, cs.code && mktAir ? mktAir : ""].filter(Boolean);
-    return `${prefix} ${dt} · ${codePart}${timePart ? ` · ${timePart}` : ""} (${bracketParts.join(" · ")})`;
+    const elapsed = dur ? ` · 全程 ${dur}` : "";
+    return `${prefix} ${dt} ${timePart} · ${codePart}${elapsed} (${bracketParts.join(" · ")})`;
   }
 
   function pickCodeshareOperator(f) {
@@ -281,22 +300,21 @@
     const badges = [];
     const retDate = String(f.return_date || ""), arrDate = String(f.return_arrival_date || (f.return_leg && f.return_leg.arr_date) || retDate);
     const arrTime = String(f.return_arr_time || (f.return_leg && f.return_leg.arr_time) || "").trim(), arrMd = fmtMonthDay(arrDate);
-    const twSleep = isTaiwanOvernight(f), nextDay = hasNextDayReturn(f), layTrap = hasLayoverTrap(f);
+    const twSleep = isTaiwanOvernight(f), nextDay = hasNextDayReturn(f), layTrap = hasLayoverTrap(f), safe = isSchoolSafeFlight(f);
 
     const retOv = Boolean(twSleep && arrDate && retDate && arrDate > retDate);
-    const layHrs = Number(f.max_layover_mins || 0) >= 720 ? ` ${fmtMins(f.max_layover_mins)}·順玩台灣` : (Number(f.max_layover_mins || 0) > 360 ? ` ${fmtMins(f.max_layover_mins)}` : "");
-    if (isTaiwanCarrierFlight(f)) badges.push(el("span", { className: "tag flt-badge-tw-carrier", textContent: "🇹🇼 台灣航空" }));
-    if (twSleep) badges.push(el("span", { className: "tag flt-badge-tw-sleep", textContent: retOv ? `🌙 回程台灣過夜${layHrs} (${arrMd}抵港)` : `🌙 台灣過夜${layHrs} (入境瞓1晚)` }));
+    if (isTaiwanCarrierFlight(f)) badges.push(el("span", { className: "tag flt-badge-tw-carrier", textContent: "台灣航空" }));
+    if (twSleep) badges.push(el("span", { className: "tag flt-badge-tw-sleep", textContent: retOv ? `回程台灣轉機跨日（${arrMd}抵港）` : "台灣轉機跨日" }));
     if (f.is_codeshare || f.outbound_is_codeshare || f.return_is_codeshare) {
       badges.push(el("span", { className: "tag flt-badge-codeshare", textContent: `⚠️ 聯營航班 (${pickCodeshareOperator(f)} 執飛)` }));
     }
-    if (nextDay) badges.push(el("span", { className: "tag flt-badge-danger", textContent: `⚠️ ${arrMd}${arrTime ? ` ${arrTime}` : ""} (+1日) 抵港 · 跨夜到港注意返學` }));
+    if (!safe && nextDay) badges.push(el("span", { className: "tag flt-badge-danger", textContent: `${arrMd}${arrTime ? ` ${arrTime}` : ""} 抵港 · 跨日返港` }));
     if (layTrap) {
       const lzh = f.layover_zh || f.return_layover_zh || f.outbound_layover_zh || "長轉機";
       badges.push(el("span", { className: "tag flt-badge-danger", textContent: `🚨 長轉機等候 ${fmtMins(f.max_layover_mins)} (${lzh})` }));
     }
-    if (!nextDay && !layTrap) {
-      const txt = isXmasTrip(f) ? `✅ ${arrMd}${arrTime ? ` ${arrTime}` : ""} 抵港 (趕及返學)` : `✅ 回程抵港 ${arrMd}${arrTime ? ` ${arrTime}` : ""}`;
+    if (safe) {
+      const txt = isXmasTrip(f) ? `${arrMd}${arrTime ? ` ${arrTime}` : ""} 抵港 · 符合返學日期` : `回程抵港 ${arrMd}${arrTime ? ` ${arrTime}` : ""}`;
       badges.push(el("span", { className: "tag flt-badge-safe", textContent: txt }));
     }
     return badges;
@@ -304,13 +322,19 @@
 
   function buildFlightDetailBlock(el, f, opts) {
     const o = opts || {}, ota = extractOtaProvider(f), bagTxt = extractBaggageTruth(f, o.includeBag !== false, o.money);
-    const vTag = f && f.price_verified ? " · ✓ 4人實時價已核實" : "";
+    const separate = f.booking_type === "separate_tickets";
+    const transferLines = (f.taiwan_transfers || []).map((t) => el("p", {
+      className: "flt-leg-line",
+      textContent: `${t.airport} 轉機 ${fmtMins(t.minutes)} · 當地 ${t.arrival_date} ${t.arrival_time} 抵達 → ${t.departure_date} ${t.departure_time} 起飛`,
+    }));
     return el("div", { className: "flt-sched-box" }, [
       el("div", { className: "flt-badge-row" }, buildSafetyBadges(el, f)),
       el("p", { className: "flt-leg-line", textContent: formatLegLine(f, "out") }),
       el("p", { className: "flt-leg-line", textContent: formatLegLine(f, "ret") }),
-      el("p", { className: "flt-ota-bag-line", textContent: `報價來源：${ota}${vTag} · 行李：${bagTxt}` }),
-    ]);
+      ...transferLines,
+      separate ? el("p", { className: "flt-ota-bag-line", textContent: `分開購買 ${f.booking_tickets.length} 張機票。如以不同機票轉機，可能要入境、領取及重新寄艙，前段延誤未必獲後段航空公司保障。` }) : null,
+      el("p", { className: "flt-ota-bag-line", textContent: `四人票價來自 ${ota} 的抓取結果 · ${bagTxt}` }),
+    ].filter(Boolean));
   }
 
   function updateSchoolSafeCount(byId, switchId, countId, hiddenTraps, isChecked) {
@@ -318,70 +342,6 @@
     if (sw) sw.classList.toggle("is-checked", Boolean(isChecked));
     if (!cnt) return;
     cnt.textContent = isChecked ? (hiddenTraps > 0 ? `已過濾 ${hiddenTraps} 班跨夜(+1日)/長轉機` : "全部安全抵港") : (hiddenTraps > 0 ? `已顯示 ${hiddenTraps} 班跨夜/長轉機` : "未過濾跨夜班次");
-  }
-
-  function formatOptionLabel(f, moneyFn, fltTotalFn) {
-    const route = f.outbound_dest === f.return_origin ? `HKG⇄${f.outbound_dest}` : `HKG→${f.outbound_dest}/${f.return_origin}→HKG`;
-    const fn = [f.outbound_flight_numbers, f.return_flight_numbers].filter(Boolean).join("/") || formatCarrierDisplay(f.outbound_airline);
-    const safety = isTaiwanOvernight(f) ? "🌙台灣瞓1晚" : (isSchoolSafeFlight(f) ? "✅安全抵港" : "⚠️跨夜/長轉機");
-    return `${f.outbound_date}→${f.return_date} · ${route} · ${fn} · ${safety} · ${moneyFn(fltTotalFn(f))}`;
-  }
-
-  function pickTopPuzzleFlights(flights, fltTotalFn, currentId) {
-    const u17 = flights.filter((f) => fltTotalFn(f) <= 17000);
-    const pool = u17.length ? u17 : flights;
-    const xmasSafe = pool.filter((f) => isXmasTrip(f) && isSchoolSafeFlight(f)).sort((a, b) => fltTotalFn(a) - fltTotalFn(b));
-    const otherSafe = pool.filter((f) => !isXmasTrip(f) && isSchoolSafeFlight(f)).sort((a, b) => fltTotalFn(a) - fltTotalFn(b));
-    const traps = pool.filter((f) => !isSchoolSafeFlight(f)).sort((a, b) => fltTotalFn(a) - fltTotalFn(b));
-    const out = [], seen = new Set();
-    const push = (f) => { if (f && !seen.has(f.deal_id) && out.length < 30) { seen.add(f.deal_id); out.push(f); } };
-    if (currentId) push(flights.find((x) => x.deal_id === currentId));
-    xmasSafe.slice(0, 18).forEach(push);
-    otherSafe.slice(0, 8).forEach(push);
-    traps.slice(0, 4).forEach(push);
-    return out;
-  }
-
-  function buildPuzzleFlightBox(ctx, meta, hooks) {
-    const el = ctx.el, flights = (ctx.state.data && ctx.state.data.flights) || [], curF = meta.flight;
-    const optsList = pickTopPuzzleFlights(flights, ctx.fltTotal, curF ? curF.deal_id : "");
-    const sel = el("select", { id: "pz-flight-select", className: "pz-input" }, [
-      el("option", { value: "", textContent: "-- 自訂出發日期 (不綁定特定航班) --" }),
-      ...optsList.map((f) => el("option", { value: f.deal_id, selected: curF && curF.deal_id === f.deal_id ? "selected" : null, textContent: formatOptionLabel(f, ctx.money, ctx.fltTotal) })),
-    ]);
-    sel.addEventListener("change", () => hooks.onPickFlight(sel.value || null));
-    const pickerField = el("div", { className: "field" }, [
-      el("label", { for: "pz-flight-select", textContent: "✈️ 快速選擇實時航班（含台灣四大航空・北陸 KMQ/TOY・🌙台灣過夜・官網直訂）" }),
-      sel,
-    ]);
-
-    if (curF) {
-      return el("div", { className: "pz-flight-picker-box" }, [
-        pickerField,
-        el("div", { className: "pz-flight-preview" }, [
-          el("div", { className: "puzzle-plan-bar" }, [
-            el("strong", { textContent: `✈️ 已選機票：${curF.outbound_dest} 入 · ${curF.return_origin} 走 (${curF.outbound_date} 至 ${curF.return_date} · ${curF.nights}晚 · 4人 ${ctx.money(meta.flightTotalHkd)})` }),
-            el("div", { className: "puzzle-toolbar-actions" }, [
-              hooks.mkBtn("btn-secondary", "去平機票分頁篩選", hooks.onGoFlights),
-              hooks.mkBtn("btn-secondary pz-btn-danger", "移除機票", () => hooks.onPickFlight(null)),
-            ]),
-          ]),
-          buildFlightDetailBlock(el, curF, { includeBag: ctx.state.includeBag, money: ctx.money }),
-          el("div", { className: "card-actions" }, buildVerifyButtons(el, curF, true)),
-        ]),
-      ]);
-    }
-
-    const rec = optsList[0] || null;
-    const recBox = rec ? el("div", { className: "pz-flight-preview" }, [
-      el("div", { className: "puzzle-plan-bar" }, [
-        el("strong", { textContent: `💡 推薦聖誕安全返學航班參考：${rec.outbound_dest} 入 · ${rec.return_origin} 走 (${rec.outbound_date} 至 ${rec.return_date} · 4人 ${ctx.money(ctx.fltTotal(rec))})` }),
-        hooks.mkBtn("btn-primary", "套用此航班至拼圖", () => hooks.onPickFlight(rec.deal_id)),
-      ]),
-      buildFlightDetailBlock(el, rec, { includeBag: ctx.state.includeBag, money: ctx.money }),
-      el("div", { className: "card-actions" }, buildVerifyButtons(el, rec, false)),
-    ]) : null;
-    return el("div", { className: "pz-flight-picker-box" }, [pickerField, hooks.buildCustomDates(), recBox].filter(Boolean));
   }
 
   function fmtHktFallback(iso) {
@@ -396,12 +356,18 @@
     const badge = byId("freshness-badge");
     if (!badge || !data) return;
     const rm = data.refresh_meta || {};
+    if (data.snapshot_mode === "awaiting_complete_refresh" || rm.snapshot_mode === "awaiting_complete_refresh") {
+      badge.textContent = "等候完整報價更新";
+      const brandTs = byId("brand-updated-at");
+      if (brandTs) brandTs.textContent = "暫無新報價";
+      return;
+    }
     const fltUtc = rm.flights_scraped_at_utc || (data.flights && data.flights[0] && data.flights[0].scraped_at) || data.generated_at || "";
     const htlUtc = rm.hotels_scraped_at_utc || "";
     const latestUtc = htlUtc > fltUtc ? htlUtc : fltUtc;
     const latestHkt = (htlUtc > fltUtc ? rm.hotels_scraped_at_hkt : rm.flights_scraped_at_hkt) || fmtHktFallback(latestUtc);
     const sched = rm.schedule_desc_zh || SCHEDULE_TEXT_ZH;
-    badge.textContent = `🕒 ${sched} · 最近更新：${latestHkt}`;
+    badge.textContent = `${sched} · 上次資料抓取：${latestHkt}`;
     const brandTs = byId("brand-updated-at");
     if (brandTs && latestHkt && latestHkt !== "未知") brandTs.textContent = latestHkt;
   }
@@ -412,8 +378,9 @@
 
   window.FlightRefreshUI = {
     isTaiwanOvernight, isTaiwanCarrierFlight, matchesAirlineFilter, formatCarrierDisplay,
-    isSchoolSafeFlight, matchesStopsFilter, matchPeriod, googleFlightsUrl,
+    isSchoolSafeFlight, matchesStopsFilter, matchPeriod,
+    flightExpiry, isAvailableFlight, flightTotal, taiwanVisibility,
     buildVerifyButtons, buildFlightDetailBlock, updateSchoolSafeCount,
-    buildPuzzleFlightBox, renderFreshnessBadge, initRefreshController,
+    renderFreshnessBadge, initRefreshController,
   };
 })();

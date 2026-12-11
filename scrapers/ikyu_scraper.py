@@ -9,8 +9,9 @@ from html import unescape
 import json, logging, os, re, unicodedata
 from statistics import median
 from typing import Any
+from urllib.parse import parse_qs, urlsplit
 import httpx
-from playwright.sync_api import Error as PlaywrightError, Page, sync_playwright
+from playwright.sync_api import Error as PlaywrightError, Page, TimeoutError as PlaywrightTimeoutError, sync_playwright
 from scrapers.config import DATA_DIR, FX_SOURCE, FX_TIMESTAMP, JPY_TO_HKD, PARTY, jpy_to_hkd, load_json, save_json, validate_window_date
 from scrapers.ikyu_onsen_areas import (
     BAD_TERMS, BRANCH_MARKERS, CITY_AREA_RULES, CITY_SPECS, IKYU_ONSEN_TARGETS,
@@ -18,8 +19,10 @@ from scrapers.ikyu_onsen_areas import (
     RAKUTEN_AREAS, WINDOWS, resolve_scenic_area,
 )
 
+from scrapers.hotel_coverage import HK_TZ, make_report, run_checked_tasks
+from scrapers.google_flights_scraper import resolve_chrome_exe
+
 logger = logging.getLogger(__name__)
-CHROME_FALLBACK = os.environ.get("PLAYWRIGHT_CHROME_PATH", r"C:\Users\User\AppData\Local\ms-playwright\chromium-1228\chrome-win64\chrome.exe")
 IKYU_BASE = os.environ.get("IKYU_BASE_URL", "https://www.ikyu.com")
 DEAD_IKYU_IDS = frozenset({"00080014"})
 RAKUTEN_SEARCH_URL = os.environ.get("RAKUTEN_SEARCH_URL", "https://search.travel.rakuten.co.jp/ds/vacant/searchVacant")
@@ -64,17 +67,28 @@ def _is_blocked(page: Page, status_code: int) -> str:
 def _fetch_ikyu_nuxt(page: Page, url: str) -> tuple[dict[str, Any] | None, str]:
     """Load an Ikyu page in Playwright and decode its embedded __NUXT_DATA__ JSON."""
     try:
-        resp = page.goto(url, wait_until="commit", timeout=15000)
+        resp = page.goto(url, wait_until="domcontentloaded", timeout=15000)
         sc = resp.status if resp else 0
-        if sc == 403 or sc >= 400:
-            return None, "BLOCKED_WAF" if sc == 403 else f"HTTP_{sc}"
+        if sc in (403, 429):
+            return None, "BLOCKED_ACCESS"
+        if blocked := _is_blocked(page, sc):
+            return None, blocked
+        if sc != 200:
+            return None, "ERROR"
+        requested = parse_qs(urlsplit(url).query)
+        served = parse_qs(urlsplit(page.url).query)
+        if any(served.get(key) != requested.get(key) for key in ("cid", "cod", "ppc", "adc", "cac", "cbc", "rc")):
+            return None, "ERROR"
         page.wait_for_function("() => { const el = document.querySelector('#__NUXT_DATA__'); return !!(el && el.textContent && el.textContent.trim().endsWith(']')); }", timeout=10000)
-        if (blocked := _is_blocked(page, sc)):
+        if blocked := _is_blocked(page, sc):
             return None, blocked
         raw_txt = page.evaluate("() => { const el = document.querySelector('#__NUXT_DATA__'); return el ? el.textContent : ''; }")
         parsed = json.loads(raw_txt) if raw_txt else None
-        return (_decode_nuxt(parsed), "OK") if isinstance(parsed, list) else (None, "NO_NUXT_DATA")
-    except (PlaywrightError, ValueError, json.JSONDecodeError) as exc:
+        return (_decode_nuxt(parsed), "OK") if isinstance(parsed, list) else (None, "ERROR")
+    except PlaywrightTimeoutError:
+        blocked = _is_blocked(page, 0)
+        return None, blocked or "TIMEOUT"
+    except (PlaywrightError, ValueError) as exc:
         logger.warning("Ikyu navigation failed for %s: %s", url, exc)
         return None, "ERROR"
 
@@ -153,22 +167,31 @@ def _build_ikyu_candidate(node: dict[str, Any], ctx_meta: dict[str, Any]) -> dic
     plan = am.get("plan") or {}
     plan_sale, sqm, rtype, ci, co = str(plan.get("sale") or "USUALLY"), float(room.get("meterFrom") or 0.0), str(((room.get("type") or {}).get("name")) or ""), ctx_meta["ci"], ctx_meta["co"]
     scenic_area = resolve_scenic_area(ctx_meta["stay_type"], ctx_meta["scenic_tag"], f"{name} {area_name} {address}")
-    return {"acc_id": acc_id, "hotel_name": name, "city": ctx_meta["city"], "stay_type": ctx_meta["stay_type"], "scenic_area": scenic_area, "ikyu_area_hint": ctx_meta.get("area_id") or scenic_area, "area": (area_name or address)[:90] or ctx_meta["city"], "checkin": ci, "checkout": co, "nights": nights, "period": ctx_meta["period"], "room_name": rname, "sqm": sqm, "meal_name": str((plan.get("meal") or {}).get("name") or "食事なし"), "plan_name": str(plan.get("name") or ""), "plan_sale": plan_sale, "rack_jpy": rack_jpy, "list_total_jpy": list_jpy, "net_jpy": net_jpy, "instant_point_jpy": int(am.get("instantPoint") or 0), "instant_point_rate": float(am.get("instantPointRate") or 0.0), "coupon_jpy": int(((am.get("coupon") or {}).get("price")) or 0), "is_timesale": ctx_meta["from_timesale"] or plan_sale != "USUALLY" or rack_jpy > list_jpy, "is_quad_or_apt": sqm >= 25.0 or any(k.lower() in f"{name} {rname} {rtype}".lower() for k in QUAD_TERMS), "rating": rating, "review_count": reviews, "photo_candidates": _extract_photo_candidates(node, name, ctx_meta["stay_type"] == "onsen_scenic"), "booking_url": canonical_ikyu_booking_url(acc_id, ci, co, nights)}
+    return {"acc_id": acc_id, "hotel_name": name, "city": ctx_meta["city"], "stay_type": ctx_meta["stay_type"], "scenic_area": scenic_area, "ikyu_area_hint": ctx_meta.get("area_id") or scenic_area, "area": (area_name or address)[:90] or ctx_meta["city"], "checkin": ci, "checkout": co, "nights": nights, "period": ctx_meta["period"], "room_name": rname, "sqm": sqm, "meal_name": str((plan.get("meal") or {}).get("name") or "食事なし"), "plan_name": str(plan.get("name") or ""), "plan_sale": plan_sale, "rack_jpy": rack_jpy, "list_total_jpy": list_jpy, "net_jpy": net_jpy, "instant_point_jpy": int(am.get("instantPoint") or 0), "instant_point_rate": float(am.get("instantPointRate") or 0.0), "coupon_jpy": int(((am.get("coupon") or {}).get("price")) or 0), "is_timesale": ctx_meta["from_timesale"] or plan_sale != "USUALLY" or rack_jpy > list_jpy, "is_quad_or_apt": sqm >= 25.0 or any(k.lower() in f"{name} {rname} {rtype}".lower() for k in QUAD_TERMS), "rating": rating, "review_count": reviews, "photo_candidates": _extract_photo_candidates(node, name, ctx_meta["stay_type"] == "onsen_scenic"), "booking_url": canonical_ikyu_booking_url(acc_id, ci, co, nights), "scraped_at": datetime.now(timezone.utc).isoformat()}
 
-def _extract_list_nodes(root: dict[str, Any]) -> tuple[list[dict[str, Any]], int]:
+def _extract_list_nodes(root: dict[str, Any]) -> tuple[list[dict[str, Any]], int] | None:
     """Extract accommodation nodes and totalCount from ListPageDataIkyu payload."""
     for key, val in (root.get("data") or {}).items():
         if "ListPageDataIkyu" in key and isinstance(val, dict) and "listPageIkyu" in val:
-            accs = val["listPageIkyu"].get("accommodations") or {}
-            return [e["node"] for e in (accs.get("edges") or []) if isinstance(e, dict) and isinstance(e.get("node"), dict)], int(accs.get("totalCount") or 0)
-    return [], 0
+            accs = (val.get("listPageIkyu") or {}).get("accommodations") or {}
+            edges, total = accs.get("edges"), accs.get("totalCount")
+            if not isinstance(edges, list) or not isinstance(total, int):
+                return None
+            nodes = [e["node"] for e in edges if isinstance(e, dict) and isinstance(e.get("node"), dict)]
+            return (nodes, total) if len(nodes) == len(edges) else None
+    return None
 
 def _ingest_search_page(page: Page, url: str, pool: dict[tuple[str, str, str, str], dict[str, Any]], ctx_meta: dict[str, Any], max_per_page: int = 8) -> tuple[int, int, str]:
     """Fetch one search URL and upsert up to max_per_page valid unique candidates into pool."""
     root, status = _fetch_ikyu_nuxt(page, url)
-    if status in ("BLOCKED_WAF", "BLOCKED_CAPTCHA") or not root:
-        return 0, 0, status
-    nodes, total_cnt = _extract_list_nodes(root)
+    if status != "OK" or not root:
+        return 0, 0, status if status != "OK" else "ERROR"
+    result = _extract_list_nodes(root)
+    if result is None:
+        return 0, 0, "ERROR"
+    nodes, total_cnt = result
+    if not nodes:
+        return 0, total_cnt, "EMPTY"
     added = 0
     for node in nodes:
         if (cand := _build_ikyu_candidate(node, ctx_meta)) is not None:
@@ -181,75 +204,78 @@ def _ingest_search_page(page: Page, url: str, pool: dict[tuple[str, str, str, st
                 break
     return added, total_cnt, "OK"
 
-def _scrape_onsen_targets(page: Page, pool: dict[tuple[str, str, str, str], dict[str, Any]], valid_wins: list[tuple[str, str, str]], only_city: str = "") -> str:
-    """Scrape all 44+ official Ikyu Onsen sub-area URLs plus regional catch-all pages."""
-    onsen_wins = [w for w in valid_wins if w[2] in ("leg1_23dec_28dec", "jan_winter_dip", "post_cny_dip")] or valid_wins[:2]
-    err_streak, target_hits = 0, {}
-    for w_idx, (ci, co, period) in enumerate(onsen_wins[:3]):
+def _search_tasks(today_s: str, mode: str = "full") -> list:
+    only_city = mode == "nagano-append"
+    wins = [w for w in WINDOWS if w[0] > today_s and (datetime.fromisoformat(w[1]) - datetime.fromisoformat(w[0])).days <= 8
+            and validate_window_date(w[0]) and validate_window_date(w[1])]
+    city_tags = ("leg1_23dec_28dec", "leg2_28dec_02jan", "jan_winter_dip", "post_cny_dip")
+    city_wins = [w for w in wins if w[2] in city_tags] or wins[:4]
+    onsen_wins = [w for w in wins if w[2] in (city_tags[0], *city_tags[2:])] or wins[:2]
+    jobs = [(city, "city", "city", path, "市區", 1, win) for win in city_wins for city, path, _ in CITY_SPECS]
+    jobs += [(city, "onsen_scenic", area, path, tag, 1, win) for win in onsen_wins[:3]
+             for city, area, _, path, tag in IKYU_ONSEN_TARGETS]
+    if onsen_wins:
+        jobs += [(city, "onsen_scenic", tag, path, tag, pg, onsen_wins[-1])
+                 for city, path, tag, pages in IKYU_REGIONAL_PAGES for pg in range(1, pages + 1)]
+    return [job for job in jobs if not only_city or job[0] == "Nagano"]
+
+
+def _search_key(job: tuple, phase: str = "search") -> list[str]:
+    city, kind, area, path, _, pg, (ci, co, _) = job
+    return [phase, city, kind, area, path, str(pg), ci, co]
+
+
+def required_search_keys(today_s: str, mode: str = "full") -> list[list[str]]:
+    return [_search_key(job) for job in _search_tasks(today_s, mode)]
+
+
+def _collect_ikyu_candidates(page: Page, today_s: str, mode: str = "full") -> tuple[dict, list, list]:
+    pool = {}
+    jobs = _search_tasks(today_s, mode)
+    expected = [_search_key(job) for job in jobs]
+
+    def fetch(job):
+        city, kind, area, path, tag, pg, (ci, co, period) = job
         nights = (datetime.fromisoformat(co) - datetime.fromisoformat(ci)).days
         q = f"adc=1&cac=1&cbc=1&cid={ci.replace('-', '')}&cod={co.replace('-', '')}&discsort=1&lc={nights}&ppc=2&rc=1"
-        for city, area_id, _, opath, stag in IKYU_ONSEN_TARGETS:
-            if (only_city and city != only_city) or (w_idx == 2 and target_hits.get((city, area_id), 0) >= 3):
-                continue
-            meta = {"city": city, "stay_type": "onsen_scenic", "area_id": area_id, "scenic_tag": stag, "ci": ci, "co": co, "period": period, "nights": nights, "from_timesale": False}
-            added, _, st = _ingest_search_page(page, f"{IKYU_BASE}{opath}si1/?{q}", pool, meta, max_per_page=8)
-            err_streak = err_streak + 1 if st != "OK" else 0
-            if st in ("BLOCKED_WAF", "BLOCKED_CAPTCHA") or err_streak >= 8:
-                return st
-            target_hits[(city, area_id)] = target_hits.get((city, area_id), 0) + added
-    ci, co, period = onsen_wins[-1]
-    nights = (datetime.fromisoformat(co) - datetime.fromisoformat(ci)).days
-    q = f"adc=1&cac=1&cbc=1&cid={ci.replace('-', '')}&cod={co.replace('-', '')}&discsort=1&lc={nights}&ppc=2&rc=1"
-    for city, opath, stag, pages in IKYU_REGIONAL_PAGES:
-        if only_city and city != only_city:
-            continue
-        meta = {"city": city, "stay_type": "onsen_scenic", "area_id": stag, "scenic_tag": stag, "ci": ci, "co": co, "period": period, "nights": nights, "from_timesale": False}
-        for pg in range(1, pages + 1):
-            if _ingest_search_page(page, f"{IKYU_BASE}{opath}{'si1/' if pg == 1 else f'si1/p{pg}/'}?{q}", pool, meta, max_per_page=10)[2] in ("BLOCKED_WAF", "BLOCKED_CAPTCHA"):
-                return "BLOCKED_WAF"
-    return "OK"
+        tail = "si1/" if pg == 1 else f"si1/p{pg}/"
+        meta = {"city": city, "stay_type": kind, "area_id": area, "scenic_tag": tag, "ci": ci, "co": co,
+                "period": period, "nights": nights, "from_timesale": False}
+        added, total, status = _ingest_search_page(page, f"{IKYU_BASE}{path}{tail}?{q}", pool, meta)
+        return (added, total), status
 
-def _collect_ikyu_candidates(page: Page, mode: str = "full") -> tuple[dict[tuple[str, str, str, str], dict[str, Any]], str]:
-    """Scrape Ikyu 2A+2C city & 44+ official onsen sub-area targets across target date windows."""
-    pool: dict[tuple[str, str, str, str], dict[str, Any]] = {}
-    today_s, err_streak = datetime.now(timezone.utc).date().isoformat(), 0
-    only_city = "Nagano" if mode == "nagano-append" else ""
-    valid_wins = [(ci, co, p) for ci, co, p in WINDOWS if ci > today_s and (datetime.fromisoformat(co) - datetime.fromisoformat(ci)).days <= 8 and validate_window_date(ci) and validate_window_date(co)]
-    city_wins = [w for w in valid_wins if w[2] in ("leg1_23dec_28dec", "leg2_28dec_02jan", "jan_winter_dip", "post_cny_dip")] or valid_wins[:4]
-    specs = [s for s in CITY_SPECS if s[0] == only_city] if only_city else list(CITY_SPECS)
-    for ci, co, period in city_wins:
-        nights = (datetime.fromisoformat(co) - datetime.fromisoformat(ci)).days
-        q = f"adc=1&cac=1&cbc=1&cid={ci.replace('-', '')}&cod={co.replace('-', '')}&discsort=1&lc={nights}&ppc=2&rc=1"
-        for city, path, _ in specs:
-            meta = {"city": city, "stay_type": "city", "area_id": "city", "scenic_tag": "市區", "ci": ci, "co": co, "period": period, "nights": nights, "from_timesale": False}
-            added, total_cnt, st = _ingest_search_page(page, f"{IKYU_BASE}{path}si1/?{q}", pool, meta, max_per_page=8)
-            err_streak = err_streak + 1 if st != "OK" else 0
-            if st in ("BLOCKED_WAF", "BLOCKED_CAPTCHA") or err_streak >= 6:
-                return pool, st
-            if added < 4 and total_cnt > 20:
-                _ingest_search_page(page, f"{IKYU_BASE}{path}si1/p2/?{q}", pool, meta, max_per_page=8)
-    onsen_st = _scrape_onsen_targets(page, pool, valid_wins, only_city=only_city)
-    logger.info("Ikyu raw pool size=%d (%d unique acc_ids)", len(pool), len({k[0] for k in pool}))
-    return pool, onsen_st
+    replies = run_checked_tasks(jobs, fetch)
+    outcomes = [(key, status) for key, (_, status) in zip(expected, replies)]
+    if make_report(expected, outcomes)["status"] == "OK":
+        extra = [(*job[:5], 2, job[6]) for job, (stats, state) in zip(jobs, replies)
+                 if job[1] == "city" and state == "OK" and stats[0] < 4 and stats[1] > 20]
+        extra_keys = [_search_key(job, "page") for job in extra]
+        expected.extend(extra_keys)
+        outcomes.extend((key, state) for key, (_, state) in zip(extra_keys, run_checked_tasks(extra, fetch)))
+    return pool, expected, outcomes
 
-def _enrich_from_detail(page: Page, cand: dict[str, Any]) -> bool:
+def _enrich_from_detail(page: Page, cand: dict[str, Any]) -> tuple[dict[str, Any] | None, str]:
     """Fetch detail page __NUXT_DATA__ only when ListPageDataIkyu lacks room_name."""
     if cand.get("room_name"):
-        return True
+        return cand, "OK"
     root, status = _fetch_ikyu_nuxt(page, cand["booking_url"])
     if not root or status != "OK":
-        return False
+        return None, status if status != "OK" else "ERROR"
     for key, val in (root.get("data") or {}).items():
         if "PlansAndRooms" in key and isinstance(val, dict):
-            picked = _pick_best_room_amount((((val.get("accommodation") or {}).get("searchRooms2") or {}).get("rooms") or {}).get("edges") or [], cand["nights"])
+            edges = (((val.get("accommodation") or {}).get("searchRooms2") or {}).get("rooms") or {}).get("edges")
+            if not isinstance(edges, list):
+                return None, "ERROR"
+            picked = _pick_best_room_amount(edges, cand["nights"])
             if picked is None:
-                return False
+                return None, "OK" if edges else "EMPTY"
             room, am = picked
             plan = am.get("plan") or {}
             rack, lst, pname = int(am.get("amount") or cand["rack_jpy"]), int(am.get("baseDiscountAmount") or cand["list_total_jpy"]), str(plan.get("name") or "")
             cand.update({"room_name": str(room.get("name") or cand["room_name"]), "sqm": float(room.get("meterFrom") or cand["sqm"]), "plan_name": pname, "meal_name": str(((plan.get("meal") or {}).get("name")) or cand["meal_name"]), "rack_jpy": rack, "list_total_jpy": lst, "net_jpy": int(am.get("discountAmount") or cand["net_jpy"]), "instant_point_jpy": int(am.get("instantPoint") or cand["instant_point_jpy"]), "instant_point_rate": float(am.get("instantPointRate") or cand["instant_point_rate"]), "coupon_jpy": int(((am.get("coupon") or {}).get("price")) or 0), "is_timesale": cand["is_timesale"] or "タイムセール" in pname or rack > lst or str(plan.get("sale") or "") != "USUALLY", "capacity_max": int(room.get("capacityMax") or 0)})
-            return True
-    return False
+            cand["scraped_at"] = datetime.now(timezone.utc).isoformat()
+            return cand, "OK"
+    return None, "ERROR"
 
 def _normalize_jp_name(name: str) -> str:
     txt = re.sub(r"（[^）]*）|\([^\)]*\)|【[^】]*】|｜.*$", " ", unicodedata.normalize("NFKC", name).lower())
@@ -275,7 +301,7 @@ def _rakuten_area_quotes(client: httpx.Client, city: str, stay_type: str, ci: st
             rname = " ".join(re.sub(r"<[^>]+>", " ", unescape(nm.group(1))).split())
             if stay_type == "city" and not _passes_location_and_terms(city, "city", rname, "", ""):
                 continue
-            post_jpy = int(pm.group(1)) - min(round(int(pm.group(1)) * 0.05), 8000)
+            post_jpy = int(pm.group(1))
             if hno not in quotes or post_jpy < quotes[hno][1]:
                 quotes[hno] = (rname, post_jpy)
     return list(quotes.values())
@@ -309,7 +335,7 @@ def _build_deal_record(cand: dict[str, Any], seq: int, bench_src: str, bench_hkd
     if cand["coupon_jpy"] > 0:
         parts.append(f"Hotel Coupon (-JPY {cand['coupon_jpy']:,})")
     coupon_str = " + ".join(p for p in parts if p) or "Ikyu Instant Point Discount"
-    return {"deal_id": f"HTL-IKYU-{city3}-{cand['checkin'].replace('-', '')}-{seq:03d}", "primary_source": "Ikyu.com", "stay_type": cand["stay_type"], "scenic_area": cand["scenic_area"], "ikyu_area_hint": cand["ikyu_area_hint"], "hotel_name": cand["hotel_name"], "city": cand["city"], "area": cand["area"], "checkin": cand["checkin"], "checkout": cand["checkout"], "nights": cand["nights"], "period": cand["period"], "room_type": f"{cand['room_name']}{sqm_str} {cand['meal_name']} | {plan_tail}".strip(" |"), "child_policy_note": f"Explicitly priced for 2A+2C (cac=1, cbc=1: elementary upper age 10 & lower age 7) on Ikyu.com.{cap_note}", "list_total_jpy": list_jpy, "net_jpy": int(cand["net_jpy"]), "list_total_hkd": list_hkd, "rakuten_total_jpy": list_jpy, "rakuten_total_hkd": list_hkd, "per_night_hkd": per_night, "coupon_applied": coupon_str, "post_coupon_total_hkd": post_hkd, "benchmark_source": bench_src, "benchmark_total_hkd": bench_hkd, "savings_vs_benchmark_pct": savings_pct, "deep_value_score": score, "rating": cand["rating"], "review_count": cand["review_count"], "photo_candidates": cand.get("photo_candidates") or [], "booking_url": cand["booking_url"], "scraped_at": datetime.now(timezone.utc).isoformat()}
+    return {"deal_id": f"HTL-IKYU-{city3}-{cand['checkin'].replace('-', '')}-{seq:03d}", "primary_source": "Ikyu.com", "stay_type": cand["stay_type"], "scenic_area": cand["scenic_area"], "ikyu_area_hint": cand["ikyu_area_hint"], "hotel_name": cand["hotel_name"], "city": cand["city"], "area": cand["area"], "checkin": cand["checkin"], "checkout": cand["checkout"], "nights": cand["nights"], "period": cand["period"], "room_type": f"{cand['room_name']}{sqm_str} {cand['meal_name']} | {plan_tail}".strip(" |"), "child_policy_note": f"Explicitly priced for 2A+2C (cac=1, cbc=1: elementary upper age 10 & lower age 7) on Ikyu.com.{cap_note}", "list_total_jpy": list_jpy, "net_jpy": int(cand["net_jpy"]), "list_total_hkd": list_hkd, "rakuten_total_jpy": list_jpy, "rakuten_total_hkd": list_hkd, "per_night_hkd": per_night, "coupon_applied": coupon_str, "post_coupon_total_hkd": post_hkd, "benchmark_source": bench_src, "benchmark_total_hkd": bench_hkd, "savings_vs_benchmark_pct": savings_pct, "deep_value_score": score, "rating": cand["rating"], "review_count": cand["review_count"], "photo_candidates": cand.get("photo_candidates") or [], "booking_url": cand["booking_url"], "scraped_at": cand["scraped_at"]}
 
 def _select_shortlist(pool: dict[tuple[str, str, str, str], dict[str, Any]], cap: int = 340) -> list[dict[str, Any]]:
     """Prioritize unique acc_id properties across all sub-areas before adding second-period quotes."""
@@ -353,16 +379,27 @@ def _pick_balanced_final(deals: list[dict[str, Any]], cap: int = 320) -> list[di
 def run_ikyu_scraper(mode: str = "full") -> dict[str, Any]:
     """Run live Ikyu.com scrape across 44+ official onsen sub-areas + city hubs and save JSON."""
     out_path = DATA_DIR / "hotels_ikyu.json"
+    today_s = datetime.now(HK_TZ).date().isoformat()
+    verified = []
     with sync_playwright() as p:
-        try:
-            browser = p.chromium.launch(executable_path=CHROME_FALLBACK, headless=False) if os.path.exists(CHROME_FALLBACK) else p.chromium.launch(channel="chrome", headless=False)
-        except PlaywrightError:
-            browser = p.chromium.launch(channel="chrome", headless=False)
+        exe = resolve_chrome_exe()
+        browser = p.chromium.launch(**({"executable_path": exe} if exe else {}))
         ctx = browser.new_context(viewport={"width": 1440, "height": 900}, locale="ja-JP")
         page = ctx.new_page()
         try:
-            pool, ikyu_status = _collect_ikyu_candidates(page, mode=mode)
-            verified = [c for c in _select_shortlist(pool, cap=40 if mode == "nagano-append" else 340) if _enrich_from_detail(page, c)]
+            pool, expected, outcomes = _collect_ikyu_candidates(page, today_s, mode)
+            report = make_report(expected, outcomes)
+            if report["status"] == "OK":
+                shortlist = _select_shortlist(pool, cap=40 if mode == "nagano-append" else 340)
+                verified = [c for c in shortlist if c.get("room_name")]
+                pending = {c["booking_url"]: c for c in shortlist if not c.get("room_name")}
+                detail_keys = [["detail", url] for url in pending]
+                details = run_checked_tasks(list(pending.values()), lambda c: _enrich_from_detail(page, c))
+                outcomes.extend((key, state) for key, (_, state) in zip(detail_keys, details))
+                report = make_report(expected + detail_keys, outcomes)
+                verified.extend(c for c, _ in details if c)
+                if report["status"] != "OK":
+                    verified = []
         finally:
             ctx.close()
             browser.close()
@@ -376,8 +413,9 @@ def run_ikyu_scraper(mode: str = "full") -> dict[str, Any]:
         final_deals = sorted(_pick_balanced_final(deals, cap=30) + prev, key=lambda d: float(d["deep_value_score"]), reverse=True)
     else:
         final_deals = _pick_balanced_final(deals, cap=320)
-    payload = {"scrape_timestamp": datetime.now(timezone.utc).isoformat(), "fx_rate_jpy_to_hkd": JPY_TO_HKD, "fx_source": FX_SOURCE, "fx_timestamp": FX_TIMESTAMP, "party": PARTY, "sources_status": {"ikyu_jp": "OK" if final_deals else ikyu_status}, "total_deals": len(final_deals), "deals": final_deals}
-    save_json(payload, out_path)
+    payload = {"scrape_timestamp": datetime.now(timezone.utc).isoformat(), "fx_rate_jpy_to_hkd": JPY_TO_HKD, "fx_source": FX_SOURCE, "fx_timestamp": FX_TIMESTAMP, "party": PARTY, "coverage_day_hkt": today_s, "query_coverage": report, "sources_status": {"ikyu_jp": report["status"]}, "total_deals": len(final_deals), "deals": final_deals}
+    if report["status"] == "OK" or DATA_DIR.parent.name.startswith(".refresh-"):
+        save_json(payload, out_path)
     return payload
 
 if __name__ == "__main__":

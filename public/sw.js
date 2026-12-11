@@ -1,58 +1,39 @@
-/* Offline-first PWA Service Worker with network-only bypass for live deals JSON and API calls. */
-const CACHE_NAME = "jp-family-deals-v2";
-const PRECACHE_URLS = ["/", "/index.html", "/manifest.webmanifest", "/icon.svg"];
-
-function isLiveBypassUrl(rawUrl, pathname) {
-  return (
-    pathname.includes("deals_live.json") ||
-    pathname.includes("/api/") ||
-    rawUrl.includes("deals_live.json") ||
-    rawUrl.includes("/api/")
-  );
-}
+/* Cache only static app assets. Quote-bearing HTML and JSON need a network response. */
+const CACHE_NAME = "jp-family-deals-static-v3";
+const STATIC_ASSETS = ["/manifest.webmanifest", "/icon.svg"];
+const OFFLINE_PAGE = '<!doctype html><html lang="zh-Hant-HK"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>無法載入最新報價</title><main><h1>目前離線</h1><p>機票及住宿報價需要連線更新。請重新連線後再載入此頁。</p></main></html>';
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS)).then(() => self.skipWaiting())
-  );
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const previous = (await caches.keys()).filter((name) => name.startsWith("jp-family-deals-") && name !== CACHE_NAME);
+    await Promise.all(previous.map((name) => caches.delete(name)));
+    if (previous.length) {
+      const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      for (const client of windows) {
+        const url = new URL(client.url);
+        if (url.origin === self.location.origin && ["/", "/index", "/index.html"].includes(url.pathname)) {
+          // Do not await navigation while activation must finish before it can complete.
+          client.navigate(client.url).catch((error) => console.warn("Refresh cached dashboard", error.message));
+        }
+      }
+    }
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener("fetch", (event) => {
-  const req = event.request;
-  if (req.method !== "GET") return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
-  if (isLiveBypassUrl(req.url, url.pathname)) {
+  const req = event.request, url = new URL(req.url);
+  if (req.method !== "GET" || url.origin !== self.location.origin) return;
+  if (req.mode === "navigate" || req.headers.get("accept")?.includes("text/html")) {
+    event.respondWith(fetch(req, { cache: "no-store" }).catch(() =>
+      new Response(OFFLINE_PAGE, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } })));
+  } else if (url.pathname === "/deals_live.json" || url.pathname.startsWith("/api/")) {
     event.respondWith(fetch(req, { cache: "no-store" }));
-    return;
+  } else if (STATIC_ASSETS.includes(url.pathname)) {
+    event.respondWith(caches.match(req).then((cached) => cached || fetch(req)));
   }
-  if (req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html")) {
-    event.respondWith(
-      fetch(req).then((res) => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(req, copy));
-        }
-        return res;
-      }).catch(() => caches.match(req).then((r) => r || caches.match("/index.html")))
-    );
-    return;
-  }
-  event.respondWith(
-    caches.match(req).then((cached) => cached || fetch(req).then((res) => {
-      if (res && res.ok) {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then((c) => c.put(req, copy));
-      }
-      return res;
-    }))
-  );
 });

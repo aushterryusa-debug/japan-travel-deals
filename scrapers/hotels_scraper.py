@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from html import unescape
 import logging, os, re, unicodedata
@@ -13,6 +12,8 @@ from scrapers.config import DATA_DIR, FX_SOURCE, FX_TIMESTAMP, JPY_TO_HKD, PARTY
 from scrapers.ikyu_onsen_areas import (
     ALL_WINDOWS, CITY_AREA_RULES, ONSEN_POSITIVE_TERMS, RAKUTEN_SEARCH_SPECS, resolve_scenic_area,
 )
+
+from scrapers.hotel_coverage import HK_TZ, http_failure, make_report, run_checked_tasks
 
 logger = logging.getLogger(__name__)
 FAMILY_BRANDS = ("MIMARU", "MONday", "fav", "Rakuten STAY", "Minn", "COCOSHUKU", "ALPHABED", "RESI STAY", "Vessel", "ベッセル", "Mystays", "マイステイズ", "Dormy", "ドーミー", "Tokyu Stay", "東急ステイ", "Daiwa Roynet", "ダイワロイネット", "Sotetsu", "相鉄", "Richmond", "リッチモンド", "Tosei", "トーセイ", "Comfort", "コンフォート", "Kintetsu", "近鉄", "OneFive", "ワンファイブ", "Keihan", "京阪", "Bande", "バンデ", "Kafuu", "カフー", "Loisir", "ロワジール", "Strata", "ストレータ", "Royal Park", "ロイヤルパーク", "Resol", "リソル", "Gracery", "グレイスリー", "Forza", "フォルツァ", "Henn na", "変なホテル", "Nest", "ネスト", "Randor", "ランドー", "Candeo", "カンデオ", "Premier", "プレミア", "Karaksa", "からくさ", "Onyado", "御宿", "Rihga", "リーガ", "Global View", "グローバルビュー", "Washington", "ワシントン", "Tokyu", "東急", "Sapporo View", "札幌ビュー", "Yadoya", "宿家", "Grand Base", "グランドベース", "Village", "ヴィラージュ", "Meitetsu", "名鉄", "Ibis", "イビス", "Mitsui Garden", "三井ガーデン", "Nagoya JR", "名古屋プリンス", "ヒルトン", "マリオット", "ニッコー", "日航", "ANAクラウン")
@@ -102,11 +103,11 @@ def _parse_rakuten_cards(html: str, spec: tuple[Any, ...], ci: str, co: str, per
         if not _passes_stay_filter(spec, name, acc, joined, {"is_brand": is_brand, "is_quad": is_quad, "bed": bed}):
             continue
         href = unescape(pln_m.group(1)) if pln_m else f"//hotel.travel.rakuten.co.jp/hotelinfo/plan/{hno}"
-        results.append({"hotel_no": hno, "hotel_name": name, "city": city, "stay_type": stay_type, "scenic_area": resolve_scenic_area(stay_type, default_tag, f"{name} {acc}"), "area": acc[:90] or area, "checkin": ci, "checkout": co, "nights": nights, "period": period, "room_type": f"{' '.join(p for p in (bed, size, meal) if p)} | {plan_title[:65]}".strip(" |"), "child_policy_note": _build_child_policy_note(plan_title, rm_dtl, meal, bed), "rakuten_total_jpy": int(pm.group(1)), "rating": rating, "review_count": reviews, "booking_url": f"https:{href}" if href.startswith("//") else href, "is_quad_or_apt": is_quad or (stay_type == "onsen_scenic" and bed in ("和洋室", "和室")), "is_brand": is_brand})
+        results.append({"hotel_no": hno, "hotel_name": name, "city": city, "stay_type": stay_type, "scenic_area": resolve_scenic_area(stay_type, default_tag, f"{name} {acc}"), "area": acc[:90] or area, "checkin": ci, "checkout": co, "nights": nights, "period": period, "room_type": f"{' '.join(p for p in (bed, size, meal) if p)} | {plan_title[:65]}".strip(" |"), "child_policy_note": _build_child_policy_note(plan_title, rm_dtl, meal, bed), "rakuten_total_jpy": int(pm.group(1)), "rating": rating, "review_count": reviews, "booking_url": f"https:{href}" if href.startswith("//") else href, "is_quad_or_apt": is_quad or (stay_type == "onsen_scenic" and bed in ("和洋室", "和室")), "is_brand": is_brand, "scraped_at": datetime.now(timezone.utc).isoformat()})
     return results
 
 
-def _fetch_one_query(client: httpx.Client, search_url: str, task: tuple[Any, ...]) -> list[dict[str, Any]]:
+def _fetch_one_query(client: httpx.Client, search_url: str, task: tuple[Any, ...]) -> tuple[list[dict[str, Any]], str]:
     """Execute one Rakuten Travel JP searchVacant request and parse matching hotel cards."""
     spec, ci, co, period, sort_key, pg = task
     _, stay_type, _, _, chu, shou, sai, _ = spec
@@ -120,15 +121,23 @@ def _fetch_one_query(client: httpx.Client, search_url: str, task: tuple[Any, ...
         params["f_onsen"] = "1"
     try:
         resp = client.get(search_url, params=params, timeout=18.0)
-        return _parse_rakuten_cards(resp.text, spec, ci, co, period) if resp.status_code == 200 else []
+    except httpx.TimeoutException:
+        return [], "TIMEOUT"
     except httpx.HTTPError as exc:
         logger.warning("Rakuten search failed (%s %s %s): %s", spec[0], spec[2], period, exc)
-        return []
+        return [], "ERROR"
+    if failure := http_failure(resp.status_code, resp.text, resp.url.path):
+        return [], failure
+    if any(resp.url.params.get(k) != params[k] for k in ("f_nen1", "f_tuki1", "f_hi1", "f_nen2", "f_tuki2", "f_hi2", "f_otona_su", "f_s1", "f_s2")):
+        return [], "ERROR"
+    if re.search(r'<li class="[^"]*htl-list-card', resp.text):
+        return _parse_rakuten_cards(resp.text, spec, ci, co, period), "OK"
+    if any(term in resp.text for term in ("該当する宿泊施設が見つかりません", "条件に一致する宿泊施設はありません", "該当するプランが見つかりません")):
+        return [], "EMPTY"
+    return [], "ERROR"
 
 
-def _collect_candidates(client: httpx.Client, search_url: str, mode: str) -> list[dict[str, Any]]:
-    """Collect live 2A+2C candidates across all destinations x 2 stay_types x selected periods."""
-    today_s = datetime.now(timezone.utc).date().isoformat()
+def _search_tasks(today_s: str, mode: str = "full") -> list[tuple[Any, ...]]:
     windows = ALL_WINDOWS[:5] if mode == "xmas-only" else (ALL_WINDOWS[0], ALL_WINDOWS[2], ALL_WINDOWS[3], ALL_WINDOWS[5], ALL_WINDOWS[6], ALL_WINDOWS[7], ALL_WINDOWS[8])
     specs = [s for s in RAKUTEN_SEARCH_SPECS if s[0] == "Nagano"] if mode == "nagano-append" else list(RAKUTEN_SEARCH_SPECS)
     tasks: list[tuple[Any, ...]] = []
@@ -139,17 +148,29 @@ def _collect_candidates(client: httpx.Client, search_url: str, mode: str) -> lis
             for sort_key in (("hotel_kin_low", "hotel") if spec[1] == "city" else ("hotel",)):
                 for pg in (("1", "2") if (spec[0] == "Nagano" and spec[1] == "onsen_scenic") else ("1",)):
                     tasks.append((spec, ci, co, period, sort_key, pg))
-    candidates: list[dict[str, Any]] = []
-    seen: set[tuple[str, str, str, str]] = set()
-    with ThreadPoolExecutor(max_workers=10) as pool:
-        for batch in pool.map(lambda t: _fetch_one_query(client, search_url, t), tasks):
-            for item in batch:
-                key = (item["hotel_no"], item["stay_type"], item["checkin"], item["checkout"])
-                if key not in seen:
-                    seen.add(key)
-                    candidates.append(item)
-    logger.info("Collected %d raw Rakuten candidates from %d live queries", len(candidates), len(tasks))
-    return candidates
+    return tasks
+
+
+def _search_key(task: tuple[Any, ...]) -> list[str]:
+    spec, ci, co, _, sort_key, pg = task
+    city, kind, scenic, _, region, area, subarea, _ = spec
+    return ["search", city, kind, scenic, region, area, subarea, ci, co, sort_key, pg]
+
+
+def required_search_keys(today_s: str, mode: str = "full") -> list[list[str]]:
+    return [_search_key(task) for task in _search_tasks(today_s, mode)]
+
+
+def _collect_candidates(client: httpx.Client, search_url: str, today_s: str, mode: str) -> tuple[list, dict]:
+    tasks = _search_tasks(today_s, mode)
+    expected = [_search_key(task) for task in tasks]
+    replies = run_checked_tasks(tasks, lambda t: _fetch_one_query(client, search_url, t), workers=8)
+    unique = {}
+    for batch, _ in replies:
+        for item in batch or []:
+            key = (item["hotel_no"], item["stay_type"], item["checkin"], item["checkout"])
+            unique.setdefault(key, item)
+    return list(unique.values()), make_report(expected, [(key, state) for key, (_, state) in zip(expected, replies)])
 
 
 def _select_balanced_pool(candidates: list[dict[str, Any]], max_total: int = 340, max_unique: int = 290) -> list[dict[str, Any]]:
@@ -191,44 +212,6 @@ def _select_balanced_pool(candidates: list[dict[str, Any]], max_total: int = 340
     return selected
 
 
-def _fetch_hotel_racoupon_jpy(client: httpx.Client, base_url: str, hotel_no: str, total_jpy: int) -> tuple[str, int]:
-    """Check hotel-specific Rakuten RaCoupon page for active JPY discount."""
-    try:
-        resp = client.get(f"{base_url}/{hotel_no}/", timeout=8.0)
-        if resp.status_code != 200:
-            return "", 0
-        txt = _clean_text(re.sub(r"<script.*?</script>|<style.*?</style>", " ", resp.text, flags=re.S))
-        for match in re.finditer(r"([0-9,]+)円\s*割引", txt):
-            amt = int(match.group(1).replace(",", ""))
-            min_m = re.search(r"([0-9,]+)円\(税込\)以上", txt[max(0, match.start() - 180):match.end() + 260])
-            if total_jpy >= (int(min_m.group(1).replace(",", "")) if min_m else 0) and amt > 0 and "利用条件" in txt:
-                return f"Hotel RaCoupon JPY {amt:,} off", amt
-    except httpx.HTTPError as exc:
-        logger.debug("RaCoupon check failed for %s: %s", hotel_no, exc)
-    return "", 0
-
-
-def _resolve_coupons(client: httpx.Client, coupon_base: str, pool: list[dict[str, Any]], titiger_valid: bool) -> dict[tuple[str, int], tuple[str, int]]:
-    """Resolve active Rakuten coupon discounts concurrently for all selected hotels."""
-    unique_pairs = sorted({(c["hotel_no"], int(c["rakuten_total_jpy"])) for c in pool})
-    if titiger_valid:
-        return {pair: ("titiger2026", 0) for pair in unique_pairs}
-    results: dict[tuple[str, int], tuple[str, int]] = {}
-
-    def _one(pair: tuple[str, int]) -> tuple[tuple[str, int], tuple[str, int]]:
-        hno, total_jpy = pair
-        visa_jpy = min(round(total_jpy * 0.05), 8000)
-        h_lbl, h_jpy = _fetch_hotel_racoupon_jpy(client, coupon_base, hno, total_jpy)
-        if h_jpy > visa_jpy:
-            return pair, (f"{h_lbl} (titiger2026 invalid)", h_jpy)
-        return pair, ("VISAGLOBAL5 (5% off Visa web coupon, cap JPY 8,000; titiger2026 invalid)", visa_jpy)
-
-    with ThreadPoolExecutor(max_workers=10) as ex:
-        for pair, outcome in ex.map(_one, unique_pairs):
-            results[pair] = outcome
-    return results
-
-
 def _compute_deep_value(per_night_hkd: float, savings_pct: float, rating: float, is_quad: bool) -> float:
     """Compute transparent 0-100 deep-value score for 4-person family stays."""
     savings_pts = max(0.0, min(40.0, 20.0 + savings_pct * 0.65))
@@ -236,34 +219,34 @@ def _compute_deep_value(per_night_hkd: float, savings_pct: float, rating: float,
     return round(savings_pts + afford_pts + max(0.0, min(20.0, (rating - 3.5) * 14.0)) + (10.0 if is_quad else 5.0), 1)
 
 
-def _build_deal_record(cand: dict[str, Any], deal_num: int, coupon_label: str, disc_jpy: int) -> dict[str, Any]:
+def _build_deal_record(cand: dict[str, Any], deal_num: int) -> dict[str, Any]:
     """Assemble standardized Rakuten Travel JP deal record."""
     total_jpy = int(cand["rakuten_total_jpy"])
-    total_hkd, post_hkd = jpy_to_hkd(total_jpy), jpy_to_hkd(max(0, total_jpy - disc_jpy))
-    per_night = round(post_hkd / cand["nights"], 2)
-    savings_pct = round((total_hkd - post_hkd) / total_hkd * 100, 1) if total_hkd > 0 else 0.0
+    total_hkd = jpy_to_hkd(total_jpy)
+    per_night = round(total_hkd / cand["nights"], 2)
+    savings_pct = 0.0
     city3 = "NGN" if cand["city"] == "Nagano" else ("OKA" if "Okinawa" in cand["city"] else cand["city"][:3].upper())
-    return {"deal_id": f"HTL-{city3}-{cand['checkin'].replace('-', '')}-{deal_num:03d}", "primary_source": "Rakuten Travel JP", "stay_type": cand["stay_type"], "scenic_area": cand["scenic_area"], "hotel_name": cand["hotel_name"], "city": cand["city"], "area": cand["area"], "checkin": cand["checkin"], "checkout": cand["checkout"], "nights": cand["nights"], "period": cand["period"], "room_type": cand["room_type"], "child_policy_note": cand["child_policy_note"], "list_total_jpy": total_jpy, "list_total_hkd": total_hkd, "rakuten_total_jpy": total_jpy, "rakuten_total_hkd": total_hkd, "per_night_hkd": per_night, "coupon_applied": coupon_label, "post_coupon_total_hkd": post_hkd, "benchmark_source": "Rakuten Travel JP pre-coupon list", "benchmark_total_hkd": total_hkd, "savings_vs_benchmark_pct": savings_pct, "deep_value_score": _compute_deep_value(per_night, savings_pct, cand["rating"], cand["is_quad_or_apt"]), "rating": cand["rating"], "review_count": cand["review_count"], "booking_url": cand["booking_url"], "scraped_at": datetime.now(timezone.utc).isoformat()}
+    return {"deal_id": f"HTL-{city3}-{cand['checkin'].replace('-', '')}-{deal_num:03d}", "primary_source": "Rakuten Travel JP", "stay_type": cand["stay_type"], "scenic_area": cand["scenic_area"], "hotel_name": cand["hotel_name"], "city": cand["city"], "area": cand["area"], "checkin": cand["checkin"], "checkout": cand["checkout"], "nights": cand["nights"], "period": cand["period"], "room_type": cand["room_type"], "child_policy_note": cand["child_policy_note"], "list_total_jpy": total_jpy, "list_total_hkd": total_hkd, "rakuten_total_jpy": total_jpy, "rakuten_total_hkd": total_hkd, "per_night_hkd": per_night, "coupon_applied": "", "post_coupon_total_hkd": total_hkd, "hotel_price_basis": "stay_total", "hotel_quote_total_hkd": total_hkd, "benchmark_source": "Rakuten Travel JP pre-coupon list", "benchmark_total_hkd": total_hkd, "savings_vs_benchmark_pct": savings_pct, "deep_value_score": _compute_deep_value(per_night, savings_pct, cand["rating"], cand["is_quad_or_apt"]), "rating": cand["rating"], "review_count": cand["review_count"], "booking_url": cand["booking_url"], "scraped_at": cand["scraped_at"]}
 
 
 def run_hotels_scraper(mode: str = "full") -> dict[str, Any]:
     """Scrape live 2A+2C Rakuten JP city & onsen/scenic family hotels and save hotels_rakuten.json."""
     os.makedirs(DATA_DIR, exist_ok=True)
     base_search = os.environ.get("RAKUTEN_SEARCH_URL", "https://search.travel.rakuten.co.jp/ds/vacant/searchVacant")
-    coupon_base = os.environ.get("RAKUTEN_COUPON_HOTEL_BASE", "https://coupon.travel.rakuten.co.jp/coupon/hotel")
-    coupon_path, out_path = DATA_DIR / "rakuten_coupon_test.json", DATA_DIR / "hotels_rakuten.json"
-    coupon_info = load_json(coupon_path) if coupon_path.exists() else {}
-    titiger_valid = coupon_info.get("status") == "VALID"
+    out_path = DATA_DIR / "hotels_rakuten.json"
+    today_s = datetime.now(HK_TZ).date().isoformat()
     with httpx.Client(headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}, follow_redirects=True) as client:
-        candidates = _collect_candidates(client, base_search, mode=mode)
+        candidates, report = _collect_candidates(client, base_search, today_s, mode)
+        if report["status"] != "OK":
+            candidates = []
         pool = _select_balanced_pool(candidates, max_total=32 if mode == "nagano-append" else 340, max_unique=28 if mode == "nagano-append" else 290)
-        coupons = _resolve_coupons(client, coupon_base, pool, titiger_valid)
-    deals = [_build_deal_record(cand, idx + 1, *coupons[(cand["hotel_no"], int(cand["rakuten_total_jpy"]))]) for idx, cand in enumerate(pool)]
+    deals = [_build_deal_record(cand, idx + 1) for idx, cand in enumerate(pool)]
     if mode == "nagano-append" and out_path.exists():
         deals = [d for d in load_json(out_path).get("deals", []) if d.get("city") != "Nagano"] + deals
     deals.sort(key=lambda d: d["deep_value_score"], reverse=True)
-    payload = {"scrape_timestamp": datetime.now(timezone.utc).isoformat(), "fx_rate_jpy_to_hkd": JPY_TO_HKD, "fx_source": FX_SOURCE, "fx_timestamp": FX_TIMESTAMP, "party": PARTY, "coupon_reference": {"code_tested": "titiger2026", "status": coupon_info.get("status", "INVALID_OR_EXPIRED"), "fallback_applied": "VISAGLOBAL5 / Hotel RaCoupon"}, "sources_status": {"rakuten_travel_jp": "OK" if deals else "ERROR", "google_hotels": "SKIPPED_DIRECT_BENCHMARK"}, "total_deals": len(deals), "deals": deals}
-    save_json(payload, out_path)
+    payload = {"scrape_timestamp": datetime.now(timezone.utc).isoformat(), "fx_rate_jpy_to_hkd": JPY_TO_HKD, "fx_source": FX_SOURCE, "fx_timestamp": FX_TIMESTAMP, "party": PARTY, "coverage_day_hkt": today_s, "query_coverage": report, "sources_status": {"rakuten_travel_jp": report["status"], "google_hotels": "SKIPPED_DIRECT_BENCHMARK"}, "total_deals": len(deals), "deals": deals}
+    if report["status"] == "OK" or DATA_DIR.parent.name.startswith(".refresh-"):
+        save_json(payload, out_path)
     return payload
 
 

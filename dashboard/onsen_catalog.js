@@ -277,77 +277,49 @@
     return list.filter((q) => q && typeof q === "object");
   }
 
-  function resolveHotelQuote(h, period, source, matchPeriodFn) {
-    if ((!period || period === "ALL") && (!source || source === "ALL")) return h;
+  function resolveHotelQuote(h, period, source, matchPeriodFn, isFresh = hotelQuoteAvailable) {
     const candidates = collectQuotes(h).filter((q) => {
+      if (!isFresh(q)) return false;
       if (source && source !== "ALL" && q.primary_source !== source) return false;
       return matchPeriodFn(q, period);
     });
     if (!candidates.length) return null;
-    candidates.sort((a, b) => Number(a.per_night_hkd || 1e9) - Number(b.per_night_hkd || 1e9) || Number(b.deep_value_score || 0) - Number(a.deep_value_score || 0));
+    candidates.sort((a, b) => (window.TripQuoteMath.hotelTotal(a) / Number(a.nights)) - (window.TripQuoteMath.hotelTotal(b) / Number(b.nights)) || Number(b.deep_value_score || 0) - Number(a.deep_value_score || 0));
     const best = candidates[0];
     return best === h ? h : { ...h, ...best, ota_best_quotes: h.ota_best_quotes, period_quotes: h.period_quotes, quotes_merged_count: h.quotes_merged_count };
   }
 
+  function hotelQuoteAvailable(quote) {
+    return Number.isFinite(window.TripQuoteMath?.hotelTotal(quote));
+  }
+
   function resolveQuoteForDates(hotel, ci, co, nights) {
-    const cands = collectQuotes(hotel);
-    const diffDays = ci && co ? Math.round((new Date(`${co}T00:00:00Z`) - new Date(`${ci}T00:00:00Z`)) / 86400000) : 0;
-    const n = Math.max(1, Math.round(Number(nights) || diffDays || Number(hotel && hotel.nights) || 1));
-    const tb = periodBucket(ci);
-    const rank = (q) => {
-      const qb = q.period_bucket || periodBucket(q.checkin);
-      const sameCi = Boolean(ci && q.checkin === ci);
-      const sameN = Number(q.nights) === n;
-      const sameB = Boolean(tb && qb && qb === tb);
-      if (sameCi && sameN) return 0;
-      if (sameB && sameN) return 1;
-      if (sameCi) return 2;
-      return sameB ? 3 : 4;
-    };
-    const sorted = cands.slice().sort((a, b) => rank(a) - rank(b) || (a === hotel ? 0 : 1) - (b === hotel ? 0 : 1) || Number(a.per_night_hkd || 1e9) - Number(b.per_night_hkd || 1e9));
-    const quote = sorted[0] || hotel;
-    if (!quote) return { quote: hotel, unitHkd: 0, subHkd: 0, exactMatch: false, isPeriodFallback: false, quotePeriodZh: "" };
-    const qb = quote.period_bucket || periodBucket(quote.checkin);
-    const exactMatch = Boolean(ci && quote.checkin === ci && Number(quote.nights) === n);
-    const isPeriodFallback = Boolean(tb && qb && qb !== tb);
-    const quotePeriodZh = PERIOD_SHORT_ZH[qb] || "";
-    const sameNightsTotal = !isPeriodFallback && Number(n) === Number(quote.nights) && Number(quote.post_coupon_total_hkd || 0) > 0;
-    const subHkd = sameNightsTotal ? Number(quote.post_coupon_total_hkd) : Number(quote.per_night_hkd || (Number(quote.post_coupon_total_hkd || 0) / Math.max(1, Number(quote.nights || 1))) || 0) * n;
-    const unitHkd = sameNightsTotal ? subHkd / n : Number(quote.per_night_hkd || subHkd / n || 0);
-    return { quote, unitHkd, subHkd, exactMatch, isPeriodFallback, quotePeriodZh };
+    const quotes = collectQuotes(hotel).filter((q) =>
+      q.checkin === ci && q.checkout === co && Number(q.nights) === Number(nights) && hotelQuoteAvailable(q));
+    const total = (q) => window.TripQuoteMath.hotelTotal(q);
+    const quote = quotes.sort((a, b) => total(a) - total(b))[0] || null;
+    const subHkd = quote ? total(quote) : NaN;
+    return { quote, unitHkd: subHkd / Number(nights), subHkd, exactMatch: Boolean(quote) };
   }
 
   function formatHotelPriceRows(ctx, active) {
-    const fx = Number((ctx.state.data && ctx.state.data.fx_rate) || 0.048736);
-    const totHkd = Number(active.post_coupon_total_hkd || 0);
-    const netJpy = Number(active.net_jpy || Math.round(totHkd / fx));
-    const listJpy = Number(active.list_total_jpy || active.rakuten_total_jpy || 0);
+    const total = (q) => window.TripQuoteMath.hotelTotal(q);
+    const totHkd = total(active);
+    if (!Number.isFinite(totHkd)) return [];
     const mainRow = ctx.el("div", { className: "price-main-row" }, [
-      ctx.el("span", { className: "price-unit", textContent: "折後每晚均價" }),
-      ctx.el("span", { className: "price-big", textContent: `${ctx.money(active.per_night_hkd)} / 晚` }),
+      ctx.el("span", { className: "price-unit", textContent: "按整段報價計算的每晚均價" }),
+      ctx.el("span", { className: "price-big", textContent: `${ctx.money(totHkd / Number(active.nights))} / 晚` }),
     ]);
     const totalRow = ctx.el("div", { className: "price-sub-row" }, [
-      ctx.el("span", null, `${active.nights}晚實付 ${ctx.money(totHkd)}`),
-      ctx.el("span", null, `(官網 \u00a5${netJpy.toLocaleString("en-US")}${listJpy > netJpy ? ` · 原價 \u00a5${listJpy.toLocaleString("en-US")}` : ""})`),
+      ctx.el("span", null, `2大2小 · ${active.nights}晚住宿報價 ${ctx.money(totHkd)}`),
     ]);
-    const ab = periodBucket(active.checkin);
     const peer = (Array.isArray(active.ota_best_quotes) ? active.ota_best_quotes : [])
-      .filter((q) => q && q.primary_source && q.primary_source !== active.primary_source && periodBucket(q.checkin) === ab && Number(q.post_coupon_total_hkd || 0) > totHkd)
-      .sort((a, b) => Number(a.post_coupon_total_hkd) - Number(b.post_coupon_total_hkd))[0];
-    let noteNode;
-    if (peer && totHkd > 0) {
-      const pct = Math.max(1, Math.round(((Number(peer.post_coupon_total_hkd) - totHkd) / Number(peer.post_coupon_total_hkd)) * 100));
-      noteNode = ctx.el("span", { className: "save-text", textContent: `比同店${OTA_SHORT[peer.primary_source] || peer.primary_source}平 ${pct}%（同段 ${ctx.money(peer.post_coupon_total_hkd)}）` });
-    } else if (listJpy > netJpy) {
-      const tip = active.primary_source === "Ikyu.com" ? "（結帳揀「ポイント即時利用」）" : "（已套用官網即時優惠）";
-      noteNode = ctx.el("span", { className: "save-text", textContent: `已扣官網即時積分／優惠 -\u00a5${(listJpy - netJpy).toLocaleString("en-US")}${tip}` });
-    } else if (Number(active.savings_vs_benchmark_pct || 0) > 0 && Number(active.benchmark_total_hkd || 0) > totHkd) {
-      noteNode = ctx.el("span", { className: "save-text", textContent: `比同區同段 2大2小 中位價平 ${active.savings_vs_benchmark_pct}%（中位 ${ctx.money(active.benchmark_total_hkd)}）` });
-    } else {
-      const srcNote = active.primary_source === "Booking.com" ? "Booking.com 2大2小 實時含稅報價（點下方驗最新房況）" : "日本官網 2大2小 實時直訂含稅價（點下方驗最新房況）";
-      noteNode = ctx.el("span", null, srcNote);
-    }
-    return [mainRow, totalRow, ctx.el("div", { className: "price-sub-row" }, [noteNode])];
+      .filter((q) => q && q.primary_source && q.primary_source !== active.primary_source &&
+        q.checkin === active.checkin && q.checkout === active.checkout && total(q) > totHkd)
+      .sort((a, b) => total(a) - total(b))[0];
+    const note = peer ? `同一住宿日期，${OTA_SHORT[peer.primary_source] || peer.primary_source} 報價 ${ctx.money(total(peer))}` :
+      "不計需另外符合條件的優惠。請向訂房平台確認最新房況及收費。";
+    return [mainRow, totalRow, ctx.el("div", { className: "price-sub-row" }, [ctx.el("span", null, note)])];
   }
 
   function buildHotelTaxonomyBadges(ctx, h) {
@@ -380,8 +352,8 @@
 
   function buildMultiOtaActions(ctx, h, active, sourceMetaFn, gmUrl) {
     const [, , hBtn] = sourceMetaFn(active.primary_source);
-    const otaQuotes = (Array.isArray(h.ota_best_quotes) ? h.ota_best_quotes.slice() : []).sort((a, b) => Number(a.per_night_hkd || 1e9) - Number(b.per_night_hkd || 1e9));
-    const primaryLabel = otaQuotes.length > 1 ? `${hBtn} (${ctx.money(active.per_night_hkd)}/晚) ↗` : hBtn;
+    const otaQuotes = (Array.isArray(h.ota_best_quotes) ? h.ota_best_quotes.filter(hotelQuoteAvailable) : []).sort((a, b) => (window.TripQuoteMath.hotelTotal(a) / Number(a.nights)) - (window.TripQuoteMath.hotelTotal(b) / Number(b.nights)));
+    const primaryLabel = otaQuotes.length > 1 ? `${hBtn} (${ctx.money(window.TripQuoteMath.hotelTotal(active) / Number(active.nights))}/晚) ↗` : hBtn;
     const mk = (href, cls, txt) => ctx.el("a", { href, target: "_blank", rel: "noopener noreferrer", className: cls, textContent: txt });
     const actions = [mk(active.booking_url, "btn-primary", primaryLabel)];
     const ab = periodBucket(active.checkin);
@@ -390,7 +362,7 @@
       if (!q || !q.booking_url || q.primary_source === active.primary_source) return;
       if (q.primary_source === "Booking.com") hasBookingOta = true;
       const short = OTA_SHORT[q.primary_source] || q.primary_source || "OTA", qb = periodBucket(q.checkin);
-      const lbl = qb && ab && qb !== ab && PERIOD_SHORT_ZH[qb] ? `${short} (${PERIOD_SHORT_ZH[qb]} ${ctx.money(q.per_night_hkd)}/晚) ↗` : `${short} ${ctx.money(q.per_night_hkd)}/晚 ↗`;
+      const lbl = qb && ab && qb !== ab && PERIOD_SHORT_ZH[qb] ? `${short} (${PERIOD_SHORT_ZH[qb]} ${ctx.money(window.TripQuoteMath.hotelTotal(q) / Number(q.nights))}/晚) ↗` : `${short} ${ctx.money(window.TripQuoteMath.hotelTotal(q) / Number(q.nights))}/晚 ↗`;
       actions.push(mk(q.booking_url, "btn-ota", lbl));
     });
     const { offUrl, offDirect, bUrl, ghUrl } = resolveHotelSourceUrls(h, active);

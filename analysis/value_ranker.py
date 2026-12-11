@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from analysis.chubu_hokuriku_spots import EXTRA_CATALOG_SPOTS
-from analysis.dashboard_builder import is_school_safe_flight, pool_multiwindow_packages, write_standalone_html
+from analysis.dashboard_builder import is_fresh_quote, is_school_safe_flight, pool_multiwindow_packages, write_standalone_html
 from analysis.hotel_deduper import assign_canonical_ids, deduplicate_hotels, normalize_hotel_pricing
 from analysis.nearby_spots import (
     annotate_hotels_with_nearby, compact_spot_media, enrich_hotels_with_photos,
@@ -62,6 +62,8 @@ _PKG_FLIGHT_KEYS = (
     "route_median_4pax_hkd", "discount_vs_median_pct", "deep_value_score", "source_name", "booking_url",
     "outbound_booking_url", "return_booking_url", "official_airline_url", "return_official_airline_url",
     "google_flights_url", "price_verified", "outbound_leg", "return_leg", "scraped_at",
+    "flight_integrity_version", "baggage_status", "baggage_cost_known", "all_in_total_4pax_hkd",
+    "booking_tickets", "booking_type", "taiwan_transfers", "taiwan_transfer_preferred",
 )
 _PKG_HOTEL_KEYS = (
     "deal_id", "canonical_id", "primary_source", "stay_type", "scenic_area", "hotel_name", "city", "area",
@@ -70,7 +72,8 @@ _PKG_HOTEL_KEYS = (
     "rakuten_total_jpy", "rakuten_total_hkd", "per_night_hkd", "coupon_applied", "post_coupon_total_hkd",
     "benchmark_source", "benchmark_total_hkd", "savings_vs_benchmark_pct", "deep_value_score", "rating", "review_count",
     "booking_url", "official_website_url", "official_website_direct", "google_hotels_url", "booking_com_url", "jalan_url",
-    "transit", "photo_url", "photos", "nearby_spots",
+    "transit", "photo_url", "photos", "nearby_spots", "scraped_at", "expires_at", "expired",
+    "hotel_price_basis", "hotel_quote_total_hkd",
 )
 
 
@@ -134,13 +137,21 @@ def _compute_date_alignment(
     """Match hotels overlapping all Xmas comparison windows and off-peak dates cleanly."""
     f_out, f_ret = _parse_iso(flight_out), _parse_iso(flight_ret)
     h_in, h_out = _parse_iso(hotel_in), _parse_iso(hotel_out)
+    if f_ret < f_out or h_out <= h_in:
+        return None
     is_xmas = date(2026, 12, 20) <= f_out <= date(2026, 12, 26)
     overlap_nights = max(0, (min(f_ret, h_out) - max(f_out, h_in)).days)
     if overlap_nights < 1:
         return None
     checkin_off, checkout_off = abs((h_in - f_out).days), abs((h_out - f_ret).days)
     flight_nights = (f_ret - f_out).days
-    base = {"overlap_nights": overlap_nights, "checkin_offset_days": checkin_off, "checkout_offset_days": checkout_off, "window_gap_days": 0}
+    base = {
+        "trip_start": flight_out, "trip_end": flight_ret,
+        "overlap_nights": overlap_nights, "covered_nights": overlap_nights,
+        "missing_nights": flight_nights - overlap_nights,
+        "outside_nights": (h_out - h_in).days - overlap_nights,
+        "checkin_offset_days": checkin_off, "checkout_offset_days": checkout_off, "window_gap_days": 0,
+    }
     if h_in == f_out and h_out == f_ret:
         note = f"Exact full stay: flight {flight_out}..{flight_ret} matches hotel {hotel_in}..{hotel_out} ({hotel_nights} nights)."
         return {**base, "status": "exact_overlap", "label": f"Exact {hotel_nights}-night full stay", "date_gap_days": 0, "date_alignment_note": note}
@@ -203,11 +214,11 @@ def _compute_package_score(
 def _build_pricing(flight: dict[str, Any], hotel: dict[str, Any], fx_rate: float) -> dict[str, Any]:
     """Compute base, baggage-adjusted, post-coupon, and benchmark savings totals."""
     f_base, f_bag = float(flight["total_4pax_base_hkd"]), float(flight["est_family_baggage_addon_hkd"])
-    f_true, f_med = float(flight["true_total_4pax_hkd"]), float(flight["route_median_4pax_hkd"])
+    f_true, f_med = float(flight["all_in_total_4pax_hkd"]), float(flight["route_median_4pax_hkd"])
     h_norm = normalize_hotel_pricing(hotel, fx_rate)
     h_base = float(h_norm.get("list_total_hkd") or h_norm.get("rakuten_total_hkd") or h_norm["post_coupon_total_hkd"])
     h_base_jpy = int(h_norm.get("list_total_jpy") or h_norm.get("rakuten_total_jpy") or h_norm["net_jpy"])
-    h_net_jpy, h_post, h_bench = int(h_norm["net_jpy"]), float(h_norm["post_coupon_total_hkd"]), float(h_norm.get("benchmark_total_hkd") or h_norm["post_coupon_total_hkd"])
+    h_net_jpy, h_post, h_bench = int(h_norm["net_jpy"]), float(h_norm["hotel_quote_total_hkd"]), float(h_norm.get("benchmark_total_hkd") or h_norm["hotel_quote_total_hkd"])
     comb_base, comb_true, comb_bench = round(f_base + h_post, 2), round(f_true + h_post, 2), round(f_med + h_bench, 2)
     comb_save = round(comb_bench - comb_true, 2)
     return {
@@ -231,8 +242,12 @@ def _build_package(flight: dict[str, Any], hotel: dict[str, Any], fx_rate: float
     city = str(hotel.get("city") or "")
     if (hub_info := _hub_match_info(flight, hotel)) is None:
         return None
+    japan_arrival = flight.get("outbound_arrival_date") or (flight.get("outbound_leg") or {}).get("arr_date")
+    japan_departure = (flight.get("return_leg") or {}).get("dep_date") or flight.get("return_date")
+    if not japan_arrival or not japan_departure:
+        return None
     try:
-        alignment = _compute_date_alignment(str(flight["outbound_date"]), str(flight["return_date"]), str(hotel["checkin"]), str(hotel["checkout"]), int(hotel["nights"]))
+        alignment = _compute_date_alignment(str(japan_arrival), str(japan_departure), str(hotel["checkin"]), str(hotel["checkout"]), int(hotel["nights"]))
     except ValueError as exc:
         logger.warning("Skipping out-of-window pair (%s, %s): %s", flight.get("deal_id"), hotel.get("deal_id"), exc)
         return None
@@ -346,24 +361,32 @@ def build_matched_packages() -> tuple[dict[str, Any], dict[str, Any]]:
     verified_photos = load_verified_photos(DATA_DIR)
     spot_media = compact_spot_media(load_verified_spot_media(DATA_DIR))
 
-    today_s = date.today().isoformat()
+    now = datetime.now(timezone.utc)
+    today_s = now.date().isoformat()
     fx_rate = float(JPY_TO_HKD or hotels_data.get("fx_rate_jpy_to_hkd") or 0.04937)
     flights_deals = [
         f for f in flights_data.get("deals", [])
-        if str(f.get("outbound_date", "")) >= today_s and validate_window_date(str(f.get("outbound_date", ""))) and validate_window_date(str(f.get("return_date", "")))
+        if f.get("flight_integrity_version") == 2 and is_fresh_quote(f, now)
+        and str(f.get("outbound_date", "")) >= today_s and validate_window_date(str(f.get("outbound_date", ""))) and validate_window_date(str(f.get("return_date", "")))
     ]
     raw_quotes = _prepare_raw_hotels(hotels_data, today_s, verified_photos, fx_rate)
     hotels_deals = deduplicate_hotels(raw_quotes, fx_rate=fx_rate)
     ikyu_taxonomy = build_ikyu_taxonomy_summary(hotels_deals)
     map_regions = enrich_map_regions(build_map_regions(hotels_deals), verified_photos)
     yuru_spots = enrich_yuru_spots(YURU_CAMP_SPOTS, verified_photos)
-    multi_onsen_routes = build_multi_onsen_routes(flights_deals, hotels_deals)
+    rankable = [f for f in flights_deals if f.get("baggage_cost_known") is True and float(f.get("all_in_total_4pax_hkd") or 0) > 0]
+    priced_hotels = [
+        h for h in raw_quotes if is_fresh_quote(h, now)
+        and str(h.get("booking_url", "")).startswith(("https://", "http://"))
+        and h.get("hotel_price_basis") == "stay_total" and float(h.get("hotel_quote_total_hkd") or 0) > 0
+    ]
+    multi_onsen_routes = build_multi_onsen_routes(rankable, hotels_deals)
     flights_data = {**flights_data, "deals_count": len(flights_deals), "deals": flights_deals}
     hotels_data = {**hotels_data, "raw_quotes_count": len(raw_quotes), "total_deals": len(hotels_deals), "ikyu_taxonomy": ikyu_taxonomy, "deals": hotels_deals}
     save_json(hotels_data, DATA_DIR / "hotels_deals.json")
 
     cid_to_primary = {str(h["canonical_id"]): str(h["deal_id"]) for h in hotels_deals}
-    raw_packages = [pkg for flight in flights_deals for hotel in raw_quotes if (pkg := _build_package(flight, hotel, fx_rate)) is not None]
+    raw_packages = [pkg for flight in rankable for hotel in priced_hotels if (pkg := _build_package(flight, hotel, fx_rate)) is not None]
     for pkg in raw_packages:
         cid = str(pkg["hotel"].get("canonical_id") or "")
         pkg["hotel"]["primary_deal_id"] = cid_to_primary.get(cid, pkg["hotel"]["deal_id"])

@@ -21,6 +21,8 @@
 
   function indexDealsPayload(raw, state, byId) {
     hydrateClientData(raw);
+    const eligible = window.FlightRefreshUI?.isAvailableFlight || (() => false);
+    raw.flights = raw.flights.filter((f) => eligible(f));
     state.flightMap = {};
     state.hotelMap = {};
     raw.flights.forEach((f) => { state.flightMap[f.deal_id] = f; });
@@ -33,6 +35,8 @@
         if (q && q.deal_id && !state.hotelMap[q.deal_id]) state.hotelMap[q.deal_id] = { ...h, ...q };
       });
     });
+    raw.packages = raw.packages.filter((p) => state.flightMap[p.flight_id]);
+    raw.multi_onsen_routes = (raw.multi_onsen_routes || []).filter((r) => state.flightMap[r.flight_id]);
     raw.packages.forEach((p) => {
       const bh = state.hotelMap[p.hotel_id] || (p.hotel_canon_id ? state.hotelMap[p.hotel_canon_id] : null);
       p.flight = state.flightMap[p.flight_id];
@@ -47,7 +51,49 @@
       if (node) node.textContent = String(n);
     });
     const rm = raw.refresh_meta || {};
-    if (byId("brand-updated-at") && rm.flights_scraped_at_hkt) byId("brand-updated-at").textContent = rm.flights_scraped_at_hkt;
+    if (raw.snapshot_mode !== "awaiting_complete_refresh" && byId("brand-updated-at") && rm.flights_scraped_at_hkt) {
+      byId("brand-updated-at").textContent = rm.flights_scraped_at_hkt;
+    }
+  }
+
+  function discardUnavailableFlights(state, now = Date.now()) {
+    const raw = state.data, flightUI = window.FlightRefreshUI;
+    const current = raw.flights.filter((f) => flightUI.isAvailableFlight(f, now));
+    if (current.length === raw.flights.length) return false;
+    raw.flights = current;
+    state.flightMap = Object.fromEntries(current.map((f) => [f.deal_id, f]));
+    raw.packages = raw.packages.filter((p) => state.flightMap[p.flight_id]);
+    raw.multi_onsen_routes = raw.multi_onsen_routes.filter((r) => state.flightMap[r.flight_id]);
+    state.lastFlights = state.lastFlights.filter((f) => state.flightMap[f.deal_id]);
+    return true;
+  }
+
+  function watchQuoteExpiry(state, onChange) {
+    let timer;
+    let deadline;
+    function expireQuotes() {
+      window.clearTimeout(timer);
+      const now = Date.now();
+      const changed = discardUnavailableFlights(state, now);
+      if (changed || now >= deadline) onChange();
+      const hotelQuotes = state.data.hotels.flatMap((h) => [h, ...(h.ota_best_quotes || []), ...Object.values(h.period_quotes || {})]);
+      deadline = [
+        ...state.data.flights.map((f) => window.FlightRefreshUI.flightExpiry(f) + 1),
+        ...hotelQuotes.map((h) => window.TripQuoteMath?.hotelExpiry(h)),
+        ...state.data.packages.map((p) => window.TripQuoteMath?.hotelExpiry(p.hotel)),
+      ].reduce((next, stamp) => stamp > now ? Math.min(next, stamp) : next, Infinity);
+      if (Number.isFinite(deadline)) timer = window.setTimeout(expireQuotes, Math.max(1, deadline - now));
+    }
+    expireQuotes();
+    window.addEventListener("pageshow", expireQuotes);
+    window.addEventListener("focus", expireQuotes);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) expireQuotes(); });
+    document.addEventListener("click", (event) => {
+      if (!(Date.now() >= deadline) || !event.target.closest("#panel-combos, #panel-routes, #panel-flights, #panel-hotels, #panel-puzzle")) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      expireQuotes();
+    }, true);
   }
 
   function classifyMeal(roomType) {
@@ -136,7 +182,7 @@
   function matchesFlightBudget(totHkd, rule) {
     if (!rule || rule === "ALL") return true;
     const cap = Number(rule);
-    return Number.isFinite(cap) ? Number(totHkd || 0) <= cap : true;
+    return Number.isFinite(cap) && Number.isFinite(totHkd) && totHkd > 0 && totHkd <= cap;
   }
 
   function matchesHotelNightBudget(perNightHkd, rule) {
@@ -157,7 +203,7 @@
   }
 
   window.AppEnhancementsUI = {
-    hydrateClientData, indexDealsPayload, classifyMeal, mealBadge, matchesFlightBudget, matchesHotelNightBudget,
+    hydrateClientData, indexDealsPayload, discardUnavailableFlights, watchQuoteExpiry, classifyMeal, mealBadge, matchesFlightBudget, matchesHotelNightBudget,
     buildMapPuzzleBtn, plotPuzzleSpotsOnLayer, applyChubuPreset, registerOfflineSw,
   };
 })();
