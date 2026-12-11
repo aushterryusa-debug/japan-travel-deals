@@ -332,7 +332,15 @@ def _build_dataset(deals: list[dict[str, Any]], sources_status: dict[str, dict[s
 
 
 def _merge_partial_payload(existing_payload: dict[str, Any], cleaned_new: list[dict[str, Any]], replace_tags: set[str], sources_status: dict[str, dict[str, Any]], scraped_at: str) -> dict[str, Any]:
-    kept = fm.filter_routing_and_korea_deals([dict(d) for d in existing_payload.get("deals", []) if d.get("period_tag") not in replace_tags and "official_airline_url" in d and "transit_category" in d])
+    gf_ok = (sources_status.get("google_flights_hk") or {}).get("status") == "OK"
+    fresh_route_cats = {(d.get("period_tag"), d.get("outbound_dest"), d.get("return_origin"), d.get("transit_category")) for d in cleaned_new}
+    kept = fm.filter_routing_and_korea_deals([
+        dict(d) for d in existing_payload.get("deals", [])
+        if "official_airline_url" in d and "transit_category" in d and (
+            d.get("period_tag") not in replace_tags
+            or (not gf_ok and (d.get("period_tag"), d.get("outbound_dest"), d.get("return_origin"), d.get("transit_category")) not in fresh_route_cats)
+        )
+    ])
     max_num = max((int(m.group(1)) for d in kept if (m := re.search(r"-(\d+)$", str(d.get("deal_id", ""))))), default=0)
     pre_med = fm.compute_route_medians([*kept, *cleaned_new])
     selected_new = fm.select_diverse_deals([fm.score_deal(d, pre_med) for d in cleaned_new], ALL_PERIOD_TAGS, XMAS_PERIOD_TAGS)

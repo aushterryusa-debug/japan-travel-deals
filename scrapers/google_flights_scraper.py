@@ -371,7 +371,8 @@ def _enqueue_gf_tasks(windows: list[tuple[str, str, str]], include_tw: bool) -> 
         _enqueue_tw_split_tasks(q, windows, seen_ow)
     return q
 
-async def _run_gf_worker(page: Page, q_queue: asyncio.Queue[tuple[str, str, str, str, str, Any]], store: dict[str, Any]) -> None:
+async def _run_gf_worker(wid: int, page: Page, q_queue: asyncio.Queue[tuple[str, str, str, str, str, Any]], store: dict[str, Any]) -> None:
+    await asyncio.sleep(wid * 0.75)
     while not q_queue.empty() and not store["blocked"]:
         kind, url, exp_d, exp_o, exp_dst, arg = await q_queue.get()
         try:
@@ -394,7 +395,7 @@ async def _run_gf_worker(page: Page, q_queue: asyncio.Queue[tuple[str, str, str,
                     if sg not in by_sig or e["true_4pax_hkd"] < by_sig[sg]["true_4pax_hkd"]:
                         by_sig[sg] = e
                 store[kind][arg] = list(by_sig.values())
-        await asyncio.sleep(0.15)
+        await asyncio.sleep(0.28)
 
 async def scrape_google_flights_bundle(
     xmas_dates: tuple[tuple[str, str, str], ...], offpeak_dates: tuple[tuple[str, str, str], ...], scraped_at: str, mode: str = "full",
@@ -408,9 +409,9 @@ async def scrape_google_flights_bundle(
     await probe_p.close()
     ctx = await browser.new_context(locale="zh-HK", timezone_id="Asia/Hong_Kong", viewport={"width": 1366, "height": 900}, user_agent=clean_ua)
     store: dict[str, Any] = {"blocked": False, "ok": 0, "rt": {}, "ow_out": {}, "ow_ret": {}, "tw1": {}, "tw2": {}, "tw_ret1": {}, "tw_ret2": {}}
-    pages = [await ctx.new_page() for _ in range(5)]
+    pages = [await ctx.new_page() for _ in range(3)]
     try:
-        await asyncio.gather(*(_run_gf_worker(p, q_queue, store) for p in pages))
+        await asyncio.gather(*(_run_gf_worker(idx, p, q_queue, store) for idx, p in enumerate(pages)))
     finally:
         await ctx.close()
         await browser.close()
