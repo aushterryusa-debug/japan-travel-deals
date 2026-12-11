@@ -134,11 +134,18 @@ def normalize_hotel_pricing(hotel: dict[str, Any], fx_rate: float = JPY_TO_HKD) 
     nights = max(1, int(hotel.get("nights") or 1))
     list_jpy = int(hotel.get("list_total_jpy") or hotel.get("rakuten_total_jpy") or 0)
     net_jpy = _resolve_net_jpy(hotel, list_jpy, fx)
+    src = hotel.get("primary_source")
+    observed_list = src in {"Rakuten Travel JP", "Ikyu.com", "JTB Japan", "Jalan.net"} and list_jpy > 0
+    price_basis = hotel.get("hotel_price_basis")
+    quote_hkd = float(hotel.get("hotel_quote_total_hkd") or 0) if price_basis == "stay_total" else 0.0
+    if not price_basis and observed_list:
+        # These sources return a family stay total. Loyalty benefits and coupons are conditional.
+        net_jpy, price_basis, quote_hkd = list_jpy, "stay_total", round(list_jpy * fx, 2)
     if list_jpy <= 0:
         list_jpy = net_jpy
-    post_hkd = round(net_jpy * fx, 2)
+    post_hkd = quote_hkd if quote_hkd > 0 else round(net_jpy * fx, 2)
     per_night = round(post_hkd / nights, 2)
-    list_hkd = round(list_jpy * fx, 2)
+    list_hkd = quote_hkd if hotel.get("primary_source") == "Booking.com" and quote_hkd > 0 else round(list_jpy * fx, 2)
     out = {
         **hotel,
         "list_total_jpy": list_jpy,
@@ -146,8 +153,14 @@ def normalize_hotel_pricing(hotel: dict[str, Any], fx_rate: float = JPY_TO_HKD) 
         "list_total_hkd": list_hkd,
         "post_coupon_total_hkd": post_hkd,
         "per_night_hkd": per_night,
+        "hotel_price_basis": price_basis or ("nightly_only" if src == "Booking.com" else "unknown"),
+        "hotel_quote_total_hkd": quote_hkd if quote_hkd > 0 else None,
         "period_bucket": _period_bucket(str(hotel.get("checkin") or "")),
     }
+    if observed_list and not hotel.get("hotel_price_basis") and src in {"Rakuten Travel JP", "Ikyu.com"}:
+        out["coupon_applied"] = ""
+        out["savings_vs_benchmark_pct"] = 0.0
+        out["benchmark_total_hkd"] = post_hkd
     if hotel.get("rakuten_total_jpy"):
         out["rakuten_total_hkd"] = round(int(hotel["rakuten_total_jpy"]) * fx, 2)
     return out
@@ -176,6 +189,11 @@ def _compact_quote(q: dict[str, Any], fx_rate: float = JPY_TO_HKD) -> dict[str, 
         "savings_vs_benchmark_pct": nq.get("savings_vs_benchmark_pct"),
         "deep_value_score": nq.get("deep_value_score"),
         "booking_url": nq.get("booking_url"),
+        "scraped_at": nq.get("scraped_at"),
+        "expires_at": nq.get("expires_at"),
+        "expired": nq.get("expired", False),
+        "hotel_price_basis": nq.get("hotel_price_basis"),
+        "hotel_quote_total_hkd": nq.get("hotel_quote_total_hkd"),
     }
 
 

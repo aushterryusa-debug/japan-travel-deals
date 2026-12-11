@@ -2,19 +2,20 @@
 
 from __future__ import annotations
 
-import argparse, base64, logging, os, re, unicodedata
+import argparse, base64, logging, os, re, shutil, unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 from statistics import median
 from typing import Any
-from urllib.parse import quote_plus
+from urllib.parse import parse_qs, quote_plus, urlparse
 
 import httpx
-from playwright.sync_api import Error as PlaywrightError, Page, sync_playwright
+from playwright.sync_api import Error as PlaywrightError, Page, TimeoutError as PlaywrightTimeout, sync_playwright
 
 from analysis.hotel_deduper import canonical_hotel_key, normalize_hotel_pricing
 from analysis.transit_planner import annotate_hotels_with_transit
 from scrapers.config import DATA_DIR, FX_SOURCE, FX_TIMESTAMP, JPY_TO_HKD, PARTY, load_json, save_json, validate_window_date
+from scrapers.hotel_coverage import HK_TZ, make_report
 from scrapers.hotel_source_links import build_booking_com_url, enrich_hotel_links
 from scrapers.ikyu_onsen_areas import BAD_TERMS, resolve_scenic_area
 
@@ -51,6 +52,20 @@ BOOKING_JOBS: tuple[tuple[str, str, str, str, str, str, str], ...] = (
     ("Okinawa (Naha)", "city", "市區", "那霸市", "2026-12-23", "2026-12-28", "leg1_23dec_28dec"),
     ("Okinawa (Naha)", "onsen_scenic", "恩納村海景度假村", "恩納村 沖繩", "2027-01-14", "2027-01-19", "jan_winter_dip"),
 )
+
+def _valid_jobs(today_s: str) -> list[tuple[str, ...]]:
+    return [j for j in BOOKING_JOBS if today_s < j[4] < j[5] and validate_window_date(j[4]) and validate_window_date(j[5])]
+
+
+def _search_key(job: tuple[str, ...]) -> list[str]:
+    city, stay_type, _, region, ci, co, _ = job
+    return ["search", city, stay_type, region, ci, co]
+
+
+def required_search_keys(today_s: str, mode: str = "full") -> list[list[str]]:
+    return [_search_key(j) for j in _valid_jobs(today_s)]
+
+
 
 _HARVEST_ORG_JS = """() => {
   const m = {};
@@ -113,24 +128,23 @@ def _photo_base(url: str) -> str:
     return url.split("?")[0].split("=")[0].strip()
 
 
-def _probe_direct_booking_gated(client: httpx.Client) -> bool:
-    """Check if Booking.com HTTP endpoint is WAF-gated (HTTP 202/403/challenge) without any bypass."""
-    try:
-        resp = client.get(build_booking_com_url("Nagoya", "Nagoya", "2026-12-23", "2026-12-24"), timeout=10.0)
-        if resp.status_code != 200 or 'data-testid="property-card"' not in resp.text:
-            return True
-        return any(k in resp.text[:1500].lower() for k in ("captcha", "challenge", "verify you are human", "awswaf"))
-    except httpx.HTTPError:
-        return True
-
-
-def _parse_bcom_card_text(raw_txt: str) -> dict[str, Any] | None:
-    """Parse hotel_name, per_night_hkd, rating, reviews, and amenity tags from a Booking.com card."""
-    hk_m = re.search(r"HK\$\s*([\d,]+)", raw_txt)
-    if not hk_m or "Booking.com" not in raw_txt:
+def _parse_bcom_card_text(raw_txt: str, requested_nights: int) -> dict[str, Any] | None:
+    """Accept an explicit tax-inclusive stay total for the requested dates."""
+    amount = r"HK\$\s*([\d,]+(?:\.\d{1,2})?)(?![\d,.])"
+    label = r"(?:\b(?:stay total|total(?:\s+for\s+\d+\s+nights?)?)\b|住宿總價|合共|總共|總價|共\s*\d+\s*晚)"
+    patterns = (
+        rf"{label}\s*[：:]?\s*{amount}(?!\s*/?\s*(?:per night|每晚))",
+        rf"{amount}\s*{label}",
+    )
+    totals = {float(v.replace(",", "")) for pattern in patterns for v in re.findall(pattern, raw_txt, re.I)}
+    counts = re.findall(r"total\s+for\s+(\d+)\s+nights?|共\s*(\d+)\s*晚", raw_txt, re.I)
+    tax_labels = ("已含稅費", "包括稅項和費用", "包含稅項及費用", "taxes and fees included", "includes taxes and fees")
+    if len(totals) != 1 or "Booking.com" not in raw_txt or not any(t in raw_txt.lower() for t in tax_labels):
         return None
-    per_night_hkd = int(hk_m.group(1).replace(",", ""))
-    if not (180 <= per_night_hkd <= 25000):
+    if any(int(a or b) != requested_nights for a, b in counts):
+        return None
+    total_hkd = next(iter(totals))
+    if requested_nights <= 0 or not (180 <= total_hkd / requested_nights <= 25000):
         return None
     skip_p = ("贊助", "Booking.com", "前往Booking", "免費", "酒店", "星級", "HK$", "US$", "泊車", "水療", "健身")
     name = next(
@@ -141,57 +155,102 @@ def _parse_bcom_card_text(raw_txt: str) -> dict[str, Any] | None:
     if not name or any(b in name.lower() for b in EXCLUDED_NAMES):
         return None
     rat_m, rev_m = re.search(r"\b([345]\.\d)(?:/5)?\b", raw_txt), re.search(r"\(([\d.,]+)\s*(K)?\)", raw_txt)
-    rating = float(rat_m.group(1)) if rat_m else 4.0
-    if rating < 3.7:
+    rating = float(rat_m.group(1)) if rat_m else 0.0
+    if 0 < rating < 3.7:
         return None
-    rev_cnt = int(float(rev_m.group(1).replace(",", "")) * (1000 if rev_m.group(2) else 1)) if rev_m else 50
+    rev_cnt = int(float(rev_m.group(1).replace(",", "")) * (1000 if rev_m.group(2) else 1)) if rev_m else 0
     perks = [p for p in ("免費取消", "免費早餐", "温泉", "公共浴室", "免費 Wi-Fi") if p in raw_txt]
-    return {"hotel_name": name, "raw_per_night_hkd": per_night_hkd, "rating": rating, "review_count": max(10, rev_cnt), "room_type": f"家庭客房 (2大2小·1室) | {' · '.join(perks) if perks else 'Booking.com 實時稅後價'}"}
+    return {"hotel_name": name, "raw_stay_total_hkd": total_hkd, "rating": rating, "review_count": rev_cnt, "room_type": f"家庭客房 (2大2小·1室) | {' · '.join(perks) if perks else 'Booking.com 全段住宿報價'}"}
 
 
-def _extract_job_quotes(page: Page, job: tuple[str, str, str, str, str, str, str]) -> tuple[list[dict[str, Any]], dict[str, list[str]]]:
-    """Load 2A+2C Google Hotels view for a destination+window and extract live Booking.com rate cards."""
-    city, stay_type, def_scenic, dest_zh, ci, co, period = job
-    nights, q_enc = max(1, (date.fromisoformat(co) - date.fromisoformat(ci)).days), quote_plus(f"{dest_zh} hotels")
+def _family_search_state(url: str, dest: str, ci: str, co: str) -> bool:
+    parts = urlparse(url)
+    if parts.hostname != "www.google.com" or parts.path.rstrip("/") != "/travel/search":
+        return False
+    params = parse_qs(parts.query)
     try:
-        page.goto(f"https://www.google.com/travel/search?q={q_enc}&hl=zh-HK&gl=hk&curr=HKD&ts={_build_2a2c_ts(dest_zh, ci, co)}", wait_until="domcontentloaded", timeout=24000)
+        actual = base64.urlsafe_b64decode(params["ts"][0] + "===")
+        expected = base64.urlsafe_b64decode(_build_2a2c_ts(dest, ci, co) + "===")
+    except (KeyError, IndexError, ValueError):
+        return False
+    d1, d2 = date.fromisoformat(ci), date.fromisoformat(co)
+    def date_bytes(d: date) -> bytes:
+        return _field(1, 0, d.year) + _field(2, 0, d.month) + _field(3, 0, d.day)
+    dates = _field(1, 2, date_bytes(d1)) + _field(2, 2, date_bytes(d2))
+    return (params.get("q") == [f"{dest} hotels"] and params.get("curr") == ["HKD"]
+            and (actual == expected or (PAX_2A2C_HEX in actual and dates in actual)))
+
+
+def _hotel_page_state(page: Page, response: Any, job: tuple[str, ...]) -> tuple[str, str]:
+    path = urlparse(page.url).path.lower()
+    if "/sorry/" in path or "captcha" in path:
+        return "BLOCKED_CAPTCHA", ""
+    if response and response.status in {403, 429}:
+        return "BLOCKED_ACCESS", ""
+    body = page.locator("body").inner_text(timeout=5500)
+    title = page.title().lower()
+    if "captcha" in title or page.locator("#captcha-form").count() or any(
+        m in body.lower() for m in ("verify that you are human", "unusual traffic from your computer", "異常流量")
+    ):
+        return "BLOCKED_CAPTCHA", body
+    if not response or response.status >= 400 or not _family_search_state(page.url, job[3], job[4], job[5]):
+        return "ERROR", body
+    return "OK", body
+
+
+def _extract_job_quotes(page: Page, job: tuple[str, ...]) -> tuple[list[dict[str, Any]], dict[str, list[str]], str]:
+    city, stay_type, scenic, dest, ci, co, period = job
+    nights = (date.fromisoformat(co) - date.fromisoformat(ci)).days
+    q = quote_plus(f"{dest} hotels")
+    base = f"https://www.google.com/travel/search?q={q}&hl=zh-HK&gl=hk&curr=HKD"
+    candidates: list[dict[str, Any]] = []
+    organic: dict[str, list[str]] = {}
+    try:
+        resp = page.goto(f"{base}&ts={_build_2a2c_ts(dest, ci, co)}", wait_until="domcontentloaded", timeout=24000)
         page.wait_for_timeout(2800)
-        if "sorry/index" in page.url.lower() or "captcha" in (page.title() or "").lower():
-            logger.warning("Google Hotels gated query %s; skipping cleanly.", dest_zh)
-            return [], {}
-        organic_map: dict[str, list[str]] = page.evaluate(_HARVEST_ORG_JS)
+        state, body = _hotel_page_state(page, resp, job)
+        if state != "OK":
+            return [], {}, state
+        organic = page.evaluate(_HARVEST_ORG_JS)
         hrefs = page.locator("a[href*='qs=']").evaluate_all("els => els.slice(0, 3).map(e => e.getAttribute('href') || '')")
-        raw_cards: list[str] = []
-        for idx, href in enumerate(hrefs[:2]):
-            m_ts, m_qs = re.search(r"[?&]ts=([^&]+)", href), re.search(r"[?&]qs=([^&]+)", href)
-            if not (m_ts and m_qs):
-                continue
-            ts_2a2c = base64.urlsafe_b64encode(base64.urlsafe_b64decode(m_ts.group(1) + "===").replace(PAX_2A_HEX, PAX_2A2C_HEX)).decode("ascii").rstrip("=")
-            page.goto(f"https://www.google.com/travel/search?q={q_enc}&hl=zh-HK&gl=hk&curr=HKD&ts={ts_2a2c}&qs={m_qs.group(1)}&ap=MAG6AQZwcmljZXM", wait_until="domcontentloaded", timeout=24000)
-            page.wait_for_timeout(2600 if idx == 0 else 2000)
-            raw_cards.extend(page.evaluate(_HARVEST_BCOM_JS))
-    except PlaywrightError as exc:
-        logger.warning("Google Hotels Booking.com scrape failed for %s: %s", dest_zh, exc)
-        return [], {}
-    seen_names, cands = set(), []
-    for raw in raw_cards:
-        parsed = _parse_bcom_card_text(raw)
-        if parsed and parsed["hotel_name"].lower() not in seen_names:
-            seen_names.add(parsed["hotel_name"].lower())
-            cands.append({**parsed, "city": city, "stay_type": stay_type, "area": dest_zh, "scenic_area": resolve_scenic_area(stay_type, def_scenic, f"{parsed['hotel_name']} {dest_zh}"), "checkin": ci, "checkout": co, "nights": nights, "period": period})
-    return cands, organic_map
+        if not hrefs and any(x in body.lower() for x in ("no properties available for your dates", "所選日期沒有可供預訂的住宿", "你選擇的日期沒有可訂房間")):
+            return [], organic, "EMPTY"
+        for href in hrefs[:2]:
+            state, rows = _read_property_rates(page, job, base, href)
+            if state in {"BLOCKED_CAPTCHA", "BLOCKED_ACCESS", "TIMEOUT", "ERROR"}:
+                return candidates, organic, state
+            for rate, stamp in rows:
+                candidates.append({**rate, "city": city, "stay_type": stay_type, "area": dest,
+                    "scenic_area": resolve_scenic_area(stay_type, scenic, f"{rate['hotel_name']} {dest}"),
+                    "checkin": ci, "checkout": co, "nights": nights, "period": period, "quote_observed_at": stamp})
+    except PlaywrightTimeout as exc:
+        logger.warning("Google Hotels Booking.com timed out for %s: %s", dest, exc)
+        return candidates, organic, "TIMEOUT"
+    except (PlaywrightError, ValueError) as exc:
+        logger.warning("Google Hotels Booking.com scrape failed for %s: %s", dest, exc)
+        return candidates, organic, "ERROR"
+    return candidates, organic, "OK" if candidates else "ERROR"
 
 
-def _fetch_property_gallery(page: Page, hotel_name: str, city: str) -> list[str]:
-    q = quote_plus(f"{hotel_name} {city.replace('(Naha)', '').strip()}")
-    try:
-        page.goto(f"https://www.google.com/travel/search?q={q}&hl=zh-HK&gl=hk", wait_until="domcontentloaded", timeout=20000)
-        page.wait_for_timeout(2100)
-        if "sorry/index" in page.url.lower():
-            return []
-        return page.evaluate("""() => Array.from(document.querySelectorAll('img')).map(i => i.src || i.dataset.src || '').filter(u => u.includes('googleusercontent.com/grass-') || u.includes('googleusercontent.com/p/')).slice(0, 8)""")
-    except PlaywrightError:
-        return []
+def _read_property_rates(page: Page, job: tuple[str, ...], base: str, href: str) -> tuple[str, list]:
+    params = parse_qs(urlparse(href).query)
+    if not params.get("ts") or not params.get("qs"):
+        return "ERROR", []
+    raw_state = base64.urlsafe_b64decode(params["ts"][0] + "===")
+    family = base64.urlsafe_b64encode(raw_state.replace(PAX_2A_HEX, PAX_2A2C_HEX)).decode("ascii").rstrip("=")
+    url = f"{base}&ts={family}&qs={quote_plus(params['qs'][0])}&ap=MAG6AQZwcmljZXM"
+    if not _family_search_state(url, job[3], job[4], job[5]):
+        return "ERROR", []
+    resp = page.goto(url, wait_until="domcontentloaded", timeout=24000)
+    page.wait_for_timeout(2600)
+    state, _ = _hotel_page_state(page, resp, job)
+    if state != "OK":
+        return state, []
+    stamp = datetime.now(timezone.utc).isoformat()
+    nights = (date.fromisoformat(job[5]) - date.fromisoformat(job[4])).days
+    rows = [(q, stamp) for raw in page.evaluate(_HARVEST_BCOM_JS) if (q := _parse_bcom_card_text(raw, nights))]
+    return "OK", rows
+
 
 
 def _upgrade_and_claim_photos(raw_urls: list[str], hotel_name: str, is_onsen: bool, used_bases: set[str]) -> list[dict[str, str]]:
@@ -230,73 +289,79 @@ def _load_existing_photo_bases() -> tuple[set[str], dict[tuple[str, str], float]
     return bases, {k: round(median(v), 2) for k, v in buckets.items() if v}
 
 
-def _build_booking_deal(cand: dict[str, Any], seq: int, medians: dict[tuple[str, str], float], now_iso: str) -> dict[str, Any]:
+def _build_booking_deal(cand: dict[str, Any], seq: int, medians: dict[tuple[str, str], float]) -> dict[str, Any]:
     nights = int(cand["nights"])
-    list_jpy = max(4000, round(float(cand["raw_per_night_hkd"]) * nights / float(JPY_TO_HKD or 0.048571)))
+    stay_total_hkd = float(cand["raw_stay_total_hkd"])
+    list_jpy = round(stay_total_hkd / float(JPY_TO_HKD or 0.048571))
     b_url = build_booking_com_url(cand["hotel_name"], cand["city"], cand["checkin"], cand["checkout"])
     norm = normalize_hotel_pricing({
         "deal_id": f"HTL-BKG-{CITY_CODE3.get(cand['city'], 'JP')}-{cand['checkin'].replace('-', '')}-{seq:03d}",
         "primary_source": "Booking.com", "stay_type": cand["stay_type"], "scenic_area": cand["scenic_area"],
         "hotel_name": cand["hotel_name"], "city": cand["city"], "area": cand["area"], "checkin": cand["checkin"],
         "checkout": cand["checkout"], "nights": nights, "period": cand["period"], "room_type": cand["room_type"],
-        "child_policy_note": "Explicitly priced for 2A+2C (ages 10 & 7, 1 room, HKD tax-inclusive) via live Booking.com rate card.",
+        "child_policy_note": "Explicit tax-inclusive HKD stay total from the Booking.com partner card for 2 adults and 2 children (ages 10 and 7), one room.",
+        "hotel_price_basis": "stay_total", "hotel_quote_total_hkd": stay_total_hkd,
         "list_total_jpy": list_jpy, "net_jpy": list_jpy, "rakuten_total_jpy": list_jpy,
         "coupon_applied": "Booking.com Live 2A+2C Tax-Inclusive Rate", "rating": round(float(cand["rating"]), 2),
-        "review_count": int(cand["review_count"]), "booking_url": b_url, "fx_rate": JPY_TO_HKD, "scraped_at": now_iso,
-        "photo_url": cand["photos"][0]["url"], "photos": cand["photos"],
+        "review_count": int(cand["review_count"]), "booking_url": b_url, "fx_rate": JPY_TO_HKD,
+        "scraped_at": cand["quote_observed_at"], "quote_observed_at": cand["quote_observed_at"],
+        "photo_url": cand["photos"][0]["url"] if cand["photos"] else "", "photos": cand["photos"],
     }, JPY_TO_HKD)
     per_night = float(norm["per_night_hkd"])
-    bench_hkd = round(medians.get((cand["city"], cand["stay_type"]), round(per_night * 1.12, 2)) * nights, 2)
+    bench_hkd = round(medians.get((cand["city"], cand["stay_type"]), per_night) * nights, 2)
     savings = round((bench_hkd - float(norm["post_coupon_total_hkd"])) / bench_hkd * 100.0, 1) if bench_hkd > 0 else 0.0
     score = round(max(0.0, min(40.0, 20.0 + savings * 0.65)) + max(0.0, min(30.0, 30.0 - max(0.0, per_night - 450.0) / 85.0)) + max(0.0, min(20.0, (norm["rating"] - 3.5) * 14.0)) + 8.0, 1)
-    norm.update({"benchmark_source": "Rakuten JP city-period 2A+2C median", "benchmark_total_hkd": bench_hkd, "savings_vs_benchmark_pct": savings, "deep_value_score": score})
+    norm.update({"benchmark_source": "Rakuten JP city-period 2A+2C median" if (cand["city"], cand["stay_type"]) in medians else "No comparable benchmark", "benchmark_total_hkd": bench_hkd, "savings_vs_benchmark_pct": savings, "deep_value_score": score})
     return enrich_hotel_links(norm)
 
 
-def _collect_playwright_shortlist(valid_jobs: list[tuple[str, str, str, str, str, str, str]], used_bases: set[str], max_deals: int) -> tuple[list[dict[str, Any]], dict[str, list[dict[str, str]]]]:
-    all_cands, gallery_cache, organic_pool = [], {}, {}
-    launch_kw: dict[str, Any] = {"headless": True, **({"executable_path": CHROME_PATH} if os.path.exists(CHROME_PATH) else {})}
+def _collect_playwright_shortlist(valid_jobs: list[tuple[str, ...]], used_bases: set[str], max_deals: int) -> tuple[list[dict[str, Any]], dict[str, list[dict[str, str]]], list[tuple[list[str], str]]]:
+    all_cands, gallery_cache, organic_pool, outcomes = [], {}, {}, []
+    exe = CHROME_PATH if os.path.exists(CHROME_PATH) else shutil.which("chromium")
+    launch_kw: dict[str, Any] = {"headless": True, **({"executable_path": exe} if exe else {})}
     with sync_playwright() as pw:
         browser = pw.chromium.launch(**launch_kw)
         page = browser.new_context(locale="zh-HK", viewport={"width": 1440, "height": 900}).new_page()
         for job in valid_jobs:
-            cands, org_map = _extract_job_quotes(page, job)
+            cands, org_map, state = _extract_job_quotes(page, job)
+            outcomes.append((_search_key(job), state))
             organic_pool.update(org_map)
             all_cands.extend(cands)
+            if state in {"BLOCKED_CAPTCHA", "BLOCKED_ACCESS"}:
+                break
         dedup: dict[tuple[str, str, str], dict[str, Any]] = {}
         for c in all_cands:
             ck = canonical_hotel_key(c)
             dk = (ck, c["checkin"], c["checkout"])
-            if dk not in dedup or c["raw_per_night_hkd"] < dedup[dk]["raw_per_night_hkd"]:
+            if dk not in dedup or c["raw_stay_total_hkd"] < dedup[dk]["raw_stay_total_hkd"]:
                 dedup[dk] = {**c, "_ck": ck}
         shortlist = list(dedup.values())[:max_deals]
         for c in shortlist:
             if (ck := c["_ck"]) not in gallery_cache:
-                raw_imgs = organic_pool.get(c["hotel_name"]) or _fetch_property_gallery(page, c["hotel_name"], c["city"])
+                raw_imgs = organic_pool.get(c["hotel_name"]) or []
                 gallery_cache[ck] = _upgrade_and_claim_photos(raw_imgs, c["hotel_name"], c["stay_type"] == "onsen_scenic", used_bases)
         browser.close()
-    return shortlist, gallery_cache
+    return shortlist, gallery_cache, outcomes
 
 
 def run_booking_scraper(max_deals: int = 110) -> dict[str, Any]:
     """Scrape live 2A+2C Booking.com HKD hotel deals cleanly without solving or bypassing any challenge."""
     os.makedirs(DATA_DIR, exist_ok=True)
-    today_s = datetime.now(timezone.utc).date().isoformat()
-    valid_jobs = [j for j in BOOKING_JOBS if j[4] > today_s and validate_window_date(j[4]) and validate_window_date(j[5])]
+    today_s = datetime.now(HK_TZ).date().isoformat()
+    valid_jobs = _valid_jobs(today_s)
     used_bases, medians = _load_existing_photo_bases()
-    with httpx.Client(headers=HEADERS, follow_redirects=True) as http_client:
-        if _probe_direct_booking_gated(http_client):
-            logger.info("Booking.com direct HTTP is WAF-gated; using Google Hotels live 2A+2C Booking.com rate cards.")
-    shortlist, gallery_cache = _collect_playwright_shortlist(valid_jobs, used_bases, max_deals)
+    shortlist, gallery_cache, outcomes = _collect_playwright_shortlist(valid_jobs, used_bases, max_deals)
+    report = make_report(required_search_keys(today_s), outcomes)
+    if any(s in {"BLOCKED_CAPTCHA", "BLOCKED_ACCESS"} for _, s in outcomes):
+        gallery_cache = {}
     img_urls = list({p["url"] for phs in gallery_cache.values() for p in phs})
     with httpx.Client(headers=HEADERS, follow_redirects=True) as img_client:
         with ThreadPoolExecutor(max_workers=10) as pool:
             ok_map = dict(zip(img_urls, pool.map(lambda u: _verify_img(img_client, u), img_urls)))
     now_iso, verified = datetime.now(timezone.utc).isoformat(), []
     for c in shortlist:
-        if (good := [p for p in gallery_cache.get(c["_ck"], []) if ok_map.get(p["url"])]):
-            c["photos"] = good
-            verified.append(_build_booking_deal(c, len(verified) + 1, medians, now_iso))
+        c["photos"] = [p for p in gallery_cache.get(c["_ck"], []) if ok_map.get(p["url"])]
+        verified.append(_build_booking_deal(c, len(verified) + 1, medians))
     verified = annotate_hotels_with_transit(verified)
     verified.sort(key=lambda d: (-float(d["deep_value_score"]), float(d["per_night_hkd"])))
     for idx, d in enumerate(verified, start=1):
@@ -304,10 +369,12 @@ def run_booking_scraper(max_deals: int = 110) -> dict[str, Any]:
     payload = {
         "scrape_timestamp": now_iso, "fx_rate_jpy_to_hkd": JPY_TO_HKD, "fx_source": FX_SOURCE, "fx_timestamp": FX_TIMESTAMP,
         "party": PARTY, "pricing_verification": "Verified live 2A+2C (ages 10 & 7, 1 room, HKD tax-inclusive) Booking.com rate cards with globally unique property photos and zero CAPTCHA/WAF bypass.",
-        "sources_status": {"booking_com": "OK" if verified else "GATED_SKIPPED"}, "total_deals": len(verified), "deals": verified,
+        "sources_status": {"booking_com": report["status"]}, "query_coverage": report,
+        "coverage_day_hkt": today_s, "total_deals": len(verified), "deals": verified,
     }
-    save_json(payload, DATA_DIR / "hotels_booking.json")
-    logger.info("Saved %d live Booking.com 2A+2C deals", len(verified))
+    if report["status"] == "OK" or DATA_DIR.parent.name.startswith(".refresh-"):
+        save_json(payload, DATA_DIR / "hotels_booking.json")
+    logger.info("Booking.com rate-card coverage %s, %d quotes", report["status"], len(verified))
     return payload
 
 

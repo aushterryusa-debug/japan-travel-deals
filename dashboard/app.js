@@ -5,7 +5,6 @@
 
   const CITY_ZH = { Osaka: "大阪", Tokyo: "東京", Kyoto: "京都", Nagoya: "名古屋", Nagano: "長野 (信州)", Fukuoka: "福岡", "Okinawa (Naha)": "沖繩 (那霸)", Sapporo: "札幌" };
   const HUB_ZH = { NRT: "東京成田 NRT", HND: "東京羽田 HND", KIX: "大阪關西 KIX", NGO: "名古屋 NGO", KMQ: "北陸小松 KMQ", TOY: "北陸富山 TOY", FUK: "福岡 FUK", OKA: "沖繩那霸 OKA", CTS: "札幌新千歲 CTS", TAK: "高松 TAK", SDJ: "仙台 SDJ" };
-  const TRIP_ZH = { round_trip: "同航空來回", split_mixed_airline: "去回拆買不同航空", split_open_jaw: "不同機場進出" };
   const PERIOD_RANGES = { DEC_OFF: ["2026-12-01", "2026-12-20"], JAN_DIP: ["2027-01-06", "2027-01-26"], FEB_CNY: ["2027-01-27", "2027-02-11"], FEB_POST: ["2027-02-12", "2027-02-28"] };
 
   const state = {
@@ -38,9 +37,13 @@
   function announce(msg) { const live = byId("live-status"); if (!live) return; live.textContent = ""; window.requestAnimationFrame(() => { live.textContent = msg; }); }
 
   const fx = () => Number((state.data && state.data.fx_rate) || 0.048736);
-  const money = (hkd) => state.currency === "JPY" ? `\u00a5${Math.round(Number(hkd || 0) / fx()).toLocaleString("en-US")}` : `HK$${Math.round(Number(hkd || 0)).toLocaleString("en-US")}`;
-  const fltTotal = (f) => Number(state.includeBag ? f.true_total_4pax_hkd : f.total_4pax_base_hkd);
-  const pkgTotal = (p) => Number(state.includeBag ? p.pricing.combined_true_hkd : p.pricing.combined_base_no_bag_hkd);
+  const money = (hkd) => !Number.isFinite(Number(hkd)) ? "未有報價" : state.currency === "JPY" ? `\u00a5${Math.round(Number(hkd || 0) / fx()).toLocaleString("en-US")}` : `HK$${Math.round(Number(hkd || 0)).toLocaleString("en-US")}`;
+  const fltTotal = (f) => window.FlightRefreshUI.flightTotal(f, state.includeBag);
+  const familyBudgetPrice = (f) => window.FlightRefreshUI.flightTotal(f, true);
+  const hotelTotal = (h) => window.TripQuoteMath?.hotelTotal(h) ?? NaN;
+  const hotelNight = (h) => hotelTotal(h) / Number(h.nights);
+  const pkgTotal = (p) => fltTotal(p.flight) + hotelTotal(p.hotel);
+  const isMainFlight = (f) => window.FlightRefreshUI.taiwanVisibility(f) === "main";
   const pkgSavings = (p) => Number(p.pricing.combined_benchmark_hkd) - pkgTotal(p);
   const extBtn = (href, label, cls) => el("a", { href, target: "_blank", rel: "noopener noreferrer", className: cls || "btn-primary", textContent: label });
   const stayPhotoNode = (item, title, eager) => window.GallerySpotsUI ? window.GallerySpotsUI.buildStayPhotoNode({ item, title, eager: Boolean(eager) }) : null;
@@ -84,9 +87,9 @@
   const flightButtons = (f, primary) => window.FlightRefreshUI ? window.FlightRefreshUI.buildVerifyButtons(el, f, primary) : [extBtn(f.official_airline_url || f.booking_url, "去官網直訂", primary ? "btn-primary" : "btn-ota")];
 
   function alignBadge(a, h) {
-    if (a.status === "exact_overlap") return [`全程包晒 ${h.nights}晚酒店`, "tag tag-good"];
-    if (a.status === "partial_overlap") return [`重疊 ${a.overlap_nights}晚 (${String(h.checkin).slice(5)}至${String(h.checkout).slice(5)})`, "tag tag-warn"];
-    return [`包其中 ${h.nights}晚 (${String(h.checkin).slice(5)}至${String(h.checkout).slice(5)})`, "tag tag-navy"];
+    if (a.status === "exact_overlap") return [`住宿覆蓋日本全程 ${a.covered_nights ?? h.nights}晚`, "tag tag-good"];
+    const missing = Number(a.missing_nights || 0), outside = Number(a.outside_nights || 0);
+    return [`覆蓋 ${a.covered_nights ?? a.overlap_nights ?? 0}晚${missing ? ` · 仍欠 ${missing}晚` : ""}${outside ? ` · 行程外 ${outside}晚` : ""}`, "tag tag-warn"];
   }
 
   function comboActions(p, f, h, hBtn, gmUrl) {
@@ -119,9 +122,9 @@
       ]),
       el("div", { className: "hero-price-box" }, [
         el("div", null, [
-          el("div", { className: "price-main-row" }, [el("span", { className: "price-unit", textContent: "4人機＋酒合共" }), el("span", { className: "price-big", textContent: money(tot) })]),
+          el("div", { className: "price-main-row" }, [el("span", { className: "price-unit", textContent: p.date_alignment.status === "exact_overlap" ? "4人機票＋所列住宿" : "4人機票＋部分住宿（非全程）" }), el("span", { className: "price-big", textContent: money(tot) })]),
           el("div", { className: "price-sub-row" }, [el("span", null, `除開每人 ${money(tot / 4)}`), sav > 0 ? el("span", { className: "save-text", textContent: `比市面平 ${money(sav)}` }) : el("span", null, "實時格價")]),
-          el("div", { className: "price-sub-row" }, [el("span", null, `4人機票 ${money(fltTotal(f))} + ${h.nights}晚酒店 ${money(h.post_coupon_total_hkd)}`)]),
+          el("div", { className: "price-sub-row" }, [el("span", null, `4人機票 ${money(fltTotal(f))} + ${h.nights}晚酒店 ${money(hotelTotal(h))}`)]),
         ]),
         el("div", { className: "card-actions" }, comboActions(p, f, h, hBtn, gmUrl)),
       ]),
@@ -145,13 +148,13 @@
     const safeOnly = Boolean(byId("pkg-school-safe") && byId("pkg-school-safe").checked);
     const enh = window.AppEnhancementsUI;
     const baseMatches = state.data.packages.filter((p) => {
-      if (!p.flight || !p.hotel) return false;
+      if (!p.flight || !p.hotel || !isMainFlight(p.flight) || !Number.isFinite(pkgTotal(p))) return false;
       if (state.pkgCity !== "ALL" && p.city !== state.pkgCity) return false;
       if (state.pkgStay !== "ALL" && (p.hotel.stay_type || "city") !== state.pkgStay) return false;
       if (source !== "ALL" && p.hotel.primary_source !== source) return false;
       if (meal !== "ALL" && enh && enh.classifyMeal(p.hotel.room_type) !== meal) return false;
-      if (enh && !enh.matchesFlightBudget(fltTotal(p.flight), fltBudget)) return false;
-      if (enh && !enh.matchesHotelNightBudget(p.hotel.per_night_hkd, htlBudget)) return false;
+      if (enh && !enh.matchesFlightBudget(familyBudgetPrice(p.flight), fltBudget)) return false;
+      if (enh && !enh.matchesHotelNightBudget(hotelNight(p.hotel), htlBudget)) return false;
       if (window.OnsenCatalogUI && !window.OnsenCatalogUI.matchesOnsenFilter(p.hotel, onsenArea)) return false;
       if (align === "EXACT" && p.date_alignment.status !== "exact_overlap") return false;
       if (align === "SPLIT" && p.date_alignment.status === "exact_overlap") return false;
@@ -195,86 +198,14 @@
           nearbySpotsNode(h),
         ]),
         el("div", { className: "price-panel" }, [
-          el("div", { className: "price-main-row" }, [el("span", { className: "price-unit", textContent: "4人全包價" }), el("span", { className: "price-big", textContent: money(tot) })]),
-          el("div", { className: "price-sub-row" }, [el("span", null, `人均 ${money(tot / 4)}`), sav > 0 ? el("span", { className: "save-text", textContent: `慳 ${money(sav)}` }) : el("span", null, `機 ${money(fltTotal(f))} + 酒 ${money(h.post_coupon_total_hkd)}`)]),
+          el("div", { className: "price-main-row" }, [el("span", { className: "price-unit", textContent: p.date_alignment.status === "exact_overlap" ? "4人機票＋所列住宿" : "4人機票＋部分住宿（非全程）" }), el("span", { className: "price-big", textContent: money(tot) })]),
+          el("div", { className: "price-sub-row" }, [el("span", null, `人均 ${money(tot / 4)}`), sav > 0 ? el("span", { className: "save-text", textContent: `慳 ${money(sav)}` }) : el("span", null, `機 ${money(fltTotal(f))} + 酒 ${money(hotelTotal(h))}`)]),
         ]),
         el("div", { className: "card-actions" }, comboActions(p, f, h, hBtn, gmUrl)),
       ]));
     });
     byId("pkg-more-wrap").hidden = rest.length <= 12;
     byId("pkg-more-btn").textContent = state.pkgShowAll ? "收起部分組合" : `顯示其餘 ${rest.length - 12} 個組合`;
-  }
-
-  function renderFlights() {
-    const [period, type, stops, sortBy] = ["flt-period", "flt-type", "flt-stops", "flt-sort"].map((id) => byId(id).value);
-    const airline = byId("flt-airline") ? byId("flt-airline").value : "ALL";
-    const fltBudget = byId("flt-budget") ? byId("flt-budget").value : "ALL";
-    const safeOnly = Boolean(byId("flt-school-safe") && byId("flt-school-safe").checked);
-    const enh = window.AppEnhancementsUI;
-    const noBudgetMatches = state.data.flights.filter((f) => {
-      if (state.fltHub === "TYO" && !["NRT", "HND"].includes(f.outbound_dest) && !["NRT", "HND"].includes(f.return_origin)) return false;
-      if (state.fltHub === "NGO_TYO" && !isNgoTyoOj(f)) return false;
-      if (state.fltHub === "NGO_KMQ" && !isNgoKmqOj(f)) return false;
-      if (state.fltHub === "HOKURIKU" && !isHokurikuFlt(f)) return false;
-      if (state.fltHub === "OTHER" && !["TAK", "SDJ"].includes(f.outbound_dest) && !["TAK", "SDJ"].includes(f.return_origin)) return false;
-      if (!["ALL", "TYO", "NGO_TYO", "NGO_KMQ", "HOKURIKU", "OTHER"].includes(state.fltHub) && f.outbound_dest !== state.fltHub && f.return_origin !== state.fltHub) return false;
-      if (type !== "ALL" && f.trip_type !== type) return false;
-      if (window.FlightRefreshUI && !window.FlightRefreshUI.matchesAirlineFilter(f, airline)) return false;
-      if (window.FlightRefreshUI ? !window.FlightRefreshUI.matchesStopsFilter(f, stops) : (stops === "DIRECT" && (f.outbound_stops > 0 || f.return_stops > 0))) return false;
-      return matchFlightPeriod(f, period);
-    });
-    const baseMatches = noBudgetMatches.filter((f) => !enh || enh.matchesFlightBudget(fltTotal(f), fltBudget));
-    const overBudgetSafeCount = fltBudget !== "ALL" ? (safeOnly ? noBudgetMatches.filter(isSafeFlight) : noBudgetMatches).length - (safeOnly ? baseMatches.filter(isSafeFlight) : baseMatches).length : 0;
-    const trapCount = baseMatches.filter((f) => !isSafeFlight(f)).length;
-    if (window.FlightRefreshUI) window.FlightRefreshUI.updateSchoolSafeCount(byId, "flt-school-safe-wrap", "flt-trap-count", trapCount, safeOnly);
-    const list = safeOnly ? baseMatches.filter(isSafeFlight) : baseMatches.slice();
-    list.sort((a, b) => sortBy === "value" ? b.deep_value_score - a.deep_value_score || fltTotal(a) - fltTotal(b) : (sortBy === "disc_desc" ? b.discount_vs_median_pct - a.discount_vs_median_pct : fltTotal(a) - fltTotal(b)));
-    state.lastFlights = list;
-    if (window.TransitRoutesUI) window.TransitRoutesUI.renderFlightsChart(routesCtx(), list);
-    if (state.fltHub === "ALL" && period === "ALL" && type === "ALL" && airline === "ALL" && stops === "ALL" && byId("nav-count-flights")) byId("nav-count-flights").textContent = String(list.length);
-    const shown = list.slice(0, state.fltVisibleLimit || 60);
-    const budTxt = fltBudget !== "ALL" ? `（預算上限 ≤ ${money(Number(fltBudget))}）` : " · 全部為 2大2小 (4人) 總價";
-    const sumNode = byId("flt-summary-text");
-    clear(sumNode);
-    sumNode.appendChild(document.createTextNode(`找到 ${list.length} 個航班組合（現正顯示最平/最優頭 ${shown.length} 班）${budTxt}`));
-    if (overBudgetSafeCount > 0 && byId("flt-budget")) {
-      const unlockBtn = el("button", { type: "button", className: "chip-btn", style: "margin-left:8px", textContent: `🔓 另有 ${overBudgetSafeCount} 班 > ${money(Number(fltBudget))} 符合此日期/航空（一鍵顯示）` });
-      unlockBtn.addEventListener("click", () => { byId("flt-budget").value = "ALL"; state.fltVisibleLimit = 60; renderFlights(); announce("已顯示全部預算航班"); });
-      sumNode.appendChild(unlockBtn);
-    }
-    byId("flt-empty").hidden = list.length > 0;
-    const grid = byId("flights-grid");
-    clear(grid);
-    shown.forEach((f) => {
-      const tot = fltTotal(f), bag = Number(f.est_family_baggage_addon_hkd);
-      const route = f.outbound_dest === f.return_origin ? `香港 HKG ⇄ ${HUB_ZH[f.outbound_dest] || f.outbound_dest}` : `香港 → ${HUB_ZH[f.outbound_dest] || f.outbound_dest} / ${HUB_ZH[f.return_origin] || f.return_origin} → 香港`;
-      const carrier = flightCarrierLine(f, true);
-      const stopTxt = f.outbound_stops === 0 && f.return_stops === 0 ? "直航" : `轉機 (${f.outbound_stops}站/${f.return_stops}站)`;
-      grid.appendChild(el("article", { className: "deal-card" }, [
-        el("div", null, [
-          el("div", { className: "card-head" }, [
-            el("span", { className: "tag tag-navy", textContent: TRIP_ZH[f.trip_type] || f.trip_type }),
-            ...(isNgoTyoOj(f) ? [el("span", { className: "tag tag-jtb", textContent: "名古屋入·東京走" })] : []),
-            ...(isNgoKmqOj(f) ? [el("span", { className: "tag tag-jtb", textContent: "名古屋↔小松順路" })] : []),
-            ...(isHokurikuFlt(f) ? [el("span", { className: "tag tag-jalan", textContent: "🦀 北陸小松/富山" })] : []),
-            el("span", { className: f.baggage_included ? "tag tag-good" : "tag tag-warn", textContent: f.baggage_included ? "已包寄艙行李" : (bag > 0 && state.includeBag ? `連行李估算 +${money(bag)}` : "廉航未包寄艙") }),
-          ]),
-          el("h3", { className: "card-title", textContent: route }),
-          el("p", { className: "card-meta", textContent: `${carrier} · ${stopTxt} · ${f.nights}晚 (${f.outbound_duration} / ${f.return_duration})` }),
-          flightDetailNode(f),
-        ]),
-        el("div", { className: "price-panel" }, [
-          el("div", { className: "price-main-row" }, [el("span", { className: "price-unit", textContent: state.includeBag ? "4人連行李總價" : "4人淨機票價" }), el("span", { className: "price-big", textContent: money(tot) })]),
-          el("div", { className: "price-sub-row" }, [el("span", null, `除開每人 ${money(tot / 4)}`), f.discount_vs_median_pct > 0 ? el("span", { className: "save-text", textContent: `比同線中位價平 ${f.discount_vs_median_pct}%` }) : el("span", null, `淨票價 ${money(f.total_4pax_base_hkd)}`)]),
-        ]),
-        el("div", { className: "card-actions" }, [...flightButtons(f, true), ...(window.TripPuzzleUI ? [window.TripPuzzleUI.makeFlightBtn(puzzleCtx(), f)] : [])]),
-      ]));
-    });
-    if (byId("flt-more-wrap")) {
-      byId("flt-more-wrap").hidden = shown.length >= list.length;
-      if (byId("flt-more-btn")) byId("flt-more-btn").textContent = `顯示更多平機票 (+60班 · 餘 ${Math.max(0, list.length - shown.length)} 班)`;
-      if (byId("flt-all-btn")) byId("flt-all-btn").textContent = `一次過顯示全部 ${list.length} 班`;
-    }
   }
 
   function renderHotels() {
@@ -288,33 +219,35 @@
       if (cat && state.htlArea !== "ALL" && cat.getAreaId(h) !== state.htlArea) return;
       if (maxMin !== "ALL" && transitMins(h) > Number(maxMin)) return;
       if (q && !(h._q || "").includes(q)) return;
-      const active = cat ? cat.resolveHotelQuote(h, period, source, matchHotelPeriod) : ((source === "ALL" || h.primary_source === source) && matchHotelPeriod(h, period) ? h : null);
-      if (active && (meal === "ALL" || !enh || enh.classifyMeal(active.room_type) === meal) && (!enh || enh.matchesHotelNightBudget(active.per_night_hkd, htlBudget))) rows.push({ base: h, active });
+      const active = cat ? cat.resolveHotelQuote(h, period, source, matchHotelPeriod, (quote) => Number.isFinite(hotelTotal(quote))) : ((source === "ALL" || h.primary_source === source) && matchHotelPeriod(h, period) ? h : null);
+      if (active && Number.isFinite(hotelTotal(active)) && (meal === "ALL" || !enh || enh.classifyMeal(active.room_type) === meal) && (!enh || enh.matchesHotelNightBudget(hotelNight(active), htlBudget))) rows.push({ base: h, active, priced: true });
+      else if (!active && source === "ALL" && period === "ALL" && meal === "ALL" && htlBudget === "ALL") rows.push({ base: h, active: h, priced: false });
     });
-    rows.sort((x, y) => sortBy === "night_asc" ? Number(x.active.per_night_hkd) - Number(y.active.per_night_hkd) : (sortBy === "save_desc" ? Number(y.active.savings_vs_benchmark_pct) - Number(x.active.savings_vs_benchmark_pct) : (sortBy === "rating_desc" ? Number(y.active.rating) - Number(x.active.rating) : (sortBy === "transit_asc" ? transitMins(x.active) - transitMins(y.active) || Number(y.active.deep_value_score) - Number(x.active.deep_value_score) : Number(y.active.deep_value_score) - Number(x.active.deep_value_score)))));
+    rows.sort((x, y) => Number(y.priced) - Number(x.priced) || (sortBy === "night_asc" ? hotelNight(x.active) - hotelNight(y.active) : (sortBy === "save_desc" ? Number(y.active.savings_vs_benchmark_pct) - Number(x.active.savings_vs_benchmark_pct) : (sortBy === "rating_desc" ? Number(y.active.rating) - Number(x.active.rating) : (sortBy === "transit_asc" ? transitMins(x.active) - transitMins(y.active) || Number(y.active.deep_value_score) - Number(x.active.deep_value_score) : Number(y.active.deep_value_score) - Number(x.active.deep_value_score))))));
     const shown = rows.slice(0, state.htlVisibleLimit || 48);
-    byId("htl-summary-text").textContent = `找到 ${rows.length} 間不重複親子住宿（現正顯示 ${shown.length} 間 · 零重複 · 全包 2大2小 費用）`;
+    byId("htl-summary-text").textContent = `找到 ${rows.length} 間親子住宿，顯示 ${shown.length} 間。只顯示仍有效的2大2小住宿報價。`;
     byId("htl-empty").hidden = rows.length > 0;
     const grid = byId("hotels-grid");
     clear(grid);
-    shown.forEach(({ base, active }) => {
+    shown.forEach(({ base, active, priced }) => {
       const [srcLbl, srcCls, hBtn] = sourceMeta(active.primary_source), gmUrl = gmTransitUrl(base);
-      const actions = cat ? cat.buildMultiOtaActions(hotelsCtx(), base, active, sourceMeta, gmUrl) : [extBtn(active.booking_url, hBtn, "btn-primary"), ...(gmUrl ? [extBtn(gmUrl, "Google Maps 公共交通", "btn-secondary")] : [])];
+      const actions = !priced ? [extBtn(`https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=${encodeURIComponent(base.hotel_name)}`, "按新日期搜尋住宿", "btn-secondary")] :
+        cat ? cat.buildMultiOtaActions(hotelsCtx(), base, active, sourceMeta, gmUrl) : [extBtn(active.booking_url, hBtn, "btn-primary"), ...(gmUrl ? [extBtn(gmUrl, "Google Maps 公共交通", "btn-secondary")] : [])];
       if (window.TripPuzzleUI) actions.push(window.TripPuzzleUI.makeHotelBtn(puzzleCtx(), { ...base, ...active }));
       grid.appendChild(el("article", { className: "deal-card" }, [
         el("div", null, [
           stayPhotoNode(base, base.hotel_name, false),
-          el("div", { className: "card-head" }, [el("span", { className: srcCls, textContent: srcLbl }), el("span", { className: "tag", textContent: `評分 ${base.rating} (${base.review_count}則)` })]),
+          el("div", { className: "card-head" }, [priced ? el("span", { className: srcCls, textContent: srcLbl }) : null, el("span", { className: "tag", textContent: `評分 ${base.rating} (${base.review_count}則)` })]),
           el("div", { className: "tag-row" }, hotelTags(base, false)),
           el("h3", { className: "card-title", textContent: base.hotel_name }),
-          el("p", { className: "card-meta", textContent: `${locLabel(base.city, base)} · 入住 ${active.checkin} 至 ${active.checkout} (${active.nights}晚)` }),
-          el("p", { className: "card-meta", textContent: cleanRoomShort(active.room_type) }),
+          el("p", { className: "card-meta", textContent: `${locLabel(base.city, base)}${priced ? ` · 入住 ${active.checkin} 至 ${active.checkout} (${active.nights}晚)` : ""}` }),
+          priced ? el("p", { className: "card-meta", textContent: cleanRoomShort(active.room_type) }) : null,
           el("p", { className: "card-meta", textContent: transitLine(base) }),
           nearbySpotsNode(base),
         ]),
-        el("div", { className: "price-panel" }, cat && cat.formatHotelPriceRows ? cat.formatHotelPriceRows(hotelsCtx(), active) : [
-          el("div", { className: "price-main-row" }, [el("span", { className: "price-unit", textContent: "折後每晚均價" }), el("span", { className: "price-big", textContent: `${money(active.per_night_hkd)} / 晚` })]),
-          el("div", { className: "price-sub-row" }, [el("span", null, `${active.nights}晚實付 ${money(active.post_coupon_total_hkd)}`)]),
+        el("div", { className: "price-panel" }, !priced ? [el("p", { className: "card-meta", textContent: "暫無有效報價，可按日期搜尋房價。" })] : cat && cat.formatHotelPriceRows ? cat.formatHotelPriceRows(hotelsCtx(), active) : [
+          el("div", { className: "price-main-row" }, [el("span", { className: "price-unit", textContent: "按整段報價計算的每晚均價" }), el("span", { className: "price-big", textContent: `${money(hotelNight(active))} / 晚` })]),
+          el("div", { className: "price-sub-row" }, [el("span", null, `${active.nights}晚住宿報價 ${money(hotelTotal(active))}`)]),
         ]),
         el("div", { className: "card-actions" }, actions),
       ]));
@@ -365,7 +298,13 @@
     byId("tab-hotels").checked = true; renderTab("hotels"); window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  const routesCtx = () => ({ state, byId, el, clear, money, fltTotal, flightButtons, matchFlightPeriod, wireChips, announce, jumpToHotelZone });
+  const { renderFlights } = window.FlightResultsUI.create({
+    state, byId, el, clear, announce, money, fltTotal, familyBudgetPrice, isMainFlight, isSafeFlight,
+    matchFlightPeriod, isNgoTyoOj, isNgoKmqOj, isHokurikuFlt, flightCarrierLine, flightDetailNode, flightButtons,
+    hubNames: HUB_ZH, makePuzzleButton: (f) => window.TripPuzzleUI ? window.TripPuzzleUI.makeFlightBtn(puzzleCtx(), f) : null,
+    renderChart: (list) => window.TransitRoutesUI?.renderFlightsChart(routesCtx(), list),
+  });
+  const routesCtx = () => ({ state, byId, el, clear, money, fltTotal, familyBudgetPrice, flightButtons, matchFlightPeriod, wireChips, announce, jumpToHotelZone });
   const hotelsCtx = () => ({ state, byId, el, clear, money, announce, renderHotels });
   const puzzleCtx = () => ({ state, byId, el, clear, money, fltTotal, jumpToHotelZone, announce, refreshAllCards });
   const dirtyTabs = new Set(["combos", "routes", "flights", "hotels", "coupons", "puzzle"]);
@@ -422,7 +361,7 @@
     byId("htl-all-btn").addEventListener("click", () => { state.htlVisibleLimit = Infinity; renderHotels(); });
     byId("htl-collapse-btn").addEventListener("click", () => { state.htlVisibleLimit = 48; renderHotels(); byId("hotels-grid").scrollIntoView({ behavior: "smooth", block: "start" }); });
     byId("pkg-reset").addEventListener("click", () => { state.pkgCity = "ALL"; state.pkgStay = "ALL"; state.pkgShowAll = false; if (byId("pkg-school-safe")) byId("pkg-school-safe").checked = true; resetSection(["pkg-city-chips", "pkg-stay-chips"], ["pkg-period", "pkg-source", "pkg-align", "pkg-transit", "pkg-onsen-area", "pkg-meal", "pkg-htl-budget"].filter((id) => Boolean(byId(id))), "pkg-sort", "flt_asc", () => { if (byId("pkg-flt-budget")) byId("pkg-flt-budget").value = "17000"; renderCombos(); }); });
-    byId("flt-reset").addEventListener("click", () => { state.fltHub = "ALL"; state.fltVisibleLimit = 60; if (byId("flt-school-safe")) byId("flt-school-safe").checked = true; resetSection(["flt-city-chips"], ["flt-period", "flt-type", "flt-airline", "flt-stops"].filter((id) => Boolean(byId(id))), "flt-sort", "price_asc", () => { if (byId("flt-budget")) byId("flt-budget").value = "17000"; renderFlights(); }); });
+    byId("flt-reset").addEventListener("click", () => { state.showMiddleTaiwan = false; state.fltHub = "ALL"; state.fltVisibleLimit = 60; if (byId("flt-school-safe")) byId("flt-school-safe").checked = true; resetSection(["flt-city-chips"], ["flt-period", "flt-type", "flt-airline", "flt-stops"].filter((id) => Boolean(byId(id))), "flt-sort", "price_asc", () => { if (byId("flt-budget")) byId("flt-budget").value = "17000"; renderFlights(); }); });
     byId("htl-reset").addEventListener("click", () => { state.htlCity = "ALL"; state.htlStay = "ALL"; state.htlMacro = "ALL"; state.htlArea = "ALL"; state.htlVisibleLimit = 48; byId("htl-search").value = ""; if (window.OnsenCatalogUI) window.OnsenCatalogUI.renderOnsenNav(hotelsCtx()); resetSection(["htl-city-chips", "htl-stay-chips"], ["htl-source", "htl-period", "htl-transit", "htl-meal", "htl-budget", "htl-onsen-area"].filter((id) => Boolean(byId(id))), "htl-sort", "value", renderHotels); });
     if (window.TransitRoutesUI) window.TransitRoutesUI.wireEvents(routesCtx());
     byId("global-bag-toggle").addEventListener("change", (e) => { state.includeBag = Boolean(e.target.checked); renderAll(); });
@@ -435,12 +374,22 @@
   function init() {
     const raw = window.DEALS_DATA;
     if (!raw || !raw.flights || !raw.hotels || !raw.packages) { byId("app-error").hidden = false; return; }
-    if (window.AppEnhancementsUI) { window.AppEnhancementsUI.registerOfflineSw(); window.AppEnhancementsUI.indexDealsPayload(raw, state, byId); }
+    if (!window.AppEnhancementsUI || !window.FlightRefreshUI) { byId("app-error").hidden = false; return; }
+    window.AppEnhancementsUI.registerOfflineSw();
+    window.AppEnhancementsUI.indexDealsPayload(raw, state, byId);
     if (window.OnsenCatalogUI) { window.OnsenCatalogUI.renderOnsenNav(hotelsCtx()); window.OnsenCatalogUI.populatePkgOnsenSelect(hotelsCtx()); }
     bindControls(); if (window.TripPuzzleUI) window.TripPuzzleUI.init(puzzleCtx());
     if (window.FlightRefreshUI) window.FlightRefreshUI.initRefreshController({ byId, getData: () => state.data, announce });
     if (/^https?:$/.test(window.location.protocol)) document.head.appendChild(el("link", { rel: "manifest", href: "/manifest.webmanifest" }));
     renderAll();
+    window.AppEnhancementsUI.watchQuoteExpiry(state, () => {
+      ["nav-count-flights", "nav-count-routes", "nav-count-combos"].forEach((id, i) => {
+        if (byId(id)) byId(id).textContent = String([state.data.flights, state.data.multi_onsen_routes, state.data.packages][i].length);
+      });
+      ["combos", "routes", "flights", "hotels", "puzzle"].forEach(renderTab);
+      window.TripPuzzleUI?.syncDock(puzzleCtx());
+      announce("已更新報價時效");
+    });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();

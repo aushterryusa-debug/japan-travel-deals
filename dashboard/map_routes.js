@@ -60,10 +60,10 @@
 
   function stopBlock(ctx, idxLabel, h, ci, co, n) {
     const cat = window.OnsenCatalogUI, rq = cat && cat.resolveQuoteForDates ? cat.resolveQuoteForDates(h, ci, co, n) : null;
-    const q = (rq && rq.quote) || h, subHkd = rq ? rq.subHkd : Number(h.per_night_hkd) * n;
+    const q = (rq && rq.quote) || h, subHkd = rq?.subHkd ?? NaN;
     const src = q.primary_source || h.primary_source;
     const url = rewriteBookingUrl(q.booking_url || h.booking_url, src, ci, co, n);
-    const link = ctx.el("a", { href: url, target: "_blank", rel: "noopener noreferrer", className: "btn-secondary", textContent: `${idxLabel}訂 ${n}晚` });
+    const link = ctx.el("a", { href: url, target: "_blank", rel: "noopener noreferrer", className: "btn-secondary", textContent: `${idxLabel}${rq?.exactMatch ? "查詢房價" : "按日期搜尋"} ${n}晚` });
     const tr = h.transit || {};
     const [lmTxt, lmCls] = lastMileBadge(tr.last_mile_type);
     const SHORT = { "Ikyu.com": "一休", "JTB Japan": "JTB", "Jalan.net": "じゃらん", "Booking.com": "Booking.com" };
@@ -97,11 +97,12 @@
     const fltBud = ctx.byId("route-flt-budget") ? ctx.byId("route-flt-budget").value : "17000";
     const list = routes.filter((r) => {
       const f = ctx.state.flightMap[r.flight_id];
-      if (fltBud !== "ALL" && f && ctx.fltTotal(f) > Number(fltBud)) return false;
+      if (!window.FlightRefreshUI.isAvailableFlight(f) || window.FlightRefreshUI.taiwanVisibility(f) !== "main") return false;
+      if (!window.AppEnhancementsUI.matchesFlightBudget(ctx.familyBudgetPrice(f), fltBud)) return false;
       if (reg === "NGO_TYO" && !r.is_ngo_tyo) return false;
       if (reg !== "ALL" && reg !== "NGO_TYO" && r.region !== reg) return false;
       if (maxLeg !== "ALL" && Number(r.max_leg_mins) > Number(maxLeg)) return false;
-      return ctx.matchFlightPeriod({ outbound_date: r.outbound_date, return_date: r.return_date }, period);
+      return ctx.matchFlightPeriod(f, period);
     });
     if (reg === "ALL" && period === "ALL" && maxLeg === "ALL" && ctx.byId("nav-count-routes")) ctx.byId("nav-count-routes").textContent = String(list.length);
     ctx.byId("routes-summary-text").textContent = `找到 ${list.length} 個「雙溫泉 ＋ 市區」免自駕 3 站行程 (點選下方按鈕即自動帶入對應入住日期)`;
@@ -138,8 +139,8 @@
           ]),
         ]),
         ctx.el("div", { className: "price-panel" }, [
-          ctx.el("div", { className: "price-main-row" }, [ctx.el("span", { className: "price-unit", textContent: "4人機票＋3間酒店總計" }), ctx.el("span", { className: "price-big", textContent: ctx.money(tot) })]),
-          ctx.el("div", { className: "price-sub-row" }, [ctx.el("span", null, `除開每人 ${ctx.money(tot / 4)}`), ctx.el("span", null, `機票 ${ctx.money(ctx.fltTotal(f))} + 住宿 ${ctx.money(tot - ctx.fltTotal(f))}`)]),
+          ctx.el("div", { className: "price-main-row" }, [ctx.el("span", { className: "price-unit", textContent: Number.isFinite(tot) ? "4人機票＋所列住宿" : "住宿或機票未有完整報價" }), ctx.el("span", { className: "price-big", textContent: ctx.money(tot) })]),
+          ctx.el("div", { className: "price-sub-row" }, [ctx.el("span", null, `四人機票 ${ctx.money(ctx.fltTotal(f))}`)]),
         ]),
         ctx.el("div", { className: "card-actions" }, [...ctx.flightButtons(f, false), b1.link, b2.link, b3.link, ...(window.TripPuzzleUI ? [window.TripPuzzleUI.makeRouteBtn(ctx, r, [n1, n2, n3])] : [])]),
       ]));
@@ -294,7 +295,7 @@
   function renderFlightsChart(ctx, list) {
     const svg = ctx.byId("flights-chart");
     ctx.clear(svg);
-    const top = list.slice(0, 6);
+    const top = list.filter((f) => Number.isFinite(ctx.fltTotal(f))).slice(0, 6);
     const narrow = window.innerWidth <= 600;
     const vw = narrow ? 340 : 660;
     if (top.length === 0) {
@@ -312,17 +313,17 @@
       const bw = Math.max(8, Math.round((base / maxV) * scale)), gw = bag > 0 ? Math.max(6, Math.round((bag / maxV) * scale)) : 0;
       const dest = d.outbound_dest === d.return_origin ? d.outbound_dest : `${d.outbound_dest}/${d.return_origin}`;
       const air = d.outbound_airline === d.return_airline ? d.outbound_airline : `${d.outbound_airline.split(" ")[0]}+${d.return_airline.split(" ")[0]}`;
-      const dates = `${String(d.outbound_date).slice(5)}->${String(d.return_date).slice(5)}`;
+      const dates = `${String(d.outbound_date).slice(5)}->${String(d.return_arrival_date).slice(5)}`;
       const fill = d.baggage_included ? "#14633A" : "#0F2D52";
       if (narrow) {
-        svg.appendChild(ctx.el("text", { x: 2, y: y + 13, fill: "#14181F", "font-size": 12, "font-weight": 700 }, `${dest} ${air} (${dates}): ${ctx.money(base + bag)}`));
+        svg.appendChild(ctx.el("text", { x: 2, y: y + 13, fill: "#14181F", "font-size": 12, "font-weight": 700 }, `${dest} ${air} (${dates}): ${ctx.money(ctx.fltTotal(d))}`));
         svg.appendChild(ctx.el("rect", { x: 2, y: y + 18, width: bw, height: 15, rx: 3, fill }));
         if (gw > 0) svg.appendChild(ctx.el("rect", { x: 4 + bw, y: y + 18, width: gw, height: 15, rx: 3, fill: "#B83227" }));
       } else {
         svg.appendChild(ctx.el("text", { x: 4, y: y + 18, fill: "#14181F", "font-size": 12.5, "font-weight": 600 }, `${dest} · ${air} (${dates})`));
         svg.appendChild(ctx.el("rect", { x: 235, y: y + 4, width: bw, height: 20, rx: 3, fill }));
         if (gw > 0) svg.appendChild(ctx.el("rect", { x: 237 + bw, y: y + 4, width: gw, height: 20, rx: 3, fill: "#B83227" }));
-        svg.appendChild(ctx.el("text", { x: 245 + bw + gw, y: y + 18, fill: "#14181F", "font-size": 12.5, "font-weight": 700 }, ctx.money(base + bag)));
+        svg.appendChild(ctx.el("text", { x: 245 + bw + gw, y: y + 18, fill: "#14181F", "font-size": 12.5, "font-weight": 700 }, ctx.money(ctx.fltTotal(d))));
       }
     });
   }

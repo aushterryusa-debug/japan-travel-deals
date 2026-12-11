@@ -225,13 +225,12 @@
     return out;
   }
 
-  function addHotelWithSpot(ctx, plan, h, spotId, meta, onCommit) {
+  function addHotelWithSpot(ctx, plan, h, spotId, onCommit) {
     const k = hKey(h), existing = plan.stops.find((s) => hKey(ctx.state.hotelMap[s.hotelId]) === k);
     if (existing) {
       existing.selectedSpots = Array.from(new Set([...(existing.selectedSpots || []), spotId]));
     } else {
-      const n = Math.min(Math.max(1, meta.gapNights > 0 ? Math.min(meta.gapNights, 3) : Number(h.nights || 2)), 21);
-      plan.stops.push({ hotelId: h.deal_id || k, quoteDealId: h.deal_id || null, nights: n, status: "planned", customNightHkd: null, selectedSpots: [spotId] });
+      plan.stops.push(window.TripPuzzleUI.blankStay(h, [spotId]));
     }
     plan.wishlistSpots = Array.from(new Set([...(plan.wishlistSpots || []), spotId]));
     onCommit(`已將「${h.hotel_name}」加入拼圖並勾選順路景點`);
@@ -245,7 +244,6 @@
       ctx.el("span", { className: "card-meta", textContent: picks.length ? "系統已按你既出發時段配對最近親子溫泉／市區酒店" : "點選下方「+ 加入必去景點」即配對附近酒店" }),
     ]));
     if (!picks.length) return box;
-    const ci = meta.gapNights > 0 ? meta.gapStart : meta.startDate, nEst = meta.gapNights > 0 ? Math.min(meta.gapNights, 3) : 2;
     const catUi = window.OnsenCatalogUI, gs = window.GallerySpotsUI;
     picks.forEach((sid) => {
       const spot = catalog.byId[sid];
@@ -277,14 +275,12 @@
       } else {
         const recs = findNearbyHotels(ctx.state.data, spot, 4);
         const recGrid = ctx.el("div", { className: "pz-match-grid" }, recs.map((h) => {
-          const rq = catUi && catUi.resolveQuoteForDates ? catUi.resolveQuoteForDates(h, ci, "", nEst) : null;
-          const unit = rq ? rq.unitHkd : Number(h.per_night_hkd || 0), fx = Number(ctx.state.data.fx_rate || 0.048736);
           const tr = h.transit || {}, areaTxt = (catUi && catUi.locLabel) ? catUi.locLabel(h.city, h) : (h.ikyu_area_zh || h.city);
           return ctx.el("div", { className: "pz-match-card" }, [
             ctx.el("div", { className: "pz-match-title", textContent: h.hotel_name }),
             ctx.el("div", { className: "card-meta", textContent: `${areaTxt} · ${tr.transit_badge_zh || "免自駕"}` }),
-            ctx.el("div", { className: "pz-match-price", textContent: `${ctx.money(unit)}/晚（約 \u00a5${Math.round(unit / fx).toLocaleString("en-US")}/晚 · 2大2小）` }),
-            mkBtn(ctx, "btn-primary", "🧩 揀此酒店入拼圖（連埋此景點）", () => addHotelWithSpot(ctx, plan, h, sid, meta, onCommit)),
+            ctx.el("div", { className: "card-meta", textContent: `${h.checkin} 至 ${h.checkout}` }),
+            mkBtn(ctx, "btn-primary", "將酒店及景點加入行程", () => addHotelWithSpot(ctx, plan, h, sid, onCommit)),
           ]);
         }));
         row.appendChild(recs.length ? recGrid : ctx.el("p", { className: "card-meta", textContent: "暫未找到同區合作酒店，可於酒店分頁搜尋附近車站。" }));
@@ -336,7 +332,7 @@
     return ctx.el("div", { className: "pz-mode-body" }, out);
   }
 
-  function buildHotelFirstBody(ctx, meta, plan, onCommit) {
+  function buildHotelFirstBody(ctx, plan, onCommit) {
     const catUi = window.OnsenCatalogUI, hotels = (ctx.state.data && ctx.state.data.hotels) || [];
     const hIn = ctx.el("input", { type: "search", id: "pz-htl-search", className: "pz-input", value: ui.htlQuery, placeholder: "輸入酒店或溫泉區（如：箱根、あわら、由布院、河口湖）..." });
     hIn.addEventListener("input", () => { ui.htlQuery = hIn.value.trim().toLowerCase(); rerenderKeepFocus(ctx, "pz-htl-search"); });
@@ -347,20 +343,18 @@
     areaSel.addEventListener("change", () => { ui.htlArea = areaSel.value; window.TripPuzzleUI.render(ctx); });
     const matches = hotels.filter((h) => (ui.htlArea === "ALL" || h.ikyu_area_id === ui.htlArea) && (!ui.htlQuery || (h._q || "").includes(ui.htlQuery)))
       .sort((a, b) => Number(b.deep_value_score || 0) - Number(a.deep_value_score || 0)).slice(0, 6);
-    const ci = meta.gapNights > 0 ? meta.gapStart : meta.startDate;
     const grid = ctx.el("div", { className: "pz-match-grid" }, matches.map((h) => {
-      const rq = catUi && catUi.resolveQuoteForDates ? catUi.resolveQuoteForDates(h, ci, "", h.nights) : null;
-      const unit = rq ? rq.unitHkd : Number(h.per_night_hkd || 0), on = plan.stops.some((s) => hKey(ctx.state.hotelMap[s.hotelId]) === hKey(h));
+      const on = plan.stops.some((s) => hKey(ctx.state.hotelMap[s.hotelId]) === hKey(h));
       return ctx.el("div", { className: "pz-match-card" }, [
         ctx.el("div", { className: "pz-match-title", textContent: h.hotel_name }),
-        ctx.el("div", { className: "card-meta", textContent: `${(catUi && catUi.locLabel) ? catUi.locLabel(h.city, h) : h.city} · ${ctx.money(unit)}/晚` }),
-        mkBtn(ctx, `btn-secondary puzzle-add-btn${on ? " is-in-puzzle" : ""}`, on ? "✓ 已在拼圖（下方勾選景點）" : "🧩 加入拼圖並配景點", () => {
-          if (!on) { plan.stops.push({ hotelId: h.deal_id || hKey(h), quoteDealId: h.deal_id || null, nights: Number(h.nights || 2), status: "planned", customNightHkd: null, selectedSpots: [] }); onCommit(`已加入 ${h.hotel_name}`); }
-        }),
+        ctx.el("div", { className: "card-meta", textContent: `${(catUi && catUi.locLabel) ? catUi.locLabel(h.city, h) : h.city} · ${h.checkin} 至 ${h.checkout}` }),
+        mkBtn(ctx, `btn-secondary puzzle-add-btn${on ? " is-in-puzzle" : ""}`, on ? "已在行程" : "加入住宿", () => {
+          plan.stops.push(window.TripPuzzleUI.blankStay(h)); onCommit(`已加入 ${h.hotel_name}`);
+        }, { disabled: on ? "disabled" : null }),
       ]);
     }));
     return ctx.el("div", { className: "pz-mode-body" }, [
-      ctx.el("div", { className: "pz-sub-head" }, [ctx.el("strong", null, "快速加入酒店，再於下方站點卡片逐個勾選附近景點"), ctx.el("div", { className: "puzzle-toolbar-actions" }, [mkBtn(ctx, "btn-secondary", "去「酒店溫泉」揀全部 685 間", () => goTab("tab-hotels")), mkBtn(ctx, "btn-secondary", "去「機＋酒」睇組合", () => goTab("tab-combos"))])]),
+      ctx.el("div", { className: "pz-sub-head" }, [ctx.el("strong", null, "揀好酒店，再從住宿卡選附近景點"), ctx.el("div", { className: "puzzle-toolbar-actions" }, [mkBtn(ctx, "btn-secondary", "到酒店頁看全部住宿", () => goTab("tab-hotels")), mkBtn(ctx, "btn-secondary", "看機票與住宿組合", () => goTab("tab-combos"))])]),
       ctx.el("div", { className: "pz-date-grid" }, [ctx.el("div", { className: "field" }, [ctx.el("label", { for: "pz-htl-search", textContent: "關鍵字搜尋酒店 / 溫泉" }), hIn]), ctx.el("div", { className: "field" }, [ctx.el("label", { for: "pz-htl-area", textContent: "一休溫泉分區" }), areaSel])]),
       grid,
     ]);
@@ -372,7 +366,7 @@
       mkBtn(ctx, `pz-mode-btn${mode === "spot_first" ? " is-active" : ""}`, "🎯 先揀景點 → 搵附近酒店", () => { if (plan.mode !== "spot_first") { plan.mode = "spot_first"; onCommit("已切換至「先揀景點搵酒店」模式"); } }, { "aria-pressed": mode === "spot_first" ? "true" : "false" }),
       mkBtn(ctx, `pz-mode-btn${mode === "hotel_first" ? " is-active" : ""}`, "🏨 先揀酒店 → 配附近景點", () => { if (plan.mode !== "hotel_first") { plan.mode = "hotel_first"; onCommit("已切換至「先揀酒店配景點」模式"); } }, { "aria-pressed": mode === "hotel_first" ? "true" : "false" }),
     ]);
-    const body = mode === "spot_first" ? buildSpotFirstBody(ctx, meta, plan, catalog, onCommit) : buildHotelFirstBody(ctx, meta, plan, onCommit);
+    const body = mode === "spot_first" ? buildSpotFirstBody(ctx, meta, plan, catalog, onCommit) : buildHotelFirstBody(ctx, plan, onCommit);
     return ctx.el("div", { className: "puzzle-card" }, [switcher, body]);
   }
 

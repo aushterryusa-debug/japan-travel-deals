@@ -213,7 +213,6 @@
       if (tr.nearest_station_zh) box.appendChild(ctx.el("p", { className: "card-meta", textContent: `最近車站：${tr.nearest_station_zh}` }));
       appendTransitSteps(ctx, box, [["1. 鐵路/高速巴", tr.step1_trunk_zh || tr.from_city_route_zh], ["2. 支線轉乘", tr.step2_local_zh || tr.from_airport_route_zh], ["3. 最後一程", tr.step3_last_mile_zh || tr.last_mile_zh]]);
       appendGalleryAndSpots(box, item, item.hotel_name);
-      box.appendChild(ctx.el("p", { className: "save-text", textContent: `2大2小每晚 ${ctx.money(item.per_night_hkd)} (${item.nights}晚共 ${ctx.money(item.post_coupon_total_hkd)})` }));
       const bookBtn = ctx.el("a", { href: item.booking_url, target: "_blank", rel: "noopener noreferrer", className: "btn-primary", textContent: srcName });
       return renderNavLinks(ctx, box, tr.google_maps_transit_url || tr.google_maps_url, tr.navitime_url, tr.navitime_hint_zh, [bookBtn, window.AppEnhancementsUI && window.AppEnhancementsUI.buildMapPuzzleBtn(ctx, item)]);
     }
@@ -264,7 +263,7 @@
       if (!tr.lat || !tr.lng || (regionId !== "ALL_JAPAN" && tr.region_id !== regionId)) return;
       const key = `${h.hotel_name}|${tr.zone_id}`;
       const prev = byProp.get(key);
-      if (!prev || Number(h.per_night_hkd) < Number(prev.per_night_hkd)) byProp.set(key, h);
+      if (!prev || Number(h.rating) > Number(prev.rating)) byProp.set(key, h);
     });
     return Array.from(byProp.values()).map((h) => ({ ...h, kind: "hotel", id: `HTL-${h.deal_id}` }));
   }
@@ -302,7 +301,7 @@
       const sel = mapState.selectedId === h.id;
       const icon = buildPinIcon("hotel", "", h.hotel_name.slice(0, 10), sel, sel);
       const ll = separatePixelLatLng(h.transit.lat, h.transit.lng, occupiedPx, 26);
-      addMarker(mapState.hotelLayer, ll, icon, `${h.hotel_name} (${ctx.money(h.per_night_hkd)}/晚)`, { selected: sel, zIndex: sel ? 400 : 50, onClick: () => selectPin(h.id, ctx) });
+      addMarker(mapState.hotelLayer, ll, icon, h.hotel_name, { selected: sel, zIndex: sel ? 400 : 50, onClick: () => selectPin(h.id, ctx) });
     });
   }
 

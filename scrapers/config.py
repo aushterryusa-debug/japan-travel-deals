@@ -106,13 +106,15 @@ _STATIC_BAGGAGE_SPECS: dict[str, dict[str, Any]] = {
         "is_live_scraped": False,
         "base_fare_checked_bag_kg": 0,
         "included_pieces": 0,
-        "addon_20kg_one_way_hkd": 420,
-        "round_trip_20kg_est_hkd": 840,
+        "addon_20kg_one_way_hkd": 310,
+        "round_trip_20kg_est_hkd": 620,
+        "source_url": "https://www.hkexpress.com/en/plan-your-trip/baggage/checked-baggage",
+        "fee_scope": "hk_express_direct",
+        "estimate_basis": "Initial-booking HKD 310 per 20kg bag per passenger, per flight segment.",
         "cabin_allowance": "1 cabin bag + 1 personal item (7 kg combined)",
         "notes": (
-            "Published standard fee estimate for Japan routes (Ultra Lite/Lite & CX5xxx codeshares "
-            "exclude checked bag; HKD 420 per 20kg bag one-way = HKD 840 for 2x20kg family bags per direction, "
-            "HKD 1,680 round-trip)."
+            "Published initial-booking fee for HK Express-operated direct flights. Essential only includes "
+            "20kg when confirmed by the fare, and the fee may change after initial checkout."
         ),
     },
     "Greater Bay Airlines": {
@@ -123,6 +125,9 @@ _STATIC_BAGGAGE_SPECS: dict[str, dict[str, Any]] = {
         "included_pieces": 0,
         "addon_20kg_one_way_hkd": 380,
         "round_trip_20kg_est_hkd": 760,
+        "source_url": "https://www.greaterbay-airlines.com/hk/en_HK/book/extras/prepaid-baggage.html",
+        "fee_scope": "greater_bay_direct",
+        "estimate_basis": "Prepaid HKD 380 per 20kg bag per customer, per segment. Not applicable with an immediate other-carrier connection.",
         "cabin_allowance": "1 cabin bag + 1 personal item (7 kg combined)",
         "notes": (
             "Published standard fee estimate (Go Go Promo excludes checked bag; "
@@ -136,10 +141,15 @@ _STATIC_BAGGAGE_SPECS: dict[str, dict[str, Any]] = {
         "base_fare_checked_bag_kg": 0,
         "included_pieces": 0,
         "addon_20kg_one_way_jpy": 3600,
+        "source_url": "https://www.flypeach.com/en/lm/fares/fees_and_charges#zone-b-detail",
+        "fee_scope": "peach_zone_b",
+        "estimate_basis": "Zone B Minimum internet price JPY 3,600 per 20kg bag, converted to HKD.",
+        "routes": (("HND", "TPE"), ("NRT", "TPE"), ("NGO", "TPE"), ("OKA", "TPE"),
+                   ("KIX", "TPE"), ("KIX", "KHH"), ("KIX", "HKG")),
         "cabin_allowance": "2 pieces up to 7 kg combined",
         "notes": (
             "Published standard fee estimate (Minimum fare excludes checked bag; "
-            "Zone B HKG-Japan internet prepaid JPY 3,600 one-way converted at live FX; "
+            "Zone B published internet prepaid JPY 3,600 per bag one-way, converted at the configured FX rate; "
             "Standard fare includes 1x 20kg)."
         ),
     },

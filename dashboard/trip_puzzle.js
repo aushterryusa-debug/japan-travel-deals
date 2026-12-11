@@ -1,4 +1,4 @@
-/* Interactive V1 Trip Puzzle Planner: Plan A/B, cascading nights, area swap, transit & map route. */
+/* Plan A/B, dated hotel stays, and transit routes. */
 (function () {
   "use strict";
 
@@ -9,7 +9,8 @@
   const HUB_CITIES = { NRT: ["Tokyo", "Nagano"], HND: ["Tokyo", "Nagano"], KIX: ["Osaka", "Kyoto"], NGO: ["Nagoya", "Nagano"], KMQ: ["Nagoya", "Kyoto", "Nagano"], TOY: ["Nagoya", "Nagano"], FUK: ["Fukuoka"], CTS: ["Sapporo"], OKA: ["Okinawa (Naha)"], TAK: ["Osaka", "Kyoto"], SDJ: ["Tokyo", "Nagano"] };
   const AIRPORTS = { HND: [35.5494, 139.7798], NRT: [35.772, 140.3929], KIX: [34.4347, 135.244], NGO: [34.8584, 136.8054], KMQ: [36.3946, 136.4065], TOY: [36.6483, 137.1875], FUK: [33.5859, 130.4507], CTS: [42.7752, 141.6923], OKA: [26.2048, 127.6458], TAK: [34.2142, 134.0156], SDJ: [38.1397, 140.917] };
 
-  const blankPlan = () => ({ mode: "spot_first", flightId: null, customStart: DEFAULT_START, customNights: DEFAULT_NIGHTS, wishlistSpots: [], stops: [] });
+  const math = window.TripQuoteMath;
+  const blankPlan = () => ({ mode: "spot_first", flightId: null, flightDates: null, customStart: DEFAULT_START, customNights: DEFAULT_NIGHTS, manualFlightHkd: null, wishlistSpots: [], stops: [] });
   const pState = { activePlan: "A", plans: { A: blankPlan(), B: blankPlan() } };
   const ui = { ctx: null, routeLayer: null, routeActive: false, swapIdx: -1, swapTrg: null, swapBound: false };
 
@@ -20,8 +21,12 @@
   const uniqStrs = (arr) => Array.from(new Set((Array.isArray(arr) ? arr : []).map((x) => String(x || "").trim()).filter(Boolean)));
   const rewriteUrl = (u, src, ci, co, n) => (window.TransitRoutesUI && window.TransitRoutesUI.rewriteBookingUrl ? window.TransitRoutesUI.rewriteBookingUrl(u, src, ci, co, n) : String(u || "#"));
   const mkLink = (ctx, href, cls, txt) => ctx.el("a", { href, target: "_blank", rel: "noopener noreferrer", className: cls, textContent: txt });
+  const cleanAmount = (raw) => Number(raw) > 0 && Number.isFinite(Number(raw)) ? Number(raw) : null;
+  const safeDate = (raw) => Number.isFinite(math.dayNumber(raw)) ? raw : "";
+  const clearFlight = (plan) => { plan.flightId = null; plan.flightDates = null; };
+  const setFlight = (plan, flight) => { plan.flightId = flight.deal_id; plan.flightDates = math.japanDates(flight); };
 
-  const addDays = (iso, d) => { const dt = new Date(`${/^\d{4}-\d{2}-\d{2}$/.test(String(iso || "")) ? iso : DEFAULT_START}T00:00:00Z`); dt.setUTCDate(dt.getUTCDate() + Number(d || 0)); return dt.toISOString().slice(0, 10); };
+  const addDays = (iso, d) => math.addDays(safeDate(iso) || DEFAULT_START, d);
   const mkBtn = (ctx, cls, txt, fn, attrs) => { const b = ctx.el("button", { type: "button", className: cls, textContent: txt, ...attrs }); b.addEventListener("click", fn); return b; };
   const goTab = (id) => { const t = document.getElementById(id); if (t) { t.checked = true; t.dispatchEvent(new Event("change")); window.scrollTo({ top: 0, behavior: "smooth" }); } };
   const b64Encode = (str) => { let bin = ""; new TextEncoder().encode(str).forEach((b) => { bin += String.fromCharCode(b); }); return window.btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
@@ -32,14 +37,23 @@
     if (!raw || typeof raw !== "object") return out;
     out.mode = raw.mode === "hotel_first" ? "hotel_first" : "spot_first";
     out.wishlistSpots = uniqStrs(raw.wishlistSpots);
-    if (raw.flightId && st.flightMap[raw.flightId]) out.flightId = String(raw.flightId);
-    if (/^\d{4}-\d{2}-\d{2}$/.test(String(raw.customStart || ""))) out.customStart = raw.customStart;
+    if (raw.flightId) out.flightId = String(raw.flightId);
+    if (raw.flightDates && math.nightCount(raw.flightDates.start, raw.flightDates.end) <= 31
+        && math.nightCount(raw.flightDates.start, raw.flightDates.end) >= 0) {
+      out.flightDates = { start: raw.flightDates.start, end: raw.flightDates.end, valid: true };
+    }
+    out.customStart = safeDate(raw.customStart) || out.customStart;
+    out.manualFlightHkd = cleanAmount(raw.manualFlightHkd);
     if (raw.customNights) out.customNights = clampN(raw.customNights);
     (Array.isArray(raw.stops) ? raw.stops : []).forEach((s) => {
-      if (!s || !s.hotelId || !st.hotelMap[s.hotelId]) return;
-      const custom = s.customNightHkd !== null && s.customNightHkd !== undefined && Number(s.customNightHkd) > 0 ? Number(s.customNightHkd) : null;
-      const qid = s.quoteDealId && st.hotelMap[s.quoteDealId] ? String(s.quoteDealId) : null;
-      out.stops.push({ hotelId: String(s.hotelId), quoteDealId: qid, nights: clampN(s.nights), status: valid.has(s.status) ? s.status : "planned", customNightHkd: custom, selectedSpots: uniqStrs(s.selectedSpots) });
+      if (!s || (!s.hotelId && !s.manualName)) return;
+      const q = math.findHotelQuote(s, st.hotelMap);
+      out.stops.push({ hotelId: String(s.hotelId || ""), quoteDealId: s.quoteDealId ? String(s.quoteDealId) : null,
+        manualName: String(s.manualName || "").slice(0, 120),
+        propertyId: s.propertyId || "", quoteSource: s.quoteSource || "", quoteRoom: s.quoteRoom || "",
+        ci: safeDate(s.ci) || safeDate(q?.checkin), co: safeDate(s.co) || safeDate(q?.checkout),
+        status: valid.has(s.status) ? s.status : "planned",
+        customTotalHkd: cleanAmount(s.customTotalHkd), selectedSpots: uniqStrs(s.selectedSpots) });
     });
     return out;
   }
@@ -58,31 +72,41 @@
   const saveState = () => { try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(pState)); return true; } catch (_e) { return false; } };
   const commit = (ctx, msg) => { const f = mergeCtx(ctx); saveState(); render(f); syncDock(f); if (f.refreshAllCards) f.refreshAllCards(); if (msg && f.announce) f.announce(msg); };
 
+  const allIn = (f) => window.FlightRefreshUI?.flightTotal?.(f, true) ?? NaN;
+  const subtotalText = (ctx, n) => Number.isFinite(n) ? ctx.money(n) : "未有可計金額";
+  const blankStay = (h, selectedSpots = []) => ({ hotelId: h.deal_id || hotelKey(h), quoteDealId: h.deal_id || null,
+    propertyId: h.canonical_id || "", quoteSource: h.primary_source || "", quoteRoom: h.room_type || "",
+    ci: safeDate(h.checkin), co: safeDate(h.checkout), manualName: h.hotel_name, status: "planned", customTotalHkd: null, selectedSpots });
+
   function planMeta(ctx, key) {
-    const plan = pState.plans[key] || blankPlan(), st = ctx.state, f = plan.flightId ? st.flightMap[plan.flightId] || null : null;
-    const startDate = f ? String(f.outbound_date) : plan.customStart, totalNights = f ? Number(f.nights || clampN(plan.customNights)) : clampN(plan.customNights);
-    let cursor = startDate, coveredNights = 0, hotelTotalHkd = 0;
-    const stops = [], cat = window.OnsenCatalogUI, spotSet = new Set(plan.wishlistSpots || []);
-    plan.stops.forEach((s) => {
-      const h = st.hotelMap[s.hotelId];
-      if (!h) return;
-      const n = clampN(s.nights), ci = cursor, co = addDays(ci, n), qSrc = (s.quoteDealId && st.hotelMap[s.quoteDealId]) || h;
-      const rq = cat && cat.resolveQuoteForDates ? cat.resolveQuoteForDates(qSrc, ci, co, n) : null;
-      const quote = (rq && rq.quote) || qSrc, hasCust = s.customNightHkd !== null && s.customNightHkd > 0;
-      const unitHkd = hasCust ? Number(s.customNightHkd) : (rq ? rq.unitHkd : Number(qSrc.per_night_hkd || 0));
-      const subHkd = hasCust ? unitHkd * n : (rq ? rq.subHkd : unitHkd * n);
-      (s.selectedSpots || []).forEach((sp) => spotSet.add(sp));
-      cursor = co; coveredNights += n; hotelTotalHkd += subHkd;
-      stops.push({ stop: s, hotel: h, quote, ci, co, nights: n, unitHkd, subHkd, isPeriodFallback: Boolean(!hasCust && rq && rq.isPeriodFallback), quotePeriodZh: (rq && rq.quotePeriodZh) || "" });
+    const plan = pState.plans[key] || blankPlan(), st = ctx.state, f = st.flightMap[plan.flightId] || null;
+    const dates = f ? math.japanDates(f) : (plan.flightId ? plan.flightDates : null);
+    const startDate = dates?.valid ? dates.start : plan.customStart;
+    const endDate = dates?.valid ? dates.end : addDays(startDate, plan.customNights);
+    const hasDates = Boolean(dates?.valid || !plan.flightId);
+    const stopSpots = new Set(plan.wishlistSpots);
+    const now = Date.now();
+    const stops = plan.stops.map((s) => {
+      const q = math.findHotelQuote(s, st.hotelMap);
+      const h = q || (s.propertyId && st.hotelMap[s.propertyId]) || { hotel_name: s.manualName || "住宿資料已下架", city: "" };
+      const ci = safeDate(s.ci) || safeDate(q?.checkin), co = safeDate(s.co) || safeDate(q?.checkout);
+      const { amount, type } = math.exactStayPrice({ ...s, ci, co }, q, now);
+      const nights = math.nightCount(ci, co);
+      (s.selectedSpots || []).forEach((sp) => stopSpots.add(sp));
+      return { stop: s, hotel: h, quote: q, ci, co, nights, amount, priceType: type, eligible: s.status !== "backup" };
     });
-    const flightTotalHkd = f ? Number(ctx.fltTotal ? ctx.fltTotal(f) : f.true_total_4pax_hkd) : 0;
-    const lastCity = stops.length ? stops[stops.length - 1].hotel.city : "", retHub = f ? f.return_origin : "", allowed = HUB_CITIES[retHub];
-    const airportWarn = f && stops.length && allowed && !allowed.includes(lastCity)
+    const coverage = math.stayCoverage(hasDates ? startDate : "", endDate, stops);
+    const flightTotalHkd = f ? allIn(f) : (!plan.flightId ? plan.manualFlightHkd ?? NaN : NaN);
+    const hotelTotalHkd = math.tripSubtotal(NaN, stops);
+    const lastCity = stops.filter((s) => s.eligible).sort((a, b) => b.co.localeCompare(a.co))[0]?.hotel.city;
+    const retHub = f?.return_origin, allowed = HUB_CITIES[retHub];
+    const airportWarn = f && lastCity && allowed && !allowed.includes(lastCity)
       ? `⚠️ 回程機場提示：最後一站喺「${lastCity}」，但回程機票從 ${retHub} 起飛，請預留跨區新幹線／國內線接駁或調整最後一站。` : "";
     return {
-      plan, flight: f, startDate, totalNights, stops, coveredNights, hotelTotalHkd, flightTotalHkd, selectedSpotsCount: spotSet.size,
-      total4PaxHkd: flightTotalHkd + hotelTotalHkd, gapNights: Math.max(0, totalNights - coveredNights),
-      overflowNights: Math.max(0, coveredNights - totalNights), gapStart: addDays(startDate, coveredNights), gapEnd: addDays(startDate, totalNights), airportWarn,
+      plan, flight: f, startDate, endDate, totalNights: coverage.dates.length, coverage, stops,
+      coveredNights: coverage.covered, hotelTotalHkd, flightTotalHkd, selectedSpotsCount: stopSpots.size,
+      total4PaxHkd: math.tripSubtotal(flightTotalHkd, stops), gapNights: coverage.missing.length,
+      gapStart: coverage.missing[0] || startDate, airportWarn,
     };
   }
 
@@ -118,92 +142,116 @@
       const on = pState.activePlan === k;
       const b = mkBtn(ctx, `puzzle-plan-btn${on ? " is-active" : ""}`, "", () => { if (pState.activePlan !== k) { pState.activePlan = k; commit(ctx, `已切換至方案 ${k}`); } }, { "aria-pressed": on ? "true" : "false" });
       b.appendChild(ctx.el("span", { className: "puzzle-plan-btn-title", textContent: `方案 ${k}${on ? "（編輯中）" : ""}` }));
-      b.appendChild(ctx.el("span", { className: "puzzle-plan-btn-sub", textContent: `${m.stops.length}站 · ${m.coveredNights}/${m.totalNights}晚 · 已排景點 ${m.selectedSpotsCount} 個 · 4人約 ${ctx.money(m.total4PaxHkd)}` }));
+      b.appendChild(ctx.el("span", { className: "puzzle-plan-btn-sub", textContent: `${m.stops.length}站 · ${m.coveredNights}/${m.totalNights}晚 · 已知小計 ${subtotalText(ctx, m.total4PaxHkd)}` }));
       return b;
     });
-    const shareBtn = mkBtn(ctx, "btn-secondary", "📋 複製行程分享連結", () => copyShareLink(ctx, shareBtn));
-    const cloneBtn = mkBtn(ctx, "btn-secondary", "📑 複製方案 A → B 對比", () => { pState.plans.B = sanitizePlan(JSON.parse(JSON.stringify(pState.plans.A)), ctx.state); pState.activePlan = "B"; commit(ctx, "已將方案 A 複製到方案 B 作對比"); });
-    const mapBtn = mkBtn(ctx, "btn-primary", "🗺️ 喺地圖睇我的拼圖路線", () => showOnMap(ctx, pState.activePlan === "A" ? metaA : metaB));
+    const shareBtn = mkBtn(ctx, "btn-secondary", "複製行程分享連結", () => copyShareLink(ctx, shareBtn));
+    const cloneBtn = mkBtn(ctx, "btn-secondary", "複製方案 A 到 B", () => { pState.plans.B = sanitizePlan(JSON.parse(JSON.stringify(pState.plans.A)), ctx.state); pState.activePlan = "B"; commit(ctx, "已將方案 A 複製到方案 B 作對比"); });
+    const mapBtn = mkBtn(ctx, "btn-primary", "在地圖查看行程", () => showOnMap(ctx, pState.activePlan === "A" ? metaA : metaB));
     const clearBtn = mkBtn(ctx, "btn-secondary pz-btn-danger", "清空此方案", () => { pState.plans[pState.activePlan] = blankPlan(); clearMapRoute(); commit(ctx, `已清空方案 ${pState.activePlan}`); });
     const actions = [shareBtn, cloneBtn, mapBtn, ...(ui.routeActive ? [mkBtn(ctx, "btn-secondary pz-map-clear-btn", "清除拼圖路線", () => { clearMapRoute(); render(ctx); })] : []), clearBtn];
-    const diff = metaA.total4PaxHkd - metaB.total4PaxHkd;
-    const cmp = diff === 0 ? "方案 A 與方案 B 4人總預算相同" : (diff < 0 ? `方案 A 比方案 B 慳 ${ctx.money(Math.abs(diff))}` : `方案 B 比方案 A 慳 ${ctx.money(diff)}`);
     return ctx.el("div", { className: "puzzle-card" }, [
       ctx.el("div", { className: "puzzle-plan-bar" }, [ctx.el("div", { className: "puzzle-plan-tabs" }, tabs), ctx.el("div", { className: "puzzle-toolbar-actions" }, actions)]),
-      ctx.el("div", { className: "puzzle-compare-banner" }, [
-        ctx.el("span", null, `方案 A：${metaA.stops.length}站 · ${metaA.coveredNights}/${metaA.totalNights}晚 · ${metaA.selectedSpotsCount}景點 · ${ctx.money(metaA.total4PaxHkd)}`),
-        ctx.el("span", null, `方案 B：${metaB.stops.length}站 · ${metaB.coveredNights}/${metaB.totalNights}晚 · ${metaB.selectedSpotsCount}景點 · ${ctx.money(metaB.total4PaxHkd)}`),
-        ctx.el("strong", null, cmp),
-      ]),
     ]);
   }
 
   function buildCustomDateRow(ctx, meta) {
     const startIn = ctx.el("input", { type: "date", id: "pz-custom-start", className: "pz-input", value: meta.startDate });
-    startIn.addEventListener("change", () => { if (/^\d{4}-\d{2}-\d{2}$/.test(startIn.value)) { activePlan().customStart = startIn.value; commit(ctx, "已更新出發日期"); } });
+    startIn.addEventListener("change", () => { if (safeDate(startIn.value)) { activePlan().customStart = startIn.value; commit(ctx, "已更新抵達日本日期"); } });
     const nightsIn = ctx.el("input", { type: "number", id: "pz-custom-nights", className: "pz-input", min: 1, max: 21, value: meta.totalNights });
     nightsIn.addEventListener("change", () => { activePlan().customNights = clampN(nightsIn.value); commit(ctx, "已更新行程總晚數"); });
+    const airIn = ctx.el("input", { type: "number", id: "pz-manual-airfare", className: "pz-input", min: 0, step: "0.01", value: meta.plan.manualFlightHkd ?? "" });
+    airIn.addEventListener("change", () => { activePlan().manualFlightHkd = cleanAmount(airIn.value); commit(ctx, "已更新自填機票金額"); });
     return ctx.el("div", { className: "pz-date-grid" }, [
-      ctx.el("div", { className: "field" }, [ctx.el("label", { for: "pz-custom-start", textContent: "出發日期 (未選機票自訂)" }), startIn]),
-      ctx.el("div", { className: "field" }, [ctx.el("label", { for: "pz-custom-nights", textContent: "行程總晚數 (1-21晚)" }), nightsIn]),
-      mkBtn(ctx, "btn-secondary", "去平機票分頁揀機票", () => goTab("tab-flights")),
+      ctx.el("div", { className: "field" }, [ctx.el("label", { for: "pz-custom-start", textContent: "抵達日本日期" }), startIn]),
+      ctx.el("div", { className: "field" }, [ctx.el("label", { for: "pz-custom-nights", textContent: "日本住宿晚數（1–21）" }), nightsIn]),
+      ctx.el("div", { className: "field" }, [ctx.el("label", { for: "pz-manual-airfare", textContent: "自填 4 人機票連行李（HK$，選填）" }), airIn]),
     ]);
   }
 
   function buildFlightAndCoverage(ctx, meta) {
-    const f = meta.flight, top = [];
-    if (window.FlightRefreshUI && window.FlightRefreshUI.buildPuzzleFlightBox) {
-      top.push(window.FlightRefreshUI.buildPuzzleFlightBox(ctx, meta, {
-        mkBtn: (cls, txt, fn) => mkBtn(ctx, cls, txt, fn),
-        onGoFlights: () => goTab("tab-flights"),
-        onPickFlight: (fid) => { activePlan().flightId = fid; commit(ctx, fid ? "已套用拼圖航班" : "已移除拼圖機票，改為自訂日期"); },
-        buildCustomDates: () => buildCustomDateRow(ctx, meta),
-      }));
-    } else if (f) {
-      top.push(ctx.el("div", { className: "puzzle-plan-bar" }, [
-        ctx.el("strong", null, `✈️ 已選機票：${f.outbound_dest} 入 · ${f.return_origin} 走 (${f.outbound_date} 至 ${f.return_date})`),
-        mkBtn(ctx, "btn-secondary pz-btn-danger", "移除機票", () => { activePlan().flightId = null; commit(ctx, "已移除拼圖機票"); }),
-      ]));
-    } else {
-      top.push(buildCustomDateRow(ctx, meta));
-    }
-    const segs = meta.stops.map((s, i) => ctx.el("div", { className: (s.hotel.stay_type || "city") === "onsen_scenic" ? "pz-seg pz-seg-onsen" : "pz-seg pz-seg-city", style: `flex:${s.nights} 1 0`, title: `第${i + 1}站 ${s.hotel.hotel_name} (${s.nights}晚)` }, `第${i + 1}站 ${s.nights}晚`));
-    if (meta.gapNights > 0) segs.push(ctx.el("div", { className: "pz-seg pz-seg-empty", style: `flex:${meta.gapNights} 1 0` }, `空缺 ${meta.gapNights}晚`));
-    top.push(ctx.el("div", { className: "pz-cov-head" }, [ctx.el("span", null, `已拼 ${meta.coveredNights} / ${meta.totalNights} 晚（總計 4人約 ${ctx.money(meta.total4PaxHkd)}）`), ctx.el("span", null, `機票 ${ctx.money(meta.flightTotalHkd)} ＋ 住宿 ${ctx.money(meta.hotelTotalHkd)}`)]));
-    top.push(ctx.el("div", { className: "pz-cov-bar", role: "img", "aria-label": `已拼 ${meta.coveredNights} / ${meta.totalNights} 晚` }, segs));
-    if (meta.gapNights > 0) top.push(ctx.el("div", { className: "pz-warn-box" }, [ctx.el("span", null, `⚠️ 尚欠 ${meta.gapNights} 晚未拼好：${meta.gapStart.slice(5)} 至 ${meta.gapEnd.slice(5)}`), mkBtn(ctx, "btn-secondary", "去找呢段住宿", () => {
-      const hubCity = meta.flight && meta.flight.return_origin && HUB_CITIES[meta.flight.return_origin] ? HUB_CITIES[meta.flight.return_origin][0] : "ALL";
-      if (ctx.jumpToHotelZone) ctx.jumpToHotelZone({ filter_city: hubCity, kind: hubCity === "ALL" ? "onsen" : "city", filter_query: "" });
-      else goTab("tab-hotels");
-    })]));
-    else if (meta.overflowNights > 0) top.push(ctx.el("div", { className: "pz-warn-box" }, `⚠️ 已拼住宿多出 ${meta.overflowNights} 晚（共 ${meta.coveredNights} / ${meta.totalNights} 晚），請減少部分站點晚數。`));
-    if (meta.airportWarn) top.push(ctx.el("div", { className: "pz-warn-box" }, meta.airportWarn));
-    return ctx.el("div", { className: "puzzle-card" }, top);
+    const f = meta.flight, fu = window.FlightRefreshUI, plan = meta.plan, cov = meta.coverage;
+    const flights = Object.values(ctx.state.flightMap).filter((row) => row.deal_id === plan.flightId
+      || (fu?.taiwanVisibility?.(row) === "main" && Number.isFinite(allIn(row))));
+    const sel = ctx.el("select", { className: "pz-input", id: "pz-flight-select" }, [
+      ctx.el("option", { value: "", textContent: "自行輸入日本住宿日期" }),
+      ...(plan.flightId && !f ? [ctx.el("option", { value: plan.flightId, selected: "selected", textContent: "原選機票報價已失效" })] : []),
+      ...flights.map((r) => ctx.el("option", { value: r.deal_id, selected: r.deal_id === plan.flightId ? "selected" : null,
+        textContent: `${r.outbound_date}→${r.return_arrival_date} · ${r.outbound_dest}入／${r.return_origin}走 · ${r.outbound_flight_numbers}／${r.return_flight_numbers} · ${subtotalText(ctx, allIn(r))}` })),
+    ]);
+    sel.addEventListener("change", () => {
+      const row = ctx.state.flightMap[sel.value];
+      if (row) setFlight(plan, row); else clearFlight(plan);
+      commit(ctx, row ? "已選機票" : "已移除機票");
+    });
+    const airLabel = f?.baggage_status === "estimated" ? "機票連行李估算" : f ? "機票連行李" : Number.isFinite(meta.flightTotalHkd) ? "自填機票連行李" : "機票";
+    const summary = [ctx.el("strong", null, `4 人已知小計 ${subtotalText(ctx, meta.total4PaxHkd)}`),
+      ctx.el("span", null, `${airLabel} ${subtotalText(ctx, meta.flightTotalHkd)} · 住宿 ${subtotalText(ctx, meta.hotelTotalHkd)}`),
+      ctx.el("span", null, "只計已知票價連行李及所選住宿金額，未計交通、未報價項目或尚欠住宿。")];
+    const notices = [
+      ...(cov.missing.length ? [`尚欠 ${cov.missing.length} 晚：${cov.missing.join("、")}`] : []),
+      ...(cov.overlaps.length ? [`有 ${cov.overlaps.length} 晚重疊：${cov.overlaps.join("、")}。重疊晚數只計一次，兩筆住宿仍各計全數。`] : []),
+      ...(cov.outside ? [`有 ${cov.outside} 個住宿晚數不在日本行程內，不計覆蓋晚數。住宿仍按整筆報價計算，沒有按晚攤分。`] : []),
+      ...(meta.stops.some((s) => s.eligible && !Number.isFinite(s.amount)) ? ["有住宿未有適用報價，暫不計入小計。"] : []),
+      ...(meta.airportWarn ? [meta.airportWarn] : []),
+    ];
+    return ctx.el("div", { className: "puzzle-card" }, [
+      ctx.el("div", { className: "field" }, [ctx.el("label", { for: sel.id || "pz-flight-select" }, "選擇 4 人機票"), sel]),
+      mkBtn(ctx, "btn-secondary", "到機票頁篩選航班", () => goTab("tab-flights")),
+      !plan.flightId ? buildCustomDateRow(ctx, meta) : null,
+      plan.flightId && !Number.isFinite(meta.flightTotalHkd) ? ctx.el("p", { className: "pz-warn-box" }, "未有有效連行李機票報價。可在機票頁重新選擇。") : null,
+      f && fu?.buildVerifyButtons ? ctx.el("div", { className: "card-actions" }, fu.buildVerifyButtons(ctx.el, f, false)) : null,
+      ctx.el("div", { className: "pz-cov-head", role: "status" }, summary),
+      cov.known ? ctx.el("p", null, `日本住宿 ${meta.startDate} 至 ${meta.endDate}，已安排 ${cov.covered}/${meta.totalNights} 晚。`) : ctx.el("p", null, "未有日本抵達及離境日期，暫不能核對住宿晚數。"),
+      cov.dates.length ? ctx.el("ul", { className: "pz-night-grid", "aria-label": "日本行程每日住宿安排" },
+        cov.dates.map(({ date, count }) => ctx.el("li", { className: count === 1 ? "is-covered" : "" }, [
+          ctx.el("time", { datetime: date }, date.slice(5).replace("-", "/")),
+          ctx.el("span", null, count > 1 ? "重疊" : count === 1 ? "已安排" : "未安排"),
+        ]))) : null,
+      notices.length ? ctx.el("ul", { className: "pz-warn-box pz-quote-notices" }, notices.map((n) => ctx.el("li", null, n))) : null,
+      mkBtn(ctx, "btn-secondary", "到酒店頁揀住宿", () => goTab("tab-hotels")),
+      mkBtn(ctx, "btn-secondary", "加入自訂住宿", () => {
+        const ci = cov.missing[0] || meta.startDate;
+        plan.stops.push({ hotelId: "", manualName: "自訂住宿", ci, co: addDays(ci, 1), status: "planned", customTotalHkd: null, selectedSpots: [] });
+        commit(ctx, "已加入自訂住宿，請填住宿日期及金額");
+      }),
+    ].filter(Boolean));
   }
 
   function buildStopCard(ctx, item, idx, total) {
-    const h = item.hotel, q = item.quote || h, s = item.stop, isOnsen = (h.stay_type || "city") === "onsen_scenic";
+    const h = item.hotel, q = item.quote, s = item.stop, isOnsen = (h.stay_type || "city") === "onsen_scenic";
     const thumb = window.GallerySpotsUI ? window.GallerySpotsUI.buildStayPhotoNode({ item: h, title: h.hotel_name, showStrip: false }) : null;
-    const src = q.primary_source || h.primary_source, srcLbl = OTA_SHORT[src] || "樂天旅遊";
-    const swapBtn = mkBtn(ctx, "pz-step-btn", "🔄 換同區拼圖", () => openSwapDialog(ctx, idx, swapBtn));
+    const src = q?.primary_source || h.primary_source, srcLbl = OTA_SHORT[src] || src || "自訂住宿";
+    const swapBtn = s.hotelId && ctx.state.hotelMap[s.hotelId] ? mkBtn(ctx, "pz-step-btn", "換同區住宿", () => openSwapDialog(ctx, idx, swapBtn)) : null;
     const stepper = [
-      mkBtn(ctx, "pz-step-btn", "-1晚", () => { s.nights = clampN(s.nights - 1); commit(ctx, `第${idx + 1}站減至 ${s.nights} 晚`); }, { disabled: item.nights <= 1 ? "disabled" : null }),
-      mkBtn(ctx, "pz-step-btn", "+1晚", () => { s.nights = clampN(s.nights + 1); commit(ctx, `第${idx + 1}站增至 ${s.nights} 晚`); }, { disabled: item.nights >= 21 ? "disabled" : null }),
       mkBtn(ctx, "pz-step-btn", "↑上移", () => { const a = activePlan().stops; [a[idx - 1], a[idx]] = [a[idx], a[idx - 1]]; commit(ctx, "已上移站點順序"); }, { disabled: idx === 0 ? "disabled" : null }),
       mkBtn(ctx, "pz-step-btn", "↓下移", () => { const a = activePlan().stops; [a[idx], a[idx + 1]] = [a[idx + 1], a[idx]]; commit(ctx, "已下移站點順序"); }, { disabled: idx >= total - 1 ? "disabled" : null }),
       swapBtn, mkBtn(ctx, "pz-step-btn pz-btn-danger", "移除", () => { activePlan().stops.splice(idx, 1); commit(ctx, `已移除 ${h.hotel_name}`); }),
-    ];
+    ].filter(Boolean);
     const selId = `pz-status-${idx}`, stSel = ctx.el("select", { id: selId, className: "pz-input" }, STATUS_OPTS.map(([v, t]) => ctx.el("option", { value: v, selected: s.status === v ? "selected" : null, textContent: t })));
     stSel.addEventListener("change", () => { s.status = stSel.value; commit(ctx, "已更新預訂狀態"); });
-    const pId = `pz-price-${idx}`, pIn = ctx.el("input", { type: "number", id: pId, className: "pz-input", min: 0, step: 10, placeholder: `預設 HK$${Math.round(Number(q.per_night_hkd || item.unitHkd || 0))}`, value: s.customNightHkd !== null ? String(s.customNightHkd) : "" });
-    pIn.addEventListener("change", () => { const v = Number(pIn.value); s.customNightHkd = pIn.value !== "" && v > 0 ? v : null; commit(ctx, "已更新每晚實價"); });
-    const actions = [mkLink(ctx, rewriteUrl(q.booking_url || h.booking_url, src, item.ci, item.co, item.nights), "btn-primary", `驗房況及實價 (${item.nights}晚) ↗`)];
-    (Array.isArray(h.ota_best_quotes) && h.ota_best_quotes.length > 1 ? h.ota_best_quotes : []).forEach((oq) => {
-      if (oq && oq.booking_url && oq.primary_source !== src) actions.push(mkLink(ctx, rewriteUrl(oq.booking_url, oq.primary_source, item.ci, item.co, item.nights), "btn-ota", `${OTA_SHORT[oq.primary_source] || "OTA"} ${ctx.money(oq.per_night_hkd)}/晚 ↗`));
-    });
+    const fields = [ctx.el("div", { className: "field" }, [ctx.el("label", { for: selId }, "住宿狀態"), stSel])];
+    const field = (id, label, attrs, update) => {
+      const input = ctx.el("input", { id, className: "pz-input", ...attrs });
+      input.addEventListener("change", () => { update(input.value); commit(ctx, "已更新住宿資料"); });
+      return ctx.el("div", { className: "field" }, [ctx.el("label", { for: id }, label), input]);
+    };
+    if (!s.hotelId) fields.push(field(`pz-name-${idx}`, "住宿名稱", { type: "text", value: s.manualName, maxlength: 120 }, (v) => { s.manualName = v.trim() || "自訂住宿"; }));
+    for (const [k, label, value] of [["ci", "入住", item.ci], ["co", "退房", item.co]]) {
+      fields.push(field(`pz-${k}-${idx}`, label, { type: "date", value }, (v) => {
+        if (safeDate(v) && v !== value) { s[k] = v; s.customTotalHkd = null; }
+      }));
+    }
+    fields.push(field(`pz-price-${idx}`, "自填全住宿金額（HK$，選填）",
+      { type: "number", min: 0, step: "0.01", value: s.customTotalHkd ?? "" },
+      (v) => { s.customTotalHkd = cleanAmount(v); }));
+    const booking = q?.booking_url || h.booking_url;
+    const bookingHref = /^https?:\/\//i.test(booking || "") && item.nights > 0 ? rewriteUrl(booking, src, item.ci, item.co, item.nights) : "";
+    const actions = bookingHref ? [mkLink(ctx, bookingHref, "btn-primary", "查實房況及報價")] : [];
     const tags = [ctx.el("span", { className: "tag tag-navy", textContent: `第${idx + 1}站` }), ctx.el("span", { className: isOnsen ? "tag tag-onsen" : "tag tag-city", textContent: h.ikyu_area_zh || h.scenic_area || h.city }), ctx.el("span", { className: "tag", textContent: srcLbl })];
-    if (window.AppEnhancementsUI) tags.push(window.AppEnhancementsUI.mealBadge(ctx.el, q.room_type || h.room_type));
-    if (item.isPeriodFallback) tags.push(ctx.el("span", { className: "tag tag-warn", textContent: `⚠️ 暫以${item.quotePeriodZh || "其他時段"}價估算` }));
+    if (window.AppEnhancementsUI && (q?.room_type || h.room_type)) tags.push(window.AppEnhancementsUI.mealBadge(ctx.el, q?.room_type || h.room_type));
+    const price = item.priceType === "manual" ? `自填金額 ${ctx.money(item.amount)}` : item.priceType === "dated_quote"
+      ? `這段住宿報價 ${ctx.money(item.amount)}` : "未有適用報價";
     const spotsChk = window.PuzzleSpotsUI && window.PuzzleSpotsUI.buildStopSpotChecklist ? window.PuzzleSpotsUI.buildStopSpotChecklist(ctx, item, idx, (m) => commit(ctx, m)) : null;
     return ctx.el("article", { className: `pz-stop-card${isOnsen ? " is-onsen" : ""}` }, [
       ctx.el("div", { className: "pz-stop-top" }, [
@@ -211,57 +259,25 @@
         ctx.el("div", { className: "pz-stop-main" }, [
           ctx.el("div", { className: "tag-row" }, tags),
           ctx.el("h3", { className: "card-title", textContent: h.hotel_name }),
-          ctx.el("div", { className: "pz-stop-dates", textContent: `${item.ci} → ${item.co} (${item.nights}晚) · ${ctx.money(item.unitHkd)}/晚 · 小計 ${ctx.money(item.subHkd)}` }),
+          ctx.el("div", { className: "pz-stop-dates", textContent: `${item.nights > 0 ? `${item.ci} 至 ${item.co}（${item.nights}晚）` : "請輸入有效入住及退房日期"} · ${price}${item.eligible ? "" : "（候補，不計入行程）"}` }),
           ctx.el("div", { className: "pz-stepper" }, stepper),
         ]),
       ].filter(Boolean)),
       spotsChk,
-      ctx.el("div", { className: "pz-controls-grid" }, [ctx.el("div", { className: "field" }, [ctx.el("label", { for: selId, textContent: "預訂狀態" }), stSel]), ctx.el("div", { className: "field" }, [ctx.el("label", { for: pId, textContent: "每晚實價 (HK$, 留空用系統價)" }), pIn])]),
+      ctx.el("div", { className: "pz-controls-grid" }, fields),
       ctx.el("div", { className: "card-actions" }, actions),
     ].filter(Boolean));
   }
 
-  function applyPreset(ctx, mode) {
-    const st = ctx.state, flights = st.data.flights || [], hotels = st.data.hotels || [], routes = st.data.multi_onsen_routes || [], plan = activePlan();
-    if (mode === "chubu_hokuriku" && window.AppEnhancementsUI && window.AppEnhancementsUI.applyChubuPreset) {
-      return window.AppEnhancementsUI.applyChubuPreset(ctx, plan, (m) => commit(ctx, m));
-    }
-    if (mode === "ngo_tyo") {
-      const r = routes.filter((x) => x.is_ngo_tyo && st.flightMap[x.flight_id] && Number(st.flightMap[x.flight_id].true_total_4pax_hkd) <= 17000 && st.hotelMap[x.hotel1_id] && st.hotelMap[x.hotel2_id] && st.hotelMap[x.hotel3_id]).sort((a, b) => Number(st.flightMap[a.flight_id].true_total_4pax_hkd) - Number(st.flightMap[b.flight_id].true_total_4pax_hkd))[0]
-        || routes.find((x) => x.is_ngo_tyo && st.flightMap[x.flight_id] && st.hotelMap[x.hotel1_id] && st.hotelMap[x.hotel2_id] && st.hotelMap[x.hotel3_id]);
-      if (r) {
-        const sp = Array.isArray(r.default_splits) ? r.default_splits : [2, 2, 1];
-        plan.flightId = r.flight_id;
-        plan.stops = [[r.hotel1_id, sp[0]], [r.hotel2_id, sp[1]], [r.hotel3_id, sp[2]]].map(([id, n]) => ({ hotelId: id, nights: clampN(n), status: "planned", customNightHkd: null }));
-        return commit(ctx, "已載入「名古屋入·東京走 長野雙溫泉＋東京」拼圖");
-      }
-    }
-    const flt = flights.filter((f) => ["NRT", "HND"].includes(f.outbound_dest) && ["NRT", "HND"].includes(f.return_origin) && Number(f.true_total_4pax_hkd) <= 17000).sort((a, b) => Number(a.true_total_4pax_hkd) - Number(b.true_total_4pax_hkd))[0]
-      || flights.find((f) => ["NRT", "HND"].includes(f.outbound_dest) && ["NRT", "HND"].includes(f.return_origin)) || flights[0];
-    const hak = hotels.find((h) => String(h.ikyu_area_id || "").startsWith("hakone_")) || hotels.find((h) => h.city === "Tokyo" && h.stay_type === "onsen_scenic");
-    const izu = hotels.find((h) => ["atami", "ito_izukogen", "shuzenji_nakaizu", "shimoda_minamiizu"].includes(h.ikyu_area_id) && hotelKey(h) !== hotelKey(hak)) || hotels.find((h) => h.city === "Tokyo" && h.stay_type === "onsen_scenic" && hotelKey(h) !== hotelKey(hak));
-    const cty = hotels.find((h) => h.city === "Tokyo" && (h.stay_type || "city") === "city") || hotels[0];
-    const tot = flt ? Number(flt.nights || 10) : 10, n1 = Math.max(1, Math.floor(tot / 3)), n2 = Math.max(1, Math.floor(tot / 3)), n3 = Math.max(1, tot - n1 - n2);
-    plan.flightId = flt ? flt.deal_id : null;
-    plan.stops = [hak, izu, cty].filter(Boolean).map((h, i) => ({ hotelId: hotelKey(h), nights: [n1, n2, n3][i], status: "planned", customNightHkd: null }));
-    commit(ctx, "已載入「東京箱根＋伊豆＋東京」拼圖");
-  }
-
   function buildEmptyBox(ctx) {
-    const mkPre = (t, s, m) => { const b = mkBtn(ctx, "pz-preset-btn", "", () => applyPreset(ctx, m)); b.appendChild(ctx.el("strong", null, t)); b.appendChild(ctx.el("span", { className: "card-meta", textContent: s })); return b; };
     return ctx.el("div", { className: "empty-state" }, [
-      ctx.el("h3", null, "尚未加入任何行程拼圖"),
-      ctx.el("p", null, "可於各分頁點擊「加入行程拼圖」，或一鍵載入下方親子推薦範本再自由加減晚數："),
-      ctx.el("div", { className: "pz-presets-grid" }, [
-        mkPre("🧩 預設 1：名古屋入·東京走 長野雙溫泉＋東京", "免走回頭路 · 一鍵載入機票＋3站住宿", "ngo_tyo"),
-        mkPre("🧩 預設 2：東京箱根＋伊豆＋東京", "關東雙溫泉歎景＋市區購物 · 一鍵載入", "hakone_izu"),
-        mkPre("🧩 預設 3：名古屋・飛驒高山白川鄉・北陸蘆原金澤", "中部北陸名勝＋雙溫泉 · 附白川鄉/恐龍博物館/名古屋城", "chubu_hokuriku"),
-      ]),
+      ctx.el("h3", null, "尚未加入住宿"),
+      ctx.el("p", null, "可在酒店頁加入所選報價，或在上方新增住宿，自行填寫日期及金額。"),
     ]);
   }
   function findSwapCandidates(ctx, cur) {
     const curKey = hotelKey(cur), hotels = (ctx.state.data && ctx.state.data.hotels) || [], out = [], seen = new Set([curKey]);
-    const pushSorted = (list) => list.sort((a, b) => Number(a.per_night_hkd) - Number(b.per_night_hkd)).forEach((h) => { if (out.length < 8) { seen.add(hotelKey(h)); out.push(h); } });
+    const pushSorted = (list) => list.sort((a, b) => a.hotel_name.localeCompare(b.hotel_name)).forEach((h) => { if (out.length < 8) { seen.add(hotelKey(h)); out.push(h); } });
     pushSorted(hotels.filter((h) => !seen.has(hotelKey(h)) && h.ikyu_area_id && h.ikyu_area_id === cur.ikyu_area_id));
     if (out.length < 8) pushSorted(hotels.filter((h) => !seen.has(hotelKey(h)) && h.city === cur.city && (h.stay_type || "city") === (cur.stay_type || "city")));
     return out;
@@ -282,8 +298,8 @@
     const cands = findSwapCandidates(ctx, cur);
     const listEl = cands.length ? ctx.el("div", { className: "pz-swap-list" }, cands.map((h) => ctx.el("div", { className: "pz-swap-item" }, [
       h.photo_url ? ctx.el("img", { src: h.photo_url, alt: h.hotel_name, className: "pz-swap-img", width: 88, height: 56 }) : null,
-      ctx.el("div", { className: "pz-swap-info" }, [ctx.el("div", { className: "pz-swap-name", textContent: h.hotel_name }), ctx.el("div", { className: "pz-swap-meta", textContent: `${h.ikyu_area_zh || h.city} · 評分 ${h.rating} · ${ctx.money(h.per_night_hkd)}/晚` })]),
-      mkBtn(ctx, "btn-primary", "換入此拼圖", () => { activePlan().stops[ui.swapIdx].hotelId = hotelKey(h); activePlan().stops[ui.swapIdx].customNightHkd = null; closeSwapDialog(); commit(ctx, `已換入 ${h.hotel_name}`); }, { style: "flex:0 0 auto" }),
+      ctx.el("div", { className: "pz-swap-info" }, [ctx.el("div", { className: "pz-swap-name", textContent: h.hotel_name }), ctx.el("div", { className: "pz-swap-meta", textContent: `${h.ikyu_area_zh || h.city} · ${h.checkin} 至 ${h.checkout}` })]),
+      mkBtn(ctx, "btn-primary", "換入此住宿", () => { activePlan().stops[ui.swapIdx] = blankStay(h); closeSwapDialog(); commit(ctx, `已換入 ${h.hotel_name}`); }, { style: "flex:0 0 auto" }),
     ].filter(Boolean)))) : ctx.el("p", { className: "card-meta", textContent: "此分區暫無其他可替換住宿。" });
     dlg.appendChild(ctx.el("div", { className: "lightbox-shell" }, [ctx.el("div", { className: "lightbox-head" }, [ctx.el("h2", { id: "puzzle-swap-title", className: "lightbox-title", textContent: `換同區拼圖：${cur.ikyu_area_zh || cur.city}` }), mkBtn(ctx, "lightbox-btn", "關閉", closeSwapDialog)]), listEl]));
     if (!dlg.open) dlg.showModal();
@@ -308,7 +324,8 @@
       const ll = [Number(tr.lat), Number(tr.lng)];
       pts.push(ll); bounds.extend(ll);
       const icon = L.divIcon({ className: "pz-map-pin", iconSize: [44, 44], iconAnchor: [22, 22], html: `<span class="pz-map-pin-badge">${CIRCLED[idx] || idx + 1}</span>` });
-      L.marker(ll, { icon, title: `第${idx + 1}站 ${s.hotel.hotel_name}`, zIndexOffset: 600 }).bindTooltip(`第${idx + 1}站：${s.hotel.hotel_name} (${s.ci.slice(5)}-${s.co.slice(5)})`, { direction: "top" }).addTo(ui.routeLayer);
+      const label = ctx.el("span", null, `第${idx + 1}站：${s.hotel.hotel_name} (${s.ci.slice(5)}-${s.co.slice(5)})`);
+      L.marker(ll, { icon, title: `第${idx + 1}站 ${s.hotel.hotel_name}`, zIndexOffset: 600 }).bindTooltip(label, { direction: "top" }).addTo(ui.routeLayer);
     });
     if (meta.flight && AIRPORTS[meta.flight.return_origin]) { const p = AIRPORTS[meta.flight.return_origin]; pts.push(p); bounds.extend(p); }
     if (window.AppEnhancementsUI && window.AppEnhancementsUI.plotPuzzleSpotsOnLayer) window.AppEnhancementsUI.plotPuzzleSpotsOnLayer(L, ui.routeLayer, bounds, ctx.state.data, activePlan());
@@ -373,7 +390,7 @@
     if (!visible || !ctx.clear || !ctx.el) return;
     ctx.clear(dock);
     dock.appendChild(ctx.el("div", { className: "puzzle-dock-inner" }, [
-      ctx.el("span", { className: "puzzle-dock-text", textContent: `🧩 ${meta.flight ? "已選機票" : "自訂"} · ${meta.stops.length}站 ${meta.coveredNights}/${meta.totalNights}晚 · ${ctx.money(meta.total4PaxHkd)}` }),
+      ctx.el("span", { className: "puzzle-dock-text", textContent: `${meta.flight ? "已選機票" : "自訂"} · ${meta.stops.length}站 ${meta.coveredNights}/${meta.totalNights}晚 · 已知小計 ${subtotalText(ctx, meta.total4PaxHkd)}` }),
       mkBtn(ctx, "puzzle-dock-btn", "打開拼圖", () => { if (window.LeafletMapUI && window.LeafletMapUI.exitFullscreen) window.LeafletMapUI.exitFullscreen(); goTab("tab-puzzle"); }),
     ]));
   }
@@ -382,16 +399,16 @@
     const ctx = mergeCtx(rawCtx), on = activePlan().flightId === f.deal_id;
     return mkBtn(ctx, `btn-secondary puzzle-add-btn${on ? " is-in-puzzle" : ""}`, on ? `✓ 已選為方案${pState.activePlan}機票` : `🧩 設為方案${pState.activePlan}機票`, () => {
       const plan = activePlan();
-      plan.flightId = plan.flightId === f.deal_id ? null : f.deal_id;
+      if (plan.flightId === f.deal_id) clearFlight(plan); else setFlight(plan, f);
       commit(ctx, plan.flightId ? `已設定方案${pState.activePlan}機票` : "已取消拼圖機票");
     }, { "aria-pressed": on ? "true" : "false" });
   }
   function makeHotelBtn(rawCtx, h) {
-    const ctx = mergeCtx(rawCtx), k = hotelKey(h), idx = activePlan().stops.findIndex((s) => hotelKey(ctx.state.hotelMap[s.hotelId]) === k);
+    const ctx = mergeCtx(rawCtx), id = h.deal_id || hotelKey(h), idx = activePlan().stops.findIndex((s) => (s.quoteDealId || s.hotelId) === id);
     return mkBtn(ctx, `btn-secondary puzzle-add-btn${idx >= 0 ? " is-in-puzzle" : ""}`, idx >= 0 ? `✓ 已入拼圖（第${idx + 1}站）` : "🧩 加入行程拼圖", () => {
-      const plan = activePlan(), cur = plan.stops.findIndex((s) => hotelKey(ctx.state.hotelMap[s.hotelId]) === k);
+      const plan = activePlan(), cur = plan.stops.findIndex((s) => (s.quoteDealId || s.hotelId) === id);
       if (cur >= 0) { plan.stops.splice(cur, 1); commit(ctx, `已從拼圖移除 ${h.hotel_name}`); }
-      else { plan.stops.push({ hotelId: h.deal_id || k, quoteDealId: h.deal_id || null, nights: clampN(h.nights || 2), status: "planned", customNightHkd: null, selectedSpots: [] }); commit(ctx, `已將 ${h.hotel_name} 加入方案${pState.activePlan}拼圖`); }
+      else { plan.stops.push(blankStay(h)); commit(ctx, `已將 ${h.hotel_name} 加入方案${pState.activePlan}拼圖`); }
     }, { "aria-pressed": idx >= 0 ? "true" : "false" });
   }
   function makeComboBtn(rawCtx, p) {
@@ -399,23 +416,22 @@
     const on = plan.flightId === p.flight.deal_id && plan.stops.some((s) => hotelKey(ctx.state.hotelMap[s.hotelId]) === hKey);
     return mkBtn(ctx, `btn-secondary puzzle-add-btn${on ? " is-in-puzzle" : ""}`, on ? `✓ 已在方案${pState.activePlan}拼圖` : "🧩 用此機＋酒開始拼圖", () => {
       const cur = activePlan();
-      cur.flightId = p.flight.deal_id;
-      cur.stops = [{ hotelId: p.hotel.deal_id || hKey, quoteDealId: p.hotel.deal_id || null, nights: clampN(p.hotel.nights || 2), status: "planned", customNightHkd: null, selectedSpots: [] }];
+      setFlight(cur, p.flight);
+      if (!cur.stops.some((s) => s.quoteDealId === p.hotel.deal_id)) cur.stops.push(blankStay(p.hotel));
       commit(ctx, `已將此機＋酒套票加入方案${pState.activePlan}拼圖`);
     }, { "aria-pressed": on ? "true" : "false" });
   }
-  function makeRouteBtn(rawCtx, r, splits) {
+  function makeRouteBtn(rawCtx, r) {
     const ctx = mergeCtx(rawCtx);
-    return mkBtn(ctx, "btn-secondary puzzle-add-btn", "🧩 載入此 3 站路線到拼圖", () => {
-      const plan = activePlan(), sp = Array.isArray(splits) && splits.length === 3 ? splits : (r.default_splits || [2, 2, 1]);
-      plan.flightId = r.flight_id || null;
-      plan.stops = [[r.hotel1_id, sp[0]], [r.hotel2_id, sp[1]], [r.hotel3_id, sp[2]]].filter(([id]) => Boolean(id && ctx.state.hotelMap[id]))
-        .map(([id, n]) => ({ hotelId: id, quoteDealId: id, nights: clampN(n), status: "planned", customNightHkd: null, selectedSpots: [] }));
+    return mkBtn(ctx, "btn-secondary puzzle-add-btn", "載入此 3 站路線到拼圖", () => {
+      const plan = activePlan(), f = ctx.state.flightMap[r.flight_id];
+      if (f) setFlight(plan, f); else clearFlight(plan);
+      plan.stops = [r.hotel1_id, r.hotel2_id, r.hotel3_id].map((id) => ctx.state.hotelMap[id]).filter(Boolean).map((h) => blankStay(h));
       commit(ctx, `已載入「${r.title_zh}」至方案${pState.activePlan}`);
       goTab("tab-puzzle");
     });
   }
 
   function init(ctx) { ui.ctx = ctx; loadState(ctx); render(ctx); syncDock(ctx); }
-  window.TripPuzzleUI = { init, render, syncDock, makeFlightBtn, makeHotelBtn, makeComboBtn, makeRouteBtn, getCtx: () => ui.ctx, getActivePlan: activePlan, commitPlan: (msg) => commit(ui.ctx, msg) };
+  window.TripPuzzleUI = { init, render, syncDock, makeFlightBtn, makeHotelBtn, makeComboBtn, makeRouteBtn, blankStay, getCtx: () => ui.ctx, getActivePlan: activePlan, commitPlan: (msg) => commit(ui.ctx, msg) };
 })();

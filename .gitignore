@@ -32,3 +32,7 @@ dashboard/data_bundle.js
 Thumbs.db
 *.tmp
 *.log
+
+# Local refresh transaction workspace and lock
+/.refresh-*/
+/data/.refresh.lock

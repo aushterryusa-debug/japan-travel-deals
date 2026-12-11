@@ -1,12 +1,18 @@
 """Flight codeshare, routing rules, Taiwan dual-mode transit, official URLs, and scoring helpers."""
 from __future__ import annotations
 import base64
-from datetime import date, datetime, timedelta
+import hashlib
+from datetime import date, timedelta
 import re
 from statistics import median
 from typing import Any
 from urllib.parse import quote
 from scrapers import config as cfg
+from scrapers.flight_quote_rules import (
+    TAIWAN_AIRPORTS as TAIWAN_AIRPORTS, baggage_estimate_evidence, compute_leg_baggage as compute_leg_baggage, elapsed_minutes,
+    extract_leg_bag_status as extract_leg_bag_status, quote_leg_baggage as quote_leg_baggage,
+    taiwan_transfer_preferred, transfer_detail,
+)
 
 RAW_XMAS_DATES: tuple[tuple[str, str, str], ...] = (("2026-12-23", "2027-01-03", "xmas_23dec_03jan"), ("2026-12-23", "2027-01-02", "xmas_23dec_02jan"), ("2026-12-22", "2027-01-02", "xmas_22dec_02jan"), ("2026-12-20", "2026-12-30", "xmas_20dec_30dec"), ("2026-12-24", "2027-01-03", "xmas_24dec_03jan"))
 RAW_OFFPEAK_DATES: tuple[tuple[str, str, str], ...] = (("2026-12-14", "2026-12-19", "mid_dec_offpeak"), ("2027-01-14", "2027-01-19", "jan_winter_dip"), ("2027-02-04", "2027-02-09", "cny_peak"), ("2027-02-15", "2027-02-20", "post_cny_dip"))
@@ -21,7 +27,6 @@ ELIGIBLE_CARRIERS: frozenset[str] = frozenset({"CX", "UO", "HB", "HX", "CI", "BR
 SUBSIDIARY_TO_PARENT: dict[str, str] = {"NU": "JL", "JC": "JL", "XM": "JL", "EH": "NH", "NQ": "NH", "FW": "NH", "HD": "NH", "6J": "NH", "7G": "NH", "AE": "CI", "B7": "BR"}
 BANNED_CARRIERS: frozenset[str] = frozenset({"MU", "FM", "CA", "CZ", "MF", "ZH", "3U", "HO", "9C", "SC", "TV", "5J", "PR", "TR", "SQ", "TG", "VN", "AK", "VZ", "SL"})
 BANNED_LAYOVER_AIRPORTS: frozenset[str] = frozenset({"PVG", "SHA", "PEK", "PKX", "CAN", "SZX", "XMN", "TFU", "CTU", "HGH", "NKG", "TAO", "MNL", "CEB", "CRK", "BKK", "DMK", "SIN", "HAN", "SGN", "KUL", "GMP", "PUS"})
-TAIWAN_AIRPORTS: frozenset[str] = frozenset({"TPE", "TSA", "KHH", "RMQ"})
 JAPAN_LAYOVER_AIRPORTS: frozenset[str] = frozenset({"HND", "NRT", "KIX", "ITM", "NGO", "FUK", "OKA", "CTS"})
 AIRLINE_NAMES: dict[str, str] = {"UO": "HK Express", "HB": "Greater Bay Airlines", "MM": "Peach", "GK": "Jetstar Japan", "HX": "Hong Kong Airlines", "CX": "Cathay Pacific", "NH": "ANA", "JL": "JAL", "CI": "China Airlines", "BR": "EVA Air", "JX": "STARLUX Airlines", "OZ": "Asiana Airlines", "KE": "Korean Air", "IT": "Tigerair Taiwan"}
 OFFICIAL_AIRLINE_URLS: dict[str, str] = {"CX": "https://www.cathaypacific.com/cx/zh_HK.html", "UO": "https://www.hkexpress.com/zh-hk/", "HB": "https://www.greaterbay-airlines.com/hk/zh_HK.html", "HX": "https://www.hongkongairlines.com/zh_HK/hx/homepage", "CI": "https://www.china-airlines.com/hk/zh", "BR": "https://www.evaair.com/zh-hk/index.html", "JX": "https://www.starlux-airlines.com/zh-TW", "KE": "https://www.koreanair.com/?hl=zh-HK", "OZ": "https://flyasiana.com/C/HK/ZH/index", "JL": "https://www.jal.co.jp/hk/zhhk/", "NH": "https://www.ana.co.jp/zh/hk/", "MM": "https://www.flypeach.com/hk", "GK": "https://www.jetstar.com/hk/zh/home", "IT": "https://www.tigerairtw.com/zh-hk"}
@@ -33,7 +38,6 @@ BANNED_TIER3_OTAS: tuple[str, ...] = ("kiwi", "iwofly", "gotogate", "jetabroad",
 PROVIDER_FALLBACKS: dict[str, str] = {"BOOKINGFLIGHTS": "Booking.com", "CTRIP": "Trip.com", "TRIPCOM": "Trip.com", "EXPEDIA": "Expedia", "AGODA": "Agoda", **AIRLINE_NAMES}
 LAYOVER_CITY_ZH: dict[str, str] = {"TPE": "台北", "TSA": "台北松山", "KHH": "高雄", "RMQ": "台中", "ICN": "首爾仁川", "HND": "東京羽田", "NRT": "東京成田", "KIX": "大阪關西", "ITM": "大阪伊丹", "NGO": "名古屋", "KMQ": "小松", "TOY": "富山", "FUK": "福岡", "OKA": "沖繩", "CTS": "札幌"}
 HUB_GROUP_MAP: dict[str, str] = {"NRT": "TYO", "HND": "TYO", "TYO": "TYO"}
-BAGGAGE_SPECS: dict[str, dict[str, Any]] = {**dict(cfg.CARRIER_BAGGAGE_ESTIMATES), "Jetstar Japan": {"addon_20kg_one_way_hkd": 320}, "Tigerair Taiwan": {"addon_20kg_one_way_hkd": 340}}
 
 def clean_text(val: Any) -> str:
     return str(val or "").replace("\u2014", "-").strip()
@@ -112,26 +116,6 @@ def select_trusted_kayak_option(res: dict[str, Any], providers: dict[str, Any], 
             return bo, disp
     return None
 
-def extract_leg_bag_status(res: dict[str, Any], bo: dict[str, Any], leg_idx: int) -> str:
-    fee_cat = res.get("feeCategories")
-    if isinstance(fee_cat, dict) and fee_cat.get("CHECKED_BAG") in ("INCLUDED", "FEE"):
-        return str(fee_cat["CHECKED_BAG"])
-    amenity_groups = [a.get("fareAmenities") or [] for a in (bo.get("detailedFareAttributes") or []) if leg_idx in (a.get("legIndices") or [])]
-    for group in (*amenity_groups, bo.get("fareAmenities") or []):
-        for item in group:
-            if item.get("type") == "CHECKED_BAG":
-                return "FEE" if (item.get("restriction") == "INCLUDED" and item.get("includedCheckedBagCount") == 0) else (clean_text(item.get("restriction") or "UNKNOWN") or "UNKNOWN")
-    return "UNKNOWN"
-
-def compute_leg_baggage(leg_info: dict[str, Any], checked_status: str) -> tuple[bool, int]:
-    is_lcc, all_fsc = bool(leg_info["is_lcc_operated"]), bool(leg_info["all_fsc_operated"])
-    if checked_status == "INCLUDED" and not is_lcc:
-        return True, 0
-    if checked_status == "FEE" or is_lcc or not all_fsc:
-        per_bag = int((BAGGAGE_SPECS.get(str(leg_info["operating_airline"])) or {}).get("addon_20kg_one_way_hkd") or 0)
-        return False, (per_bag if per_bag > 0 else 420) * 2
-    return True, 0
-
 def fmt_mins_compact(mins: int) -> str:
     hrs, rem = divmod(max(0, int(mins)), 60)
     return f"{hrs}h{rem:02d}m" if (hrs and rem) else (f"{hrs}h" if hrs else f"{rem}m")
@@ -157,13 +141,33 @@ def inspect_segment_fields(spec: dict[str, str]) -> dict[str, Any]:
     label = f"CX{flt_str} ({op_flt or 'UO'}執飛)" if (mkt_code == "CX" and op_code == "UO") else (f"{mkt_code}{flt_str} ({op_name if is_lcc else (op_code or op_name)}執飛)" if is_cs else f"{mkt_code}{flt_str}")
     return {"flight_no": f"{mkt_code}{flt_str}", "operating_flight_no": op_flt, "label": label, "marketing_code": mkt_code, "marketing_airline": mkt_name, "operating_code": op_code or mkt_code, "operating_airline": op_name, "is_codeshare": is_cs, "is_lcc": is_lcc, "origin": spec["origin"], "dest": spec["dest"], "dep_date": spec["dep_date"], "dep_time": spec["dep_time"], "arr_date": spec["arr_date"] or spec["dep_date"], "arr_time": spec["arr_time"]}
 
+def assemble_timed_leg(segs: list[dict[str, Any]], fallback_date: str) -> dict[str, Any]:
+    if not segs or any(elapsed_minutes(s, s) <= 0 for s in segs):
+        raise ValueError("Missing or invalid segment times")
+    transfers = [transfer_detail(left, right) for left, right in zip(segs, segs[1:])]
+    layovers = [(left["dest"], right["origin"], t["minutes"], t["arrival_date"] != t["departure_date"])
+                for left, right, t in zip(segs, segs[1:], transfers)]
+    if any(a != b or minutes < 0 for a, b, minutes, _ in layovers):
+        raise ValueError("Disconnected segment times or airports")
+    leg = assemble_leg_from_segments(segs, elapsed_minutes(segs[0], segs[-1]), layovers, fallback_date)
+    return {**leg, "taiwan_transfers": [t for t in transfers if t["airport"] in TAIWAN_AIRPORTS]}
+
+
+def booking_ticket(leg: dict[str, Any], url: str) -> dict[str, Any]:
+    return {"origin": leg["origin"], "destination": leg["dest"], "departure_date": leg["dep_date"],
+            "departure_time": leg["dep_time"], "arrival_date": leg["arr_date"], "arrival_time": leg["arr_time"],
+            "flight_numbers": leg["flight_numbers"], "url": url,
+            "baggage_status": leg.get("baggage_status", "unknown"),
+            "baggage_estimate_evidence": leg.get("baggage_estimate_evidence")}
+
+
 def assemble_leg_from_segments(segs: list[dict[str, Any]], total_mins: int, layovers: list[tuple[str, str, int, bool]], fallback_date: str = "") -> dict[str, Any]:
     lay_airports, lay_details, lay_descs = [], [], []
     for ap1, ap2, mins, is_ov in layovers:
         ap_tag, city_zh, dur_s = (ap1 if ap1 == ap2 else f"{ap1}/{ap2}"), LAYOVER_CITY_ZH.get(ap1, ap1), fmt_mins_compact(mins)
         lay_airports.append(ap_tag)
         lay_details.append((ap_tag, mins, is_ov))
-        suf = " (台灣過夜)" if (ap1 == ap2 and ap1 in TAIWAN_AIRPORTS and mins > 360) else ""
+        suf = " (台灣過夜)" if (ap1 == ap2 and ap1 in TAIWAN_AIRPORTS and is_ov) else ""
         lay_descs.append(f"經{city_zh} {ap1} 轉機 {dur_s}{suf}" if ap1 == ap2 else f"經{city_zh} {ap1}轉{ap2} 換機場 {dur_s}")
     is_cs, is_lcc = any(s["is_codeshare"] for s in segs), any(s["is_lcc"] for s in segs)
     all_fsc = all((s["operating_airline"] in FSC_CARRIERS) and not s["is_lcc"] for s in segs)
@@ -191,14 +195,10 @@ def extract_leg_meta(leg_ref: dict[str, Any], payload: dict[str, Any], fallback_
         ad, at = _split_iso_dt(str(rs.get("arrival") or ""), dd)
         op = clean_text(rs.get("operationalAirline") or rs.get("operatingAirline") or rs.get("operationalDisplay"))
         segs.append(inspect_segment_fields({"mkt": m_raw, "flt": clean_text(rs.get("flightNumber")), "op": op, "origin": clean_text(rs.get("origin")), "dest": clean_text(rs.get("destination")), "dep_date": dd, "dep_time": dt, "arr_date": ad, "arr_time": at}))
-    layovers: list[tuple[str, str, int, bool]] = []
-    for idx, sr in enumerate(seg_refs[:-1]):
-        mins = int((sr.get("layover") or {}).get("duration") or 0)
-        c_iso, n_iso = clean_text(raw_segs[idx].get("arrival")), clean_text(raw_segs[idx + 1].get("departure"))
-        if mins <= 0 and "T" in c_iso and "T" in n_iso:
-            mins = max(0, int((datetime.fromisoformat(n_iso[:19]) - datetime.fromisoformat(c_iso[:19])).total_seconds() // 60))
-        layovers.append((segs[idx]["dest"], segs[idx + 1]["origin"], mins, bool(segs[idx]["arr_date"] != segs[idx + 1]["dep_date"])))
-    return assemble_leg_from_segments(segs, int(leg.get("duration") or 0), layovers, fallback_date)
+    try:
+        return assemble_timed_leg(segs, fallback_date)
+    except ValueError:
+        return {"stops": 99}
 
 def is_leg_routing_allowed(leg: dict[str, Any]) -> bool:
     codes = {canonical_carrier_code(c) for c in leg.get("carrier_codes", []) if c}
@@ -210,7 +210,7 @@ def is_leg_routing_allowed(leg: dict[str, Any]) -> bool:
             return False
         if ap == "ICN" and (not (75 <= mins <= 300) or is_ov):
             return False
-        if ap in TAIWAN_AIRPORTS and not (50 <= mins <= 2160):
+        if ap in TAIWAN_AIRPORTS and not (50 <= mins <= 1200):
             return False
         if ap in JAPAN_LAYOVER_AIRPORTS and not (50 <= mins <= 360):
             return False
@@ -218,9 +218,13 @@ def is_leg_routing_allowed(leg: dict[str, Any]) -> bool:
             return False
     return True
 
-def finalize_leg(leg_base: dict[str, Any], bag_inc: bool, addon_hkd: int, provider: str) -> dict[str, Any]:
+def finalize_leg(leg_base: dict[str, Any], bag_inc: bool, addon_hkd: int, provider: str, bag_status: str | None = None) -> dict[str, Any]:
     clean_leg = {k: v for k, v in leg_base.items() if k not in ("carrier_codes", "layover_details")}
-    return {**clean_leg, "baggage_included": bag_inc, "baggage_addon_hkd": addon_hkd, "ota_provider": provider}
+    status = bag_status or ("included" if bag_inc else ("estimated" if addon_hkd else "unknown"))
+    return {**clean_leg, "baggage_included": bag_inc, "baggage_addon_hkd": addon_hkd, "ota_provider": provider,
+            "baggage_status": status, "baggage_estimate_evidence": baggage_estimate_evidence(leg_base) if status == "estimated" else None,
+            "taiwan_transfer_minutes": [m for ap, m, _ in leg_base.get("layover_details", []) if ap in TAIWAN_AIRPORTS],
+            "taiwan_crosses_midnight": any(overnight for ap, _, overnight in leg_base.get("layover_details", []) if ap in TAIWAN_AIRPORTS)}
 
 def build_deal_record(out_leg: dict[str, Any], ret_leg: dict[str, Any], meta: dict[str, Any]) -> dict[str, Any]:
     base_4pax, addon, bag_inc = int(meta["base_4pax"]), int(meta["addon"]), bool(meta["bag_inc"])
@@ -228,18 +232,34 @@ def build_deal_record(out_leg: dict[str, Any], ret_leg: dict[str, Any], meta: di
     out_arr, ret_arr = str(out_leg.get("arr_date") or dep_date), str(ret_leg.get("arr_date") or ret_date)
     max_lay = max(int(out_leg.get("max_layover_mins") or 0), int(ret_leg.get("max_layover_mins") or 0))
     all_aps = [*out_leg.get("layover_airports", []), *ret_leg.get("layover_airports", [])]
-    tw_ov = bool(meta.get("taiwan_sleepover")) or (any(a in TAIWAN_AIRPORTS for a in all_aps) and max_lay > 360)
+    tw_minutes = [*out_leg.get("taiwan_transfer_minutes", []), *ret_leg.get("taiwan_transfer_minutes", [])]
+    bag_statuses = [leg.get("baggage_status", "unknown") for leg in (out_leg, ret_leg)]
+    bag_status = "unknown" if "unknown" in bag_statuses else ("included" if bag_inc else "estimated")
+    tw_ov = bool(meta.get("taiwan_sleepover")) or any(leg.get("taiwan_crosses_midnight") for leg in (out_leg, ret_leg))
+    if not tw_minutes:
+        tw_ov |= any(a in TAIWAN_AIRPORTS for a in all_aps) and max_lay > 360
     transit_cat, tw_sleep = ("direct", False) if (out_leg["stops"] == 0 and ret_leg["stops"] == 0 and not tw_ov) else (("taiwan_overnight", True) if tw_ov else ("short_transit", False))
-    ret_next_day, long_trap = bool(ret_arr > ret_date), (False if tw_sleep else bool(max_lay > 360))
-    if tw_sleep:
+    ret_next_day, long_trap = bool(ret_arr > ret_date), (False if (tw_sleep or tw_minutes) else bool(max_lay > 360))
+    if tw_sleep or tw_minutes:
         tw_cut = "2027-01-03" if (p_tag.startswith("xmas_") or "2027-01-01" <= ret_date <= "2027-01-05") else (date.fromisoformat(ret_date) + timedelta(days=1)).isoformat()
         safe_arr = safe_jan3 = bool(ret_arr <= tw_cut)
     else:
         safe_arr = bool(not ret_next_day and not long_trap)
         safe_jan3 = bool(ret_arr <= "2027-01-03" and not long_trap) if "2027-01-01" <= ret_date <= "2027-01-05" else (bool(ret_arr <= "2027-01-03" and safe_arr) if p_tag.startswith("xmas_") else safe_arr)
     lay_zh = "來回直航" if (out_leg["stops"] == 0 and ret_leg["stops"] == 0) else (f"去程直航 · 回程{ret_leg['layover_zh']}" if out_leg["stops"] == 0 else (f"去程{out_leg['layover_zh']} · 回程直航" if ret_leg["stops"] == 0 else f"去程{out_leg['layover_zh']} · 回程{ret_leg['layover_zh']}"))
-    bag_zh = ("已包寄艙 (每人1件23kg)" if (out_leg.get("all_fsc_operated") and ret_leg.get("all_fsc_operated")) else "已包寄艙 (票價已包每人1件寄艙)") if bag_inc else f"{'未包寄艙·單程需加購' if bool(out_leg.get('baggage_included')) != bool(ret_leg.get('baggage_included')) else '未包寄艙'} (計埋家庭2件20kg估算 +HK${addon:,})"
+    bag_zh = "已確認票價包括家庭2件20kg寄艙" if bag_inc else f"{'未包寄艙·單程需加購' if bool(out_leg.get('baggage_included')) != bool(ret_leg.get('baggage_included')) else '未包寄艙'} (計埋家庭2件20kg估算 +HK${addon:,})"
+    if bag_status == "unknown":
+        bag_zh = "寄艙費未能確認"
     return {
+        "flight_integrity_version": 2,
+        "taiwan_transfers": [*out_leg.get("taiwan_transfers", []), *ret_leg.get("taiwan_transfers", [])],
+        "booking_tickets": meta.get("booking_tickets") or [
+            booking_ticket(out_leg, meta["out_url"]), booking_ticket(ret_leg, meta["ret_url"]),
+        ],
+        "booking_type": meta.get("booking_type", "through_ticket" if meta["trip_type"] == "round_trip" else "separate_tickets"),
+        "taiwan_transfer_minutes": tw_minutes,
+        "taiwan_transfer_preferred": not any(a in TAIWAN_AIRPORTS for a in all_aps) or bool(tw_minutes and all(map(taiwan_transfer_preferred, tw_minutes))),
+        "baggage_status": bag_status, "baggage_cost_known": bag_status != "unknown",
         "trip_type": meta["trip_type"], "origin": cfg.ORIGIN, "outbound_dest": out_leg["dest"], "return_origin": ret_leg["origin"],
         "outbound_date": dep_date, "return_date": ret_date, "outbound_arrival_date": out_arr, "return_arrival_date": ret_arr,
         "nights": meta["nights"], "period_tag": p_tag, "outbound_airline": out_leg["airline_display"], "return_airline": ret_leg["airline_display"],
@@ -254,7 +274,8 @@ def build_deal_record(out_leg: dict[str, Any], ret_leg: dict[str, Any], meta: di
         "max_layover_mins": max_lay, "layover_zh": lay_zh, "transit_category": transit_cat, "taiwan_sleepover": tw_sleep,
         "return_next_day_arrival": ret_next_day, "long_layover_trap": long_trap, "school_safe_arrival": safe_arr, "school_safe_jan3": safe_jan3,
         "ota_provider": meta["ota_provider"], "per_person_hkd": round(base_4pax / 4, 2), "total_4pax_base_hkd": base_4pax,
-        "baggage_included": bag_inc, "baggage_note_zh": bag_zh, "baggage_detail": meta["bag_detail"], "est_family_baggage_addon_hkd": addon,
+        "baggage_included": bag_inc, "baggage_note_zh": bag_zh, "baggage_detail": "Checked baggage cost unconfirmed." if bag_status == "unknown" else meta["bag_detail"], "est_family_baggage_addon_hkd": addon,
+        "all_in_total_4pax_hkd": None if bag_status == "unknown" else base_4pax + addon,
         "true_total_4pax_hkd": base_4pax + addon, "source_name": meta["source_name"], "booking_url": meta["booking_url"],
         "outbound_booking_url": meta["out_url"], "return_booking_url": meta["ret_url"],
         "official_airline_url": resolve_official_airline_url(out_leg.get("primary_code") or out_leg["airline_display"], out_leg["operating_airline"]),
@@ -263,10 +284,14 @@ def build_deal_record(out_leg: dict[str, Any], ret_leg: dict[str, Any], meta: di
         "price_verified": str(meta.get("price_verified") or ""), "outbound_leg": out_leg, "return_leg": ret_leg, "scraped_at": meta["scraped_at"],
     }
 
+def quote_price_known(deal: dict[str, Any]) -> bool:
+    return deal.get("baggage_cost_known") is not False and deal.get("true_total_4pax_hkd") is not None
+
+
 def filter_routing_and_korea_deals(deals: list[dict[str, Any]]) -> list[dict[str, Any]]:
     direct_min: dict[tuple[str, str, str], int] = {}
     for d in deals:
-        if d.get("transit_category") == "direct":
+        if d.get("transit_category") == "direct" and quote_price_known(d):
             k = (d["period_tag"], d["outbound_dest"], d["return_origin"])
             direct_min[k] = min(direct_min.get(k, 999999), int(d["true_total_4pax_hkd"]))
     kept: list[dict[str, Any]] = []
@@ -274,9 +299,13 @@ def filter_routing_and_korea_deals(deals: list[dict[str, Any]]) -> list[dict[str
         if int(d.get("true_total_4pax_hkd") or 0) > 65000:
             continue
         aps = set(d.get("outbound_layover_airports", [])) | set(d.get("return_layover_airports", []))
-        if any("/" in a or a in BANNED_LAYOVER_AIRPORTS for a in aps) or (not d.get("taiwan_sleepover") and int(d.get("max_layover_mins") or 0) > 360):
+        if any("/" in a or a in BANNED_LAYOVER_AIRPORTS for a in aps):
             continue
-        if "ICN" in aps and d["outbound_dest"] not in REGIONAL_HUBS and d["return_origin"] not in REGIONAL_HUBS:
+        if any(minutes > 1200 for minutes in d.get("taiwan_transfer_minutes", [])):
+            continue
+        if not (aps & TAIWAN_AIRPORTS) and int(d.get("max_layover_mins") or 0) > 360:
+            continue
+        if quote_price_known(d) and "ICN" in aps and d["outbound_dest"] not in REGIONAL_HUBS and d["return_origin"] not in REGIONAL_HUBS:
             if (dm := direct_min.get((d["period_tag"], d["outbound_dest"], d["return_origin"]))) is not None and int(d["true_total_4pax_hkd"]) >= dm:
                 continue
         kept.append(d)
@@ -285,10 +314,14 @@ def filter_routing_and_korea_deals(deals: list[dict[str, Any]]) -> list[dict[str
 def compute_route_medians(all_deals: list[dict[str, Any]]) -> dict[str, float]:
     buckets: dict[str, list[float]] = {}
     for deal in all_deals:
+        if not quote_price_known(deal):
+            continue
         buckets.setdefault(HUB_GROUP_MAP.get(deal["outbound_dest"], deal["outbound_dest"]), []).append(float(deal["true_total_4pax_hkd"]))
     return {group: round(float(median(vals)), 2) for group, vals in buckets.items() if vals}
 
 def score_deal(deal: dict[str, Any], route_medians: dict[str, float]) -> dict[str, Any]:
+    if not quote_price_known(deal):
+        return {**deal, "route_median_4pax_hkd": None, "discount_vs_median_pct": None, "deep_value_score": 0.0}
     route_med = route_medians.get(HUB_GROUP_MAP.get(deal["outbound_dest"], deal["outbound_dest"]), float(deal["true_total_4pax_hkd"]))
     true_total = float(deal["true_total_4pax_hkd"])
     discount_pct = round((route_med - true_total) / route_med * 100.0, 1) if route_med > 0 else 0.0
@@ -301,8 +334,11 @@ def score_deal(deal: dict[str, Any], route_medians: dict[str, float]) -> dict[st
 
 def assign_deal_ids(deals: list[dict[str, Any]], start_idx: int = 1) -> list[dict[str, Any]]:
     code_map = {"round_trip": "RT", "split_mixed_airline": "MIX", "split_open_jaw": "OJ"}
-    for idx, deal in enumerate(deals, start=start_idx):
-        deal["deal_id"] = f"FLT-{deal['outbound_dest']}-{deal['outbound_date'].replace('-', '')}-{code_map[deal['trip_type']]}-{idx:03d}"
+    for deal in deals:
+        identity = [deal.get(key) for key in ("outbound_dest", "return_origin", "outbound_date", "return_date",
+                    "outbound_flight_numbers", "return_flight_numbers", "booking_type", "ota_provider")]
+        suffix = hashlib.sha256(repr(identity).encode()).hexdigest()[:16]
+        deal["deal_id"] = f"FLT-{deal['outbound_dest']}-{deal['outbound_date'].replace('-', '')}-{code_map[deal['trip_type']]}-{suffix}"
     return deals
 
 def _deal_tw_codes(deal: dict[str, Any]) -> list[str]:
@@ -312,8 +348,8 @@ def _deal_tw_codes(deal: dict[str, Any]) -> list[str]:
     return sorted(codes & TW_CARRIERS)
 
 def _add_if_new(selected: list[dict[str, Any]], seen_sig: set[tuple[Any, ...]], deal: dict[str, Any]) -> bool:
-    u17 = int(deal.get("true_total_4pax_hkd") or 999999) <= 17000
-    base = (deal["trip_type"], deal["outbound_dest"], deal["return_origin"], deal["outbound_date"], deal["return_date"], deal["outbound_airline"], deal["return_airline"], deal["transit_category"], deal["school_safe_arrival"])
+    u17 = quote_price_known(deal) and int(deal.get("true_total_4pax_hkd") or 999999) <= 17000
+    base = (deal["trip_type"], deal["outbound_dest"], deal["return_origin"], deal["outbound_date"], deal["return_date"], deal["outbound_airline"], deal["return_airline"], deal["transit_category"], deal["school_safe_arrival"], deal.get("taiwan_transfer_preferred"), quote_price_known(deal))
     sig = (*base, deal["outbound_flight_numbers"], deal["return_flight_numbers"]) if u17 else base
     if sig not in seen_sig:
         seen_sig.add(sig)
@@ -323,6 +359,8 @@ def _add_if_new(selected: list[dict[str, Any]], seen_sig: set[tuple[Any, ...]], 
 
 def _select_for_period(scored_deals: list[dict[str, Any]], seen_sig: set[tuple[Any, ...]], cap: int) -> list[dict[str, Any]]:
     ordered = sorted(scored_deals, key=lambda d: (not d["school_safe_arrival"], d["true_total_4pax_hkd"], -d["deep_value_score"]))
+    unknown = [d for d in ordered if not quote_price_known(d)]
+    ordered = [d for d in ordered if quote_price_known(d)]
     selected, over_selected, seen_slots, over_cap = [], [], set(), max(48, cap)
     u17_grp: dict[tuple[Any, ...], int] = {}
     for d in ordered:
@@ -331,7 +369,7 @@ def _select_for_period(scored_deals: list[dict[str, Any]], seen_sig: set[tuple[A
             band = "dir" if d["transit_category"] == "direct" else ("play" if (d.get("taiwan_sleepover") and int(d.get("max_layover_mins") or 0) >= 720) else d["transit_category"])
             tws = tuple(_deal_tw_codes(d))
             csig = ("TW", *tws) if tws else ("O", d["outbound_airline"], d["return_airline"])
-            gk = (d["trip_type"], d["outbound_dest"], d["return_origin"], band, csig)
+            gk = (d["trip_type"], d["outbound_dest"], d["return_origin"], band, csig, d.get("taiwan_transfer_preferred"))
             lim = 3 if is_xmas else 2
             if d.get("price_verified") == "gf_step2_rt_live" or u17_grp.get(gk, 0) < lim:
                 if _add_if_new(selected, seen_sig, d):
@@ -359,7 +397,12 @@ def _select_for_period(scored_deals: list[dict[str, Any]], seen_sig: set[tuple[A
         if len(over_selected) >= over_cap:
             break
         _add_if_new(over_selected, seen_sig, d)
-    return [*selected, *over_selected[:over_cap]]
+    unknown_selected: list[dict[str, Any]] = []
+    for d in unknown:
+        if len(unknown_selected) >= cap:
+            break
+        _add_if_new(unknown_selected, seen_sig, d)
+    return [*selected, *over_selected[:over_cap], *unknown_selected]
 
 def select_diverse_deals(scored_deals: list[dict[str, Any]], all_tags: tuple[str, ...], xmas_tags: set[str]) -> list[dict[str, Any]]:
     seen_sig, combined, cap_map = set(), [], {"xmas_23dec_03jan": 112, "xmas_23dec_02jan": 74}

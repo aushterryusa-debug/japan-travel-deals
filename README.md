@@ -6,8 +6,9 @@ Live travel deal scanner, Rakuten coupon verification proof, and offline decisio
 
 - **Live WebApp (Firebase Hosting)**: https://japan-family-deals-hk.web.app (or double-click [OPEN_WEBAPP.bat](OPEN_WEBAPP.bat))
 - Double-click [OPEN_DASHBOARD.bat](OPEN_DASHBOARD.bat) to open [dashboard/index.html](dashboard/index.html) offline via `file:///` with zero CORS errors.
-- Double-click [RUN_SCAN.bat](RUN_SCAN.bat) to re-run the flight and 3-OTA hotel scrapers (Rakuten JP, Ikyu JP, JTB Japan), rebuild [Japan_Deals_App.html](Japan_Deals_App.html) and [public/index.html](public/index.html), and automatically redeploy the live Firebase WebApp.
-- Double-click [DEPLOY_WEBAPP.bat](DEPLOY_WEBAPP.bat) to recompile and push the latest local data straight to Firebase Hosting without re-scraping.
+- Double-click [RUN_SCAN.bat](RUN_SCAN.bat) to refresh flights and hotels, build the dashboard, then publish the complete candidate to Firebase. The launcher needs Python, Playwright Chromium, and an authenticated Firebase CLI or npx.
+- Use [RUN_HOURLY_REFRESH.bat](RUN_HOURLY_REFRESH.bat) for hourly flight refreshes. Hotel refreshes are eligible at 06:00, 10:00, 14:00 and 19:00 HKT. These launchers do not register Windows scheduled tasks.
+- To review before publishing, run `python -m scrapers.daily_refresh --fast-hourly --no-deploy` and inspect `public/`. Run `python -m scrapers.daily_refresh --bundle-digest` after review, then `python -m scrapers.daily_refresh --publish-validated SHA256` with that digest and an authenticated Firebase CLI. The command publishes the exact reviewed bytes without re-scraping, and refuses stale or incomplete flight snapshots. Check CLI access with `firebase projects:list --non-interactive`.
 
 ## Data Coverage & Methodology
 
