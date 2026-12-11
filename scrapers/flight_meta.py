@@ -128,6 +128,10 @@ def compute_leg_baggage(leg_info: dict[str, Any], checked_status: str) -> tuple[
     if checked_status == "INCLUDED" and not is_lcc:
         return True, 0
     if checked_status == "FEE" or is_lcc or not all_fsc:
+        lcc_ops = list(leg_info.get("lcc_seg_airlines") or ())
+        if len(lcc_ops) >= 2:
+            tot = sum((int((BAGGAGE_SPECS.get(op) or {}).get("addon_20kg_one_way_hkd") or 0) or 420) * 2 for op in lcc_ops)
+            return False, tot
         per_bag = int((BAGGAGE_SPECS.get(str(leg_info["operating_airline"])) or {}).get("addon_20kg_one_way_hkd") or 0)
         return False, (per_bag if per_bag > 0 else 420) * 2
     return True, 0
@@ -158,17 +162,30 @@ def inspect_segment_fields(spec: dict[str, str]) -> dict[str, Any]:
     return {"flight_no": f"{mkt_code}{flt_str}", "operating_flight_no": op_flt, "label": label, "marketing_code": mkt_code, "marketing_airline": mkt_name, "operating_code": op_code or mkt_code, "operating_airline": op_name, "is_codeshare": is_cs, "is_lcc": is_lcc, "origin": spec["origin"], "dest": spec["dest"], "dep_date": spec["dep_date"], "dep_time": spec["dep_time"], "arr_date": spec["arr_date"] or spec["dep_date"], "arr_time": spec["arr_time"]}
 
 def assemble_leg_from_segments(segs: list[dict[str, Any]], total_mins: int, layovers: list[tuple[str, str, int, bool]], fallback_date: str = "") -> dict[str, Any]:
+    is_cs, is_lcc = any(s["is_codeshare"] for s in segs), any(s["is_lcc"] for s in segs)
+    all_fsc = all((s["operating_airline"] in FSC_CARRIERS) and not s["is_lcc"] for s in segs)
+    uniq_mkts = list(dict.fromkeys(s["marketing_airline"] for s in segs if s["marketing_airline"]))
+    uniq_codes = list(dict.fromkeys(s["marketing_code"] for s in segs if s["marketing_code"]))
+    is_self_xfer = len(segs) > 1 and (len(uniq_codes) > 1 or is_lcc)
     lay_airports, lay_details, lay_descs = [], [], []
-    for ap1, ap2, mins, is_ov in layovers:
+    for idx, (ap1, ap2, mins, is_ov) in enumerate(layovers):
         ap_tag, city_zh, dur_s = (ap1 if ap1 == ap2 else f"{ap1}/{ap2}"), LAYOVER_CITY_ZH.get(ap1, ap1), fmt_mins_compact(mins)
         lay_airports.append(ap_tag)
         lay_details.append((ap_tag, mins, is_ov))
-        suf = " (台灣過夜)" if (ap1 == ap2 and ap1 in TAIWAN_AIRPORTS and mins > 360) else ""
-        lay_descs.append(f"經{city_zh} {ap1} 轉機 {dur_s}{suf}" if ap1 == ap2 else f"經{city_zh} {ap1}轉{ap2} 換機場 {dur_s}")
-    is_cs, is_lcc = any(s["is_codeshare"] for s in segs), any(s["is_lcc"] for s in segs)
-    all_fsc = all((s["operating_airline"] in FSC_CARRIERS) and not s["is_lcc"] for s in segs)
-    if any(s["marketing_code"] == "CX" and s["operating_code"] == "UO" for s in segs):
+        suf = " · 台灣過夜" if (ap1 == ap2 and ap1 in TAIWAN_AIRPORTS and mins > 360) else (" · 需取行李再寄艙" if is_self_xfer else "")
+        if ap1 != ap2:
+            lay_descs.append(f"經{city_zh} {ap1}轉{ap2} 換機場 {dur_s}")
+        elif is_self_xfer and idx + 1 < len(segs):
+            s1, s2 = segs[idx], segs[idx + 1]
+            lay_descs.append(f"經{city_zh} {ap1} 拆買2程轉機 {dur_s} ({s1['marketing_code']} {s1['origin']}→{ap1} + {s2['marketing_code']} {ap1}→{s2['dest']}{suf})")
+        else:
+            lay_descs.append(f"經{city_zh} {ap1} 轉機 {dur_s}{suf}")
+    if any(s["marketing_code"] == "CX" and s["operating_code"] == "UO" for s in segs) and len(uniq_codes) == 1:
         disp, op_air, p_code = "國泰聯營 (HK Express 執飛)", "HK Express", "CX"
+    elif len(uniq_mkts) > 1:
+        disp = " + ".join(uniq_mkts)
+        p_code = next((c for c in uniq_codes if c in TW_CARRIERS), segs[0]["marketing_code"])
+        op_air = next((s["operating_airline"] for s in segs if s["is_lcc"]), segs[0]["operating_airline"])
     elif is_cs and is_lcc:
         ls = next(s for s in segs if s["is_lcc"])
         disp, op_air, p_code = f"{ls['marketing_airline']}聯營 ({ls['operating_airline']} 執飛)", ls["operating_airline"], ls["marketing_code"]
@@ -178,7 +195,7 @@ def assemble_leg_from_segments(segs: list[dict[str, Any]], total_mins: int, layo
     dep_d, arr_d = segs[0]["dep_date"] or fallback_date, segs[-1]["arr_date"] or segs[0]["dep_date"] or fallback_date
     offset = max(0, (date.fromisoformat(arr_d) - date.fromisoformat(dep_d)).days) if (dep_d and arr_d) else 0
     hrs, rem = divmod(max(0, int(total_mins)), 60)
-    return {"origin": segs[0]["origin"], "dest": segs[-1]["dest"], "airline": disp, "airline_display": disp, "primary_code": p_code, "carrier_codes": [c for s in segs for c in (s["marketing_code"], s["operating_code"]) if c], "marketing_airline": segs[0]["marketing_airline"], "operating_airline": op_air, "is_codeshare": is_cs, "is_lcc_operated": is_lcc, "all_fsc_operated": all_fsc, "flight_numbers": "+".join(s["label"] for s in segs), "dep_date": dep_d, "dep_time": segs[0]["dep_time"], "arr_date": arr_d, "arr_time": segs[-1]["arr_time"], "arr_day_offset": offset, "duration": f"{hrs}h {rem:02d}m", "stops": max(0, len(segs) - 1), "layover_airports": lay_airports, "layover_details": lay_details, "max_layover_mins": max((m for _, m, _ in lay_details), default=0), "layover_zh": "直航" if len(segs) == 1 else " + ".join(lay_descs)}
+    return {"origin": segs[0]["origin"], "dest": segs[-1]["dest"], "airline": disp, "airline_display": disp, "primary_code": p_code, "carrier_codes": [c for s in segs for c in (s["marketing_code"], s["operating_code"]) if c], "is_self_transfer": is_self_xfer, "lcc_seg_airlines": [s["operating_airline"] for s in segs if s["is_lcc"]], "marketing_airline": segs[0]["marketing_airline"], "operating_airline": op_air, "is_codeshare": is_cs, "is_lcc_operated": is_lcc, "all_fsc_operated": all_fsc, "flight_numbers": "+".join(s["label"] for s in segs), "dep_date": dep_d, "dep_time": segs[0]["dep_time"], "arr_date": arr_d, "arr_time": segs[-1]["arr_time"], "arr_day_offset": offset, "duration": f"{hrs}h {rem:02d}m", "stops": max(0, len(segs) - 1), "layover_airports": lay_airports, "layover_details": lay_details, "max_layover_mins": max((m for _, m, _ in lay_details), default=0), "layover_zh": "直航" if len(segs) == 1 else " + ".join(lay_descs)}
 
 def extract_leg_meta(leg_ref: dict[str, Any], payload: dict[str, Any], fallback_date: str = "") -> dict[str, Any]:
     leg = payload["legs"][str(leg_ref["id"])]
@@ -205,21 +222,22 @@ def is_leg_routing_allowed(leg: dict[str, Any]) -> bool:
     codes.update(filter(None, (canonical_carrier_code(leg.get("marketing_airline")), canonical_carrier_code(leg.get("operating_airline")))))
     if not codes or (codes & BANNED_CARRIERS) or not codes.issubset(ELIGIBLE_CARRIERS) or leg["stops"] > 2:
         return False
+    is_self_xfer = bool(leg.get("is_self_transfer"))
     for ap, mins, is_ov in leg.get("layover_details", []):
         if "/" in ap or ap in BANNED_LAYOVER_AIRPORTS or ap == cfg.ORIGIN:
             return False
-        if ap == "ICN" and (not (75 <= mins <= 300) or is_ov):
+        if ap == "ICN" and (not ((210 if is_self_xfer else 75) <= mins <= 300) or is_ov):
             return False
-        if ap in TAIWAN_AIRPORTS and not (50 <= mins <= 2160):
+        if ap in TAIWAN_AIRPORTS and not ((210 if is_self_xfer else 60) <= mins <= 2160):
             return False
-        if ap in JAPAN_LAYOVER_AIRPORTS and not (50 <= mins <= 360):
+        if ap in JAPAN_LAYOVER_AIRPORTS and not ((150 if is_self_xfer else 55) <= mins <= 360):
             return False
         if ap != "ICN" and ap not in TAIWAN_AIRPORTS and ap not in JAPAN_LAYOVER_AIRPORTS:
             return False
     return True
 
 def finalize_leg(leg_base: dict[str, Any], bag_inc: bool, addon_hkd: int, provider: str) -> dict[str, Any]:
-    clean_leg = {k: v for k, v in leg_base.items() if k not in ("carrier_codes", "layover_details")}
+    clean_leg = {k: v for k, v in leg_base.items() if k not in ("carrier_codes", "layover_details", "lcc_seg_airlines")}
     return {**clean_leg, "baggage_included": bag_inc, "baggage_addon_hkd": addon_hkd, "ota_provider": provider}
 
 def build_deal_record(out_leg: dict[str, Any], ret_leg: dict[str, Any], meta: dict[str, Any]) -> dict[str, Any]:

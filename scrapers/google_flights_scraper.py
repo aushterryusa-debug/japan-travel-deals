@@ -243,8 +243,11 @@ def _make_tw_composite_leg(l1: dict[str, Any], l2: dict[str, Any], orig: str, de
     jp_leg = l2["leg"] if dest != cfg.ORIGIN else l1["leg"]
     gw = str(l1["leg"]["dest"] or "TPE")
     gw_zh = fm.LAYOVER_CITY_ZH.get(gw, gw)
+    c1, c2 = l1["leg"]["primary_code"], l2["leg"]["primary_code"]
+    suf = " · 台灣瞓1晚" if lay_mins > 360 else " · 需取行李再寄艙"
+    lay_txt = f"經{gw_zh} {gw} 拆買2程轉機 {fm.fmt_mins_compact(lay_mins)} ({c1} {orig}→{gw} + {c2} {gw}→{dest}{suf})"
     inc, add = bool(l1["baggage_included"] and l2["baggage_included"]), int(l1["addon_hkd"]) + int(l2["addon_hkd"])
-    return {"origin": orig, "dest": dest, "airline": disp, "airline_display": disp, "primary_code": jp_leg["primary_code"], "marketing_airline": jp_leg["marketing_airline"], "operating_airline": jp_leg["operating_airline"], "is_codeshare": bool(l1["leg"]["is_codeshare"] or l2["leg"]["is_codeshare"]), "is_lcc_operated": bool(l1["leg"]["is_lcc_operated"] or l2["leg"]["is_lcc_operated"]), "all_fsc_operated": bool(l1["leg"]["all_fsc_operated"] and l2["leg"]["all_fsc_operated"]), "flight_numbers": f"{l1['leg']['flight_numbers']}+{l2['leg']['flight_numbers']}", "dep_date": l1["leg"]["dep_date"], "dep_time": l1["leg"]["dep_time"], "arr_date": l2["leg"]["arr_date"], "arr_time": l2["leg"]["arr_time"], "arr_day_offset": max(0, (date.fromisoformat(l2["leg"]["arr_date"]) - date.fromisoformat(l1["leg"]["dep_date"])).days), "duration": f"{hrs}h {rem:02d}m", "stops": 1, "layover_airports": [gw], "max_layover_mins": lay_mins, "layover_zh": f"經{gw_zh} {gw} 轉機 {fm.fmt_mins_compact(lay_mins)}{' (台灣瞓1晚)' if lay_mins > 360 else ''}", "baggage_included": inc, "baggage_addon_hkd": add, "ota_provider": l1["provider"] if same_c else f"{l1['provider']} + {l2['provider']}"}
+    return {"origin": orig, "dest": dest, "airline": disp, "airline_display": disp, "primary_code": jp_leg["primary_code"], "marketing_airline": jp_leg["marketing_airline"], "operating_airline": jp_leg["operating_airline"], "is_codeshare": bool(l1["leg"]["is_codeshare"] or l2["leg"]["is_codeshare"]), "is_lcc_operated": bool(l1["leg"]["is_lcc_operated"] or l2["leg"]["is_lcc_operated"]), "all_fsc_operated": bool(l1["leg"]["all_fsc_operated"] and l2["leg"]["all_fsc_operated"]), "is_self_transfer": True, "flight_numbers": f"{l1['leg']['flight_numbers']}+{l2['leg']['flight_numbers']}", "dep_date": l1["leg"]["dep_date"], "dep_time": l1["leg"]["dep_time"], "arr_date": l2["leg"]["arr_date"], "arr_time": l2["leg"]["arr_time"], "arr_day_offset": max(0, (date.fromisoformat(l2["leg"]["arr_date"]) - date.fromisoformat(l1["leg"]["dep_date"])).days), "duration": f"{hrs}h {rem:02d}m", "stops": 1, "layover_airports": [gw], "max_layover_mins": lay_mins, "layover_zh": lay_txt, "baggage_included": inc, "baggage_addon_hkd": add, "ota_provider": l1["provider"] if same_c else f"{l1['provider']} + {l2['provider']}"}
 
 def _build_tw_composite_legs(l1_raw: list[dict[str, Any]], l2_raw: list[dict[str, Any]], orig: str, dest: str, max_hkd: int = 13800) -> list[dict[str, Any]]:
     allowed = ("UO", "HB", "HX", "CX", "CI", "BR", "JX", "IT", "MM", "GK", "JL", "NH")
@@ -254,7 +257,7 @@ def _build_tw_composite_legs(l1_raw: list[dict[str, Any]], l2_raw: list[dict[str
     for l1 in l1_pool:
         for l2 in l2_pool:
             lm = int((datetime.fromisoformat(f"{l2['leg']['dep_date']}T{l2['leg']['dep_time']}:00") - datetime.fromisoformat(f"{l1['leg']['arr_date']}T{l1['leg']['arr_time']}:00")).total_seconds() // 60)
-            if not (95 <= lm <= 2160):
+            if not (210 <= lm <= 2160):
                 continue
             cl = _make_tw_composite_leg(l1, l2, orig, dest, lm)
             base_s = int(l1["total_4pax_base_hkd"]) + int(l2["total_4pax_base_hkd"])

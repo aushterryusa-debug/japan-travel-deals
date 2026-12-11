@@ -199,24 +199,33 @@
     const cls1 = primary ? "btn-primary" : "btn-ota";
     const mk = (href, txt, cls) => el("a", { href: href || "#", target: "_blank", rel: "noopener noreferrer", className: cls, textContent: txt });
     const gfHref = googleFlightsUrl(f);
-    const outInfo = resolveAirlineBrand(f.outbound_airline, String(f.official_airline_url || "").trim(), gfHref);
-    const btns = [mk(outInfo.href, `去 ${outInfo.label} 官網直訂`, cls1)];
-    const usedHosts = new Set([(outInfo.href.split("/")[2] || "").replace(/^www\./, "")]);
-    String(f.outbound_airline || "").split(/\s*\+\s*/).forEach((part) => {
-      const pInfo = resolveAirlineBrand(part, "", "");
-      const h = (pInfo.href.split("/")[2] || "").replace(/^www\./, "");
-      if (pInfo.href && h && !usedHosts.has(h)) { usedHosts.add(h); btns.push(mk(pInfo.href, `去 ${pInfo.label} 官網直訂`, "btn-secondary")); }
+    const btns = [], usedKeys = new Set();
+    const outParts = String(f.outbound_airline || "").split(/\s*\+\s*/).filter(Boolean);
+    const outGw = (Array.isArray(f.outbound_layover_airports) && f.outbound_layover_airports[0]) || "";
+    outParts.forEach((part, idx) => {
+      const pInfo = resolveAirlineBrand(part, outParts.length === 1 ? String(f.official_airline_url || "").trim() : "", idx === 0 ? gfHref : "");
+      if (!pInfo.href) return;
+      const legSeg = outParts.length >= 2 && outGw ? (idx === 0 ? ` HKG→${outGw}` : ` ${outGw}→${f.outbound_dest}`) : (outParts.length === 1 && String(f.return_airline || "") !== String(f.outbound_airline || "") ? ` 去程(HKG→${f.outbound_dest})` : "");
+      const lbl = legSeg ? `去 ${pInfo.label} 訂${legSeg}` : `去 ${pInfo.label} 官網直訂`;
+      const k = `${pInfo.href}|${lbl}`;
+      if (!usedKeys.has(k)) { usedKeys.add(k); btns.push(mk(pInfo.href, lbl, btns.length === 0 ? cls1 : "btn-secondary")); }
     });
-    const retUrl = String(f.return_official_airline_url || "").trim();
-    const retHost = (retUrl.split("/")[2] || "").replace(/^www\./, "");
-    if (retUrl && retHost && !usedHosts.has(retHost)) {
-      usedHosts.add(retHost);
-      const retInfo = resolveAirlineBrand(f.return_airline, retUrl, gfHref);
-      btns.push(mk(retInfo.href, `去 ${retInfo.label} 訂回程`, "btn-secondary"));
+    const retParts = String(f.return_airline || "").split(/\s*\+\s*/).filter(Boolean);
+    const retGw = (Array.isArray(f.return_layover_airports) && f.return_layover_airports[0]) || "";
+    const sameRound = retParts.length === 1 && outParts.length === 1 && retParts[0] === outParts[0] && f.outbound_dest === f.return_origin;
+    if (!sameRound) {
+      retParts.forEach((part, idx) => {
+        const pInfo = resolveAirlineBrand(part, retParts.length === 1 ? String(f.return_official_airline_url || "").trim() : "", "");
+        if (!pInfo.href) return;
+        const legSeg = retParts.length >= 2 && retGw ? (idx === 0 ? ` ${f.return_origin}→${retGw}` : ` ${retGw}→HKG`) : ` 回程(${f.return_origin}→HKG)`;
+        const lbl = `去 ${pInfo.label} 訂${legSeg}`;
+        const k = `${pInfo.href}|${lbl}`;
+        if (!usedKeys.has(k)) { usedKeys.add(k); btns.push(mk(pInfo.href, lbl, "btn-secondary")); }
+      });
     }
     btns.push(mk(gfHref, "Google Flights 核實", "btn-secondary"));
     const bk = String(f.booking_url || f.outbound_booking_url || "").trim();
-    if (/^https?:\/\//.test(bk) && !bk.includes("google.com/travel/flights") && bk !== outInfo.href && bk !== gfHref) {
+    if (/^https?:\/\//.test(bk) && !bk.includes("google.com/travel/flights") && bk !== gfHref) {
       btns.push(mk(bk, "Kayak 一線比價", "btn-secondary"));
     }
     return btns;
