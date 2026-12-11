@@ -266,7 +266,7 @@
     const layZh = String(leg.layover_zh || (isOut ? f.outbound_layover_zh : f.return_layover_zh) || (stops === 0 ? "直航" : `轉機${stops}站`)).trim();
     const isCs = Boolean(leg.is_codeshare !== undefined ? leg.is_codeshare : (isOut ? f.outbound_is_codeshare : f.return_is_codeshare));
     const opAir = String(leg.operating_airline || (isOut ? f.outbound_operating_airline : f.return_operating_airline) || "").trim();
-    const mktAir = formatSingleCarrier(leg.marketing_airline || (isOut ? f.outbound_airline : f.return_airline) || "");
+    const mktAir = formatCarrierDisplay(leg.airline_display || (isOut ? f.outbound_airline : f.return_airline) || leg.marketing_airline || "");
 
     const cs = isCs ? formatCodeshareDetail(rawFnum, opAir, mktAir) : { code: rawFnum, note: "" };
     const codePart = cs.code || mktAir || "航班";

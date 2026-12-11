@@ -1,5 +1,5 @@
 /* Offline-first PWA Service Worker with network-only bypass for live deals JSON and API calls. */
-const CACHE_NAME = "jp-family-deals-v2";
+const CACHE_NAME = "jp-family-deals-v4";
 const PRECACHE_URLS = ["/", "/index.html", "/manifest.webmanifest", "/icon.svg"];
 
 function isLiveBypassUrl(rawUrl, pathname) {

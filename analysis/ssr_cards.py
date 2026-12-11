@@ -143,11 +143,11 @@ def _loc_label(city: str, hotel: dict[str, Any]) -> str:
 
 def _gf_url(flight: dict[str, Any]) -> str:
     direct = str(flight.get("google_flights_url") or "").strip()
-    if direct.startswith("http") and "Flights%20from" not in direct and "Flights+from" not in direct:
+    if direct.startswith("http") and "Flights%20from" not in direct and "Flights+from" not in direct and "/travel/flights/search?tfs=" not in direct:
         return direct
     od, ro = str(flight.get("outbound_dest") or "TYO"), str(flight.get("return_origin") or "TYO")
     d1, d2 = str(flight.get("outbound_date") or "2026-12-23"), str(flight.get("return_date") or "2027-01-03")
-    q = f"HKG 去 {od} {d1} 至 {d2} 2位成人 2位兒童" if od == ro else f"HKG 去 {od} {d1} 單程 2位成人 2位兒童"
+    q = f"香港 去 {od} {d1} 至 {d2} 2位成人 2位兒童" if od == ro else f"香港 去 {od} {d1} 單程 2位成人 2位兒童"
     return f"https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q={quote(q)}"
 
 
@@ -167,16 +167,31 @@ def _airline_brand_and_url(carrier: str, explicit_url: str = "") -> tuple[str, s
 
 def _flight_btns_html(flight: dict[str, Any], primary: bool) -> str:
     cls1 = "btn-primary" if primary else "btn-ota"
-    brand, off_url = _airline_brand_and_url(str(flight.get("outbound_airline") or ""), str(flight.get("official_airline_url") or "").strip())
     gf_href = _gf_url(flight)
-    btns = [f'<a href="{escape(off_url, quote=True)}" target="_blank" rel="noopener noreferrer" class="{cls1}">去 {escape(brand)} 官網直訂</a>']
-    ret_off = str(flight.get("return_official_airline_url") or "").strip()
-    if ret_off and ret_off != off_url and flight.get("return_airline") and flight.get("return_airline") != flight.get("outbound_airline"):
-        ret_brand, _ = _airline_brand_and_url(str(flight.get("return_airline") or ""), ret_off)
-        btns.append(f'<a href="{escape(ret_off, quote=True)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">去 {escape(ret_brand)} 訂回程</a>')
+    btns, used = [], set()
+    out_parts = [p.strip() for p in re.split(r"\s*\+\s*", str(flight.get("outbound_airline") or "")) if p.strip()]
+    out_gw = (flight.get("outbound_layover_airports") or [""])[0]
+    for idx, part in enumerate(out_parts):
+        brand, href = _airline_brand_and_url(part, str(flight.get("official_airline_url") or "").strip() if len(out_parts) == 1 else "")
+        seg = (f" HKG→{out_gw}" if idx == 0 else f" {out_gw}→{flight.get('outbound_dest')}") if (len(out_parts) >= 2 and out_gw) else (f" 去程(HKG→{flight.get('outbound_dest')})" if (len(out_parts) == 1 and flight.get("return_airline") != flight.get("outbound_airline")) else "")
+        lbl = f"去 {brand} 訂{seg}" if seg else f"去 {brand} 官網直訂"
+        if (href, lbl) not in used:
+            used.add((href, lbl))
+            btns.append(f'<a href="{escape(href, quote=True)}" target="_blank" rel="noopener noreferrer" class="{cls1 if not btns else "btn-secondary"}">{escape(lbl)}</a>')
+    ret_parts = [p.strip() for p in re.split(r"\s*\+\s*", str(flight.get("return_airline") or "")) if p.strip()]
+    ret_gw = (flight.get("return_layover_airports") or [""])[0]
+    same_rt = len(ret_parts) == 1 and len(out_parts) == 1 and ret_parts[0] == out_parts[0] and flight.get("outbound_dest") == flight.get("return_origin")
+    if not same_rt:
+        for idx, part in enumerate(ret_parts):
+            brand, href = _airline_brand_and_url(part, str(flight.get("return_official_airline_url") or "").strip() if len(ret_parts) == 1 else "")
+            seg = (f" {flight.get('return_origin')}→{ret_gw}" if idx == 0 else f" {ret_gw}→HKG") if (len(ret_parts) >= 2 and ret_gw) else f" 回程({flight.get('return_origin')}→HKG)"
+            lbl = f"去 {brand} 訂{seg}"
+            if (href, lbl) not in used:
+                used.add((href, lbl))
+                btns.append(f'<a href="{escape(href, quote=True)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">{escape(lbl)}</a>')
     btns.append(f'<a href="{escape(gf_href, quote=True)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">Google Flights 核實</a>')
     bk = str(flight.get("booking_url") or flight.get("outbound_booking_url") or "").strip()
-    if bk.startswith("http") and "google.com/travel/flights" not in bk and bk not in (off_url, gf_href):
+    if bk.startswith("http") and "google.com/travel/flights" not in bk and bk != gf_href:
         btns.append(f'<a href="{escape(bk, quote=True)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">Kayak 一線比價</a>')
     return "".join(btns)
 
@@ -193,14 +208,14 @@ def _ssr_leg_line(flight: dict[str, Any], is_out: bool) -> str:
     lay = str(leg.get("layover_zh") or flight.get(f"{key}_layover_zh") or ("直航" if stops == 0 else f"轉機{stops}站"))
     is_cs = bool(leg.get("is_codeshare") if leg.get("is_codeshare") is not None else flight.get(f"{key}_is_codeshare"))
     op_air = str(leg.get("operating_airline") or flight.get(f"{key}_operating_airline") or "").strip()
-    mkt_air = str(leg.get("marketing_airline") or flight.get(f"{key}_airline") or "").strip()
+    mkt_air = _fmt_carrier_zh(leg.get("airline_display") or flight.get(f"{key}_airline") or leg.get("marketing_airline") or "")
     clean_fn = re.sub(r"\s*\([^)]*執飛\)", "", raw_fn).strip() or mkt_air or "航班"
     t_part = f" · {dep_t}→{arr_t}{f'+{off}' if off > 0 else ''}" if dep_t and arr_t else (f" · 航程 {dur}" if dur else "")
-    note = f"⚠️ {op_air or mkt_air} 執飛聯營 · {lay}" if is_cs else lay
+    note = f"⚠️ {op_air or mkt_air} 執飛聯營 · {lay}" if is_cs else (f"{lay} · {mkt_air}" if mkt_air else lay)
     return f"{pref} {dt} · {clean_fn}{t_part} ({note})"
 
 
-def _fmt_carrier_zh(raw: Any) -> str:
+def _fmt_single_carrier_zh(raw: Any) -> str:
     txt = str(raw or "").strip()
     if not txt or "執飛" in txt:
         return txt
@@ -209,6 +224,14 @@ def _fmt_carrier_zh(raw: Any) -> str:
         if kw in low:
             return lbl
     return txt
+
+
+def _fmt_carrier_zh(raw: Any) -> str:
+    txt = str(raw or "").strip()
+    if not txt or "執飛" in txt:
+        return txt
+    parts = [_fmt_single_carrier_zh(p) for p in re.split(r"\s*\+\s*|\s*/\s*", txt) if p.strip()]
+    return " + ".join(dict.fromkeys(parts))
 
 
 def _is_tw_carrier(flight: dict[str, Any]) -> bool:
