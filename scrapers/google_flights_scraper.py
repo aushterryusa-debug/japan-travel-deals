@@ -135,24 +135,31 @@ async def _query_gf_page(page: Page, url: str, expected_date: str, expand_more: 
 
     page.on("response", on_resp)
     try:
-        await page.goto(url, wait_until="domcontentloaded", timeout=25000)
+        await page.goto(url, wait_until="domcontentloaded", timeout=20000)
         nodes: list[list[Any]] = []
-        for tick in range(20):
-            await page.wait_for_timeout(380)
-            html_cur = await page.content()
-            if any(m in html_cur.lower() for m in CAPTCHA_MARKERS):
-                return [], "BLOCKED_CAPTCHA"
-            if any(len(t) > 45000 for t in rpc_texts) or (tick >= 8 and rpc_texts):
-                await page.wait_for_timeout(380)
+        for tick in range(14):
+            await page.wait_for_timeout(360)
+            if any(len(t) > 45000 for t in rpc_texts) or (tick >= 6 and rpc_texts):
+                await page.wait_for_timeout(320)
                 break
-        nodes = _extract_trees(await page.content(), rpc_texts)
+            if tick >= 5 and not rpc_texts:
+                b_txt = await page.evaluate("() => (document.body && document.body.innerText) ? document.body.innerText.slice(0, 600) : ''")
+                if any(m in b_txt.lower() for m in CAPTCHA_MARKERS):
+                    return [], "BLOCKED_CAPTCHA"
+                if "找不到任何結果" in b_txt or "沒有符合" in b_txt:
+                    return [], "EMPTY"
+        html_end = await page.evaluate("() => document.documentElement ? document.documentElement.outerHTML : ''")
+        if any(m in html_end.lower() for m in CAPTCHA_MARKERS):
+            return [], "BLOCKED_CAPTCHA"
+        nodes = _extract_trees(html_end, rpc_texts)
         if expand_more:
             for sel in ('button[aria-label*="更多航班"]', "li.zISZ5c"):
                 if await page.locator(sel).count() > 0:
                     try:
-                        await page.locator(sel).first.click(timeout=1400)
-                        await page.wait_for_timeout(850)
-                        nodes = _extract_trees(await page.content(), rpc_texts)
+                        await page.locator(sel).first.click(timeout=1200)
+                        await page.wait_for_timeout(750)
+                        html_exp = await page.evaluate("() => document.documentElement ? document.documentElement.outerHTML : ''")
+                        nodes = _extract_trees(html_exp, rpc_texts)
                         break
                     except PlaywrightError as exc:
                         logger.debug("Expand skipped (%s): %s", sel, exc)
@@ -367,7 +374,11 @@ def _enqueue_gf_tasks(windows: list[tuple[str, str, str]], include_tw: bool) -> 
 async def _run_gf_worker(page: Page, q_queue: asyncio.Queue[tuple[str, str, str, str, str, Any]], store: dict[str, Any]) -> None:
     while not q_queue.empty() and not store["blocked"]:
         kind, url, exp_d, exp_o, exp_dst, arg = await q_queue.get()
-        items, st = await _query_gf_page(page, url, exp_d, expand_more=(kind == "rt"))
+        try:
+            items, st = await asyncio.wait_for(_query_gf_page(page, url, exp_d, expand_more=(kind == "rt")), timeout=26.0)
+        except TimeoutError:
+            logger.warning("GF query timed out after 26s: %s", url[:90])
+            items, st = [], "TIMEOUT"
         if st == "BLOCKED_CAPTCHA":
             store["blocked"] = True
             return

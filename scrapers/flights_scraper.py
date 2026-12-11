@@ -94,7 +94,11 @@ async def _fetch_on_slot(path: str, fs_filter: str, slot: dict[str, Any], shared
         slot["seen_paths"].clear()
     slot["seen_paths"].add(path)
     url = fm.build_kayak_url(path, fs_filter, domain="kayak")
-    poll, status = await _fetch_kayak_poll(slot["page"], url)
+    try:
+        poll, status = await asyncio.wait_for(_fetch_kayak_poll(slot["page"], url), timeout=30.0)
+    except TimeoutError:
+        logger.warning("Kayak poll timed out after 30s on %s", path)
+        poll, status = None, "EMPTY_RESPONSE"
     if status == "BLOCKED_CAPTCHA":
         logger.warning("Kayak HK in CAPTCHA cooldown on %s; falling back cleanly to Google Flights HK", path)
         shared.update({"kayak_status": "BLOCKED_CAPTCHA", "hard_blocked": True})
