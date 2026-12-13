@@ -28,7 +28,7 @@ SKI_ONSEN_RESORTS_B: tuple[dict[str, Any], ...] = (
         "to_komatsu_zh": "可經平湯・高山往北陸，或返松本/長野搭北陸新幹線直達小松",
         "summary_zh": "門口直結粉雪雪場＋極罕見乳白色源泉掛流硫磺溫泉，休暇村乗鞍高原一泊二食自助餐親子口碑極佳。",
         "maps_query_ja": "Mt.乗鞍スノーリゾート 休暇村乗鞍高原",
-        "gmap_dest": "Kyukamura Norikura-Kogen", "jalan_yad": "320560", "jalan_kw_ja": "休暇村乗鞍高原",
+        "gmap_dest": "Kyukamura Norikura-Kogen", "jalan_yad": "355884", "jalan_kw_ja": "休暇村乗鞍高原",
     }),
     mk_ski_resort({
         "resort_id": "SKI-16", "corridor": "NAGANO_WEST_EAST", "base_region": "NAGANO",
@@ -49,7 +49,7 @@ SKI_ONSEN_RESORTS_B: tuple[dict[str, Any], ...] = (
         "to_komatsu_zh": "南小谷站搭JR大糸線出糸魚川站轉北陸新幹線直達金澤・小松（或經長野站新幹線65分）！",
         "summary_zh": "紅三角屋頂歐陸童話城堡！出門10秒即係大型兒童玩雪樂園與初級緩坡，館內擁地下1,200m自家源泉重曹泉美人湯大浴場與親子自助大餐。",
         "maps_query_ja": "ホテルグリーンプラザ白馬 白馬コルチナスキー場",
-        "gmap_dest": "Hotel Green Plaza Hakuba", "jalan_yad": "323334", "jalan_kw_ja": "ホテルグリーンプラザ白馬",
+        "gmap_dest": "Hotel Green Plaza Hakuba", "jalan_yad": "321447", "jalan_kw_ja": "ホテルグリーンプラザ白馬",
     }),
     mk_ski_resort({
         "resort_id": "SKI-17", "corridor": "NAGANO_WEST_EAST", "base_region": "NAGANO",
@@ -70,7 +70,7 @@ SKI_ONSEN_RESORTS_B: tuple[dict[str, Any], ...] = (
         "to_komatsu_zh": "經南小谷/糸魚川或長野站搭北陸新幹線直達金澤・小松",
         "summary_zh": "徒歩0分 Ski-in/Ski-out 直結渡假村，新近翻新客房＋自家源泉露天風呂＋室內溫水泳池Spa，比八方尾根更寧靜好滑。",
         "maps_query_ja": "白馬アルプスホテル 白馬乗鞍温泉スキー場",
-        "gmap_dest": "Hakuba Alps Hotel", "jalan_yad": "328025", "jalan_kw_ja": "白馬アルプスホテル",
+        "gmap_dest": "Hakuba Alps Hotel", "jalan_yad": "", "jalan_kw_ja": "白馬乗鞍温泉",
     }),
     mk_ski_resort({
         "resort_id": "SKI-18", "corridor": "NAGANO_WEST_EAST", "base_region": "NAGANO",
@@ -91,7 +91,7 @@ SKI_ONSEN_RESORTS_B: tuple[dict[str, Any], ...] = (
         "to_komatsu_zh": "八方搭特急巴士75分出長野站，轉北陸新幹線65分一車直達金澤・小松",
         "summary_zh": "白馬最高級森林渡假酒店代表，浸日本罕見pH 11超強鹼性滑肌八方溫泉，免費シャトル直往八方尾根雪場與JR白馬站。",
         "maps_query_ja": "白馬東急ホテル 白馬八方尾根スキー場",
-        "gmap_dest": "Hakuba Tokyu Hotel", "jalan_yad": "319222", "jalan_kw_ja": "白馬東急ホテル",
+        "gmap_dest": "Hakuba Tokyu Hotel", "jalan_yad": "311360", "jalan_kw_ja": "白馬東急ホテル",
     }),
     mk_ski_resort({
         "resort_id": "SKI-19", "corridor": "NAGANO_WEST_EAST", "base_region": "NAGANO",
@@ -112,7 +112,7 @@ SKI_ONSEN_RESORTS_B: tuple[dict[str, Any], ...] = (
         "to_komatsu_zh": "巴士返長野站轉北陸新幹線約65-85分直達金澤・小松",
         "summary_zh": "全白馬最適合小朋友學滑雪嘅1,200米闊超緩坡「鐘の鳴る丘」，雪道旁直結多間天然栂池溫泉酒店，出門即上雪道。",
         "maps_query_ja": "栂池高原スキー場 ホテルサンプラザ栂池",
-        "gmap_dest": "Tsugaike Kogen Ski Resort", "jalan_yad": "322910", "jalan_kw_ja": "栂池高原 温泉",
+        "gmap_dest": "Tsugaike Kogen Ski Resort", "jalan_yad": "383456", "jalan_kw_ja": "栂池高原 温泉",
     }),
     mk_ski_resort({
         "resort_id": "SKI-20", "corridor": "NAGANO_WEST_EAST", "base_region": "NAGANO",
@@ -133,7 +133,7 @@ SKI_ONSEN_RESORTS_B: tuple[dict[str, Any], ...] = (
         "to_komatsu_zh": "五竜搭特急巴士70分出長野站，轉北陸新幹線直達金澤・小松",
         "summary_zh": "JR神城站5分鐘免費接駁即到！24小時開放級Base Center エスカルプラザ內置「白馬姫川温泉 竜神の湯」，周邊多間溫泉旅館步行直達雪道。",
         "maps_query_ja": "エイブル白馬五竜 白馬姫川温泉",
-        "gmap_dest": "Able Hakuba Goryu", "jalan_yad": "", "jalan_kw_ja": "白馬五竜 姫川温泉",
+        "gmap_dest": "Able Hakuba Goryu", "jalan_yad": "342062", "jalan_kw_ja": "白馬五竜 姫川温泉",
     }),
     mk_ski_resort({
         "resort_id": "SKI-21", "corridor": "NAGANO_WEST_EAST", "base_region": "NAGANO",
@@ -154,7 +154,7 @@ SKI_ONSEN_RESORTS_B: tuple[dict[str, Any], ...] = (
         "to_komatsu_zh": "搭酒店直通巴/路線巴至佐久平站或長野站，轉北陸新幹線直達金澤・小松",
         "summary_zh": "ミキハウス「Welcome Baby」認證日本頂級親子溫泉渡假村！翻新湖畔混浴露天溫泉＋室內泳池＋門口直結ポタスノーランド，最啱配搭《搖曳露營△》諏訪湖巡禮。",
         "maps_query_ja": "白樺リゾート 池の平ホテル 長野県立科町",
-        "gmap_dest": "Shirakaba Resort Ikenotaira Hotel", "jalan_yad": "321520", "jalan_kw_ja": "白樺リゾート 池の平ホテル",
+        "gmap_dest": "Shirakaba Resort Ikenotaira Hotel", "jalan_yad": "319198", "jalan_kw_ja": "白樺リゾート 池の平ホテル",
     }),
     mk_ski_resort({
         "resort_id": "SKI-22", "corridor": "NAGANO_WEST_EAST", "base_region": "NAGANO",
@@ -175,7 +175,7 @@ SKI_ONSEN_RESORTS_B: tuple[dict[str, Any], ...] = (
         "to_komatsu_zh": "JR輕井澤站搭北陸新幹線はくたか1小時50分一車直達金澤／轉1站到小松！",
         "summary_zh": "新幹線出站即達、零山路巴士焦慮！酒店木屋直結雪道＋小學生免費吊車＋王子Outlet買嘢＋天然森林溫泉＋順遊《搖曳露營△》碓氷峠。",
         "maps_query_ja": "軽井沢プリンスホテルスキー場 長野県軽井沢町",
-        "gmap_dest": "Karuizawa Prince Hotel Ski Resort", "jalan_yad": "332008", "jalan_kw_ja": "軽井沢プリンスホテル",
+        "gmap_dest": "Karuizawa Prince Hotel Ski Resort", "jalan_yad": "304427", "jalan_kw_ja": "軽井沢プリンスホテル",
     }),
     mk_ski_resort({
         "resort_id": "SKI-23", "corridor": "NAGANO_NORTH", "base_region": "NAGANO",
@@ -238,7 +238,7 @@ SKI_ONSEN_RESORTS_B: tuple[dict[str, Any], ...] = (
         "to_komatsu_zh": "巴士25分出北陸新幹線飯山站，搭はくたか約78分鐘一車直達金澤／轉1站到小松！",
         "summary_zh": "日本最具傳統溫泉街風情嘅世界級滑雪渡假村！搭室內電動扶梯「遊ロード」直上大型日影兒童雪樂園，夜晚著浴衣行溫泉街浸勻13個免費源泉外湯、烚溫泉蛋。",
         "maps_query_ja": "野沢温泉スキー場 野沢グランドホテル",
-        "gmap_dest": "Nozawa Onsen Snow Resort", "jalan_yad": "321145", "jalan_kw_ja": "野沢温泉",
+        "gmap_dest": "Nozawa Onsen Snow Resort", "jalan_yad": "332775", "jalan_kw_ja": "野沢温泉",
     }),
     mk_ski_resort({
         "resort_id": "SKI-26", "corridor": "NAGANO_NORTH", "base_region": "NAGANO",
@@ -259,7 +259,7 @@ SKI_ONSEN_RESORTS_B: tuple[dict[str, Any], ...] = (
         "to_komatsu_zh": "接駁巴出飯山站或上越妙高站，搭北陸新幹線約70分鐘直達金澤・小松！",
         "summary_zh": "兩大徒歩0分大型親子All-in-One滑雪溫泉渡假村相連！東急タングラム及斑尾高原ホテル均集齊門口兒童雪盆場、自家天然露天溫泉、室內泳池與自助餐。",
         "maps_query_ja": "ホテルタングラム 斑尾東急リゾート 斑尾高原ホテル",
-        "gmap_dest": "Hotel Tangram Madarao Tokyu Resort", "jalan_yad": "312628", "jalan_kw_ja": "斑尾高原 タングラム",
+        "gmap_dest": "Hotel Tangram Madarao Tokyu Resort", "jalan_yad": "328260", "jalan_kw_ja": "斑尾高原 タングラム",
     }),
     mk_ski_resort({
         "resort_id": "SKI-27", "corridor": "MYOKO", "base_region": "NAGANO",
@@ -280,7 +280,7 @@ SKI_ONSEN_RESORTS_B: tuple[dict[str, Any], ...] = (
         "to_komatsu_zh": "妙高高原出北陸新幹線上越妙高站（約25分），搭新幹線はくたか僅68分鐘直達金澤／85分到小松！",
         "summary_zh": "日本高原リゾート殿堂級名宿「赤倉観光ホテル」屹立雪道半山腰，滑完浸雲海雪景100%源泉掛流露天風呂；山下赤倉溫泉街亦有多間高CP源泉旅館，去小松新幹線超近！",
         "maps_query_ja": "赤倉観光ホテル 赤倉観光リゾートスキー場 新潟県妙高市",
-        "gmap_dest": "Akakura Kanko Hotel", "jalan_yad": "312312", "jalan_kw_ja": "赤倉観光ホテル 赤倉温泉",
+        "gmap_dest": "Akakura Kanko Hotel", "jalan_yad": "312850", "jalan_kw_ja": "赤倉観光ホテル 赤倉温泉",
     }),
     mk_ski_resort({
         "resort_id": "SKI-28", "corridor": "MYOKO", "base_region": "NAGANO",
@@ -301,7 +301,7 @@ SKI_ONSEN_RESORTS_B: tuple[dict[str, Any], ...] = (
         "to_komatsu_zh": "免費穿梭巴30分返北陸新幹線「上越妙高駅」，搭はくたか僅68分鐘直達金澤／轉1站即到小松機場圈（零回頭路！）",
         "summary_zh": "北信越最新超大型歐陸風All-in-One豪華滑雪溫泉渡假村！出門0秒直上雪道與雪上輪胎樂園＋大型室內兒童攀石彈床場＋地下1,750m星空露天溫泉，新幹線去小松超順路！",
         "maps_query_ja": "ロッテアライリゾート 新潟県妙高市",
-        "gmap_dest": "Lotte Arai Resort", "jalan_yad": "339805", "jalan_kw_ja": "ロッテアライリゾート",
+        "gmap_dest": "Lotte Arai Resort", "jalan_yad": "308602", "jalan_kw_ja": "ロッテアライリゾート",
     }),
 )
 

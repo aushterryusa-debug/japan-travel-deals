@@ -27,8 +27,9 @@ def mk_ski_resort(raw: dict[str, Any]) -> dict[str, Any]:
         )
     else:
         jalan_url = (
-            f"https://www.jalan.net/uw/uwp2011/uww2011init.do?keyword={quote_plus(kw)}"
-            "&stayYear=2026&stayMonth=12&stayDay=25&stayCount=2&roomCount=1&adultNum=2&child1Num=2"
+            f"https://www.jalan.net/uw/uwp2011/uww2011init.do?keyword={quote_plus(kw.encode('cp932', 'ignore'))}"
+            "&stayYear=2026&stayMonth=12&stayDay=25&stayCount=2&roomCount=1"
+            "&adultNum=2&child1Num=2&childPriceFlg=0,0,0,0,0&roomCrack=220000"
         )
     ski_lat, ski_lng = float(raw["ski_lat"]), float(raw["ski_lng"])
     hotel_lat, hotel_lng = float(raw["hotel_lat"]), float(raw["hotel_lng"])
@@ -142,7 +143,7 @@ SKI_ONSEN_RESORTS_A: tuple[dict[str, Any], ...] = (
         "to_komatsu_zh": "白鳥落山經九頭竜/福井站轉北陸新幹線往小松站約2.5-3小時",
         "summary_zh": "奧美濃罕見同時擁有「全室天然溫泉露天風呂和風旅館（満天の宿）」及雪道步行3分直結酒店（ヴィラ・ウイング），Gondola直達山頂，毗鄰天然溫泉満天の湯。",
         "maps_query_ja": "ウイングヒルズ白鳥リゾート 満天の宿 岐阜県郡上市",
-        "gmap_dest": "Winghills Shirotori Resort", "jalan_yad": "339154", "jalan_kw_ja": "ウイングヒルズ白鳥 満天の宿",
+        "gmap_dest": "Winghills Shirotori Resort", "jalan_yad": "376313", "jalan_kw_ja": "ウイングヒルズ白鳥 満天の宿",
     }),
     mk_ski_resort({
         "resort_id": "SKI-02", "corridor": "GIFU_HIDA", "base_region": "CHUBU",
@@ -163,7 +164,7 @@ SKI_ONSEN_RESORTS_A: tuple[dict[str, Any], ...] = (
         "to_komatsu_zh": "搭巴士返郡上八幡/岐阜轉JR北上往金澤・小松約3.5小時",
         "summary_zh": "真正徒歩0分 Ski-in/Ski-out 官方直結酒店，連通大型溫浴設施 WASSPA，小朋友雪具租借與熊貓兒童滑雪學校配套極齊。",
         "maps_query_ja": "鷲ヶ岳高原ホテルレインボー 岐阜県郡上市",
-        "gmap_dest": "Washigatake Kogen Hotel Rainbow", "jalan_yad": "", "jalan_kw_ja": "鷲ヶ岳高原ホテル レインボー",
+        "gmap_dest": "Washigatake Kogen Hotel Rainbow", "jalan_yad": "331171", "jalan_kw_ja": "鷲ヶ岳高原ホテル レインボー",
     }),
     mk_ski_resort({
         "resort_id": "SKI-03", "corridor": "GIFU_HIDA", "base_region": "CHUBU",
@@ -184,7 +185,7 @@ SKI_ONSEN_RESORTS_A: tuple[dict[str, Any], ...] = (
         "to_komatsu_zh": "返岐阜/美濃太田轉JR北上或經白川鄉巴士往金澤・小松",
         "summary_zh": "西日本最大雙聯雪場（15人大纜車直上山頂4,900m長滑道），ホテルヴィラ・モンサン距Dynaland雪道步行3分鐘。",
         "maps_query_ja": "高鷲スノーパーク ホテルヴィラモンサン",
-        "gmap_dest": "Takasu Snow Park", "jalan_yad": "", "jalan_kw_ja": "ホテル ヴィラ・モンサン 高鷲",
+        "gmap_dest": "Takasu Snow Park", "jalan_yad": "312932", "jalan_kw_ja": "ホテル ヴィラ・モンサン 高鷲",
     }),
     mk_ski_resort({
         "resort_id": "SKI-04", "corridor": "GIFU_HIDA", "base_region": "CHUBU",
@@ -226,7 +227,7 @@ SKI_ONSEN_RESORTS_A: tuple[dict[str, Any], ...] = (
         "to_komatsu_zh": "經白鳥/福井或高山巴士北上往小松",
         "summary_zh": "酒店正門0分鐘直對家庭專屬緩坡雪場與雪上輪胎樂園，無高速滑客橫衝直撞，幼童首次玩雪極安心。",
         "maps_query_ja": "郡上ヴァカンス村ホテル 岐阜県郡上市",
-        "gmap_dest": "Gujo Vacance Mura Hotel", "jalan_yad": "324822", "jalan_kw_ja": "郡上ヴァカンス村ホテル",
+        "gmap_dest": "Gujo Vacance Mura Hotel", "jalan_yad": "309580", "jalan_kw_ja": "郡上ヴァカンス村ホテル",
     }),
     mk_ski_resort({
         "resort_id": "SKI-06", "corridor": "GIFU_HIDA", "base_region": "CHUBU",
@@ -289,7 +290,7 @@ SKI_ONSEN_RESORTS_A: tuple[dict[str, Any], ...] = (
         "to_komatsu_zh": "返高山站搭濃飛巴士經白川鄉直達金澤轉JR 17分到小松",
         "summary_zh": "高山站與平湯溫泉正中間、濃飛巴士直停門口！雪場直結溫泉酒店ジョイフル朴の木（宿儺の湯），小次郎兒童雪樂園有雪上橡皮艇體驗。",
         "maps_query_ja": "飛騨ほおのき平スキー場 ジョイフル朴の木",
-        "gmap_dest": "Hida Hoonokidaira Ski Field", "jalan_yad": "", "jalan_kw_ja": "ほおのき平 平湯温泉",
+        "gmap_dest": "Hida Hoonokidaira Ski Field", "jalan_yad": "337616", "jalan_kw_ja": "ほおのき平 平湯温泉",
     }),
     mk_ski_resort({
         "resort_id": "SKI-09", "corridor": "GIFU_HIDA", "base_region": "CHUBU",
@@ -310,7 +311,7 @@ SKI_ONSEN_RESORTS_A: tuple[dict[str, Any], ...] = (
         "to_komatsu_zh": "經富山站轉北陸新幹線約40分直達金澤・小松",
         "summary_zh": "雪場主樓 Mプラザ 內直接設有大型天然露天溫泉「流葉温泉ニュートリノ」，滑完免出戶外即浸雪見湯，對面即溫泉民宿街。",
         "maps_query_ja": "ひだ流葉スキー場 流葉温泉ニュートリノ",
-        "gmap_dest": "Hida Nagareha Ski Resort", "jalan_yad": "", "jalan_kw_ja": "ひだ流葉 飛騨古川",
+        "gmap_dest": "Hida Nagareha Ski Resort", "jalan_yad": "", "jalan_kw_ja": "ひだ流葉",
     }),
     mk_ski_resort({
         "resort_id": "SKI-10", "corridor": "HOKURIKU", "base_region": "CHUBU",
@@ -331,7 +332,7 @@ SKI_ONSEN_RESORTS_A: tuple[dict[str, Any], ...] = (
         "to_komatsu_zh": "勝山返福井站搭北陸新幹線僅24分鐘即到小松站（或直接預約的士約55分到小松機場KMQ！）",
         "summary_zh": "【名古屋入・小松走頭號親子All-in-One王牌！】2026年4月全新升級東急渡假村，酒店出門0秒直上雪場＋天然法恩寺溫泉ささゆり＋室內溫水泳池＋距福井恐龍博物館僅10分鐘！",
         "maps_query_ja": "スキージャム勝山 ホテルハーヴェストスキージャム勝山 福井県勝山市",
-        "gmap_dest": "Ski Jam Katsuyama", "jalan_yad": "329452", "jalan_kw_ja": "スキージャム勝山",
+        "gmap_dest": "Ski Jam Katsuyama", "jalan_yad": "333080", "jalan_kw_ja": "スキージャム勝山",
     }),
     mk_ski_resort({
         "resort_id": "SKI-11", "corridor": "HOKURIKU", "base_region": "CHUBU",
@@ -352,7 +353,7 @@ SKI_ONSEN_RESORTS_A: tuple[dict[str, Any], ...] = (
         "to_komatsu_zh": "距離小松機場KMQ最近（車程約50分鐘）嘅正宗滑雪溫泉鄉！",
         "summary_zh": "石川縣最大滑雪場＋溫泉街一體化！步行3分鐘入住古民家圍爐裏炭火料理名宿「ろあん」，有檜木私人貸切風呂，離小松機場僅約50分鐘。",
         "maps_query_ja": "白山一里野温泉スキー場 一里野高原ホテルろあん",
-        "gmap_dest": "Hakusan Ichirino Onsen Ski Resort", "jalan_yad": "318236", "jalan_kw_ja": "一里野高原ホテル ろあん",
+        "gmap_dest": "Hakusan Ichirino Onsen Ski Resort", "jalan_yad": "319632", "jalan_kw_ja": "一里野高原ホテル ろあん",
     }),
     mk_ski_resort({
         "resort_id": "SKI-12", "corridor": "HOKURIKU", "base_region": "CHUBU",
@@ -373,7 +374,7 @@ SKI_ONSEN_RESORTS_A: tuple[dict[str, Any], ...] = (
         "to_komatsu_zh": "返富山站搭北陸新幹線38分鐘直達小松站／機場巴士12分到KMQ",
         "summary_zh": "立山黑部山麓天然重曹泉「美人湯」配闊落家庭雪場，酒店提供立山站與雪場免費接駁，順遊富山市玻璃美術館及金澤。",
         "maps_query_ja": "立山山麓スキー場 立山国際ホテル 富山県",
-        "gmap_dest": "Tateyama Sanroku Ski Area", "jalan_yad": "314678", "jalan_kw_ja": "立山山麓温泉",
+        "gmap_dest": "Tateyama Sanroku Ski Area", "jalan_yad": "330771", "jalan_kw_ja": "立山山麓温泉",
     }),
     mk_ski_resort({
         "resort_id": "SKI-13", "corridor": "HOKURIKU", "base_region": "CHUBU",
@@ -394,7 +395,7 @@ SKI_ONSEN_RESORTS_A: tuple[dict[str, Any], ...] = (
         "to_komatsu_zh": "黑部宇奈月溫泉站搭北陸新幹線約52分鐘直達小松站！",
         "summary_zh": "全日本罕見由千年溫泉街車站直接搭吊椅上山嘅家庭玩雪場，滑完住大型名宿「やまのは」嘆黑部峽谷展望露天風呂與松葉蟹海鮮自助餐。",
         "maps_query_ja": "宇奈月温泉スキー場 黒部・宇奈月温泉 やまのは",
-        "gmap_dest": "Unazuki Snow Park", "jalan_yad": "345382", "jalan_kw_ja": "宇奈月温泉 やまのは",
+        "gmap_dest": "Unazuki Snow Park", "jalan_yad": "332990", "jalan_kw_ja": "宇奈月温泉 やまのは",
     }),
     mk_ski_resort({
         "resort_id": "SKI-14", "corridor": "HOKURIKU", "base_region": "CHUBU",
@@ -415,6 +416,6 @@ SKI_ONSEN_RESORTS_A: tuple[dict[str, Any], ...] = (
         "to_komatsu_zh": "離金澤僅40分、離小松機場KMQ約55分鐘車程",
         "summary_zh": "距離金澤市區最近嘅大型Gondola滑雪場，配搭山麓10分鐘車程嘅一休高分源泉掛流旅館「ふくみつ華山温泉」，適合想住金澤／加賀順道玩雪嘅家庭。",
         "maps_query_ja": "イオックスアローザ ふくみつ華山温泉 富山県南砺市",
-        "gmap_dest": "IOX-AROSA", "jalan_yad": "324455", "jalan_kw_ja": "ふくみつ華山温泉",
+        "gmap_dest": "IOX-AROSA", "jalan_yad": "381128", "jalan_kw_ja": "ふくみつ華山温泉",
     }),
 )
