@@ -251,6 +251,7 @@
             <button type="button" id="map-toggle-ski" class="chip-btn is-active" aria-pressed="true">⛷️ 顯示滑雪溫泉渡假村 (__SKI_COUNT__)</button>
             <button type="button" id="map-toggle-yuru" class="chip-btn is-active" aria-pressed="true">🏕️ 顯示《搖曳露營△》聖地</button>
             <button type="button" id="map-toggle-hotels" class="chip-btn" aria-pressed="false">🏨 顯示實時旅館位置</button>
+            <a href="/ski-map" class="chip-btn is-active" style="text-decoration:none">🗺️ 單一全屏 Google Map (28間同圖)</a>
             <a href="/nagoya_north_ski_onsen_resorts.kml" download="nagoya_north_ski_onsen_resorts.kml" class="chip-btn">📥 匯入 Google Maps (.kml)</a>
           </div>
         </div>
@@ -370,7 +371,10 @@
           </div>
           <div class="result-bar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
             <span id="ski-onsen-count">顯示 __SKI_COUNT__ 間名古屋以北滑雪溫泉渡假村</span>
-            <a href="/nagoya_north_ski_onsen_resorts.kml" download="nagoya_north_ski_onsen_resorts.kml" class="btn-secondary">📥 下載 Google My Maps 全部 28 個地標檔 (.kml)</a>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <a href="/ski-map" class="btn-primary">🗺️ 打開單一全屏 Google Map 總覽 (28間同圖)</a>
+              <a href="/nagoya_north_ski_onsen_resorts.kml" download="nagoya_north_ski_onsen_resorts.kml" class="btn-secondary">📥 下載 Google My Maps 全部 28 個地標檔 (.kml)</a>
+            </div>
           </div>
           <div id="ski-onsen-grid" class="cards-grid"></div>
         </div>

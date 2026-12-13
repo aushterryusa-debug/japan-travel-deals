@@ -16,6 +16,7 @@ from analysis.nearby_spots import (
     enrich_map_regions, enrich_yuru_spots, load_verified_photos, load_verified_spot_media,
 )
 from analysis.onsen_taxonomy import annotate_hotels_with_taxonomy, build_ikyu_taxonomy_summary
+from analysis.ski_map_builder import write_standalone_ski_map
 from analysis.ski_onsen_resorts_b import SKI_ONSEN_RESORTS, write_ski_onsen_kml
 from analysis.transit_planner import YURU_CAMP_SPOTS, annotate_hotels_with_transit, build_map_regions, build_multi_onsen_routes
 from scrapers.config import (
@@ -389,6 +390,7 @@ def write_outputs() -> tuple[Path, Path]:
     tmp_js.replace(DATA_BUNDLE_JS_PATH)
     write_standalone_html(PROJECT_ROOT, matched_payload, bundle_payload)
     write_ski_onsen_kml(SKI_ONSEN_RESORTS, PROJECT_ROOT / "public" / "nagoya_north_ski_onsen_resorts.kml")
+    write_standalone_ski_map(PROJECT_ROOT, SKI_ONSEN_RESORTS)
     return MATCHED_JSON_PATH, DATA_BUNDLE_JS_PATH
 
 

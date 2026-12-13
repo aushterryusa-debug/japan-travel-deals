@@ -33,6 +33,15 @@
         ]
       },
       {
+        "source": "/ski-map*",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=0, must-revalidate"
+          }
+        ]
+      },
+      {
         "source": "/deals_live.json",
         "headers": [
           {

@@ -439,6 +439,7 @@
   }
 
   function openSkiMap(ctx, r) {
+    [["map-toggle-yuru", "showYuru"], ["map-toggle-hotels", "showHotels"]].forEach(([id, p]) => { mapState[p] = false; const b = ctx.byId(id); if (b) { b.classList.remove("is-active"); b.setAttribute("aria-pressed", "false"); } });
     if (!isLocalFile) { syncBasemapButtons("gmap"); if (mapState.map) setBasemap("gmap", ctx); else mapState.basemapKey = "gmap"; }
     focusPinOnRegion(ctx, "SKI_NORTH", "map-toggle-ski", "showSki", r ? r.resort_id : "SKI-10", r ? [r.lat, r.lng] : null,
       r ? `已在 Google Maps 底圖定位：${r.name_ja}` : "已切換至名古屋以北・28 大滑雪溫泉渡假村 Google Maps 視圖");

@@ -295,7 +295,7 @@ def build_map_regions(hotels: list[dict[str, Any]]) -> list[dict[str, Any]]:
     ski_nodes = [
         _build_zone_node(zid, sp, by_zone.get(zid, []))
         for zid, sp in ZONE_SPECS.items()
-        if sp[0] in ("CHUBU", "NAGANO") and (by_zone.get(zid) or sp[2] == "city")
+        if zid in ("NGO_CITY", "NGO_TAKAYAMA", "NGN_CITY") or (sp[1] in ("Nagoya", "Nagano") and sp[4] >= 35.15 and sp[2] == "city")
     ]
     ski_airports = [AIRPORT_NODES[k] for k in ("NGO_AIR", "KMQ_AIR", "TOY_AIR") if k in AIRPORT_NODES]
     ski_valid = {a["id"] for a in ski_airports} | {n["zone_id"] for n in ski_nodes}
