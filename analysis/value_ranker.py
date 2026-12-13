@@ -16,6 +16,7 @@ from analysis.nearby_spots import (
     enrich_map_regions, enrich_yuru_spots, load_verified_photos, load_verified_spot_media,
 )
 from analysis.onsen_taxonomy import annotate_hotels_with_taxonomy, build_ikyu_taxonomy_summary
+from analysis.ski_onsen_resorts_b import SKI_ONSEN_RESORTS, write_ski_onsen_kml
 from analysis.transit_planner import YURU_CAMP_SPOTS, annotate_hotels_with_transit, build_map_regions, build_multi_onsen_routes
 from scrapers.config import (
     CARRIER_BAGGAGE_ESTIMATES, DATA_DIR, EVIDENCE_DIR, FX_SOURCE, FX_TIMESTAMP,
@@ -324,14 +325,14 @@ def _assemble_payloads(
             "rakuten_coupon": {"code_tested": rakuten_data.get("code_tested"), "status": rakuten_data.get("status"), "tested_at": rakuten_data.get("tested_at")},
         },
         "summary": {**_summarize_packages(packages, len(flights_deals), hotels_deals), "raw_quotes_count": raw_quotes_count, "populated_onsen_subareas": ikyu_taxonomy["populated_onsen_subareas"], "multi_onsen_routes_count": len(multi_onsen_routes)},
-        "ikyu_taxonomy": ikyu_taxonomy, "map_regions": map_regions, "multi_onsen_routes": multi_onsen_routes, "yuru_camp_spots": yuru_spots, "packages": packages,
+        "ikyu_taxonomy": ikyu_taxonomy, "map_regions": map_regions, "multi_onsen_routes": multi_onsen_routes, "yuru_camp_spots": yuru_spots, "ski_onsen_resorts": list(SKI_ONSEN_RESORTS), "packages": packages,
     }
     bundle_payload: dict[str, Any] = {
         "generated_at": generated_at,
         "config": {"window_start": WINDOW_START, "window_end": WINDOW_END, "origin": ORIGIN, "party": PARTY, "jpy_to_hkd": fx_rate, "fx_timestamp": FX_TIMESTAMP, "fx_source": FX_SOURCE, "carrier_baggage_estimates": CARRIER_BAGGAGE_ESTIMATES},
         "matched_packages": matched_payload, "flights": flights_data, "hotels": hotels_data,
         "ikyu_taxonomy": ikyu_taxonomy, "raw_quotes_count": raw_quotes_count,
-        "map_regions": map_regions, "multi_onsen_routes": multi_onsen_routes, "yuru_camp_spots": yuru_spots,
+        "map_regions": map_regions, "multi_onsen_routes": multi_onsen_routes, "yuru_camp_spots": yuru_spots, "ski_onsen_resorts": list(SKI_ONSEN_RESORTS),
         "spot_media": ctx["spot_media"], "extra_spots": EXTRA_CATALOG_SPOTS,
         "rakuten_coupon_test": _normalize_rakuten_screenshots(rakuten_data),
     }
@@ -387,6 +388,7 @@ def write_outputs() -> tuple[Path, Path]:
     tmp_js.write_text(header + body, encoding="utf-8")
     tmp_js.replace(DATA_BUNDLE_JS_PATH)
     write_standalone_html(PROJECT_ROOT, matched_payload, bundle_payload)
+    write_ski_onsen_kml(SKI_ONSEN_RESORTS, PROJECT_ROOT / "public" / "nagoya_north_ski_onsen_resorts.kml")
     return MATCHED_JSON_PATH, DATA_BUNDLE_JS_PATH
 
 

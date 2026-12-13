@@ -254,6 +254,7 @@
 
   function renderRegionMap(ctx) {
     if (window.LeafletMapUI) window.LeafletMapUI.renderRegionMap(ctx);
+    if (window.SkiOnsenMapUI) window.SkiOnsenMapUI.renderSkiCatalog(ctx);
   }
 
   function wireEvents(ctx) {
@@ -280,6 +281,7 @@
       });
     }
     if (window.LeafletMapUI) window.LeafletMapUI.wireMapEvents(ctx);
+    if (window.SkiOnsenMapUI) window.SkiOnsenMapUI.wireSkiEvents(ctx);
     ["route-region", "route-period", "route-split", "route-max-leg", "route-flt-budget"].forEach((id) => {
       if (ctx.byId(id)) ctx.byId(id).addEventListener("change", () => renderMultiRoutes(ctx));
     });

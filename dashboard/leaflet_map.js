@@ -11,9 +11,9 @@
 
   const isLocalFile = typeof window !== "undefined" && (window.location.protocol === "file:" || window.location.protocol === "content:");
   const mapState = {
-    map: null, basemapKey: isLocalFile ? "gsi" : "street", tileLayer: null,
-    edgeLayer: null, nodeLayer: null, yuruLayer: null, hotelLayer: null,
-    showYuru: true, showHotels: false, isFullscreen: false, detailCollapsed: false,
+    map: null, basemapKey: isLocalFile ? "gsi" : "gmap", tileLayer: null,
+    edgeLayer: null, nodeLayer: null, yuruLayer: null, skiLayer: null, hotelLayer: null,
+    showYuru: true, showSki: true, showHotels: false, isFullscreen: false, detailCollapsed: false,
     canvasFsBtn: null, globalFsBound: false, tileErrors: 0, fallbackUsed: false,
     lastBounds: null, lastCtx: null, lastRegion: null, lastRenderArgs: null, selectedId: null,
   };
@@ -24,6 +24,7 @@
     if (kind === "airport") return { color: "#B83227", icon: "✈️" };
     if (kind === "city") return { color: "#0F2D52", icon: "🚉" };
     if (kind === "yuru") return { color: "#6B21A8", icon: "🏕️" };
+    if (kind === "ski") return { color: "#0284C7", icon: "⛷️" };
     if (kind === "hotel") return { color: "#2D3748", icon: "🏨" };
     if (tier === "easy") return { color: "#14633A", icon: "♨️" };
     return { color: tier === "long" ? "#596270" : "#8A3600", icon: "♨️" };
@@ -149,6 +150,7 @@
     mapState.edgeLayer = L.layerGroup().addTo(map);
     mapState.nodeLayer = L.layerGroup().addTo(map);
     mapState.yuruLayer = L.layerGroup().addTo(map);
+    mapState.skiLayer = L.layerGroup().addTo(map);
     mapState.hotelLayer = L.layerGroup().addTo(map);
     map.on("zoomend", () => { if (mapState.lastRenderArgs) plotAllMarkers(mapState.lastRenderArgs); });
     syncBasemapButtons(mapState.basemapKey);
@@ -185,6 +187,9 @@
       box.appendChild(ctx.el("h3", { textContent: item.label_zh }));
       box.appendChild(ctx.el("p", { className: "card-meta", textContent: item.note_zh }));
       return renderNavLinks(ctx, box, "", "", "", null);
+    }
+    if (item.kind === "ski" && window.SkiOnsenMapUI) {
+      return window.SkiOnsenMapUI.renderSkiDetail(ctx, box, item, renderNavLinks, appendTransitSteps);
     }
     if (item.kind === "yuru") {
       const yTags = [
@@ -280,14 +285,14 @@
   }
 
   function plotAllMarkers(args) {
-    const { ctx, ptMap, isAllJp, visibleYuru, visibleHotels } = args;
-    [mapState.nodeLayer, mapState.yuruLayer, mapState.hotelLayer].forEach((lg) => lg.clearLayers());
+    const { ctx, ptMap, isAllJp, isSkiNorth, visibleYuru, visibleSki, visibleHotels } = args;
+    [mapState.nodeLayer, mapState.yuruLayer, mapState.skiLayer, mapState.hotelLayer].forEach((lg) => lg.clearLayers());
     const occupiedPx = [];
     Object.values(ptMap).forEach((pt) => {
-      if (pt.kind === "yuru" || pt.kind === "hotel") return;
+      if (pt.kind === "yuru" || pt.kind === "ski" || pt.kind === "hotel") return;
       const sel = mapState.selectedId === pt.id;
       const shortLbl = pt.kind === "airport" ? pt.label_zh.split(" ")[0] : `${pt.label_zh.replace("溫泉", "")}${pt.kind === "onsen" && !isAllJp ? ` (${pt.from_city_mins}m)` : ""}`;
-      const showLbl = sel || (!isAllJp && (pt.kind === "airport" || pt.kind === "city"));
+      const showLbl = sel || (!isAllJp && !isSkiNorth && (pt.kind === "airport" || pt.kind === "city")) || (isSkiNorth && pt.kind === "airport");
       const icon = buildPinIcon(pt.kind, pt.transit_tier, shortLbl, sel, showLbl);
       const ll = separatePixelLatLng(pt.lat, pt.lng, occupiedPx, 30);
       addMarker(mapState.nodeLayer, ll, icon, pt.label_zh, { selected: sel, zIndex: sel ? 400 : 200, onClick: () => selectPin(pt.id, ctx) });
@@ -297,6 +302,12 @@
       const icon = buildPinIcon("yuru", "", s.pin_short_zh || s.title_zh.slice(0, 8), sel, sel);
       const ll = separatePixelLatLng(s.lat, s.lng, occupiedPx, 30);
       addMarker(mapState.yuruLayer, ll, icon, s.title_zh, { selected: sel, zIndex: sel ? 400 : 300, onClick: () => selectPin(s.spot_id, ctx) });
+    });
+    (visibleSki || []).forEach((r) => {
+      const sel = mapState.selectedId === r.resort_id;
+      const icon = buildPinIcon("ski", "", r.pin_short_zh || r.name_ja.slice(0, 8), sel, sel || isSkiNorth);
+      const ll = separatePixelLatLng(r.lat, r.lng, occupiedPx, 28);
+      addMarker(mapState.skiLayer, ll, icon, `${r.name_ja} (${r.title_zh})`, { selected: sel, zIndex: sel ? 420 : 320, onClick: () => selectPin(r.resort_id, ctx) });
     });
     visibleHotels.forEach((h) => {
       const sel = mapState.selectedId === h.id;
@@ -336,16 +347,20 @@
       : [];
     visibleYuru.forEach((s) => { ptMap[s.spot_id] = { ...s, id: s.spot_id, kind: "yuru" }; if (region.id === "NAGANO") bounds.extend([s.lat, s.lng]); });
 
+    const isSkiNorth = region.id === "SKI_NORTH";
+    const visibleSki = window.SkiOnsenMapUI ? window.SkiOnsenMapUI.visibleResorts(ctx, region.id, isAllJp, mapState.showSki) : [];
+    visibleSki.forEach((r) => { ptMap[r.resort_id] = { ...r, id: r.resort_id, kind: "ski" }; if (isSkiNorth) bounds.extend([r.lat, r.lng]); });
     const visibleHotels = mapState.showHotels ? collectUniqueHotels(ctx.state.data.hotels || [], region.id) : [];
     visibleHotels.forEach((h) => { ptMap[h.id] = h; });
     if (!mapState.selectedId || !ptMap[mapState.selectedId]) {
-      const def = region.nodes.find((n) => n.kind === "onsen") || region.nodes[0] || airports[0];
-      mapState.selectedId = def ? (def.zone_id || def.id) : null;
+      const defSki = isSkiNorth ? (visibleSki.find((r) => r.resort_id === "SKI-10") || visibleSki[0]) : null;
+      const def = defSki || region.nodes.find((n) => n.kind === "onsen") || region.nodes[0] || airports[0];
+      mapState.selectedId = def ? (def.resort_id || def.zone_id || def.id) : null;
     }
     const isNewRegion = mapState.lastRegion !== region.id;
     mapState.lastRegion = region.id;
     mapState.lastBounds = bounds;
-    mapState.lastRenderArgs = { ctx, ptMap, isAllJp, visibleYuru, visibleHotels };
+    mapState.lastRenderArgs = { ctx, ptMap, isAllJp, isSkiNorth, visibleYuru, visibleSki, visibleHotels };
     if (isNewRegion || mapObj.getSize().y === 0) {
       if (mapObj.getContainer().offsetHeight > 0) {
         mapObj.invalidateSize(false);
@@ -389,7 +404,7 @@
     }
     const resetBtn = ctx.byId("map-reset-view");
     if (resetBtn) resetBtn.addEventListener("click", () => { refreshMapSize(); ctx.announce("已重設地圖視野"); });
-    [["map-toggle-yuru", "showYuru"], ["map-toggle-hotels", "showHotels"]].forEach(([id, prop]) => {
+    [["map-toggle-ski", "showSki"], ["map-toggle-yuru", "showYuru"], ["map-toggle-hotels", "showHotels"]].forEach(([id, prop]) => {
       const btn = ctx.byId(id);
       if (btn) btn.addEventListener("click", () => {
         mapState[prop] = !mapState[prop];
@@ -402,23 +417,32 @@
     window.addEventListener("resize", () => { if (routesTab && routesTab.checked) (mapState.isFullscreen ? invalidateKeepView : refreshMapSize)(); });
   }
 
-  function focusYuruSpot(ctx, spot) {
-    if (!spot) return;
-    const regs = Array.isArray(spot.map_regions) ? spot.map_regions : [];
-    const targetReg = regs.find((r) => r !== "ALL_JAPAN") || "NAGANO";
-    ctx.state.mapRegion = targetReg;
+  function focusPinOnRegion(ctx, reg, toggleId, prop, id, latLng, msg) {
+    ctx.state.mapRegion = reg;
     const chipWrap = ctx.byId("map-region-chips");
-    if (chipWrap) chipWrap.querySelectorAll(".chip-btn").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-region") === targetReg));
-    mapState.showYuru = true;
-    const yuruBtn = ctx.byId("map-toggle-yuru");
-    if (yuruBtn) { yuruBtn.classList.add("is-active"); yuruBtn.setAttribute("aria-pressed", "true"); }
-    mapState.selectedId = spot.spot_id;
+    if (chipWrap) chipWrap.querySelectorAll(".chip-btn").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-region") === reg));
+    mapState[prop] = true;
+    const btn = ctx.byId(toggleId);
+    if (btn) { btn.classList.add("is-active"); btn.setAttribute("aria-pressed", "true"); }
+    mapState.selectedId = id;
     renderRegionMap(ctx);
-    if (mapState.map) mapState.map.setView([spot.lat, spot.lng], Math.max(mapState.map.getZoom(), 10));
+    if (latLng && mapState.map) mapState.map.setView(latLng, Math.max(mapState.map.getZoom(), 10));
     const mapEl = ctx.byId("region-leaflet-map");
     if (mapEl) mapEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    ctx.announce(`已在地圖定位：${spot.title_zh}`);
+    ctx.announce(msg);
   }
 
-  window.LeafletMapUI = { renderRegionMap, wireMapEvents, focusYuruSpot, lastMileBadge, getMap: () => mapState.map, exitFullscreen: () => setFullscreen(false, mapState.lastCtx, false), clearSelection: () => { mapState.selectedId = null; }, refreshMapSize };
+  function focusYuruSpot(ctx, spot) {
+    if (!spot) return;
+    const reg = (Array.isArray(spot.map_regions) ? spot.map_regions : []).find((r) => r !== "ALL_JAPAN") || "NAGANO";
+    focusPinOnRegion(ctx, reg, "map-toggle-yuru", "showYuru", spot.spot_id, [spot.lat, spot.lng], `已在地圖定位：${spot.title_zh}`);
+  }
+
+  function openSkiMap(ctx, r) {
+    if (!isLocalFile) { syncBasemapButtons("gmap"); if (mapState.map) setBasemap("gmap", ctx); else mapState.basemapKey = "gmap"; }
+    focusPinOnRegion(ctx, "SKI_NORTH", "map-toggle-ski", "showSki", r ? r.resort_id : "SKI-10", r ? [r.lat, r.lng] : null,
+      r ? `已在 Google Maps 底圖定位：${r.name_ja}` : "已切換至名古屋以北・28 大滑雪溫泉渡假村 Google Maps 視圖");
+  }
+
+  window.LeafletMapUI = { renderRegionMap, wireMapEvents, focusYuruSpot, focusSkiResort: openSkiMap, openSkiMap, lastMileBadge, getMap: () => mapState.map, exitFullscreen: () => setFullscreen(false, mapState.lastCtx, false), clearSelection: () => { mapState.selectedId = null; }, refreshMapSize };
 })();

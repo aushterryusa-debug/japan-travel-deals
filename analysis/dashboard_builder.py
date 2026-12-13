@@ -301,6 +301,14 @@ def build_compact_client_data(
     zone_transits = _build_zone_transits(hotels)
     clean_hotels = [_normalize_hotel_client(h, zone_transits) for h in hotels]
     basemaps = {
+        "gmap": {
+            "url": os.environ.get("MAP_TILE_GMAP_URL", "https://mt1.google.com/vt/lyrs=m&hl=zh-TW&x={x}&y={y}&z={z}"),
+            "opts": {"maxZoom": 20, "attribution": "Map data © Google"},
+        },
+        "gmap_terrain": {
+            "url": os.environ.get("MAP_TILE_GMAP_TERRAIN_URL", "https://mt1.google.com/vt/lyrs=p&hl=ja&x={x}&y={y}&z={z}"),
+            "opts": {"maxZoom": 20, "attribution": "Map data © Google (日本語地形図)"},
+        },
         "street": {
             "url": os.environ.get("MAP_TILE_STREET_URL", "https://tile.openstreetmap.org/{z}/{x}/{y}.png"),
             "opts": {"maxZoom": 19, "attribution": "© OpenStreetMap contributors"},
@@ -334,8 +342,9 @@ def _bundle_assets(project_root: Path) -> tuple[str, str, str]:
     ))
     js_text = _read_joined((
         leaflet_dir / "leaflet.js", dash_dir / "gallery_spots.js", dash_dir / "onsen_catalog.js",
-        dash_dir / "leaflet_map.js", dash_dir / "map_routes.js", dash_dir / "puzzle_spots.js",
-        dash_dir / "app_enhancements.js", dash_dir / "flight_refresh_ui.js", dash_dir / "trip_puzzle.js", dash_dir / "app.js",
+        dash_dir / "ski_onsen_map.js", dash_dir / "leaflet_map.js", dash_dir / "map_routes.js",
+        dash_dir / "puzzle_spots.js", dash_dir / "app_enhancements.js", dash_dir / "flight_refresh_ui.js",
+        dash_dir / "trip_puzzle.js", dash_dir / "app.js",
     ))
     return css_text, js_text, (dash_dir / "template.html").read_text(encoding="utf-8")
 
@@ -370,6 +379,7 @@ def write_standalone_html(
         {
             "refresh_meta": refresh_meta, "coupons": rakuten_data.get("active_alternative_coupons", []),
             "map_regions": regions, "multi_onsen_routes": routes, "yuru_camp_spots": yuru_spots,
+            "ski_onsen_resorts": bundle_payload.get("ski_onsen_resorts", []),
             "spot_media": spot_media, "extra_spots": extra_spots,
             "ikyu_taxonomy": bundle_payload.get("ikyu_taxonomy", {}), "raw_quotes_count": bundle_payload.get("raw_quotes_count", len(hotels)),
         },
@@ -398,6 +408,7 @@ def write_standalone_html(
         "__FLIGHTS_COUNT__": str(len(ssr_flights)), "__HOTELS_COUNT__": str(len(hotels)),
         "__COUPONS_COUNT__": str(len(rakuten_data.get("active_alternative_coupons", []))),
         "__YURU_COUNT__": str(len(yuru_spots)), "__YURU_ONSEN_COUNT__": str(sum(1 for s in yuru_spots if s.get("has_onsen"))),
+        "__SKI_COUNT__": str(len(bundle_payload.get("ski_onsen_resorts", []))),
         "__SSR_FEATURED_COMBO__": render_ssr_hero(ssr_pkgs[0] if ssr_pkgs else None, spot_media),
         "__SSR_COMBOS_GRID__": render_ssr_combos(ssr_pkgs, spot_media),
         "__SSR_ROUTES_GRID__": render_ssr_routes(ssr_routes, flights, hotels, spot_media),

@@ -292,6 +292,21 @@ def build_map_regions(hotels: list[dict[str, Any]]) -> list[dict[str, Any]]:
         "nodes": all_nodes,
         "edges": _export_edges("ALL_JAPAN", all_valid),
     })
+    ski_nodes = [
+        _build_zone_node(zid, sp, by_zone.get(zid, []))
+        for zid, sp in ZONE_SPECS.items()
+        if sp[0] in ("CHUBU", "NAGANO") and (by_zone.get(zid) or sp[2] == "city")
+    ]
+    ski_airports = [AIRPORT_NODES[k] for k in ("NGO_AIR", "KMQ_AIR", "TOY_AIR") if k in AIRPORT_NODES]
+    ski_valid = {a["id"] for a in ski_airports} | {n["zone_id"] for n in ski_nodes}
+    regions.append({
+        "id": "SKI_NORTH",
+        "name_zh": "名古屋以北 · 滑雪溫泉走廊 (岐阜・北陸・長野・妙高)",
+        "airport_node": ski_airports[0],
+        "airport_nodes": ski_airports,
+        "nodes": ski_nodes,
+        "edges": _export_edges("ALL_JAPAN", ski_valid),
+    })
     return regions
 
 

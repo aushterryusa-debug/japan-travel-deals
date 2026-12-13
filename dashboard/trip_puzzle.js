@@ -416,6 +416,15 @@
     });
   }
 
-  function init(ctx) { ui.ctx = ctx; loadState(ctx); render(ctx); syncDock(ctx); }
+  function openIfHash(ctx) {
+    if (String(window.location.hash || "").startsWith("#puzzle=")) {
+      loadState(ctx); render(ctx); syncDock(ctx); saveState(); goTab("tab-puzzle");
+    }
+  }
+  function init(ctx) {
+    ui.ctx = ctx; loadState(ctx); render(ctx); syncDock(ctx);
+    if (String(window.location.hash || "").startsWith("#puzzle=")) { saveState(); goTab("tab-puzzle"); }
+    window.addEventListener("hashchange", () => openIfHash(ctx));
+  }
   window.TripPuzzleUI = { init, render, syncDock, makeFlightBtn, makeHotelBtn, makeComboBtn, makeRouteBtn, getCtx: () => ui.ctx, getActivePlan: activePlan, commitPlan: (msg) => commit(ui.ctx, msg) };
 })();

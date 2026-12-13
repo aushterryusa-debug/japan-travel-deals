@@ -227,6 +227,7 @@
 
         <div class="chip-row" id="map-region-chips" role="group" aria-label="選擇地區地圖">
           <button type="button" class="chip-btn" data-region="ALL_JAPAN">全國總覽</button>
+          <button type="button" class="chip-btn" data-region="SKI_NORTH">⛷️ 名古屋以北·滑雪溫泉 (__SKI_COUNT__)</button>
           <button type="button" class="chip-btn is-active" data-region="TOKYO">關東·東京</button>
           <button type="button" class="chip-btn" data-region="KANSAI">關西·阪京</button>
           <button type="button" class="chip-btn" data-region="CHUBU">中部·名古屋</button>
@@ -238,15 +239,19 @@
 
         <div class="map-toolbar">
           <div class="seg-group" id="map-basemap-toggle" role="group" aria-label="地圖底圖風格">
-            <button type="button" class="seg-btn is-active" data-basemap="street" aria-pressed="true">街道交通圖 (OSM)</button>
+            <button type="button" class="seg-btn is-active" data-basemap="gmap" aria-pressed="true">Google Maps 街道圖</button>
+            <button type="button" class="seg-btn" data-basemap="gmap_terrain" aria-pressed="false">Google 雪山地形圖 (日本語)</button>
+            <button type="button" class="seg-btn" data-basemap="street" aria-pressed="false">街道交通圖 (OSM)</button>
             <button type="button" class="seg-btn" data-basemap="gsi" aria-pressed="false">日本國土地理院鐵路圖</button>
           </div>
           <div class="map-layer-toggles" role="group" aria-label="地圖圖層控制">
             <button type="button" id="map-fullscreen-btn" class="chip-btn btn-map-fs" aria-pressed="false">⛶ 全螢幕地圖</button>
             <button type="button" id="map-detail-toggle" class="chip-btn" aria-pressed="false" hidden>收起詳情面板</button>
             <button type="button" id="map-reset-view" class="chip-btn">重設視野</button>
+            <button type="button" id="map-toggle-ski" class="chip-btn is-active" aria-pressed="true">⛷️ 顯示滑雪溫泉渡假村 (__SKI_COUNT__)</button>
             <button type="button" id="map-toggle-yuru" class="chip-btn is-active" aria-pressed="true">🏕️ 顯示《搖曳露營△》聖地</button>
             <button type="button" id="map-toggle-hotels" class="chip-btn" aria-pressed="false">🏨 顯示實時旅館位置</button>
+            <a href="/nagoya_north_ski_onsen_resorts.kml" download="nagoya_north_ski_onsen_resorts.kml" class="chip-btn">📥 匯入 Google Maps (.kml)</a>
           </div>
         </div>
 
@@ -256,6 +261,7 @@
           <span><i class="legend-dot" style="background:#14633A"></i>♨️ 溫泉 ≤60分</span>
           <span><i class="legend-dot" style="background:#8A3600"></i>♨️ 溫泉 60-120分</span>
           <span><i class="legend-dot" style="background:#596270"></i>♨️ 溫泉 &gt;2小時</span>
+          <span><i class="legend-dot" style="background:#0284C7"></i>⛷️ 滑雪溫泉渡假村</span>
           <span><i class="legend-dot" style="background:#6B21A8"></i>🏕️ 搖曳露營△聖地</span>
           <span><i class="legend-dot" style="background:#2D3748"></i>🏨 實時旅館</span>
           <span><i class="legend-line-solid"></i>JR / 新幹線 / 私鐵</span>
@@ -342,6 +348,33 @@
       </div>
 
       <div id="routes-grid" class="cards-grid">__SSR_ROUTES_GRID__</div>
+
+      <details class="details-box" id="ski-onsen-box" open style="margin-top:20px">
+        <summary id="ski-onsen-summary">⛷️♨️ 名古屋以北・日本在地滑雪溫泉渡假村大全（日本語正式名稱 · __SKI_COUNT__ 大ゲレンデ直結／隣接スキー＆天然温泉リゾート）</summary>
+        <div class="details-body">
+          <div class="chip-row js-only" id="ski-onsen-chips" role="group" aria-label="滑雪溫泉渡假村地區篩選">
+            <button type="button" class="chip-btn is-active" data-ski="ALL">全部渡假村 (__SKI_COUNT__)</button>
+            <button type="button" class="chip-btn" data-ski="NGO_KMQ_BEST">⚡ 名古屋→小松順路</button>
+            <button type="button" class="chip-btn" data-ski="GIFU_HIDA">🏔️ 岐阜・奧美濃・飛驒</button>
+            <button type="button" class="chip-btn" data-ski="HOKURIKU">🦀 北陸・福井勝山・白山・富山</button>
+            <button type="button" class="chip-btn" data-ski="NAGANO_WEST_EAST">🎿 長野・白馬・乘鞍・白樺・輕井澤</button>
+            <button type="button" class="chip-btn" data-ski="NAGANO_NORTH">🐒 北信州・志賀・北志賀・野澤・斑尾</button>
+            <button type="button" class="chip-btn" data-ski="MYOKO">❄️ 妙高・赤倉・Lotte Arai</button>
+            <button type="button" class="chip-btn" data-ski="DIRECT_ONLY">⛷️ ゲレンデ直結・徒歩0-3分</button>
+          </div>
+          <div class="select-row js-only" style="margin-top:10px">
+            <div class="field">
+              <label for="ski-onsen-search">搜尋日本語正式名稱 / 溫泉 / 地區</label>
+              <input type="search" id="ski-onsen-search" placeholder="搜尋日本語名稱 / 溫泉 / 地區（例：スキージャム勝山、白馬コルチナ、野沢温泉、ロッテアライ、平湯...）">
+            </div>
+          </div>
+          <div class="result-bar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+            <span id="ski-onsen-count">顯示 __SKI_COUNT__ 間名古屋以北滑雪溫泉渡假村</span>
+            <a href="/nagoya_north_ski_onsen_resorts.kml" download="nagoya_north_ski_onsen_resorts.kml" class="btn-secondary">📥 下載 Google My Maps 全部 28 個地標檔 (.kml)</a>
+          </div>
+          <div id="ski-onsen-grid" class="cards-grid"></div>
+        </div>
+      </details>
 
       <details class="details-box" id="yurucamp-box" open style="margin-top:20px">
         <summary id="yurucamp-summary">《搖曳露營△》全系列聖地巡禮大全：山梨・靜岡伊豆・大井川・濱名湖・長野・群馬・犬山 (第1-3季＋へやキャン＋電影版 __YURU_COUNT__ 大聖地 · 含 __YURU_ONSEN_COUNT__ 個登場溫泉)</summary>
