@@ -38,7 +38,9 @@
     (Array.isArray(raw.stops) ? raw.stops : []).forEach((s) => {
       if (!s || !s.hotelId || !st.hotelMap[s.hotelId]) return;
       const custom = s.customNightHkd !== null && s.customNightHkd !== undefined && Number(s.customNightHkd) > 0 ? Number(s.customNightHkd) : null;
-      const qid = s.quoteDealId && st.hotelMap[s.quoteDealId] ? String(s.quoteDealId) : null;
+      const baseH = st.hotelMap[s.hotelId];
+      const qObj = s.quoteDealId && st.hotelMap[s.quoteDealId];
+      const qid = qObj && hotelKey(qObj) === hotelKey(baseH) ? String(s.quoteDealId) : null;
       out.stops.push({ hotelId: String(s.hotelId), quoteDealId: qid, nights: clampN(s.nights), status: valid.has(s.status) ? s.status : "planned", customNightHkd: custom, selectedSpots: uniqStrs(s.selectedSpots) });
     });
     return out;
@@ -53,6 +55,7 @@
       pState.activePlan = parsed.activePlan === "B" ? "B" : "A";
       pState.plans.A = sanitizePlan(parsed.plans.A, ctx.state);
       pState.plans.B = sanitizePlan(parsed.plans.B, ctx.state);
+      saveState();
     }
   }
   const saveState = () => { try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(pState)); return true; } catch (_e) { return false; } };
@@ -283,7 +286,7 @@
     const listEl = cands.length ? ctx.el("div", { className: "pz-swap-list" }, cands.map((h) => ctx.el("div", { className: "pz-swap-item" }, [
       h.photo_url ? ctx.el("img", { src: h.photo_url, alt: h.hotel_name, className: "pz-swap-img", width: 88, height: 56 }) : null,
       ctx.el("div", { className: "pz-swap-info" }, [ctx.el("div", { className: "pz-swap-name", textContent: h.hotel_name }), ctx.el("div", { className: "pz-swap-meta", textContent: `${h.ikyu_area_zh || h.city} · 評分 ${h.rating} · ${ctx.money(h.per_night_hkd)}/晚` })]),
-      mkBtn(ctx, "btn-primary", "換入此拼圖", () => { activePlan().stops[ui.swapIdx].hotelId = hotelKey(h); activePlan().stops[ui.swapIdx].customNightHkd = null; closeSwapDialog(); commit(ctx, `已換入 ${h.hotel_name}`); }, { style: "flex:0 0 auto" }),
+      mkBtn(ctx, "btn-primary", "換入此拼圖", () => { const stp = activePlan().stops[ui.swapIdx]; stp.hotelId = hotelKey(h); stp.quoteDealId = null; stp.customNightHkd = null; closeSwapDialog(); commit(ctx, `已換入 ${h.hotel_name}`); }, { style: "flex:0 0 auto" }),
     ].filter(Boolean)))) : ctx.el("p", { className: "card-meta", textContent: "此分區暫無其他可替換住宿。" });
     dlg.appendChild(ctx.el("div", { className: "lightbox-shell" }, [ctx.el("div", { className: "lightbox-head" }, [ctx.el("h2", { id: "puzzle-swap-title", className: "lightbox-title", textContent: `換同區拼圖：${cur.ikyu_area_zh || cur.city}` }), mkBtn(ctx, "lightbox-btn", "關閉", closeSwapDialog)]), listEl]));
     if (!dlg.open) dlg.showModal();

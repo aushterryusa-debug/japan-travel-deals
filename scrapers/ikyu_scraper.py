@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from html import unescape
-import json, logging, os, re, unicodedata
+import json, logging, os, re, sys, unicodedata
 from statistics import median
 from typing import Any
 import httpx
@@ -371,13 +371,29 @@ def run_ikyu_scraper(mode: str = "full") -> dict[str, Any]:
         with ThreadPoolExecutor(max_workers=6) as rpool:
             rakuten_cache = dict(zip(rkeys, rpool.map(lambda k: _rakuten_area_quotes(client, *k), rkeys)))
     deals = [d for cand in verified if (d := _build_deal_record(cand, 1, *_match_rakuten_benchmark(cand, rakuten_cache.get((cand["city"], cand["stay_type"], cand["checkin"], cand["checkout"]), [])))) and (cand["stay_type"] == "onsen_scenic" or d["savings_vs_benchmark_pct"] >= -18.0 or cand["instant_point_rate"] >= 10.0 or cand["is_timesale"])]
-    if mode == "nagano-append" and out_path.exists():
-        prev = [d for d in load_json(out_path).get("deals", []) if d.get("city") != "Nagano"]
+    prev_all = load_json(out_path).get("deals", []) if out_path.exists() else []
+    today_s = date.today().isoformat()
+    prev_future = [d for d in prev_all if str(d.get("checkin") or "") >= today_s and validate_window_date(str(d.get("checkin") or "")) and validate_window_date(str(d.get("checkout") or ""))]
+    is_blocked = ikyu_status in ("BLOCKED_WAF", "BLOCKED_CAPTCHA")
+    if mode == "nagano-append" and prev_future:
+        prev = [d for d in prev_future if d.get("city") != "Nagano"]
         final_deals = sorted(_pick_balanced_final(deals, cap=30) + prev, key=lambda d: float(d["deep_value_score"]), reverse=True)
+    elif is_blocked and prev_future:
+        fresh_periods = {str(d.get("period") or "") for d in deals}
+        kept_prev = [d for d in prev_future if str(d.get("period") or "") not in fresh_periods]
+        final_deals = _pick_balanced_final([*deals, *kept_prev], cap=320)
+        logger.warning("Ikyu hit %s (fresh=%d); preserved %d prior future deals -> total=%d", ikyu_status, len(deals), len(kept_prev), len(final_deals))
     else:
         final_deals = _pick_balanced_final(deals, cap=320)
-    payload = {"scrape_timestamp": datetime.now(timezone.utc).isoformat(), "fx_rate_jpy_to_hkd": JPY_TO_HKD, "fx_source": FX_SOURCE, "fx_timestamp": FX_TIMESTAMP, "party": PARTY, "sources_status": {"ikyu_jp": "OK" if final_deals else ikyu_status}, "total_deals": len(final_deals), "deals": final_deals}
-    save_json(payload, out_path)
+    status_val = ("PARTIAL_BLOCKED_WAF" if deals else ikyu_status) if is_blocked else ("OK" if final_deals else ikyu_status)
+    payload = {
+        "scrape_timestamp": datetime.now(timezone.utc).isoformat() if deals else (load_json(out_path).get("scrape_timestamp") if out_path.exists() else datetime.now(timezone.utc).isoformat()),
+        "fx_rate_jpy_to_hkd": JPY_TO_HKD, "fx_source": FX_SOURCE, "fx_timestamp": FX_TIMESTAMP, "party": PARTY,
+        "sources_status": {"ikyu_jp": status_val}, "fresh_deals_count": len(deals),
+        "total_deals": len(final_deals), "deals": final_deals,
+    }
+    if final_deals or not out_path.exists():
+        save_json(payload, out_path)
     return payload
 
 if __name__ == "__main__":
@@ -385,4 +401,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Scrape live 2A+2C Ikyu JP city & onsen deals.")
     parser.add_argument("--mode", choices=("full", "nagano-append"), default="full")
     result = run_ikyu_scraper(mode=parser.parse_args().mode)
-    logger.info("Ikyu scrape complete: total_deals=%d, ikyu_jp=%s", result["total_deals"], result["sources_status"].get("ikyu_jp"))
+    st = str(result["sources_status"].get("ikyu_jp") or "")
+    logger.info("Ikyu scrape complete: fresh=%d, total_deals=%d, ikyu_jp=%s", int(result.get("fresh_deals_count") or 0), result["total_deals"], st)
+    if st in ("BLOCKED_WAF", "BLOCKED_CAPTCHA") or (st == "PARTIAL_BLOCKED_WAF" and int(result.get("fresh_deals_count") or 0) == 0):
+        sys.exit(2)

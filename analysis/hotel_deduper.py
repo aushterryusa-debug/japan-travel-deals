@@ -24,8 +24,15 @@ CITY_CODES: dict[str, str] = {
     "Tokyo": "TYO", "Osaka": "OSA", "Kyoto": "KYO", "Nagoya": "NGO",
     "Nagano": "NGN", "Fukuoka": "FUK", "Sapporo": "SAP", "Okinawa (Naha)": "OKA",
 }
-_BRACKET_STRIP_RE = re.compile(r"【[^】]*】|<[^>]*>|\[[^\]]*\]")
+_BRACKET_STRIP_RE = re.compile(r"【[^】]*】|<[^>]*>|＜[^＞]*＞|\[[^\]]*\]")
 _PAREN_END_RE = re.compile(r"\([^)]*\)$")
+_ONSEN_PREFIX_RE = re.compile(
+    r"^(?:[^\s\u3000]{2,14}?(?:温泉郷?|高原|渓谷|白浜)|"
+    r"飛騨高山|飛驒高山|奥飛騨|高山|平湯|下呂|箱根|強羅|仙石原|熱海|伊東|伊豆|下田|"
+    r"草津|伊香保|鬼怒川|日光|有馬|城崎|淡路島|由布院|湯布院|別府|黒川|指宿|"
+    r"登別|洞爺湖|定山渓|湯の川|虎杖浜|北湯沢|あわら|芦原|山代|山中|片山津|和倉|"
+    r"昼神|別所|浅間|上諏訪|軽井沢|白馬|湯田中渋|小諸|北陸|福井|南紀|山陰)[\s\u3000・]+"
+)
 _MEAL_SUFFIX_RE = re.compile(r"(?:素泊まり|朝食付|2食付|夕朝食付|オールインクルーシブ)$")
 _PUNCT_RE = re.compile(r"[\s\u3000\-‐‑–―~〜～・·.,()（）/／&＆'\"!?:;_〈〉《》「」『』]+")
 _IKYU_ID_RE = re.compile(r"ikyu\.com/(\d{6,10})/")
@@ -40,12 +47,18 @@ def _nfkc(raw: Any) -> str:
 
 
 def normalized_display_name(raw_name: Any) -> str:
-    """Normalize display hotel_name while preserving distinct physical annexes."""
+    """Normalize display hotel_name while stripping regional prefixes and preserving distinct annexes."""
     txt = _nfkc(raw_name).split("|")[0].strip()
     txt = _BRACKET_STRIP_RE.sub("", txt).strip()
     stripped_paren = _PAREN_END_RE.sub("", txt).strip()
     if len(stripped_paren) >= 4:
         txt = stripped_paren
+    for _ in range(2):
+        stripped_pref = _ONSEN_PREFIX_RE.sub("", txt).strip()
+        if len(stripped_pref) >= 4 and stripped_pref != txt and stripped_pref not in ("ホテル", "旅館", "リゾート", "温泉ホテル"):
+            txt = stripped_pref
+        else:
+            break
     txt = _MEAL_SUFFIX_RE.sub("", txt).strip()
     return _PUNCT_RE.sub("", txt).lower()
 
@@ -102,9 +115,9 @@ def assign_canonical_ids(raw_quotes: list[dict[str, Any]]) -> list[dict[str, Any
 
 
 def _period_bucket(checkin: str) -> str:
-    if checkin >= "2026-12-23" and checkin <= "2027-01-03":
+    if "2026-12-20" <= checkin <= "2027-01-03":
         return "XMAS"
-    if checkin <= "2026-12-18":
+    if checkin <= "2026-12-19":
         return "DEC_OFF"
     if checkin <= "2027-01-26":
         return "JAN_DIP"
@@ -286,8 +299,8 @@ def deduplicate_hotels(raw_quotes: list[dict[str, Any]], fx_rate: float = JPY_TO
 
 def _flight_window_bucket(flight: dict[str, Any]) -> str:
     out_d, ret_d = str(flight.get("outbound_date") or ""), str(flight.get("return_date") or "")
-    if out_d == "2026-12-23":
-        return f"XMAS_{ret_d[-2:]}"
+    if "2026-12-20" <= out_d <= "2026-12-26":
+        return f"XMAS_{out_d[-2:]}_{ret_d[-2:]}"
     return _period_bucket(out_d)
 
 

@@ -38,28 +38,36 @@ AIRLINE_META: tuple[tuple[str, str, str], ...] = (
 
 
 def nfkc(raw: Any) -> str:
-    """Normalize Japanese full-width strings to NFKC."""
     return unicodedata.normalize("NFKC", str(raw or "")).strip()
-
 
 def _hkd(val: float | int) -> str:
     return f"HK${round(float(val)):,}"
-
 
 def _room_short(raw: Any) -> str:
     txt = nfkc(raw).split("|")[0].strip()
     return f"{txt[:42]}..." if len(txt) > 42 else (txt or "2大2小親子房")
 
-
 def _source_meta(src: Any) -> tuple[str, str, str]:
     return SOURCE_META.get(str(src or ""), ("樂天旅遊日本站", "tag tag-navy", "去樂天旅遊睇房"))
 
 
+_NEG_MEAL_RE = re.compile(r"(?:朝食なし|夕食なし|食事なし|お食事なし|朝食無(?!料)|食事無(?!料)|朝食はつきません|朝食別|素泊まり|素泊り|素泊)")
+_TWO_MEAL_RE = re.compile(r"(?:夕朝食|朝夕食|朝・夕|夕・朝|朝夕付|朝夕あり|2食|二食|懐石|会席|ディナー|オールインクルーシブ)")
+_BF_POS_RE = re.compile(r"(?:朝のみ|朝食無料|朝食付|朝食あり|朝食込|朝食バイキング|朝食ビュッフェ|モーニング|朝食)")
+
+
 def _meal_badge_html(room_type: Any) -> str:
     rt = nfkc(room_type)
-    if any(k in rt for k in ("夕朝食", "2食", "2食付", "懐石", "会席", "ディナー")):
-        return '<span class="tag tag-good">🍱 一泊二食</span>'
-    return '<span class="tag tag-navy">🥐 包早餐</span>' if any(k in rt for k in ("朝食", "モーニング")) else '<span class="tag">🛏️ 素泊無餐</span>'
+    head = rt.split("|", 1)[0]
+    for txt in (head, rt):
+        clean = _NEG_MEAL_RE.sub("", txt)
+        if _TWO_MEAL_RE.search(clean):
+            return '<span class="tag tag-onsen">🍱 一泊二食</span>'
+        if _BF_POS_RE.search(clean):
+            return '<span class="tag tag-good">🥐 包早餐</span>'
+        if txt is head and any(k in head for k in ("食事なし", "お食事なし", "朝食なし", "素泊")):
+            return '<span class="tag tag-city">🛏️ 素泊無餐</span>'
+    return '<span class="tag tag-city">🛏️ 素泊無餐</span>'
 
 
 def _hotel_tags_html(hotel: dict[str, Any], include_src: bool = True) -> str:
@@ -189,7 +197,12 @@ def _flight_btns_html(flight: dict[str, Any], primary: bool) -> str:
             if (href, lbl) not in used:
                 used.add((href, lbl))
                 btns.append(f'<a href="{escape(href, quote=True)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">{escape(lbl)}</a>')
-    btns.append(f'<a href="{escape(gf_href, quote=True)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">Google Flights 核實</a>')
+    ret_bk = str(flight.get("return_booking_url") or "").strip()
+    has_split_ret = ret_bk.startswith("http") and ret_bk != gf_href and ret_bk != str(flight.get("booking_url") or "").strip()
+    btns.append(f'<a href="{escape(gf_href, quote=True)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">{"Google Flights 查去程" if has_split_ret else "Google Flights 核實"}</a>')
+    if has_split_ret:
+        r_lbl = "Google Flights 查回程" if "google.com/travel/flights" in ret_bk else "Kayak 查回程"
+        btns.append(f'<a href="{escape(ret_bk, quote=True)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">{r_lbl}</a>')
     bk = str(flight.get("booking_url") or flight.get("outbound_booking_url") or "").strip()
     if bk.startswith("http") and "google.com/travel/flights" not in bk and bk != gf_href:
         btns.append(f'<a href="{escape(bk, quote=True)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">Kayak 一線比價</a>')
@@ -423,9 +436,5 @@ def render_ssr_coupons(rakuten_data: dict[str, Any]) -> tuple[str, str]:
         f'<div class="card-actions"><a href="{escape(str(c.get("source_url", "#")), quote=True)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">前往領取優惠</a></div></article>'
         for c in rakuten_data.get("active_alternative_coupons", [])
     ]
-    proof = (
-        "<p><strong>RTTIGER2610 (網上流傳減 NT$1,200 優惠碼)</strong>：已登入樂天旅遊實測，全球港台站回傳 "
-        "<code>此優惠券序號已過期 (HTTP 410 CouponExpiredException)</code>；日本國內站結帳頁無文字輸入欄，領券頁亦只接受 14 或 16 位元代碼，確認已拉閘失效。</p>"
-        "<p><strong>titiger2026</strong>：實測國際站與日本站均回傳無效代碼 (<code>HTTP 404</code>)，目前請直接改用上方有效優惠券、一休.com 即時扣分或各官網直訂價。</p>"
-    )
+    proof = "<p><strong>RTTIGER2610 (網上流傳減 NT$1,200 優惠碼)</strong>：已登入樂天旅遊實測，全球港台站回傳 <code>此優惠券序號已過期 (HTTP 410 CouponExpiredException)</code>；日本國內站結帳頁無文字輸入欄，領券頁亦只接受 14 或 16 位元代碼，確認已拉閘失效。</p><p><strong>titiger2026</strong>：實測國際站與日本站均回傳無效代碼 (<code>HTTP 404</code>)，目前請直接改用上方有效優惠券、一休.com 即時扣分或各官網直訂價。</p>"
     return "".join(cards), proof

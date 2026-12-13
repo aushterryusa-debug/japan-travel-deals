@@ -184,7 +184,7 @@ def _combine_split_leg(out_ow: dict[str, Any], ret_ow: dict[str, Any], trip_type
 
 
 def _is_safe_ow(ow: dict[str, Any], is_return: bool) -> bool:
-    is_tw_ov = any(a in fm.TAIWAN_AIRPORTS for a in ow["leg"].get("layover_airports", [])) and int(ow["leg"]["max_layover_mins"]) > 360
+    is_tw_ov = any(a in fm.TAIWAN_AIRPORTS for a in ow["leg"].get("layover_airports", [])) and int(ow["leg"].get("arr_day_offset") or 0) > 0 and int(ow["leg"]["max_layover_mins"]) > 360
     if is_tw_ov:
         return not is_return or str(ow["leg"].get("arr_date") or "") <= "2027-01-03" or str(ow.get("date") or "") >= "2027-01-06"
     return int(ow["leg"]["max_layover_mins"]) <= 360 and (not is_return or int(ow["leg"]["arr_day_offset"]) == 0)

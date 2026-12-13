@@ -29,7 +29,6 @@ HOTEL_SOURCE_FILES: tuple[str, ...] = (
     "hotels_ikyu.json",
     "hotels_jtb.json",
     "hotels_jalan.json",
-    "hotels_booking.json",
 )
 
 BAD_URL_PARTS = ("logo", "icon", "banner", "sprite", "spacer", "null.", "noimage", "/common/", "/themes/")

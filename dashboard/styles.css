@@ -98,12 +98,12 @@ html.no-js .js-only, html:not(.no-js) .no-js-only { display: none !important; }
 .quick-toggles { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
 
 .seg-group {
-  display: inline-flex; background: var(--bg-recessed);
+  display: inline-flex; flex-wrap: wrap; max-width: 100%; background: var(--bg-recessed);
   padding: 3px; border-radius: 8px; border: 1px solid var(--border-control);
 }
 .seg-btn {
-  min-height: 44px; min-width: 64px; padding: 6px 12px; border: 0; border-radius: 6px;
-  background: transparent; color: var(--ink-primary); font-family: inherit;
+  min-height: 44px; min-width: 64px; flex: 1 1 auto; padding: 6px 12px; border: 0; border-radius: 6px;
+  background: transparent; color: var(--ink-primary); font-family: inherit; overflow-wrap: anywhere;
   font-size: 0.875rem; font-weight: 700; transition: background 120ms ease, color 120ms ease;
 }
 .seg-btn:hover { background: var(--navy-soft); }
@@ -381,7 +381,8 @@ html.no-js .js-only, html:not(.no-js) .no-js-only { display: none !important; }
   border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
 }
 .code-box {
-  display: inline-block; font-family: var(--font-mono); font-size: 0.92rem; font-weight: 700;
+  display: inline-block; max-width: 100%; overflow-wrap: anywhere; word-break: break-word;
+  font-family: var(--font-mono); font-size: 0.92rem; font-weight: 700;
   padding: 4px 8px; border-radius: 4px; background: var(--navy-soft); color: var(--navy);
 }
 .details-box {

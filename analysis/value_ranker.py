@@ -1,4 +1,4 @@
-"""Cross-match live family flight and 7-source hotel deals into ranked Japan trip packages."""
+"""Cross-match live family flight and 4-OTA Japanese hotel deals into ranked Japan trip packages."""
 
 from __future__ import annotations
 
@@ -23,6 +23,7 @@ from scrapers.config import (
     CARRIER_BAGGAGE_ESTIMATES, DATA_DIR, EVIDENCE_DIR, FX_SOURCE, FX_TIMESTAMP,
     JPY_TO_HKD, ORIGIN, PARTY, PROJECT_ROOT, WINDOW_END, WINDOW_START, load_json, save_json, validate_window_date,
 )
+from scrapers.ikyu_onsen_areas import resolve_scenic_area
 
 logger = logging.getLogger(__name__)
 HUB_TO_CITIES: dict[str, tuple[str, ...]] = {
@@ -31,13 +32,17 @@ HUB_TO_CITIES: dict[str, tuple[str, ...]] = {
     "OKA": ("Okinawa (Naha)",), "TAK": ("Osaka", "Kyoto"), "SDJ": ("Tokyo", "Nagano"),
 }
 CITY_CODES: dict[str, str] = {"Tokyo": "TYO", "Osaka": "OSA", "Kyoto": "KYO", "Nagoya": "NGO", "Nagano": "NGN", "Fukuoka": "FUK", "Sapporo": "SAP", "Okinawa (Naha)": "OKA"}
-HOTEL_SOURCE_FILES: tuple[str, ...] = ("hotels_rakuten.json", "hotels_ikyu.json", "hotels_jtb.json", "hotels_jalan.json", "hotels_booking.json")
+HOTEL_SOURCE_FILES: tuple[str, ...] = ("hotels_rakuten.json", "hotels_ikyu.json", "hotels_jtb.json", "hotels_jalan.json")
+_BAD_HOTEL_MARKERS: tuple[str, ...] = ("dormitory", "ドミトリー", "capsule", "カプセル", "女性専用", "男性専用", "前往網站", "rakuten travel", "anshin oyado", "安心お宿")
+_SHIMODA_IZU_KWS: tuple[str, ...] = ("下田", "白浜海岸", "爪木崎", "伊豆急", "伊豆白浜", "レスポ白浜", "蓮台寺", "稲取", "河津", "熱川")
+_FUKUI_AWARA_KWS: tuple[str, ...] = ("あわら", "芦原", "三国", "東尋坊", "福井", "越前", "丸岡")
 _HOKURIKU_AREAS = frozenset({"kaga_wakura_awara", "hidatakayama_okuhida", "gero", "hakuba_azumino", "yudanaka_nozawa_bessho", "matsumoto_shirahone"})
 _HOKURIKU_ZONES = frozenset({"NGO_KAGA_WAKURA", "NGO_TAKAYAMA", "NGO_GERO", "NGN_HAKUBA_AZUMINO"})
-_HOKURIKU_KWS = ("金沢", "金澤", "加賀", "山代", "山中", "片山津", "粟津", "小松", "あわら", "芦原", "福井", "越前", "和倉", "能登", "富山", "宇奈月", "氷見", "砺波", "高岡", "黒部", "高山", "飛騨", "飛驒", "白川")
+_HOKURIKU_KWS = ("金沢", "金澤", "加賀", "山代", "山中温泉", "片山津", "粟津", "小松", "あわら", "芦原", "福井", "越前", "和倉", "能登", "富山", "宇奈月", "氷見", "砺波", "高岡", "黒部", "高山", "飛騨", "飛驒", "白川")
+_NON_HOKURIKU_CITIES = frozenset({"Sapporo", "Tokyo", "Fukuoka", "Okinawa (Naha)"})
+_NON_HOKURIKU_MACROS = frozenset({"HOKKAIDO", "KYUSHU", "OKINAWA_RESORT", "KANTO_IZU"})
 DASHBOARD_DIR = PROJECT_ROOT / "dashboard"
 MATCHED_JSON_PATH = DATA_DIR / "matched_packages.json"
-DATA_BUNDLE_JS_PATH = DASHBOARD_DIR / "data_bundle.js"
 SCREENSHOT_CAPTIONS: dict[str, str] = {
     "rakuten_jp_inputcode_titiger2026.png": "Rakuten JP RaCoupon rejecting TITIGER2026 (14 or 16 chars required).",
     "rakuten_blackfriday_202611.png": "Rakuten Travel HK Black Friday 10% to 25% off campaign page.",
@@ -62,7 +67,7 @@ _PKG_FLIGHT_KEYS = (
     "long_layover_trap", "school_safe_arrival", "school_safe_jan3", "ota_provider", "baggage_included", "baggage_note_zh",
     "baggage_detail", "est_family_baggage_addon_hkd", "total_4pax_base_hkd", "true_total_4pax_hkd",
     "route_median_4pax_hkd", "discount_vs_median_pct", "deep_value_score", "source_name", "booking_url",
-    "outbound_booking_url", "return_booking_url", "official_airline_url", "return_official_airline_url",
+    "outbound_booking_url", "return_booking_url", "outbound_second_url", "return_second_url", "official_airline_url", "return_official_airline_url",
     "google_flights_url", "price_verified", "outbound_leg", "return_leg", "scraped_at",
 )
 _PKG_HOTEL_KEYS = (
@@ -159,6 +164,8 @@ def _compute_date_alignment(
 
 
 def _is_hokuriku_hotel(hotel: dict[str, Any]) -> bool:
+    if str(hotel.get("city") or "") in _NON_HOKURIKU_CITIES or str(hotel.get("ikyu_macro_id") or "") in _NON_HOKURIKU_MACROS:
+        return False
     if str(hotel.get("ikyu_area_id") or "") in _HOKURIKU_AREAS:
         return True
     if str((hotel.get("transit") or {}).get("zone_id") or "") in _HOKURIKU_ZONES:
@@ -296,12 +303,30 @@ def _summarize_packages(packages: list[dict[str, Any]], flights_count: int, hote
     }
 
 
+def _sanitize_raw_hotel(h: dict[str, Any], fx_rate: float) -> dict[str, Any] | None:
+    if str(h.get("primary_source") or "") == "Booking.com":
+        return None
+    hay_low = f"{h.get('hotel_name', '')} {h.get('room_type', '')}".lower()
+    if any(bad in hay_low for bad in _BAD_HOTEL_MARKERS):
+        return None
+    norm = _normalize_hotel(h, fx_rate)
+    if norm["stay_type"] == "onsen_scenic":
+        loc_txt = f"{norm.get('hotel_name', '')} {norm.get('area', '')}"
+        if norm.get("city") == "Nagoya" and any(k in loc_txt for k in _SHIMODA_IZU_KWS):
+            norm["city"] = "Tokyo"
+        elif norm.get("city") == "Kyoto" and any(k in loc_txt for k in _FUKUI_AWARA_KWS):
+            norm["city"] = "Nagoya"
+        norm["scenic_area"] = resolve_scenic_area("onsen_scenic", norm["scenic_area"], loc_txt)
+    return norm
+
+
 def _prepare_raw_hotels(
     hotels_data: dict[str, Any], today_s: str, verified_photos: dict[str, Any], fx_rate: float = JPY_TO_HKD
 ) -> list[dict[str, Any]]:
     filtered = [
-        _normalize_hotel(h, fx_rate) for h in hotels_data.get("deals", [])
+        clean for h in hotels_data.get("deals", [])
         if str(h.get("checkin", "")) >= today_s and validate_window_date(str(h.get("checkin", ""))) and validate_window_date(str(h.get("checkout", "")))
+        and (clean := _sanitize_raw_hotel(h, fx_rate)) is not None
     ]
     base = enrich_hotels_with_photos(annotate_hotels_with_nearby(annotate_hotels_with_transit(filtered)), verified_photos)
     return assign_canonical_ids(annotate_hotels_with_taxonomy(base))
@@ -370,7 +395,7 @@ def build_matched_packages() -> tuple[dict[str, Any], dict[str, Any]]:
         cid = str(pkg["hotel"].get("canonical_id") or "")
         pkg["hotel"]["primary_deal_id"] = cid_to_primary.get(cid, pkg["hotel"]["deal_id"])
     ctx = {
-        "packages": pool_multiwindow_packages(raw_packages, max_safe=510, max_traps=56),
+        "packages": pool_multiwindow_packages(raw_packages, max_safe=540, max_traps=56),
         "map_regions": map_regions, "multi_onsen_routes": multi_onsen_routes,
         "yuru_spots": yuru_spots, "ikyu_taxonomy": ikyu_taxonomy,
         "raw_quotes_count": len(raw_quotes), "spot_media": spot_media,
@@ -379,19 +404,14 @@ def build_matched_packages() -> tuple[dict[str, Any], dict[str, Any]]:
 
 
 def write_outputs() -> tuple[Path, Path]:
-    """Write matched_packages.json, data_bundle.js, and standalone single-file HTML."""
+    """Write matched_packages.json, standalone single-file HTML apps, KML, and /ski-map."""
     matched_payload, bundle_payload = build_matched_packages()
     save_json(matched_payload, MATCHED_JSON_PATH)
     DASHBOARD_DIR.mkdir(parents=True, exist_ok=True)
-    tmp_js = DATA_BUNDLE_JS_PATH.with_suffix(".js.tmp")
-    header = "// @generated by analysis/value_ranker.py. Do not edit manually.\n"
-    body = "window.DEALS_DATA = " + json.dumps(bundle_payload, ensure_ascii=False, separators=(",", ":")) + ";\n"
-    tmp_js.write_text(header + body, encoding="utf-8")
-    tmp_js.replace(DATA_BUNDLE_JS_PATH)
-    write_standalone_html(PROJECT_ROOT, matched_payload, bundle_payload)
+    index_path, _ = write_standalone_html(PROJECT_ROOT, matched_payload, bundle_payload)
     write_ski_onsen_kml(SKI_ONSEN_RESORTS, PROJECT_ROOT / "public" / "nagoya_north_ski_onsen_resorts.kml")
     write_standalone_ski_map(PROJECT_ROOT, SKI_ONSEN_RESORTS)
-    return MATCHED_JSON_PATH, DATA_BUNDLE_JS_PATH
+    return MATCHED_JSON_PATH, index_path
 
 
 def main() -> None:

@@ -42,7 +42,7 @@
 
   function fmtBusLabel(r) {
     const raw = r.bus_official_label_zh || "官方巴士預約";
-    return /^[🚌🚆🎿]/.test(raw) ? raw : `🚌 ${raw}`;
+    return /^[🚌🚆🎿]/u.test(raw) ? raw : `🚌 ${raw}`;
   }
 
   function buildBadges(ctx, item) {

@@ -223,10 +223,19 @@
         if (!usedKeys.has(k)) { usedKeys.add(k); btns.push(mk(pInfo.href, lbl, "btn-secondary")); }
       });
     }
-    btns.push(mk(gfHref, "Google Flights 核實", "btn-secondary"));
-    const bk = String(f.booking_url || f.outbound_booking_url || "").trim();
-    if (/^https?:\/\//.test(bk) && !bk.includes("google.com/travel/flights") && bk !== gfHref) {
-      btns.push(mk(bk, "Kayak 一線比價", "btn-secondary"));
+    const retBk = String(f.return_booking_url || "").trim();
+    const outBk = String(f.booking_url || f.outbound_booking_url || "").trim();
+    const hasSplitRet = /^https?:\/\//.test(retBk) && retBk !== gfHref && retBk !== outBk;
+    btns.push(mk(gfHref, hasSplitRet ? "Google Flights 查去程" : "Google Flights 核實", "btn-secondary"));
+    if (hasSplitRet) {
+      btns.push(mk(retBk, retBk.includes("google.com/travel/flights") ? "Google Flights 查回程" : "Kayak 查回程", "btn-secondary"));
+    }
+    const out2 = String(f.outbound_second_url || "").trim();
+    if (/^https?:\/\//.test(out2) && out2 !== gfHref && out2 !== retBk) btns.push(mk(out2, "Google Flights 去程第2段", "btn-secondary"));
+    const ret2 = String(f.return_second_url || "").trim();
+    if (/^https?:\/\//.test(ret2) && ret2 !== gfHref && ret2 !== retBk && ret2 !== out2) btns.push(mk(ret2, "Google Flights 回程第2段", "btn-secondary"));
+    if (/^https?:\/\//.test(outBk) && !outBk.includes("google.com/travel/flights") && outBk !== gfHref) {
+      btns.push(mk(outBk, "Kayak 一線比價", "btn-secondary"));
     }
     return btns;
   }

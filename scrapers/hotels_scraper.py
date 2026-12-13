@@ -17,8 +17,8 @@ from scrapers.ikyu_onsen_areas import (
 logger = logging.getLogger(__name__)
 FAMILY_BRANDS = ("MIMARU", "MONday", "fav", "Rakuten STAY", "Minn", "COCOSHUKU", "ALPHABED", "RESI STAY", "Vessel", "ベッセル", "Mystays", "マイステイズ", "Dormy", "ドーミー", "Tokyu Stay", "東急ステイ", "Daiwa Roynet", "ダイワロイネット", "Sotetsu", "相鉄", "Richmond", "リッチモンド", "Tosei", "トーセイ", "Comfort", "コンフォート", "Kintetsu", "近鉄", "OneFive", "ワンファイブ", "Keihan", "京阪", "Bande", "バンデ", "Kafuu", "カフー", "Loisir", "ロワジール", "Strata", "ストレータ", "Royal Park", "ロイヤルパーク", "Resol", "リソル", "Gracery", "グレイスリー", "Forza", "フォルツァ", "Henn na", "変なホテル", "Nest", "ネスト", "Randor", "ランドー", "Candeo", "カンデオ", "Premier", "プレミア", "Karaksa", "からくさ", "Onyado", "御宿", "Rihga", "リーガ", "Global View", "グローバルビュー", "Washington", "ワシントン", "Tokyu", "東急", "Sapporo View", "札幌ビュー", "Yadoya", "宿家", "Grand Base", "グランドベース", "Village", "ヴィラージュ", "Meitetsu", "名鉄", "Ibis", "イビス", "Mitsui Garden", "三井ガーデン", "Nagoya JR", "名古屋プリンス", "ヒルトン", "マリオット", "ニッコー", "日航", "ANAクラウン")
 APARTMENT_OR_QUAD = ("MIMARU", "MONday", "Minn", "COCOSHUKU", "fav", "Rakuten STAY", "ALPHABED", "RESI STAY", "Randor", "ランドー", "宿家", "からくさ", "2段ベッド", "4ベッド", "４ベッド", "バンクフォース", "バンクベッド", "フォース", "コネクティング", "和洋室", "ファイブ以上", "ファミリールーム", "ファミリー")
-BAD_HOTEL_NAMES = ("カプセル", "ドミトリー", "キャンプ", "ホステル", "hostel", "guest house", "guesthouse", "民泊", "ゲストハウス", "ファーストキャビン", "旅籠屋", "トレーラー", "民宿", "ペンション", "ロッヂ", "ロッジ")
-BAD_PLAN_TERMS = ("ショートステイ", "デイユース", "日帰り", "18時チェックイン", "20時以降", "共用シャワー", "共用トイレ", "共用バス", "バストイレなし", "カプセル", "ドミトリー", "女性専用", "レディース専用", "男性専用")
+BAD_HOTEL_NAMES = ("カプセル", "capsule", "ドミトリー", "dormitory", "キャンプ", "ホステル", "hostel", "guest house", "guesthouse", "民泊", "ゲストハウス", "ファーストキャビン", "安心お宿", "anshin oyado", "旅籠屋", "トレーラー", "民宿", "ペンション", "ロッヂ", "ロッジ")
+BAD_PLAN_TERMS = ("ショートステイ", "デイユース", "日帰り", "18時チェックイン", "20時以降", "共用シャワー", "共用トイレ", "共用バス", "バストイレなし", "カプセル", "capsule", "ドミトリー", "dormitory", "女性専用", "レディース専用", "男性専用", "安心お宿", "anshin oyado")
 URBAN_BIZ_EXCLUDED = ("アパホテル", "スーパーホテル", "東横INN", "東横イン", "ルートイン", "コンフォートイン", "コンフォートホテル", "ワシントンホテル", "ABホテル", "ビジネスホテル", "Tabist", "グリーンホテル", "相鉄フレッサ", "スマイルホテル", "ホテルリブマックス", "ドーミーイン", "ダイワロイネット", "リッチモンドホテル", "ザ・ワンファイブ", "京阪", "東急ステイ")
 ONSEN_EXTRA_TERMS = (*ONSEN_POSITIVE_TERMS, "湯", "露天", "大浴場", "貸切風呂", "和洋室", "和室", "湖", "TAOYA", "メルキュール", "プリンス", "日航", "カフー", "ルネッサンス", "アリビラ", "共立", "大江戸", "亀の井", "伊東園", "ビューホテル", "ハイランド", "ニューアカオ", "銀波荘", "八勝閣", "戸田家", "海の蝶", "海月舘")
 NAHA_URBAN_TERMS = ("那覇", "国際通り", "旭橋", "牧志", "美栄橋", "久茂地", "おもろまち", "県庁前", "泊港")
@@ -95,7 +95,8 @@ def _parse_rakuten_cards(html: str, spec: tuple[Any, ...], ci: str, co: str, per
         dtl_m, meal_m = re.search(r'class="rmDtl-text"[^>]*>(.*?)</span>', body, re.S), re.search(r'class="mealOptns"[^>]*>(.*?)</span>', body, re.S)
         plan_title, rm_dtl, meal = (_clean_text(pln_m.group(2)) if pln_m else ""), (_clean_text(dtl_m.group(1)) if dtl_m else ""), (_clean_text(meal_m.group(1)) if meal_m else "")
         joined = unicodedata.normalize("NFKC", f"{name} {bed} {rm_dtl} {plan_title}")
-        if any(bad in joined for bad in BAD_PLAN_TERMS):
+        joined_low = joined.lower()
+        if any(bad.lower() in joined_low for bad in BAD_PLAN_TERMS):
             continue
         is_brand = any(b.lower() in name_low for b in FAMILY_BRANDS)
         is_quad = any(k.lower() in joined.lower() for k in APARTMENT_OR_QUAD) or sqm >= 26.0

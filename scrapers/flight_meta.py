@@ -166,13 +166,13 @@ def assemble_leg_from_segments(segs: list[dict[str, Any]], total_mins: int, layo
     all_fsc = all((s["operating_airline"] in FSC_CARRIERS) and not s["is_lcc"] for s in segs)
     uniq_mkts = list(dict.fromkeys(s["marketing_airline"] for s in segs if s["marketing_airline"]))
     uniq_codes = list(dict.fromkeys(s["marketing_code"] for s in segs if s["marketing_code"]))
-    is_self_xfer = len(segs) > 1 and (len(uniq_codes) > 1 or is_lcc)
+    is_self_xfer = len(segs) > 1 and (len(uniq_codes) > 1 or (is_lcc and any(c != "GK" for c in uniq_codes)))
     lay_airports, lay_details, lay_descs = [], [], []
     for idx, (ap1, ap2, mins, is_ov) in enumerate(layovers):
         ap_tag, city_zh, dur_s = (ap1 if ap1 == ap2 else f"{ap1}/{ap2}"), LAYOVER_CITY_ZH.get(ap1, ap1), fmt_mins_compact(mins)
         lay_airports.append(ap_tag)
         lay_details.append((ap_tag, mins, is_ov))
-        suf = " · 台灣過夜" if (ap1 == ap2 and ap1 in TAIWAN_AIRPORTS and mins > 360) else (" · 需取行李再寄艙" if is_self_xfer else "")
+        suf = " · 台灣過夜" if (ap1 == ap2 and ap1 in TAIWAN_AIRPORTS and is_ov and mins > 360) else (" · 需取行李再寄艙" if is_self_xfer else "")
         if ap1 != ap2:
             lay_descs.append(f"經{city_zh} {ap1}轉{ap2} 換機場 {dur_s}")
         elif is_self_xfer and idx + 1 < len(segs):
@@ -228,9 +228,12 @@ def is_leg_routing_allowed(leg: dict[str, Any]) -> bool:
             return False
         if ap == "ICN" and (not ((210 if is_self_xfer else 75) <= mins <= 300) or is_ov):
             return False
-        if ap in TAIWAN_AIRPORTS and not ((210 if is_self_xfer else 60) <= mins <= 2160):
-            return False
-        if ap in JAPAN_LAYOVER_AIRPORTS and not ((150 if is_self_xfer else 55) <= mins <= 360):
+        if ap in TAIWAN_AIRPORTS:
+            min_m = 210 if is_self_xfer else 60
+            max_m = 1680 if is_ov else 360
+            if not (min_m <= mins <= max_m):
+                return False
+        if ap in JAPAN_LAYOVER_AIRPORTS and not ((210 if is_self_xfer else 55) <= mins <= 360):
             return False
         if ap != "ICN" and ap not in TAIWAN_AIRPORTS and ap not in JAPAN_LAYOVER_AIRPORTS:
             return False
@@ -240,13 +243,18 @@ def finalize_leg(leg_base: dict[str, Any], bag_inc: bool, addon_hkd: int, provid
     clean_leg = {k: v for k, v in leg_base.items() if k not in ("carrier_codes", "layover_details", "lcc_seg_airlines")}
     return {**clean_leg, "baggage_included": bag_inc, "baggage_addon_hkd": addon_hkd, "ota_provider": provider}
 
+def _is_leg_true_tw_overnight(leg: dict[str, Any]) -> bool:
+    aps = leg.get("layover_airports") or []
+    return any(a in TAIWAN_AIRPORTS for a in aps) and int(leg.get("arr_day_offset") or 0) > 0 and int(leg.get("max_layover_mins") or 0) > 360
+
+
 def build_deal_record(out_leg: dict[str, Any], ret_leg: dict[str, Any], meta: dict[str, Any]) -> dict[str, Any]:
     base_4pax, addon, bag_inc = int(meta["base_4pax"]), int(meta["addon"]), bool(meta["bag_inc"])
     dep_date, ret_date, p_tag = str(meta["dep_date"]), str(meta["ret_date"]), str(meta["period_tag"])
     out_arr, ret_arr = str(out_leg.get("arr_date") or dep_date), str(ret_leg.get("arr_date") or ret_date)
     max_lay = max(int(out_leg.get("max_layover_mins") or 0), int(ret_leg.get("max_layover_mins") or 0))
-    all_aps = [*out_leg.get("layover_airports", []), *ret_leg.get("layover_airports", [])]
-    tw_ov = bool(meta.get("taiwan_sleepover")) or (any(a in TAIWAN_AIRPORTS for a in all_aps) and max_lay > 360)
+    tw_ov = bool(meta.get("taiwan_sleepover")) and (_is_leg_true_tw_overnight(out_leg) or _is_leg_true_tw_overnight(ret_leg))
+    tw_ov = tw_ov or _is_leg_true_tw_overnight(out_leg) or _is_leg_true_tw_overnight(ret_leg)
     transit_cat, tw_sleep = ("direct", False) if (out_leg["stops"] == 0 and ret_leg["stops"] == 0 and not tw_ov) else (("taiwan_overnight", True) if tw_ov else ("short_transit", False))
     ret_next_day, long_trap = bool(ret_arr > ret_date), (False if tw_sleep else bool(max_lay > 360))
     if tw_sleep:
@@ -275,11 +283,28 @@ def build_deal_record(out_leg: dict[str, Any], ret_leg: dict[str, Any], meta: di
         "baggage_included": bag_inc, "baggage_note_zh": bag_zh, "baggage_detail": meta["bag_detail"], "est_family_baggage_addon_hkd": addon,
         "true_total_4pax_hkd": base_4pax + addon, "source_name": meta["source_name"], "booking_url": meta["booking_url"],
         "outbound_booking_url": meta["out_url"], "return_booking_url": meta["ret_url"],
+        **({"outbound_second_url": meta["out_second_url"]} if meta.get("out_second_url") else {}),
+        **({"return_second_url": meta["ret_second_url"]} if meta.get("ret_second_url") else {}),
         "official_airline_url": resolve_official_airline_url(out_leg.get("primary_code") or out_leg["airline_display"], out_leg["operating_airline"]),
         "return_official_airline_url": resolve_official_airline_url(ret_leg.get("primary_code") or ret_leg["airline_display"], ret_leg["operating_airline"]),
         "google_flights_url": meta.get("google_flights_url") or build_google_flights_url(out_leg["dest"], ret_leg["origin"], dep_date, ret_date),
         "price_verified": str(meta.get("price_verified") or ""), "outbound_leg": out_leg, "return_leg": ret_leg, "scraped_at": meta["scraped_at"],
     }
+
+def _leg_violates_rules(leg: dict[str, Any]) -> bool:
+    aps = leg.get("layover_airports") or []
+    lm = int(leg.get("max_layover_mins") or 0)
+    if lm > 1680:
+        return True
+    is_self = bool(leg.get("is_self_transfer")) or "拆買2程" in str(leg.get("layover_zh") or "")
+    has_tw = any(a in TAIWAN_AIRPORTS for a in aps)
+    has_jp = any(a in JAPAN_LAYOVER_AIRPORTS for a in aps)
+    if has_jp and is_self and lm < 210:
+        return True
+    if has_tw and lm > 360 and int(leg.get("arr_day_offset") or 0) == 0:
+        return True
+    return False
+
 
 def filter_routing_and_korea_deals(deals: list[dict[str, Any]]) -> list[dict[str, Any]]:
     direct_min: dict[tuple[str, str, str], int] = {}
@@ -292,7 +317,13 @@ def filter_routing_and_korea_deals(deals: list[dict[str, Any]]) -> list[dict[str
         if int(d.get("true_total_4pax_hkd") or 0) > 65000:
             continue
         aps = set(d.get("outbound_layover_airports", [])) | set(d.get("return_layover_airports", []))
-        if any("/" in a or a in BANNED_LAYOVER_AIRPORTS for a in aps) or (not d.get("taiwan_sleepover") and int(d.get("max_layover_mins") or 0) > 360):
+        if any("/" in a or a in BANNED_LAYOVER_AIRPORTS for a in aps):
+            continue
+        ol, rl = d.get("outbound_leg") or {}, d.get("return_leg") or {}
+        if _leg_violates_rules(ol) or _leg_violates_rules(rl):
+            continue
+        true_tw_ov = _is_leg_true_tw_overnight(ol) or _is_leg_true_tw_overnight(rl)
+        if not true_tw_ov and int(d.get("max_layover_mins") or 0) > 360:
             continue
         if "ICN" in aps and d["outbound_dest"] not in REGIONAL_HUBS and d["return_origin"] not in REGIONAL_HUBS:
             if (dm := direct_min.get((d["period_tag"], d["outbound_dest"], d["return_origin"]))) is not None and int(d["true_total_4pax_hkd"]) >= dm:
@@ -331,10 +362,14 @@ def _deal_tw_codes(deal: dict[str, Any]) -> list[str]:
 
 def _add_if_new(selected: list[dict[str, Any]], seen_sig: set[tuple[Any, ...]], deal: dict[str, Any]) -> bool:
     u17 = int(deal.get("true_total_4pax_hkd") or 999999) <= 17000
+    flt_sig = ("FLT", deal["outbound_dest"], deal["return_origin"], deal["outbound_date"], deal["return_date"], deal["outbound_flight_numbers"], deal["return_flight_numbers"])
+    if flt_sig in seen_sig:
+        return False
     base = (deal["trip_type"], deal["outbound_dest"], deal["return_origin"], deal["outbound_date"], deal["return_date"], deal["outbound_airline"], deal["return_airline"], deal["transit_category"], deal["school_safe_arrival"])
     sig = (*base, deal["outbound_flight_numbers"], deal["return_flight_numbers"]) if u17 else base
     if sig not in seen_sig:
         seen_sig.add(sig)
+        seen_sig.add(flt_sig)
         selected.append(deal)
         return True
     return False

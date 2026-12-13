@@ -32,3 +32,5 @@ dashboard/data_bundle.js
 Thumbs.db
 *.tmp
 *.log
+data/logs/
+data/.daily_refresh.lock

@@ -50,9 +50,9 @@ def _nfkc(raw: Any) -> str:
 
 
 def _period_bucket(dep_date: str) -> str:
-    if dep_date == "2026-12-23":
+    if "2026-12-20" <= dep_date <= "2027-01-03":
         return "XMAS"
-    if dep_date <= "2026-12-18":
+    if dep_date <= "2026-12-19":
         return "DEC_OFF"
     if dep_date <= "2027-01-26":
         return "JAN_DIP"
@@ -172,7 +172,13 @@ def resolve_hotel_transit(hotel: dict[str, Any]) -> dict[str, Any]:
         else (f"火車/直通巴 · 市區約{city_m}分" if tier == "moderate" else f"路程較遠 · 市區約{city_m}分")
     )
     city_rt = str(ov.get("city_rt", sp[8]))
-    dest_q = f"{name_txt} {hotel.get('city', '')}".strip()
+    stay_t = str(hotel.get("stay_type") or "city")
+    if stay_t == "onsen_scenic":
+        zone_hint = re.split(r"[・/（）()]+", str(sp[3]))[0].strip()
+        dest_q = f"{name_txt} {zone_hint}".strip() if (len(name_txt) <= 5 and zone_hint and zone_hint not in name_txt) else name_txt
+    else:
+        city_clean = str(hotel.get("city") or "").replace("(Naha)", "").strip()
+        dest_q = name_txt if (city_clean and city_clean.lower() in name_txt.lower()) else f"{name_txt} {city_clean}".strip()
     return {
         "region_id": sp[0],
         "zone_id": zone_id,
@@ -211,7 +217,7 @@ def _build_zone_node(
     extra = ZONE_EXTRA_META[zid]
     min_nt = round(min(float(x["per_night_hkd"]) for x in rows)) if rows else 0
     label = label_override or sp[3]
-    dest_q = f"{sp[3]} {sp[1]}".strip()
+    dest_q = sp[3].strip() if sp[2] == "onsen" else f"{sp[3]} {sp[1]}".strip()
     return {
         "zone_id": zid,
         "kind": sp[2],
@@ -347,23 +353,27 @@ def build_multi_onsen_routes(flights: list[dict[str, Any]], hotels: list[dict[st
     best_flt_by_pair: dict[tuple[str, str, str], dict[str, Any]] = {}
     for f in flights:
         dest, ret_org = str(f.get("outbound_dest") or ""), str(f.get("return_origin") or "")
-        bucket = _period_bucket(str(f.get("outbound_date") or ""))
-        ret_key = f"{bucket}:{f.get('return_date')}" if bucket == "XMAS" else bucket
+        dep_d, ret_d = str(f.get("outbound_date") or ""), str(f.get("return_date") or "")
+        bucket = _period_bucket(dep_d)
+        ret_key = f"{bucket}:{dep_d}:{ret_d}"
         prev = best_flt_by_pair.get((dest, ret_org, ret_key))
         if prev is None or _route_flt_rank(f) > _route_flt_rank(prev):
             best_flt_by_pair[(dest, ret_org, ret_key)] = f
 
     routes: list[dict[str, Any]] = []
-    ret_periods = sorted({(k[2], f["outbound_date"], f["return_date"], int(f["nights"])) for k, f in best_flt_by_pair.items()}, key=lambda x: x[1])
+    ret_periods = sorted({(k[2], f["outbound_date"], f["return_date"], int(f["nights"])) for k, f in best_flt_by_pair.items()}, key=lambda x: (x[1], x[2]))
     for cor in CORRIDORS:
         out_hubs = cor.get("out_hubs") or cor.get("hubs") or ()
         ret_hubs = cor.get("ret_hubs") or cor.get("hubs") or ()
         for p_key, dep_d, ret_d, n_tot in ret_periods:
-            bucket = "XMAS" if p_key.startswith("XMAS") else p_key
+            bucket = p_key.split(":", 1)[0]
             flt_opts = [
                 best_flt_by_pair[(oh, rh, p_key)]
                 for oh in out_hubs for rh in ret_hubs
-                if (oh, rh, p_key) in best_flt_by_pair and (bool(cor.get("is_ngo_tyo")) or oh == rh)
+                if (oh, rh, p_key) in best_flt_by_pair
+                and (bool(cor.get("is_ngo_tyo")) or oh == rh)
+                and best_flt_by_pair[(oh, rh, p_key)]["outbound_date"] == dep_d
+                and best_flt_by_pair[(oh, rh, p_key)]["return_date"] == ret_d
             ]
             if not flt_opts:
                 continue

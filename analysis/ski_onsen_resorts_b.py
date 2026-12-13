@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
+from html import escape
 from typing import Any
 
 from analysis.ski_onsen_resorts_a import SKI_ONSEN_RESORTS_A, mk_ski_resort, write_ski_onsen_kml
 
-__all__ = ["SKI_ONSEN_RESORTS", "SKI_ONSEN_RESORTS_B", "write_ski_onsen_kml"]
+__all__ = ["SKI_ONSEN_RESORTS", "SKI_ONSEN_RESORTS_B", "render_ssr_ski_resorts", "write_ski_onsen_kml"]
+
+_LOTTE_ARAI_BASE = "https://www.lottehotel.com/arai-resort/ja"
+LOTTE_ARAI_SHUTTLE_URL = f"{_LOTTE_ARAI_BASE}/facilities/shuttle-bus-service"
 
 SKI_ONSEN_RESORTS_B: tuple[dict[str, Any], ...] = (
     mk_ski_resort({
@@ -147,9 +151,9 @@ SKI_ONSEN_RESORTS_B: tuple[dict[str, Any], ...] = (
         "kids_zh": "ポタスノーランド（雪盆＋旋轉雪輪＋迷你動物互動，幼兒神級配套）",
         "beginner_slope_ja": "全場初學＆親子專用(平均7-9°・零高手快車衝撞)＋ポタスノーランド魔毯＋手ぶら租借",
         "dec_snow_zh": "晴天率80%＋造雪機，12月下旬親子雪樂園全開",
-        "bus_booking_zh": "①【超正！】JR名古屋駅太閤通口09:00直通酒店宿泊送迎巴(13:00抵・3日前WEB予約)！②JR茅野駅／北陸新幹線佐久平駅免費送迎巴(3日前予約)或茅野站路線巴(免預約)",
+        "bus_booking_zh": "⚠️ 12月尾停開提示：名古屋直行巴【12/25-29 完全無開】（12月只開 12/1、12/3）！聖誕檔期請改搭①JR茅野駅／北陸新幹線佐久平駅酒店免費送迎巴(3日前WEB予約)或②茅野駅路線巴(免預約)",
         "bus_official_url": "https://www.shirakabaresort.jp/access/train.html",
-        "bus_official_label_zh": "🚌 池の平送迎＆名古屋直行巴預約",
+        "bus_official_label_zh": "🚌 池の平茅野/佐久平送迎預約",
         "from_nagoya_zh": "名古屋搭特急しなの到鹽尻轉JR中央線至茅野站（順遊《搖曳露營△》上諏訪！），轉巴士40分直達酒店門口",
         "to_komatsu_zh": "搭酒店直通巴/路線巴至佐久平站或長野站，轉北陸新幹線直達金澤・小松",
         "summary_zh": "ミキハウス「Welcome Baby」認證日本頂級親子溫泉渡假村！翻新湖畔混浴露天溫泉＋室內泳池＋門口直結ポタスノーランド，最啱配搭《搖曳露營△》諏訪湖巡禮。",
@@ -210,9 +214,9 @@ SKI_ONSEN_RESORTS_B: tuple[dict[str, Any], ...] = (
         "kids_zh": "竜王アドベンチャーパーク（雪盆＋雪上橡皮艇＋雪上車體驗）",
         "beginner_slope_ja": "小丸山「第1ゲレンデ」(幅200m超闊・平均僅7°！日本修學旅行初學指定場)＋竜王魔毯區",
         "dec_snow_zh": "山頂海拔1,930m，12月下旬粉雪＋樹冰雲海",
-        "bus_booking_zh": "①長野電鉄「湯田中駅」⇔竜王免費シャトル【免預約】＋轉小丸山免費迎車 ②北陸新幹線「JR飯山駅」⇔竜王⇔北志賀グランドホテル直通シャトル【要予約：skibus.jp/komaruyama 2026/12/19-3/31全月有位開放中！】",
+        "bus_booking_zh": "⚠️ 12月尾停開提示：北陸新幹線「JR飯山駅」⇔北志賀小丸山直通巴【12/24-25 停開】（12/26 起運行，skibus.jp/komaruyama 要予約）！12/24-25 入住請改經長野電鉄「湯田中駅」免費シャトル【免預約】轉小丸山迎車",
         "bus_official_url": "https://skibus.jp/komaruyama/",
-        "bus_official_label_zh": "🚌 飯山駅〜北志賀シャトル預約(有位)",
+        "bus_official_label_zh": "🚌 飯山駅〜北志賀巴(12/26起)",
         "from_nagoya_zh": "名古屋搭特急しなの到長野站轉長野電鐵45分至湯田中站，搭免費シャトル巴士直達",
         "to_komatsu_zh": "返長野站或北陸新幹線飯山站，搭新幹線55-65分鐘直達金澤・小松！",
         "summary_zh": "高CP親子首選！搭166人世界最大級纜車上1,770m SORA terrace睇雪山雲海，距地獄谷雪猴僅15分鐘車程；北志賀グランドホテル一泊二食包滯在中吊車券極抵！",
@@ -264,8 +268,8 @@ SKI_ONSEN_RESORTS_B: tuple[dict[str, Any], ...] = (
     mk_ski_resort({
         "resort_id": "SKI-27", "corridor": "MYOKO", "base_region": "NAGANO",
         "ngo_kmq_fit": True, "access_type": "direct", "beginner_tier": "B", "bus_booking_status": "rsv_req",
-        "ski_lat": 36.89861, "ski_lng": 138.17222, "hotel_lat": 36.88631, "hotel_lng": 138.15349,
-        "pin_short_zh": "妙高赤倉(温泉側8°/観光13°)", "hotel_ja": "赤倉観光ホテル／赤倉ホテル", "link_zh": "赤倉温泉街徒歩3分至くまどー初級道",
+        "ski_lat": 36.88720, "ski_lng": 138.15520, "hotel_lat": 36.88631, "hotel_lng": 138.15349,
+        "pin_short_zh": "妙高赤倉(温泉側8°/観光13°)", "hotel_ja": "赤倉観光ホテル／赤倉ホテル", "link_zh": "赤倉観光ホテル直結雪道(徒歩0分)／赤倉温泉街徒歩3分至くまどー初級道",
         "name_ja": "赤倉観光リゾート＆赤倉温泉スキー場 × 赤倉観光ホテル ／ 赤倉ホテル",
         "title_zh": "妙高赤倉觀光＆赤倉溫泉滑雪場 × 赤倉觀光酒店（雲海源泉露天風呂）",
         "ski_ja": "赤倉観光リゾートスキー場・赤倉温泉スキー場",
@@ -295,7 +299,7 @@ SKI_ONSEN_RESORTS_B: tuple[dict[str, Any], ...] = (
         "beginner_slope_ja": "山麓初學專區「ポニー」(平均僅4°！)＋「ヴィレッジロード」(平均5°)＋「妙高ロング2,300m」(8°)＋英語學校(切勿上山頂非壓雪黑線)",
         "dec_snow_zh": "日本海豪雪首衝帶，12月中旬積雪量冠絕本州",
         "bus_booking_zh": "北陸新幹線「上越妙高駅」西口⇔リゾート免費シャトルバス(30分)【★完全予約制・乘車當日07:00前於官網預約，毎日多班運行】；回程新幹線68分直達金澤/小松！",
-        "bus_official_url": "https://www.lottehotel.com/arai-resort/ja/facilities/shuttle-bus-service",
+        "bus_official_url": LOTTE_ARAI_SHUTTLE_URL,
         "bus_official_label_zh": "🚌 ロッテアライ無料シャトル公式預約",
         "from_nagoya_zh": "名古屋搭特急しなの至長野站轉北陸新幹線22分到「上越妙高駅」，西口搭酒店免費預約穿梭巴30分直達！",
         "to_komatsu_zh": "免費穿梭巴30分返北陸新幹線「上越妙高駅」，搭はくたか僅68分鐘直達金澤／轉1站即到小松機場圈（零回頭路！）",
@@ -306,3 +310,48 @@ SKI_ONSEN_RESORTS_B: tuple[dict[str, Any], ...] = (
 )
 
 SKI_ONSEN_RESORTS: tuple[dict[str, Any], ...] = (*SKI_ONSEN_RESORTS_A, *SKI_ONSEN_RESORTS_B)
+
+_SSR_TIER_META = {
+    "S": ("tag tag-good", "🟢 S級大人小童零經驗首選"),
+    "A": ("tag tag-navy", "🔵 A級初學友善"),
+    "B": ("tag tag-warn", "⚠️ B級斜度偏急12°+"),
+}
+_SSR_BUS_META = {
+    "no_rsv": ("tag tag-good", "🟢 巴士免預約/純鐵路"),
+    "rsv_req": ("tag tag-warn", "🟠 須事前預約巴士"),
+    "tour_taxi": ("tag tag-warn", "⚠️ 需直通巴/轉的士"),
+}
+
+
+def render_ssr_ski_resorts(resorts: list[dict[str, Any]] | tuple[dict[str, Any], ...]) -> str:
+    """Render static No-JS fallback cards for #ski-onsen-grid."""
+    cards: list[str] = []
+    for r in resorts:
+        t_cls, t_txt = _SSR_TIER_META.get(str(r.get("beginner_tier") or "A"), _SSR_TIER_META["A"])
+        b_cls, b_txt = _SSR_BUS_META.get(str(r.get("bus_booking_status") or "rsv_req"), _SSR_BUS_META["rsv_req"])
+        d_cls, d_txt = ("tag tag-good", "⛷️ ゲレンデ直結・徒歩0-3分") if r.get("access_type") == "direct" else ("tag tag-navy", "🚌 溫泉宿送迎／至近")
+        fit = '<span class="tag tag-good">✅ 名古屋→小松順路</span>' if r.get("ngo_kmq_fit") else ""
+        bus_btn = (
+            f'<a href="{escape(str(r["bus_official_url"]), quote=True)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">'
+            f'{escape(str(r.get("bus_official_label_zh") or "官方巴士預約"))}</a>'
+        ) if r.get("bus_official_url") else ""
+        cards.append(
+            f'<article class="deal-card"><div>'
+            f'<div class="card-head"><span class="{t_cls}">{t_txt}</span><span class="{b_cls}">{b_txt}</span>'
+            f'<span class="{d_cls}">{d_txt}</span><span class="tag tag-onsen">♨️ 天然溫泉</span>{fit}</div>'
+            f'<h4 class="card-title">{escape(str(r["name_ja"]))}</h4>'
+            f'<p class="card-meta"><strong>{escape(str(r["title_zh"]))}</strong></p>'
+            f'<p class="card-meta">⛷️ 滑雪場：{escape(str(r["ski_ja"]))} ｜ 🔗 {escape(str(r.get("link_zh") or ""))}</p>'
+            f'<p class="card-meta"><strong>🔰 初學雪道：</strong>{escape(str(r.get("beginner_slope_ja") or ""))}</p>'
+            f'<p class="card-meta"><strong>🚌 巴士預約：</strong>{escape(str(r.get("bus_booking_zh") or ""))}</p>'
+            f'<div class="transit-steps">'
+            f'<div class="transit-step"><span class="transit-step-num">名古屋出發</span><span>{escape(str(r["from_nagoya_zh"]))}</span></div>'
+            f'<div class="transit-step"><span class="transit-step-num">往小松機場</span><span>{escape(str(r["to_komatsu_zh"]))}</span></div>'
+            f'</div></div><div class="card-actions">'
+            f'<a href="{escape(str(r["jalan_2a2c_url"]), quote=True)}" target="_blank" rel="noopener noreferrer" class="btn-primary">🏨 Jalan 2大2小 查房</a>'
+            f'{bus_btn}'
+            f'<a href="{escape(str(r.get("ski_maps_url") or r["maps_url"]), quote=True)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">⛷️ 雪場 Google Maps</a>'
+            f'<a href="{escape(str(r.get("hotel_maps_url") or r["maps_url"]), quote=True)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">♨️ 酒店 Google Maps</a>'
+            f'</div></article>'
+        )
+    return "".join(cards)

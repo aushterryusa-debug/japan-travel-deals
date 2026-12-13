@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 from typing import Any
 
+from analysis.ski_onsen_resorts_b import render_ssr_ski_resorts
 from analysis.ssr_cards import (
     nfkc,
     render_ssr_combos,
@@ -85,6 +86,17 @@ def _tw_carrier_slots(f: dict[str, Any]) -> list[str]:
     return out
 
 
+def _oj_corridor_key(f: dict[str, Any]) -> str:
+    od, ro = str(f.get("outbound_dest") or ""), str(f.get("return_origin") or "")
+    if od == ro:
+        return "RT"
+    if (od == "NGO" and ro == "KMQ") or (od == "KMQ" and ro == "NGO"):
+        return "NGO_KMQ"
+    if (od == "NGO" and ro in ("NRT", "HND")) or (od in ("NRT", "HND") and ro == "NGO"):
+        return "NGO_TYO"
+    return "HOKURIKU_OJ" if (od in ("KMQ", "TOY") or ro in ("KMQ", "TOY")) else "OTHER_OJ"
+
+
 def _pkg_slots(pkg: dict[str, Any]) -> list[str]:
     h, f = pkg["hotel"], pkg["flight"]
     slots = [
@@ -95,6 +107,8 @@ def _pkg_slots(pkg: dict[str, Any]) -> list[str]:
     od, ro = f.get("outbound_dest"), f.get("return_origin")
     if (od == "NGO" and ro in ("NRT", "HND")) or (od in ("NRT", "HND") and ro == "NGO"):
         slots.append("ngo_tyo")
+    if (od == "NGO" and ro == "KMQ") or (od == "KMQ" and ro == "NGO"):
+        slots.append("ngo_kmq")
     if od in ("KMQ", "TOY") or ro in ("KMQ", "TOY"):
         slots.append("hokuriku")
     if f.get("transit_category") == "taiwan_overnight" or f.get("taiwan_sleepover"):
@@ -103,9 +117,9 @@ def _pkg_slots(pkg: dict[str, Any]) -> list[str]:
 
 
 def pool_multiwindow_packages(
-    packages: list[dict[str, Any]], max_safe: int = 510, max_traps: int = 56
+    packages: list[dict[str, Any]], max_safe: int = 540, max_traps: int = 56
 ) -> list[dict[str, Any]]:
-    """Keep top packages across all 9 flight windows, prioritizing school-safe arrivals while retaining trap comparisons."""
+    """Keep top packages across all 9 flight windows, reserving signature open-jaw corridors first."""
     ordered = sorted(
         packages,
         key=lambda p: (
@@ -117,34 +131,54 @@ def pool_multiwindow_packages(
             float(p["pricing"]["combined_true_hkd"]),
         ),
     )
-    best: dict[tuple[str, str, bool, bool], dict[str, Any]] = {}
+    best: dict[tuple[str, str, str, bool], dict[str, Any]] = {}
     for pkg in ordered:
         h, f = pkg["hotel"], pkg["flight"]
         cid = str(h.get("canonical_id") or h.get("deal_id") or "")
-        key = (cid, ui_flight_window(f), f.get("outbound_dest") != f.get("return_origin"), is_school_safe_flight(f))
-        best.setdefault(key, pkg)
+        best.setdefault((cid, ui_flight_window(f), _oj_corridor_key(f), is_school_safe_flight(f)), pkg)
 
     safe_pool = [p for k, p in best.items() if k[3]]
     trap_pool = sorted([p for k, p in best.items() if not k[3]], key=lambda p: (float(p["pricing"]["combined_true_hkd"]), -float(p["package_value_score"])))
     picked: list[dict[str, Any]] = []
     picked_ids: set[str] = set()
     counts: dict[str, int] = {}
-    quotas = {"win:": 30, "city:": 14, "macro:": 18, "ota:": 45, "ngo_tyo": 36, "hokuriku": 36, "tw_sleep": 24, "tw_air:": 18}
+
+    def _take(p: dict[str, Any]) -> None:
+        picked.append(p)
+        picked_ids.add(str(p["package_id"]))
+        for s in _pkg_slots(p):
+            counts[s] = counts.get(s, 0) + 1
+
+    # Pass 1: Guarantee signature corridors across all windows (prevents cheap RT deals from starving NGO<->KMQ)
+    prio_quotas = {"ngo_kmq": 42, "ngo_tyo": 36, "hokuriku": 36, "tw_sleep": 24, "tw_air:": 18}
+    win_corridor_cnt: dict[tuple[str, str], int] = {}
     for p in safe_pool:
-        pid = str(p["package_id"])
-        if any(counts.get(s, 0) < next((v for k, v in quotas.items() if s.startswith(k)), 0) for s in _pkg_slots(p)):
-            picked.append(p)
-            picked_ids.add(pid)
-            for s in _pkg_slots(p):
-                counts[s] = counts.get(s, 0) + 1
         if len(picked) >= max_safe:
             break
+        slots = _pkg_slots(p)
+        w = ui_flight_window(p["flight"])
+        c = _oj_corridor_key(p["flight"])
+        if win_corridor_cnt.get((w, c), 0) >= 12:
+            continue
+        if any(counts.get(s, 0) < next((v for k, v in prio_quotas.items() if s.startswith(k)), 0) for s in slots):
+            _take(p)
+            win_corridor_cnt[(w, c)] = win_corridor_cnt.get((w, c), 0) + 1
+
+    # Pass 2: Fill general window / city / macro / OTA diversity quotas
+    gen_quotas = {"win:": 30, "city:": 14, "macro:": 18, "ota:": 45}
+    for p in safe_pool:
+        if len(picked) >= max_safe:
+            break
+        if str(p["package_id"]) in picked_ids:
+            continue
+        if any(counts.get(s, 0) < next((v for k, v in gen_quotas.items() if s.startswith(k)), 0) for s in _pkg_slots(p)):
+            _take(p)
+
     for p in safe_pool:
         if len(picked) >= max_safe:
             break
         if str(p["package_id"]) not in picked_ids:
-            picked.append(p)
-            picked_ids.add(str(p["package_id"]))
+            _take(p)
 
     safe_cids = {str(p["hotel"].get("canonical_id") or p["hotel"].get("deal_id") or "") for p in picked}
     trap_ordered = sorted(
@@ -247,86 +281,42 @@ def _normalize_hotel_client(hotel: dict[str, Any], zone_transits: dict[str, dict
 
 
 def _pkg_hotel_quote(h: dict[str, Any]) -> dict[str, Any]:
-    return {
-        "deal_id": h.get("deal_id"), "primary_source": h.get("primary_source"),
-        "checkin": h.get("checkin"), "checkout": h.get("checkout"), "nights": h.get("nights"),
-        "period": h.get("period"), "period_bucket": h.get("period_bucket"),
-        "room_type": h.get("room_type"), "list_total_jpy": h.get("list_total_jpy"),
-        "net_jpy": h.get("net_jpy"), "list_total_hkd": h.get("list_total_hkd"),
-        "coupon_applied": h.get("coupon_applied"), "per_night_hkd": h.get("per_night_hkd"),
-        "post_coupon_total_hkd": h.get("post_coupon_total_hkd"),
-        "benchmark_total_hkd": h.get("benchmark_total_hkd"),
-        "benchmark_source": h.get("benchmark_source"),
-        "savings_vs_benchmark_pct": h.get("savings_vs_benchmark_pct"),
-        "booking_url": h.get("booking_url"),
-        "official_website_url": h.get("official_website_url"),
-        "official_website_direct": h.get("official_website_direct"),
-        "google_hotels_url": h.get("google_hotels_url"),
-        "booking_com_url": h.get("booking_com_url"),
-        "jalan_url": h.get("jalan_url"),
-    }
+    keys = (
+        "deal_id", "primary_source", "checkin", "checkout", "nights", "period", "period_bucket", "room_type",
+        "list_total_jpy", "net_jpy", "list_total_hkd", "coupon_applied", "per_night_hkd", "post_coupon_total_hkd",
+        "benchmark_total_hkd", "benchmark_source", "savings_vs_benchmark_pct", "booking_url", "official_website_url",
+        "official_website_direct", "google_hotels_url", "booking_com_url", "jalan_url",
+    )
+    return {k: h.get(k) for k in keys}
 
 
 def build_compact_client_data(
-    packages: list[dict[str, Any]],
-    flights: list[dict[str, Any]],
-    hotels: list[dict[str, Any]],
-    fx_rate: float,
-    generated_at: str,
-    extras: dict[str, Any] | None = None,
+    packages: list[dict[str, Any]], flights: list[dict[str, Any]], hotels: list[dict[str, Any]],
+    fx_rate: float, generated_at: str, extras: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Build deduplicated client payload for fast single-file inline loading."""
     compact_pkgs = [
         {
-            "rank": p["rank"],
-            "city": p["city"],
-            "package_value_score": p["package_value_score"],
-            "date_alignment": {
-                "status": p["date_alignment"]["status"],
-                "overlap_nights": p["date_alignment"]["overlap_nights"],
-                "checkin_offset_days": p["date_alignment"]["checkin_offset_days"],
-            },
-            "pricing": {
-                "combined_true_hkd": p["pricing"]["combined_true_hkd"],
-                "combined_base_no_bag_hkd": p["pricing"]["combined_base_no_bag_hkd"],
-                "combined_benchmark_hkd": p["pricing"]["combined_benchmark_hkd"],
-            },
-            "flight_id": p["flight"]["deal_id"],
-            "hotel_id": p["hotel"].get("primary_deal_id") or p["hotel"]["deal_id"],
+            "rank": p["rank"], "city": p["city"], "package_value_score": p["package_value_score"],
+            "date_alignment": {k: p["date_alignment"][k] for k in ("status", "overlap_nights", "checkin_offset_days")},
+            "pricing": {k: p["pricing"][k] for k in ("combined_true_hkd", "combined_base_no_bag_hkd", "combined_benchmark_hkd")},
+            "flight_id": p["flight"]["deal_id"], "hotel_id": p["hotel"].get("primary_deal_id") or p["hotel"]["deal_id"],
             "hotel_canon_id": p["hotel"].get("canonical_id", ""),
             **({"hotel_quote": _pkg_hotel_quote(p["hotel"])} if p["hotel"].get("primary_deal_id") and p["hotel"]["primary_deal_id"] != p["hotel"]["deal_id"] else {}),
         }
         for p in packages
     ]
     zone_transits = _build_zone_transits(hotels)
-    clean_hotels = [_normalize_hotel_client(h, zone_transits) for h in hotels]
     basemaps = {
-        "gmap": {
-            "url": os.environ.get("MAP_TILE_GMAP_URL", "https://mt1.google.com/vt/lyrs=m&hl=zh-TW&x={x}&y={y}&z={z}"),
-            "opts": {"maxZoom": 20, "attribution": "Map data © Google"},
-        },
-        "gmap_terrain": {
-            "url": os.environ.get("MAP_TILE_GMAP_TERRAIN_URL", "https://mt1.google.com/vt/lyrs=p&hl=ja&x={x}&y={y}&z={z}"),
-            "opts": {"maxZoom": 20, "attribution": "Map data © Google (日本語地形図)"},
-        },
-        "street": {
-            "url": os.environ.get("MAP_TILE_STREET_URL", "https://tile.openstreetmap.org/{z}/{x}/{y}.png"),
-            "opts": {"maxZoom": 19, "attribution": "© OpenStreetMap contributors"},
-        },
-        "gsi": {
-            "url": os.environ.get("MAP_TILE_GSI_URL", "https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png"),
-            "opts": {"minZoom": 5, "maxZoom": 18, "attribution": "国土地理院 (GSI Pale)"},
-        },
+        "gmap": {"url": os.environ.get("MAP_TILE_GMAP_URL", "https://mt1.google.com/vt/lyrs=m&hl=zh-TW&x={x}&y={y}&z={z}"), "opts": {"maxZoom": 20, "attribution": "Map data © Google"}},
+        "gmap_terrain": {"url": os.environ.get("MAP_TILE_GMAP_TERRAIN_URL", "https://mt1.google.com/vt/lyrs=p&hl=ja&x={x}&y={y}&z={z}"), "opts": {"maxZoom": 20, "attribution": "Map data © Google (日本語地形図)"}},
+        "street": {"url": os.environ.get("MAP_TILE_STREET_URL", "https://tile.openstreetmap.org/{z}/{x}/{y}.png"), "opts": {"maxZoom": 19, "attribution": "© OpenStreetMap contributors"}},
+        "gsi": {"url": os.environ.get("MAP_TILE_GSI_URL", "https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png"), "opts": {"minZoom": 5, "maxZoom": 18, "attribution": "国土地理院 (GSI Pale)"}},
     }
     return {
-        "generated_at": generated_at,
-        "fx_rate": fx_rate,
-        "flights": flights,
-        "hotels": clean_hotels,
-        "packages": compact_pkgs,
-        "zone_transits": zone_transits,
-        "basemaps": basemaps,
-        **(extras or {}),
+        "generated_at": generated_at, "fx_rate": fx_rate, "flights": flights,
+        "hotels": [_normalize_hotel_client(h, zone_transits) for h in hotels],
+        "packages": compact_pkgs, "zone_transits": zone_transits, "basemaps": basemaps, **(extras or {}),
     }
 
 
@@ -364,7 +354,7 @@ def _build_refresh_meta(
 def write_standalone_html(
     project_root: Path, matched_payload: dict[str, Any], bundle_payload: dict[str, Any]
 ) -> tuple[Path, Path]:
-    """Compile dashboard/index.html, Japan_Deals_App.html, public/index.html, and public/deals_live.json."""
+    """Compile dashboard/index.html, Japan_Deals_App.html, and public/index.html."""
     packages, flights, hotels = matched_payload["packages"], bundle_payload["flights"].get("deals", []), bundle_payload["hotels"].get("deals", [])
     routes, regions, yuru_spots = bundle_payload.get("multi_onsen_routes", []), bundle_payload.get("map_regions", []), bundle_payload.get("yuru_camp_spots", [])
     spot_media, extra_spots, rakuten_data = bundle_payload.get("spot_media", {}), bundle_payload.get("extra_spots", []), bundle_payload["rakuten_coupon_test"]
@@ -412,6 +402,7 @@ def write_standalone_html(
         "__SSR_FEATURED_COMBO__": render_ssr_hero(ssr_pkgs[0] if ssr_pkgs else None, spot_media),
         "__SSR_COMBOS_GRID__": render_ssr_combos(ssr_pkgs, spot_media),
         "__SSR_ROUTES_GRID__": render_ssr_routes(ssr_routes, flights, hotels, spot_media),
+        "__SSR_SKI_GRID__": render_ssr_ski_resorts(bundle_payload.get("ski_onsen_resorts", [])),
         "__SSR_YURUCAMP_GRID__": render_ssr_yurucamp(yuru_spots, spot_media),
         "__SSR_FLIGHTS_GRID__": render_ssr_flights(ssr_flights), "__SSR_HOTELS_GRID__": render_ssr_hotels(hotels, spot_media),
         "__SSR_COUPONS_GRID__": coupons_html, "__SSR_EXPIRED_PROOF__": proof_html,
@@ -423,13 +414,10 @@ def write_standalone_html(
         html_out = html_out.replace(marker, val)
 
     index_path, app_copy_path = project_root / "dashboard" / "index.html", project_root / "Japan_Deals_App.html"
-    public_index_path, public_live_json = project_root / "public" / "index.html", project_root / "public" / "deals_live.json"
+    public_index_path = project_root / "public" / "index.html"
     public_index_path.parent.mkdir(parents=True, exist_ok=True)
     for target in (index_path, app_copy_path, public_index_path):
         tmp = target.with_suffix(".html.tmp")
         tmp.write_text(html_out, encoding="utf-8")
         tmp.replace(target)
-    live_tmp = public_live_json.with_suffix(".json.tmp")
-    live_tmp.write_text(raw_json_str, encoding="utf-8")
-    live_tmp.replace(public_live_json)
     return index_path, app_copy_path

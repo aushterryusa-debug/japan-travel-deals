@@ -15,7 +15,7 @@ from scrapers.config import DATA_DIR, JPY_TO_HKD, load_json, save_json
 
 logger = logging.getLogger(__name__)
 
-HOTEL_JSON_FILES: tuple[str, ...] = ("hotels_rakuten.json", "hotels_jtb.json", "hotels_ikyu.json", "hotels_jalan.json", "hotels_booking.json")
+HOTEL_JSON_FILES: tuple[str, ...] = ("hotels_rakuten.json", "hotels_jtb.json", "hotels_ikyu.json", "hotels_jalan.json")
 
 # (match_keywords_tuple, official_https_url) - specific properties first, then chains.
 OFFICIAL_SITE_RULES: tuple[tuple[tuple[str, ...], str], ...] = (
@@ -108,19 +108,48 @@ def resolve_official_website(hotel_name: str, existing_url: str = "", existing_d
     return f"https://www.google.com/search?hl=ja&q={quote_plus(f'{clean} 公式')}", False
 
 
-def build_google_hotels_url(hotel_name: str, city: str, checkin: str, checkout: str) -> str:
-    """Build clean Source 6 Google Hotels HKD cross-comparison URL."""
+_CITY_JP_TOKENS: dict[str, tuple[str, ...]] = {
+    "Tokyo": ("tokyo", "東京", "新宿", "渋谷", "上野", "浅草", "銀座", "品川", "池袋"),
+    "Osaka": ("osaka", "大阪", "梅田", "難波", "なんば", "心斎橋", "天王寺", "新大阪"),
+    "Kyoto": ("kyoto", "京都", "烏丸", "四条", "祇園", "河原町"),
+    "Nagoya": ("nagoya", "名古屋", "栄", "伏見", "金山"),
+    "Nagano": ("nagano", "長野", "松本", "matsumoto", "諏訪", "軽井沢"),
+    "Fukuoka": ("fukuoka", "福岡", "博多", "天神"),
+    "Sapporo": ("sapporo", "札幌", "すすきの", "大通"),
+    "Okinawa": ("okinawa", "沖繩", "沖縄", "naha", "那覇", "那霸"),
+}
+
+
+def _link_query_base(hotel_name: str, city: str, stay_type: str = "city", scenic_area: str = "") -> str:
+    """Build clean property search query without polluting onsen hotels with flight hub cities."""
     clean = _clean_hotel_name(hotel_name)
+    if str(stay_type or "city") == "onsen_scenic":
+        if len(clean) <= 5:
+            sc_hint = re.sub(r"[・/（）()]+", " ", unicodedata.normalize("NFKC", str(scenic_area or ""))).strip().split(" ")[0]
+            if sc_hint and sc_hint != "市區" and sc_hint not in clean:
+                return f"{clean} {sc_hint}".strip()
+        return clean
     city_clean = str(city or "").replace("(Naha)", "").strip()
-    q = quote_plus(" ".join(p for p in (clean, city_clean, checkin, checkout) if p))
+    low = clean.lower()
+    if city_clean and any(tok in low for tok in _CITY_JP_TOKENS.get(city_clean, (city_clean.lower(),))):
+        return clean
+    return f"{clean} {city_clean}".strip()
+
+
+def build_google_hotels_url(
+    hotel_name: str, city: str, checkin: str, checkout: str, stay_type: str = "city", scenic_area: str = ""
+) -> str:
+    """Build clean Google Hotels HKD cross-comparison URL without hub-city pollution."""
+    base = _link_query_base(hotel_name, city, stay_type=stay_type, scenic_area=scenic_area)
+    q = quote_plus(" ".join(p for p in (base, checkin, checkout) if p))
     return f"https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q={q}"
 
 
-def build_booking_com_url(hotel_name: str, city: str, checkin: str, checkout: str) -> str:
-    """Build clean Source 7 Booking.com 2A+2C (ages 10 & 7, HKD) deep link."""
-    clean = _clean_hotel_name(hotel_name)
-    city_clean = str(city or "").replace("(Naha)", "").strip()
-    ss = quote_plus(f"{clean} {city_clean}".strip())
+def build_booking_com_url(
+    hotel_name: str, city: str, checkin: str, checkout: str, stay_type: str = "city", scenic_area: str = ""
+) -> str:
+    """Build clean Booking.com 2A+2C (ages 10 & 7, HKD) deep link without hub-city pollution."""
+    ss = quote_plus(_link_query_base(hotel_name, city, stay_type=stay_type, scenic_area=scenic_area))
     return (
         f"https://www.booking.com/searchresults.zh-tw.html?ss={ss}"
         f"&checkin={checkin}&checkout={checkout}"
@@ -145,6 +174,8 @@ def enrich_hotel_links(deal: dict[str, Any], yad_lookup: dict[str, str] | None =
     """Attach official_website_url, google_hotels_url, booking_com_url, and jalan_url to a deal."""
     name = str(deal.get("hotel_name") or "")
     city = str(deal.get("city") or "")
+    stay_type = str(deal.get("stay_type") or "city")
+    scenic_area = str(deal.get("ikyu_area_zh") or deal.get("scenic_area") or "")
     ci = str(deal.get("checkin") or "")
     co = str(deal.get("checkout") or "")
     off_url, off_direct = resolve_official_website(
@@ -153,10 +184,7 @@ def enrich_hotel_links(deal: dict[str, Any], yad_lookup: dict[str, str] | None =
         bool(deal.get("official_website_direct")),
     )
     b_url = str(deal.get("booking_url") or "")
-    if deal.get("primary_source") == "Booking.com" and "booking.com/" in b_url:
-        bcom_url = b_url
-    else:
-        bcom_url = build_booking_com_url(name, city, ci, co)
+    bcom_url = build_booking_com_url(name, city, ci, co, stay_type=stay_type, scenic_area=scenic_area)
 
     yad_no = str(deal.get("yad_no") or "")
     if not yad_no:
@@ -172,7 +200,7 @@ def enrich_hotel_links(deal: dict[str, Any], yad_lookup: dict[str, str] | None =
         **norm_deal,
         "official_website_url": off_url,
         "official_website_direct": off_direct,
-        "google_hotels_url": build_google_hotels_url(name, city, ci, co),
+        "google_hotels_url": build_google_hotels_url(name, city, ci, co, stay_type=stay_type, scenic_area=scenic_area),
         "booking_com_url": bcom_url,
         "jalan_url": j_url,
     }

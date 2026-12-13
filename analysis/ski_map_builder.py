@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -10,14 +11,16 @@ _CSS = """
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100dvh;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Hiragino Sans","Yu Gothic",sans-serif;background:#e5e7eb;color:#111827}
 #map{position:fixed;inset:0;width:100%;height:100dvh;z-index:1}
-.top-bar{position:fixed;top:10px;left:10px;right:10px;z-index:500;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+button,a{cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #B83227;outline-offset:2px}
+.top-bar{position:fixed;top:8px;left:8px;right:8px;z-index:500;display:flex;flex-direction:column;gap:6px;pointer-events:none}
 .bar-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;pointer-events:auto}
-.pill-card{background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border:1px solid rgba(15,23,42,.12);border-radius:12px;padding:6px 10px;box-shadow:0 4px 16px rgba(15,23,42,.14);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.brand{font-weight:800;font-size:13.5px;color:#0F2D52;white-space:nowrap}
-.top-link{font-size:12px;font-weight:700;color:#0F2D52;text-decoration:none;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;padding:4px 8px;white-space:nowrap}
+.pill-card{background:rgba(255,255,255,.97);border:1px solid rgba(15,23,42,.18);border-radius:12px;padding:4px 8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:13.5px;color:#0F2D52;white-space:nowrap;margin:0;line-height:1.2}
+.top-link{font-size:12px;font-weight:700;color:#0F2D52;text-decoration:none;background:#EFF6FF;border:1px solid #93C5FD;border-radius:8px;padding:0 10px;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
 .top-link:hover{background:#DBEAFE}
-.bm-group{display:flex;gap:4px;flex-wrap:wrap}
-.bm-btn,.flt-btn{border:1px solid #CBD5E1;background:rgba(255,255,255,.95);color:#1E293B;font-size:12px;font-weight:700;padding:5px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;box-shadow:0 2px 6px rgba(15,23,42,.08)}
+.bm-group{display:flex;gap:5px;flex-wrap:wrap}
+.bm-btn,.flt-btn{border:1px solid #64748B;background:rgba(255,255,255,.97);color:#0F172A;font-size:12px;font-weight:700;padding:0 11px;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;cursor:pointer;white-space:nowrap}
 .bm-btn.on,.flt-btn.on{background:#0F2D52;color:#fff;border-color:#0F2D52}
 .chip-strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%;pointer-events:auto}
 .chip-strip::-webkit-scrollbar{display:none}
@@ -25,51 +28,52 @@ html,body{width:100%;height:100dvh;overflow:hidden;font-family:-apple-system,Bli
 .pin-num{height:24px;padding:0 6px;border-radius:999px;color:#fff;font-weight:800;font-size:11px;display:inline-flex;align-items:center;justify-content:center;gap:2px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);white-space:nowrap}
 .pin-num.star{box-shadow:0 0 0 2.5px #FACC15,0 2px 8px rgba(0,0,0,.4)}
 .pin-num.sel{transform:scale(1.18);box-shadow:0 0 0 3px #111827,0 4px 12px rgba(0,0,0,.45)}
-.pin-lbl{background:rgba(255,255,255,.94);color:#0F172A;font-size:11px;font-weight:700;padding:2px 6px;border-radius:6px;border:1px solid rgba(15,23,42,.22);white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.pin-lbl{background:rgba(255,255,255,.96);color:#0F172A;font-size:11px;font-weight:700;padding:2px 6px;border-radius:6px;border:1px solid rgba(15,23,42,.25);white-space:nowrap}
 .htl-wrap{display:flex;align-items:center;gap:3px;transform:translate(-11px,-11px)}
-.htl-dot{width:22px;height:22px;border-radius:999px;background:#EA580C;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(154,52,18,.48);flex:0 0 22px}
-.htl-dot.sel{transform:scale(1.22);box-shadow:0 0 0 2.5px #111827,0 3px 10px rgba(0,0,0,.45)}
-.htl-lbl{background:rgba(255,247,237,.96);color:#9A3412;font-size:10.5px;font-weight:700;padding:1.5px 5px;border-radius:6px;border:1px solid #FDBA74;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.htl-dot{width:22px;height:22px;border-radius:999px;background:#C2410C;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;flex:0 0 22px}
+.htl-dot.sel{transform:scale(1.22);box-shadow:0 0 0 2.5px #111827}
+.htl-lbl{background:#FFF7ED;color:#9A3412;font-size:10.5px;font-weight:700;padding:1.5px 5px;border-radius:6px;border:1px solid #C2410C;white-space:nowrap}
 .anchor-wrap{display:flex;align-items:center;gap:4px;transform:translate(-14px,-14px)}
-.anchor-dot{width:28px;height:28px;border-radius:8px;color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}
-.anchor-lbl{background:#0F172A;color:#fff;font-size:11.5px;font-weight:800;padding:3px 7px;border-radius:6px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.28)}
-.detail-card{position:fixed;left:12px;bottom:12px;z-index:520;width:min(450px,calc(100vw - 24px));max-height:60dvh;overflow-y:auto;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border:1px solid #CBD5E1;border-radius:14px;padding:12px 14px;box-shadow:0 12px 32px rgba(15,23,42,.25)}
+.anchor-dot{width:28px;height:28px;border-radius:8px;color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.anchor-lbl{background:#0F172A;color:#fff;font-size:11.5px;font-weight:800;padding:3px 7px;border-radius:6px;white-space:nowrap}
+.detail-card{position:fixed;left:12px;bottom:12px;z-index:520;width:min(450px,calc(100vw - 24px));max-height:60dvh;overflow-y:auto;background:#fff;border:1px solid #94A3B8;border-radius:14px;padding:12px 14px;box-shadow:0 12px 32px rgba(15,23,42,.22)}
 .detail-card[hidden]{display:none}
 .dc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.dc-close{border:none;background:#F1F5F9;color:#334155;width:28px;height:28px;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer;flex:0 0 28px}
+.dc-close{border:1px solid #64748B;background:#F1F5F9;color:#0F172A;width:44px;height:44px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;flex:0 0 44px;display:inline-flex;align-items:center;justify-content:center}
 .dc-badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
 .tag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:#EFF6FF;color:#1D4ED8}
 .tag-g{background:#DCFCE7;color:#166534}.tag-b{background:#E0F2FE;color:#0369A1}.tag-o{background:#FEF3C7;color:#92400E}.tag-r{background:#FEE2E2;color:#B91C1C}
 .dc-ja{font-size:15px;font-weight:800;color:#0F172A;line-height:1.35}
 .dc-zh{font-size:12.5px;font-weight:700;color:#334155;margin:2px 0 6px}
 .dc-meta{font-size:12px;color:#334155;line-height:1.45;margin-bottom:4px}
-.dc-hi{border-radius:8px;padding:7px 9px;margin:6px 0;font-size:12px;line-height:1.45;border:1px solid #CBD5E1}
-.dc-hi-slope{background:#F0FDF4;border-color:#86EFAC;color:#14532D}
-.dc-hi-slope.warn{background:#FFFBEB;border-color:#FCD34D;color:#78350F}
-.dc-hi-bus{background:#EFF6FF;border-color:#93C5FD;color:#1E3A8A}
-.dc-hi-bus.warn{background:#FFF7ED;border-color:#FDBA74;color:#9A3412}
-.dc-transit{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:7px 9px;margin:7px 0;font-size:12px;line-height:1.45}
+.dc-hi{border-radius:8px;padding:7px 9px;margin:6px 0;font-size:12px;line-height:1.45;border:1px solid #94A3B8}
+.dc-hi-slope{background:#F0FDF4;border-color:#15803D;color:#14532D}
+.dc-hi-slope.warn{background:#FFFBEB;border-color:#B45309;color:#78350F}
+.dc-hi-bus{background:#EFF6FF;border-color:#1D4ED8;color:#1E3A8A}
+.dc-hi-bus.warn{background:#FFF7ED;border-color:#C2410C;color:#9A3412}
+.dc-transit{background:#F8FAFC;border:1px solid #CBD5E1;border-radius:8px;padding:7px 9px;margin:7px 0;font-size:12px;line-height:1.45;color:#1E293B}
 .dc-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
-.act-btn{text-align:center;text-decoration:none;font-size:11.5px;font-weight:700;padding:7px 8px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;color:#0F2D52}
+.act-btn{text-align:center;text-decoration:none;font-size:12px;font-weight:700;padding:6px 8px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid #64748B;background:#fff;color:#0F2D52}
 .act-btn.pri{background:#0F2D52;color:#fff;border-color:#0F2D52}
-.act-btn.bus{background:#0284C7;color:#fff;border-color:#0284C7}
-.list-drawer{position:fixed;right:12px;top:116px;bottom:64px;z-index:510;width:min(340px,calc(100vw - 24px));background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border:1px solid #CBD5E1;border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.22);display:flex;flex-direction:column;overflow:hidden}
+.act-btn.bus{background:#0369A1;color:#fff;border-color:#0369A1}
+.list-drawer{position:fixed;right:12px;top:148px;bottom:64px;z-index:510;width:min(340px,calc(100vw - 24px));background:#fff;border:1px solid #94A3B8;border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.22);display:flex;flex-direction:column;overflow:hidden}
 .list-drawer[hidden]{display:none}
-.ld-head{padding:9px 12px;border-bottom:1px solid #E2E8F0;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px;color:#0F2D52}
+.ld-head{padding:6px 10px;border-bottom:1px solid #CBD5E1;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px;color:#0F2D52}
 .ld-body{overflow-y:auto;padding:6px}
-.ld-row{width:100%;text-align:left;border:none;background:transparent;padding:7px 8px;border-radius:8px;display:flex;align-items:flex-start;gap:8px;cursor:pointer;border-bottom:1px solid #F1F5F9}
+.ld-row{width:100%;text-align:left;border:none;background:transparent;padding:8px;min-height:48px;border-radius:8px;display:flex;align-items:flex-start;gap:8px;cursor:pointer;border-bottom:1px solid #E2E8F0}
 .ld-row:hover,.ld-row.sel{background:#EFF6FF}
-.ld-num{width:22px;height:22px;border-radius:999px;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 22px;margin-top:2px}
-.ld-txt{min-width:0}.ld-ja{font-size:12px;font-weight:700;color:#0F172A;line-height:1.3}.ld-sub{font-size:11px;color:#475569;margin-top:2px}
-.legend-pill{position:fixed;right:12px;bottom:24px;z-index:480;max-width:calc(100vw - 24px);background:rgba(15,23,42,.92);color:#F8FAFC;backdrop-filter:blur(8px);font-size:11px;font-weight:700;line-height:1.4;padding:6px 11px;border-radius:999px;box-shadow:0 4px 14px rgba(15,23,42,.28)}
+.ld-num{width:24px;height:24px;border-radius:999px;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 24px;margin-top:2px}
+.ld-txt{min-width:0}.ld-ja{font-size:12px;font-weight:700;color:#0F172A;line-height:1.3}.ld-sub{font-size:11px;color:#334155;margin-top:2px}
+.legend-pill{position:fixed;right:12px;bottom:24px;z-index:480;max-width:calc(100vw - 24px);background:rgba(15,23,42,.95);color:#F8FAFC;font-size:11px;font-weight:700;line-height:1.4;padding:6px 11px;border-radius:999px}
 .leaflet-top.leaflet-left{top:auto;bottom:68px;left:auto;right:12px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (max-width:640px){
   .top-bar{top:6px;left:6px;right:6px;gap:5px}
-  .pill-card{padding:5px 8px;gap:5px}
-  .brand{font-size:12.5px}
-  .bm-btn,.flt-btn{font-size:11.5px;padding:4px 8px}
+  .pill-card{padding:4px 6px;gap:5px}
+  .brand{font-size:12px}
+  .bm-btn,.flt-btn{font-size:11.5px;padding:0 9px}
   .detail-card{left:8px;right:8px;bottom:8px;width:auto;max-height:54dvh}
-  .list-drawer{top:124px;right:8px;left:8px;width:auto;bottom:8px}
+  .list-drawer{top:160px;right:8px;left:8px;width:auto;bottom:8px}
   .legend-pill{left:8px;right:8px;bottom:22px;border-radius:10px;font-size:10.5px;padding:5px 8px}
   .leaflet-top.leaflet-left{bottom:88px;right:8px}
 }
@@ -79,7 +83,7 @@ _JS = r"""
 (function () {
   "use strict";
   const RESORTS = Array.isArray(window.SKI_RESORTS) ? window.SKI_RESORTS : [];
-  const TIER_COLORS = { S: "#16A34A", A: "#0284C7", B: "#D97706" };
+  const TIER_COLORS = { S: "#15803D", A: "#0369A1", B: "#B45309" };
   const TIER_BADGES = {
     S: ["tag-g", "🟢 S級大人小童零經驗首選"],
     A: ["tag-b", "🔵 A級初學友善"],
@@ -91,13 +95,7 @@ _JS = r"""
     tour_taxi: ["tag-r", "⚠️ 需直通巴或轉的士"],
   };
   const HASH_FILTERS = { "#beginner": "TIER_S", "#best": "BEST_FIT", "#no-rsv": "NO_RSV" };
-  const BASEMAPS = {
-    gmap_zh: { url: "https://mt1.google.com/vt/lyrs=m&hl=zh-TW&x={x}&y={y}&z={z}", maxZoom: 20, attr: "Map data &copy; Google" },
-    gmap_ja: { url: "https://mt1.google.com/vt/lyrs=m&hl=ja&x={x}&y={y}&z={z}", maxZoom: 20, attr: "Map data &copy; Google (日本語)" },
-    gmap_ter: { url: "https://mt1.google.com/vt/lyrs=p&hl=ja&x={x}&y={y}&z={z}", maxZoom: 20, attr: "Map data &copy; Google 地形図" },
-    gmap_sat: { url: "https://mt1.google.com/vt/lyrs=y&hl=ja&x={x}&y={y}&z={z}", maxZoom: 20, attr: "Map data &copy; Google 衛星実景" },
-    osm: { url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png", maxZoom: 19, attr: "&copy; OpenStreetMap" },
-  };
+  const BASEMAPS = window.SKI_BASEMAPS || {};
   const ANCHORS = [
     { id: "NGO_AIR", icon: "✈️", color: "#991B1B", label: "名古屋中部機場 NGO (12/22抵)", lat: 34.8584, lng: 136.8054 },
     { id: "NGO_STA", icon: "🚉", color: "#0F172A", label: "JR 名古屋駅 (頭3晚 12/22-25)", lat: 35.1709, lng: 136.8815 },
@@ -112,7 +110,7 @@ _JS = r"""
   const st = { filter: "ALL", basemap: "gmap_zh", showHotels: true, showLabels: true, showList: false, selectedId: null, tileErr: 0, fallback: false };
   const byId = (id) => document.getElementById(id);
   const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  const fmtBusLbl = (r) => { const raw = r.bus_official_label_zh || "官方巴士預約"; return /^[🚌🚆🎿]/.test(raw) ? raw : `🚌 ${raw}`; };
+  const fmtBusLbl = (r) => { const raw = r.bus_official_label_zh || "官方巴士預約"; return /^[🚌🚆🎿]/u.test(raw) ? raw : `🚌 ${raw}`; };
 
   const map = L.map("map", { center: [36.22, 137.45], zoom: 8, zoomControl: true, attributionControl: true });
   let tileLayer = null;
@@ -176,7 +174,7 @@ _JS = r"""
   function showDetail(r) {
     st.selectedId = r.resort_id;
     const card = byId("detail-card");
-    const tierCol = TIER_COLORS[r.beginner_tier] || "#0284C7";
+    const tierCol = TIER_COLORS[r.beginner_tier] || "#0369A1";
     const [tCls, tTxt] = TIER_BADGES[r.beginner_tier] || TIER_BADGES.A;
     const [bCls, bTxt] = BUS_BADGES[r.bus_booking_status] || BUS_BADGES.rsv_req;
     const star = r.ngo_kmq_fit ? '<span class="tag tag-o">⭐ 順路小松</span>' : "";
@@ -228,7 +226,7 @@ _JS = r"""
     list.forEach((r) => {
       const sLat = Number(r.ski_lat ?? r.lat), sLng = Number(r.ski_lng ?? r.lng);
       const hLat = Number(r.hotel_lat ?? r.lat), hLng = Number(r.hotel_lng ?? r.lng);
-      const tierCol = TIER_COLORS[r.beginner_tier] || "#0284C7";
+      const tierCol = TIER_COLORS[r.beginner_tier] || "#0369A1";
       const sel = st.selectedId === r.resort_id;
       bounds.extend([sLat, sLng]);
       if (st.showHotels) bounds.extend([hLat, hLng]);
@@ -253,8 +251,8 @@ _JS = r"""
         const linkZh = r.link_zh || (r.access_type === "direct" ? "徒歩0-3分直結" : "接駁車／至近");
         const isDirect = r.access_type === "direct";
         const connOpts = isDirect
-          ? { color: "#16A34A", weight: sel ? 4 : 2.5, opacity: 0.9 }
-          : { color: "#EA580C", weight: sel ? 4 : 2.5, opacity: 0.9, dashArray: "6,5" };
+          ? { color: "#15803D", weight: sel ? 4 : 2.5, opacity: 0.9 }
+          : { color: "#C2410C", weight: sel ? 4 : 2.5, opacity: 0.9, dashArray: "6,5" };
         L.polyline([[sLat, sLng], [hLat, hLng]], connOpts)
           .bindTooltip(`${r.ski_ja} ⇄ ${hotelJa}：${linkZh}`, { sticky: true })
           .addTo(hotelLayer);
@@ -280,7 +278,7 @@ _JS = r"""
     byId("ld-title").textContent = `⛷️♨️ 名古屋以北滑雪溫泉 (${list.length} 間)`;
     body.innerHTML = "";
     list.forEach((r) => {
-      const tierCol = TIER_COLORS[r.beginner_tier] || "#0284C7";
+      const tierCol = TIER_COLORS[r.beginner_tier] || "#0369A1";
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "ld-row" + (st.selectedId === r.resort_id ? " sel" : "");
@@ -355,6 +353,13 @@ def write_standalone_ski_map(
     rsv_req_cnt = sum(1 for r in resorts if r.get("bus_booking_status") == "rsv_req")
     a_cnt = sum(1 for r in resorts if r.get("beginner_tier") == "A")
     b_cnt = sum(1 for r in resorts if r.get("beginner_tier") == "B")
+    basemaps_json = json.dumps({
+        "gmap_zh": {"url": os.environ.get("MAP_TILE_GMAP_URL", "https://mt1.google.com/vt/lyrs=m&hl=zh-TW&x={x}&y={y}&z={z}"), "maxZoom": 20, "attr": "Map data &copy; Google"},
+        "gmap_ja": {"url": os.environ.get("MAP_TILE_GMAP_JA_URL", "https://mt1.google.com/vt/lyrs=m&hl=ja&x={x}&y={y}&z={z}"), "maxZoom": 20, "attr": "Map data &copy; Google (日本語)"},
+        "gmap_ter": {"url": os.environ.get("MAP_TILE_GMAP_TERRAIN_URL", "https://mt1.google.com/vt/lyrs=p&hl=ja&x={x}&y={y}&z={z}"), "maxZoom": 20, "attr": "Map data &copy; Google 地形図"},
+        "gmap_sat": {"url": os.environ.get("MAP_TILE_GMAP_SAT_URL", "https://mt1.google.com/vt/lyrs=y&hl=ja&x={x}&y={y}&z={z}"), "maxZoom": 20, "attr": "Map data &copy; Google 衛星実景"},
+        "osm": {"url": os.environ.get("MAP_TILE_STREET_URL", "https://tile.openstreetmap.org/{z}/{x}/{y}.png"), "maxZoom": 19, "attr": "&copy; OpenStreetMap"},
+    }, ensure_ascii=False, separators=(",", ":"))
     c_cnt = lambda c: sum(1 for r in resorts if r.get("corridor") == c)
 
     html = f"""<!DOCTYPE html>
@@ -362,15 +367,16 @@ def write_standalone_ski_map(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
 <title>名古屋以北 28 大滑雪場＋溫泉酒店 · 單一 Google Map 總覽</title>
 <style>{leaflet_css}\n{_CSS}</style>
 </head>
 <body>
-<div id="map" role="region" aria-label="名古屋以北 28 大滑雪場與溫泉酒店 Google Map"></div>
-<div class="top-bar">
+<main id="map" role="region" aria-label="名古屋以北 28 大滑雪場與溫泉酒店 Google Map"></main>
+<header class="top-bar">
   <div class="bar-row">
     <div class="pill-card">
-      <span class="brand">⛷️♨️ 名古屋以北 {total} 大滑雪場＋溫泉酒店 · 單一 Google Map</span>
+      <h1 class="brand">⛷️♨️ 名古屋以北 {total} 大滑雪場＋溫泉酒店 · 單一 Google Map</h1>
       <a class="top-link" href="/">← 返回主頁</a>
       <a class="top-link" href="/nagoya_north_ski_onsen_resorts.kml" download="nagoya_north_ski_onsen_resorts.kml">📥 KML</a>
     </div>
@@ -381,7 +387,7 @@ def write_standalone_ski_map(
       <button type="button" class="bm-btn" data-bm="gmap_sat">🛰️ 衛星雪場實景</button>
     </div>
   </div>
-  <div class="chip-strip" role="group" aria-label="初學等級・巴士預約與走廊篩選">
+  <nav class="chip-strip" role="group" aria-label="初學等級・巴士預約與走廊篩選">
     <button type="button" class="flt-btn on" data-flt="ALL">全部 ⛷️+♨️ ({total})</button>
     <button type="button" class="flt-btn" data-flt="TIER_S">🟢 大人＋小童初學S級 ({s_cnt})</button>
     <button type="button" class="flt-btn" data-flt="BEST_FIT">⭐ 初學S級＋順路小松＋免自駕 ({best_cnt})</button>
@@ -397,8 +403,8 @@ def write_standalone_ski_map(
     <button type="button" class="flt-btn on" id="btn-hotels">♨️ 溫泉酒店位置</button>
     <button type="button" class="flt-btn on" id="btn-labels">🏷️ 雪場名稱</button>
     <button type="button" class="flt-btn" id="btn-list">📋 清單</button>
-  </div>
-</div>
+  </nav>
+</header>
 <div class="legend-pill" role="note" aria-label="地圖圖例">⛷️藍圈＝滑雪場雪道 · ♨️＝溫泉酒店 · 🟢S級(4-10°零經驗首選) · 🔵A級 · 🟠B級(12°+偏急) · ⭐順路小松</div>
 <aside id="detail-card" class="detail-card" hidden aria-live="polite"></aside>
 <aside id="list-drawer" class="list-drawer" hidden>
@@ -406,7 +412,7 @@ def write_standalone_ski_map(
   <div id="ld-body" class="ld-body"></div>
 </aside>
 <script>{leaflet_js}</script>
-<script>window.SKI_RESORTS={data_json};</script>
+<script>window.SKI_BASEMAPS={basemaps_json};window.SKI_RESORTS={data_json};</script>
 <script>{_JS}</script>
 </body>
 </html>

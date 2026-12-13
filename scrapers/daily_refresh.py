@@ -1,19 +1,19 @@
-"""4x daily scheduled flight (Sources 1+2) and 7-source hotel refresh pipeline with Firebase deploy."""
+"""4x daily scheduled flight (Sources 1+2) and 4-OTA hotel refresh pipeline with Firebase deploy."""
 
 from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from datetime import date, datetime, timedelta, timezone
 import importlib
-import json
 import logging
 import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
-from typing import Any
+from typing import Any, Iterator
 
 from analysis.value_ranker import merge_hotel_sources, write_outputs
 from scrapers.config import DATA_DIR, PROJECT_ROOT, load_json, save_json, validate_window_date
@@ -29,17 +29,17 @@ HOTEL_FILE_TO_MODULE: dict[str, str] = {
     "hotels_ikyu.json": "scrapers.ikyu_scraper",
     "hotels_jtb.json": "scrapers.jtb_scraper",
     "hotels_jalan.json": "scrapers.jalan_hotel_scraper",
-    "hotels_booking.json": "scrapers.booking_hotel_scraper",
 }
 MIN_HEALTHY_BY_FILE: dict[str, int] = {
     "hotels_rakuten.json": 30,
-    "hotels_ikyu.json": 25,
+    "hotels_ikyu.json": 50,
     "hotels_jtb.json": 25,
     "hotels_jalan.json": 12,
-    "hotels_booking.json": 10,
 }
 HOTEL_SCRAPER_MODULES: tuple[str, ...] = tuple(HOTEL_FILE_TO_MODULE.values())
 LOG_FILE_PATH = DATA_DIR / "scheduled_refresh.log"
+MODULE_LOGS_DIR = DATA_DIR / "logs"
+LOCK_FILE_PATH = DATA_DIR / ".daily_refresh.lock"
 
 
 def _is_headless(explicit_headless: bool = False) -> bool:
@@ -58,14 +58,49 @@ def resolve_python_cli() -> str:
     return str(exe)
 
 
-def _run_subproc(cmd: list[str], headless: bool) -> int:
+def _pid_alive(pid: int) -> bool:
+    if pid <= 0:
+        return False
+    try:
+        os.kill(pid, 0)
+        return True
+    except OSError:
+        return False
+
+
+@contextmanager
+def _refresh_lock() -> Iterator[bool]:
+    LOCK_FILE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    if LOCK_FILE_PATH.exists():
+        try:
+            old_pid = int(LOCK_FILE_PATH.read_text(encoding="utf-8").strip().splitlines()[0])
+            age_s = datetime.now(timezone.utc).timestamp() - LOCK_FILE_PATH.stat().st_mtime
+            if old_pid != os.getpid() and age_s < 7200 and _pid_alive(old_pid):
+                logger.warning("Another daily_refresh instance (PID %d) is active; skipping overlapping run.", old_pid)
+                yield False
+                return
+        except (OSError, ValueError, IndexError) as exc:
+            logger.debug("Ignoring stale refresh lock file: %s", exc)
+    LOCK_FILE_PATH.write_text(f"{os.getpid()}\n{datetime.now(timezone.utc).isoformat()}\n", encoding="utf-8")
+    try:
+        yield True
+    finally:
+        try:
+            LOCK_FILE_PATH.unlink(missing_ok=True)
+        except OSError as exc:
+            logger.debug("Could not unlink refresh lock file: %s", exc)
+
+
+def _run_subproc(cmd: list[str], headless: bool, log_tag: str = "subproc") -> int:
     kwargs: dict[str, Any] = {"cwd": str(PROJECT_ROOT), "check": False}
     if headless and sys.platform == "win32":
         kwargs["creationflags"] = getattr(subprocess, "CREATE_NO_WINDOW", 0)
         kwargs["stdin"] = subprocess.DEVNULL
     if headless:
-        LOG_FILE_PATH.parent.mkdir(parents=True, exist_ok=True)
-        with LOG_FILE_PATH.open("a", encoding="utf-8") as log_fp:
+        MODULE_LOGS_DIR.mkdir(parents=True, exist_ok=True)
+        mod_log = MODULE_LOGS_DIR / f"{log_tag}.log"
+        with mod_log.open("a", encoding="utf-8") as log_fp:
+            log_fp.write(f"\n--- {datetime.now(timezone.utc).isoformat()} CMD={' '.join(cmd)} ---\n")
             return subprocess.run(cmd, stdout=log_fp, stderr=subprocess.STDOUT, **kwargs).returncode
     return subprocess.run(cmd, **kwargs).returncode
 
@@ -94,9 +129,9 @@ def _is_within_hours(raw_ts: Any, now_utc: datetime, max_hours: float = MAX_FLIG
 
 
 def _run_module(mod: str, extra_args: tuple[str, ...] = (), headless: bool = False) -> int:
-    """Run a Python module in PROJECT_ROOT and return its exit code."""
+    """Run a Python module in PROJECT_ROOT with isolated per-module log file and return its exit code."""
     logger.info("Starting %s %s ...", mod, " ".join(extra_args))
-    rc = _run_subproc([resolve_python_cli(), "-m", mod, *extra_args], headless=headless)
+    rc = _run_subproc([resolve_python_cli(), "-m", mod, *extra_args], headless=headless, log_tag=mod.rsplit(".", 1)[-1])
     logger.info("Finished %s (exit=%d)", mod, rc)
     return rc
 
@@ -148,7 +183,8 @@ def _merge_future_flights(prev_data: dict[str, Any], cur_path: Path, today_s: st
         if _is_target_flight(d, today_s) and _has_required_flight_meta(d)
         and _is_within_hours(d.get("scraped_at") or prev_ts, now_utc, MAX_FLIGHT_QUOTE_AGE_HOURS)
     ]
-    if (_is_flight_source_ok(cur_data.get("sources_status")) and len(fresh) >= 60) or not prev_valid:
+    min_healthy_flts = max(200, int(len(prev_valid) * 0.45))
+    if (_is_flight_source_ok(cur_data.get("sources_status")) and len(fresh) >= min_healthy_flts) or not prev_valid:
         merged = fresh if fresh else prev_valid
     else:
         replaced = {_flight_route_key(d) for d in fresh}
@@ -175,24 +211,43 @@ def _hotel_stay_key(deal: dict[str, Any]) -> tuple[str, str, str, str]:
     )
 
 
+def _has_blocked_status(sources_status: Any) -> bool:
+    if not isinstance(sources_status, dict):
+        return False
+    for val in sources_status.values():
+        s = str(val.get("status") if isinstance(val, dict) else val or "").upper()
+        if any(tok in s for tok in ("BLOCKED", "PARTIAL", "ERROR", "FAILED", "DISABLED")):
+            return True
+    return False
+
+
 def _preserve_source_file(prev_data: dict[str, Any], cur_path: Path, today_s: str, exit_code: int = 0) -> int:
-    """Use fresh OTA deals as ground truth on healthy scrapes; never resurrect sold-out Xmas quotes."""
+    """Use fresh OTA deals on healthy scrapes; preserve valid future deals (incl. Xmas) on WAF/error."""
     cur_data = load_json(cur_path) if cur_path.exists() else {}
     fresh = [d for d in cur_data.get("deals", []) if _is_target_hotel(d, today_s)]
     prev = [d for d in prev_data.get("deals", []) if _is_target_hotel(d, today_s)]
     min_deals = MIN_HEALTHY_BY_FILE.get(cur_path.name, 15)
-    healthy_scrape = exit_code == 0 and len(fresh) >= min_deals
+    cur_status = cur_data.get("sources_status") or {}
+    blocked_or_err = exit_code != 0 or _has_blocked_status(cur_status)
+    healthy_scrape = (not blocked_or_err) and len(fresh) >= min_deals
     if healthy_scrape or not prev:
         merged = fresh
+        out_status = cur_status
     else:
         seen_stays = {_hotel_stay_key(d) for d in fresh}
-        kept = [d for d in prev if _hotel_stay_key(d) not in seen_stays and not _is_xmas_hotel_quote(d)]
+        kept = [d for d in prev if _hotel_stay_key(d) not in seen_stays]
         merged = sorted([*fresh, *kept], key=lambda d: float(d.get("deep_value_score") or 0.0), reverse=True)
+        out_status = {
+            k: (f"{v}_KEPT_CACHE" if isinstance(v, str) and not v.endswith("_KEPT_CACHE") else v)
+            for k, v in (cur_status or prev_data.get("sources_status") or {}).items()
+        }
+        if exit_code != 0 and not _has_blocked_status(out_status):
+            out_status = {k: f"EXIT_{exit_code}_KEPT_CACHE" for k in (out_status or {cur_path.stem: ""})}
     if not merged:
         return 0
     base = cur_data if fresh else prev_data
-    ts = cur_data.get("scrape_timestamp") if fresh else prev_data.get("scrape_timestamp")
-    save_json({**base, "scrape_timestamp": ts or datetime.now(timezone.utc).isoformat(), "total_deals": len(merged), "deals": merged}, cur_path)
+    ts = cur_data.get("scrape_timestamp") if healthy_scrape else (prev_data.get("scrape_timestamp") or cur_data.get("scrape_timestamp"))
+    save_json({**base, "sources_status": out_status, "scrape_timestamp": ts or datetime.now(timezone.utc).isoformat(), "total_deals": len(merged), "deals": merged}, cur_path)
     return len(merged)
 
 
@@ -226,45 +281,8 @@ def _should_refresh_hotels(fast_hourly: bool, flights_only: bool, force_full: bo
     return not htl_path.is_file() or not _is_within_hours(load_json(htl_path).get("scrape_timestamp"), now_utc, 2.5)
 
 
-def _extract_inline_deals_data(public_html_path: Path) -> dict[str, Any] | None:
-    if not public_html_path.is_file():
-        return None
-    marker = "window.DEALS_DATA = "
-    for line in public_html_path.read_text(encoding="utf-8").splitlines():
-        s = line.strip()
-        if s.startswith(marker) and s.endswith(";"):
-            parsed = json.loads(s[len(marker):-1])
-            return parsed if isinstance(parsed, dict) else None
-    return None
-
-
-def _sync_deals_live_json() -> Path:
-    """Ensure public/deals_live.json exists with compact window.DEALS_DATA and 4x daily refresh_meta."""
-    public_dir = PROJECT_ROOT / "public"
-    public_dir.mkdir(parents=True, exist_ok=True)
-    live_path = public_dir / "deals_live.json"
-    payload = _extract_inline_deals_data(public_dir / "index.html") or (load_json(live_path) if live_path.is_file() else None)
-    if payload is None:
-        raise RuntimeError("Cannot build public/deals_live.json before public/index.html is compiled.")
-    flt_ts = str((load_json(DATA_DIR / "flights_deals.json") if (DATA_DIR / "flights_deals.json").is_file() else {}).get("scrape_timestamp") or "")
-    htl_ts = str((load_json(DATA_DIR / "hotels_deals.json") if (DATA_DIR / "hotels_deals.json").is_file() else {}).get("scrape_timestamp") or "")
-    gen_ts = str(payload.get("generated_at") or datetime.now(timezone.utc).isoformat())
-    meta = payload.get("refresh_meta") if isinstance(payload.get("refresh_meta"), dict) else {}
-    payload["refresh_meta"] = {
-        **meta,
-        "generated_at_utc": gen_ts, "generated_at_hkt": fmt_hkt(gen_ts),
-        "flights_scraped_at_utc": flt_ts, "flights_scraped_at_hkt": fmt_hkt(flt_ts),
-        "hotels_scraped_at_utc": htl_ts, "hotels_scraped_at_hkt": fmt_hkt(htl_ts),
-        "schedule_desc_zh": SCHEDULE_DESC_ZH,
-    }
-    tmp_path = live_path.with_suffix(".json.tmp")
-    tmp_path.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    tmp_path.replace(live_path)
-    return live_path
-
-
 def _deploy_firebase_hosting(headless: bool = False) -> bool:
-    """Deploy public/ (index.html, deals_live.json, sw.js) non-interactively to Firebase Hosting."""
+    """Deploy public/ (index.html, ski-map.html, kml, sw.js) non-interactively to Firebase Hosting."""
     if not (PROJECT_ROOT / "firebase.json").exists() or not (PROJECT_ROOT / ".firebaserc").exists():
         return False
     fb_bin, npx_bin = shutil.which("firebase"), shutil.which("npx")
@@ -274,7 +292,7 @@ def _deploy_firebase_hosting(headless: bool = False) -> bool:
         logger.warning("Firebase CLI / npx not found; skipping Hosting deploy.")
         return False
     logger.info("Deploying updated public/ bundle to Firebase Hosting (japan-family-deals-hk)...")
-    rc = _run_subproc(cmd, headless=headless)
+    rc = _run_subproc(cmd, headless=headless, log_tag="firebase_deploy")
     logger.info("Firebase Hosting deploy finished (exit=%d)", rc)
     return rc == 0
 
@@ -284,41 +302,43 @@ def run_daily_refresh(
     with_spot_media: bool = False, fast_hourly: bool = False, flights_only: bool = False,
     force_full: bool = False, headless: bool = False,
 ) -> dict[str, int]:
-    """Execute 4x daily flight (Sources 1+2) + 7-source hotel refresh, HTML/JSON build, and Firebase deploy."""
+    """Execute 4x daily flight (Sources 1+2) + 4-OTA hotel refresh, HTML build, and Firebase deploy."""
     active_headless = _is_headless(headless)
-    today_s = date.today().isoformat()
-    flt_path = DATA_DIR / "flights_deals.json"
-    prev_flt = load_json(flt_path) if flt_path.exists() else {}
-    run_hotels = _should_refresh_hotels(fast_hourly=fast_hourly, flights_only=flights_only, force_full=force_full)
-    prev_sources = {n: load_json(DATA_DIR / n) if (DATA_DIR / n).exists() else {} for n in HOTEL_FILE_TO_MODULE} if run_hotels else {}
+    with _refresh_lock() as acquired:
+        if not acquired:
+            return {"flights": 0, "hotels": 0, "raw_quotes": 0, "packages": 0}
+        today_s = date.today().isoformat()
+        flt_path = DATA_DIR / "flights_deals.json"
+        prev_flt = load_json(flt_path) if flt_path.exists() else {}
+        run_hotels = _should_refresh_hotels(fast_hourly=fast_hourly, flights_only=flights_only, force_full=force_full)
+        prev_sources = {n: load_json(DATA_DIR / n) if (DATA_DIR / n).exists() else {} for n in HOTEL_FILE_TO_MODULE} if run_hotels else {}
 
-    modules = ([] if skip_flights else ["scrapers.flights_scraper"]) + (list(HOTEL_SCRAPER_MODULES) if run_hotels else [])
-    exit_codes: dict[str, int] = {}
-    if modules:
-        with ThreadPoolExecutor(max_workers=len(modules)) as pool:
-            futs = {mod: pool.submit(_run_module, mod, (), active_headless) for mod in modules}
-            exit_codes = {mod: fut.result() for mod, fut in futs.items()}
+        modules = ([] if skip_flights else ["scrapers.flights_scraper"]) + (list(HOTEL_SCRAPER_MODULES) if run_hotels else [])
+        exit_codes: dict[str, int] = {}
+        if modules:
+            with ThreadPoolExecutor(max_workers=len(modules)) as pool:
+                futs = {mod: pool.submit(_run_module, mod, (), active_headless) for mod in modules}
+                exit_codes = {mod: fut.result() for mod, fut in futs.items()}
 
-    flt_cnt = _merge_future_flights(prev_flt, flt_path, today_s) if not skip_flights else len(prev_flt.get("deals", []))
-    if run_hotels:
-        for name, prev_data in prev_sources.items():
-            mod_rc = exit_codes.get(HOTEL_FILE_TO_MODULE[name], 1)
-            _preserve_source_file(prev_data, DATA_DIR / name, today_s, exit_code=mod_rc)
-        _enrich_hotel_links(active_headless)
-        _run_module("scrapers.photo_scraper", ("--mode", "incremental"), active_headless)
-    if with_spot_media or not (DATA_DIR / "verified_spot_media.json").is_file():
-        _run_module("scrapers.spot_media_scraper", (), active_headless)
-    htl_cnt = int(merge_hotel_sources(DATA_DIR)["total_deals"])
+        flt_cnt = _merge_future_flights(prev_flt, flt_path, today_s) if not skip_flights else len(prev_flt.get("deals", []))
+        if run_hotels:
+            for name, prev_data in prev_sources.items():
+                mod_rc = exit_codes.get(HOTEL_FILE_TO_MODULE[name], 1)
+                _preserve_source_file(prev_data, DATA_DIR / name, today_s, exit_code=mod_rc)
+            _enrich_hotel_links(active_headless)
+            _run_module("scrapers.photo_scraper", ("--mode", "incremental"), active_headless)
+        if with_spot_media or not (DATA_DIR / "verified_spot_media.json").is_file():
+            _run_module("scrapers.spot_media_scraper", (), active_headless)
+        htl_cnt = int(merge_hotel_sources(DATA_DIR)["total_deals"])
 
-    matched_path, _ = write_outputs()
-    live_json_path = _sync_deals_live_json()
-    summary = load_json(matched_path)["summary"]
-    uniq_htl_cnt, pkg_cnt = int(summary["hotels_count"]), int(summary["total_packages"])
-    logger.info("Refresh complete (hotels=%s): %d flights, %d hotels, %d packages -> %s", run_hotels, flt_cnt, uniq_htl_cnt, pkg_cnt, live_json_path)
-    deployed = _deploy_firebase_hosting(active_headless) if deploy_web else False
-    if open_app and not active_headless and sys.platform == "win32":
-        os.startfile("https://japan-family-deals-hk.web.app" if deployed else str(PROJECT_ROOT / "Japan_Deals_App.html"))
-    return {"flights": flt_cnt, "hotels": uniq_htl_cnt, "raw_quotes": htl_cnt, "packages": pkg_cnt}
+        matched_path, html_path = write_outputs()
+        summary = load_json(matched_path)["summary"]
+        uniq_htl_cnt, pkg_cnt = int(summary["hotels_count"]), int(summary["total_packages"])
+        logger.info("Refresh complete (hotels=%s): %d flights, %d hotels, %d packages -> %s", run_hotels, flt_cnt, uniq_htl_cnt, pkg_cnt, html_path)
+        deployed = _deploy_firebase_hosting(active_headless) if deploy_web else False
+        if open_app and not active_headless and sys.platform == "win32":
+            os.startfile("https://japan-family-deals-hk.web.app" if deployed else str(PROJECT_ROOT / "Japan_Deals_App.html"))
+        return {"flights": flt_cnt, "hotels": uniq_htl_cnt, "raw_quotes": htl_cnt, "packages": pkg_cnt}
 
 
 def main() -> None:

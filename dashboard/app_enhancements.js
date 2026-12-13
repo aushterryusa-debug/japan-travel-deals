@@ -50,10 +50,19 @@
     if (byId("brand-updated-at") && rm.flights_scraped_at_hkt) byId("brand-updated-at").textContent = rm.flights_scraped_at_hkt;
   }
 
+  const NEG_MEAL_RE = /(?:朝食なし|夕食なし|食事なし|お食事なし|朝食無(?!料)|食事無(?!料)|朝食はつきません|朝食別|素泊まり|素泊り|素泊)/g;
+  const TWO_MEAL_RE = /(?:夕朝食|朝夕食|朝・夕|夕・朝|朝夕付|朝夕あり|2食|二食|懐石|会席|ディナー|オールインクルーシブ)/;
+  const BF_POS_RE = /(?:朝のみ|朝食無料|朝食付|朝食あり|朝食込|朝食バイキング|朝食ビュッフェ|モーニング|朝食)/;
+
   function classifyMeal(roomType) {
     const rt = String(roomType || "").normalize("NFKC");
-    if (/夕朝食|2食|二食|会席|懐石|ディナー|朝夕食/.test(rt)) return "two_meals";
-    if (/朝食|モーニング/.test(rt)) return "breakfast";
+    const head = rt.split("|")[0];
+    for (const txt of [head, rt]) {
+      const clean = txt.replace(NEG_MEAL_RE, "");
+      if (TWO_MEAL_RE.test(clean)) return "two_meals";
+      if (BF_POS_RE.test(clean)) return "breakfast";
+      if (txt === head && /(?:食事なし|お食事なし|朝食なし|素泊)/.test(head)) return "room_only";
+    }
     return "room_only";
   }
 
@@ -111,7 +120,16 @@
     const data = (ctx && ctx.state && ctx.state.data) || {};
     const flights = data.flights || [], hotels = data.hotels || [];
     const hKey = (h) => (h && (h.canonical_id || h.deal_id)) || "";
-    const flt = flights.find((f) => ["KMQ", "TOY", "NGO"].includes(f.outbound_dest)) || flights[0];
+    const isChubuHub = (f) => ["KMQ", "TOY", "NGO"].includes(f.outbound_dest) || ["KMQ", "TOY", "NGO"].includes(f.return_origin);
+    const isSafe = (f) => !window.FlightRefreshUI || window.FlightRefreshUI.isSchoolSafeFlight(f);
+    const isXmas = (f) => f && ((f.outbound_date >= "2026-12-20" && f.outbound_date <= "2026-12-26") || String(f.period_tag || "").startsWith("xmas_"));
+    const byPrice = (a, b) => Number(a.true_total_4pax_hkd || 1e9) - Number(b.true_total_4pax_hkd || 1e9);
+    const pickFlt = (pred) => flights.filter(pred).sort(byPrice)[0] || null;
+    const flt = pickFlt((f) => isSafe(f) && f.outbound_date === "2026-12-22" && f.return_date === "2027-01-02" && ((f.outbound_dest === "NGO" && f.return_origin === "KMQ") || (f.outbound_dest === "KMQ" && f.return_origin === "NGO")))
+      || pickFlt((f) => isSafe(f) && f.outbound_date === "2026-12-22" && f.return_date === "2027-01-02" && isChubuHub(f))
+      || pickFlt((f) => isSafe(f) && isXmas(f) && isChubuHub(f))
+      || pickFlt((f) => isSafe(f) && isXmas(f))
+      || flights.find(isChubuHub) || flights[0];
     const hTakayama = hotels.find((h) => h.ikyu_area_id === "hidatakayama_okuhida") || hotels.find((h) => h.ikyu_area_id === "gero");
     const hHokuriku = hotels.find((h) => h.ikyu_area_id === "kaga_wakura_awara" && hKey(h) !== hKey(hTakayama));
     const hNagoya = hotels.find((h) => h.city === "Nagoya" && (h.stay_type || "city") === "city")

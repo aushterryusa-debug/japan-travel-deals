@@ -2,12 +2,8 @@
 (function () {
   "use strict";
 
-  const LAST_MILE_META = {
-    shuttle: ["🚌 有酒店免費接駁車", "tag tag-good"],
-    walk: ["🚶 車站步行可達", "tag tag-good"],
-    short_taxi: ["🚕 短途的士可達", "tag tag-navy"],
-    long_taxi_warn: ["⚠️ 冬季封山或需長途接駁", "tag tag-warn"],
-  };
+  const LAST_MILE_META = { shuttle: ["🚌 有酒店免費接駁車", "tag tag-good"], walk: ["🚶 車站步行可達", "tag tag-good"], short_taxi: ["🚕 短途的士可達", "tag tag-navy"], long_taxi_warn: ["⚠️ 冬季封山或需長途接駁", "tag tag-warn"] };
+  const OTA_CTA = { "Ikyu.com": "去一休.com 睇房", "JTB Japan": "去 JTB 日本睇房", "Jalan.net": "去じゃらん 睇房", "Booking.com": "去 Booking.com 睇房" };
 
   const isLocalFile = typeof window !== "undefined" && (window.location.protocol === "file:" || window.location.protocol === "content:");
   const mapState = {
@@ -147,11 +143,7 @@
     });
     new FsCtrl().addTo(map);
     mapState.map = map;
-    mapState.edgeLayer = L.layerGroup().addTo(map);
-    mapState.nodeLayer = L.layerGroup().addTo(map);
-    mapState.yuruLayer = L.layerGroup().addTo(map);
-    mapState.skiLayer = L.layerGroup().addTo(map);
-    mapState.hotelLayer = L.layerGroup().addTo(map);
+    ["edgeLayer", "nodeLayer", "yuruLayer", "skiLayer", "hotelLayer"].forEach((k) => { mapState[k] = L.layerGroup().addTo(map); });
     map.on("zoomend", () => { if (mapState.lastRenderArgs) plotAllMarkers(mapState.lastRenderArgs); });
     syncBasemapButtons(mapState.basemapKey);
     if (container.offsetHeight > 0) setBasemap(mapState.basemapKey, ctx);
@@ -209,9 +201,8 @@
       return renderNavLinks(ctx, box, item.google_maps_transit_url || item.maps_url, item.navitime_url, item.navitime_hint_zh, [jumpBtn, window.AppEnhancementsUI && window.AppEnhancementsUI.buildMapPuzzleBtn(ctx, item)]);
     }
     if (item.kind === "hotel") {
-      const tr = item.transit || {};
-      const [lmTxt, lmCls] = lastMileBadge(tr.last_mile_type);
-      const srcName = item.primary_source === "Ikyu.com" ? "一休.com 睇房" : (item.primary_source === "JTB Japan" ? "去 JTB 日本睇房" : "去樂天旅遊睇房");
+      const tr = item.transit || {}, [lmTxt, lmCls] = lastMileBadge(tr.last_mile_type);
+      const srcName = OTA_CTA[item.primary_source] || "去樂天旅遊睇房";
       box.appendChild(ctx.el("div", { className: "tag-row" }, [ctx.el("span", { className: lmCls, textContent: lmTxt }), ctx.el("span", { className: "tag tag-navy", textContent: tr.zone_label_zh || item.city })]));
       box.appendChild(ctx.el("h3", { textContent: item.hotel_name }));
       box.appendChild(ctx.el("p", { className: "card-meta", textContent: `入住 ${item.checkin} 至 ${item.checkout} (${item.nights}晚) · 評分 ${item.rating}` }));
@@ -417,7 +408,8 @@
     window.addEventListener("resize", () => { if (routesTab && routesTab.checked) (mapState.isFullscreen ? invalidateKeepView : refreshMapSize)(); });
   }
 
-  function focusPinOnRegion(ctx, reg, toggleId, prop, id, latLng, msg) {
+  function focusPinOnRegion(ctx, opts) {
+    const { reg, toggleId, prop, id, latLng, msg } = opts;
     ctx.state.mapRegion = reg;
     const chipWrap = ctx.byId("map-region-chips");
     if (chipWrap) chipWrap.querySelectorAll(".chip-btn").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-region") === reg));
@@ -435,14 +427,13 @@
   function focusYuruSpot(ctx, spot) {
     if (!spot) return;
     const reg = (Array.isArray(spot.map_regions) ? spot.map_regions : []).find((r) => r !== "ALL_JAPAN") || "NAGANO";
-    focusPinOnRegion(ctx, reg, "map-toggle-yuru", "showYuru", spot.spot_id, [spot.lat, spot.lng], `已在地圖定位：${spot.title_zh}`);
+    focusPinOnRegion(ctx, { reg, toggleId: "map-toggle-yuru", prop: "showYuru", id: spot.spot_id, latLng: [spot.lat, spot.lng], msg: `已在地圖定位：${spot.title_zh}` });
   }
 
   function openSkiMap(ctx, r) {
     [["map-toggle-yuru", "showYuru"], ["map-toggle-hotels", "showHotels"]].forEach(([id, p]) => { mapState[p] = false; const b = ctx.byId(id); if (b) { b.classList.remove("is-active"); b.setAttribute("aria-pressed", "false"); } });
     if (!isLocalFile) { syncBasemapButtons("gmap"); if (mapState.map) setBasemap("gmap", ctx); else mapState.basemapKey = "gmap"; }
-    focusPinOnRegion(ctx, "SKI_NORTH", "map-toggle-ski", "showSki", r ? r.resort_id : "SKI-10", r ? [r.lat, r.lng] : null,
-      r ? `已在 Google Maps 底圖定位：${r.name_ja}` : "已切換至名古屋以北・28 大滑雪溫泉渡假村 Google Maps 視圖");
+    focusPinOnRegion(ctx, { reg: "SKI_NORTH", toggleId: "map-toggle-ski", prop: "showSki", id: r ? r.resort_id : "SKI-10", latLng: r ? [r.lat, r.lng] : null, msg: r ? `已在 Google Maps 底圖定位：${r.name_ja}` : "已切換至名古屋以北・28 大滑雪溫泉渡假村 Google Maps 視圖" });
   }
 
   window.LeafletMapUI = { renderRegionMap, wireMapEvents, focusYuruSpot, focusSkiResort: openSkiMap, openSkiMap, lastMileBadge, getMap: () => mapState.map, exitFullscreen: () => setFullscreen(false, mapState.lastCtx, false), clearSelection: () => { mapState.selectedId = null; }, refreshMapSize };

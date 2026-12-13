@@ -6,7 +6,7 @@
   const CITY_ZH = { Osaka: "大阪", Tokyo: "東京", Kyoto: "京都", Nagoya: "名古屋", Nagano: "長野 (信州)", Fukuoka: "福岡", "Okinawa (Naha)": "沖繩 (那霸)", Sapporo: "札幌" };
   const HUB_ZH = { NRT: "東京成田 NRT", HND: "東京羽田 HND", KIX: "大阪關西 KIX", NGO: "名古屋 NGO", KMQ: "北陸小松 KMQ", TOY: "北陸富山 TOY", FUK: "福岡 FUK", OKA: "沖繩那霸 OKA", CTS: "札幌新千歲 CTS", TAK: "高松 TAK", SDJ: "仙台 SDJ" };
   const TRIP_ZH = { round_trip: "同航空來回", split_mixed_airline: "去回拆買不同航空", split_open_jaw: "不同機場進出" };
-  const PERIOD_RANGES = { DEC_OFF: ["2026-12-01", "2026-12-20"], JAN_DIP: ["2027-01-06", "2027-01-26"], FEB_CNY: ["2027-01-27", "2027-02-11"], FEB_POST: ["2027-02-12", "2027-02-28"] };
+  const PERIOD_RANGES = { DEC_OFF: ["2026-12-01", "2026-12-19"], JAN_DIP: ["2027-01-06", "2027-01-26"], FEB_CNY: ["2027-01-27", "2027-02-11"], FEB_POST: ["2027-02-12", "2027-02-28"] };
 
   const state = {
     data: null, flightMap: {}, hotelMap: {}, lastFlights: [], currency: "HKD", includeBag: true,
@@ -18,19 +18,8 @@
 
   function el(tag, attrs, children) {
     const node = SVG_TAGS.has(tag) ? document.createElementNS("http://www.w3.org/2000/svg", tag) : document.createElement(tag);
-    if (attrs) {
-      for (const [k, v] of Object.entries(attrs)) {
-        if (v === null || v === undefined) continue;
-        if (k === "className") node.setAttribute("class", String(v));
-        else if (k === "textContent") node.textContent = String(v);
-        else node.setAttribute(k, String(v));
-      }
-    }
-    if (children !== undefined && children !== null) {
-      for (const c of (Array.isArray(children) ? children : [children])) {
-        if (c !== null && c !== undefined) node.appendChild(typeof c === "string" || typeof c === "number" ? document.createTextNode(String(c)) : c);
-      }
-    }
+    if (attrs) { for (const [k, v] of Object.entries(attrs)) { if (v === null || v === undefined) continue; if (k === "className") node.setAttribute("class", String(v)); else if (k === "textContent") node.textContent = String(v); else node.setAttribute(k, String(v)); } }
+    if (children !== undefined && children !== null) { for (const c of (Array.isArray(children) ? children : [children])) { if (c !== null && c !== undefined) node.appendChild(typeof c === "string" || typeof c === "number" ? document.createTextNode(String(c)) : c); } }
     return node;
   }
 
@@ -421,8 +410,8 @@
     byId("htl-more-btn").addEventListener("click", () => { state.htlVisibleLimit += 48; renderHotels(); });
     byId("htl-all-btn").addEventListener("click", () => { state.htlVisibleLimit = Infinity; renderHotels(); });
     byId("htl-collapse-btn").addEventListener("click", () => { state.htlVisibleLimit = 48; renderHotels(); byId("hotels-grid").scrollIntoView({ behavior: "smooth", block: "start" }); });
-    byId("pkg-reset").addEventListener("click", () => { state.pkgCity = "ALL"; state.pkgStay = "ALL"; state.pkgShowAll = false; if (byId("pkg-school-safe")) byId("pkg-school-safe").checked = true; resetSection(["pkg-city-chips", "pkg-stay-chips"], ["pkg-period", "pkg-source", "pkg-align", "pkg-transit", "pkg-onsen-area", "pkg-meal", "pkg-htl-budget"].filter((id) => Boolean(byId(id))), "pkg-sort", "flt_asc", () => { if (byId("pkg-flt-budget")) byId("pkg-flt-budget").value = "17000"; renderCombos(); }); });
-    byId("flt-reset").addEventListener("click", () => { state.fltHub = "ALL"; state.fltVisibleLimit = 60; if (byId("flt-school-safe")) byId("flt-school-safe").checked = true; resetSection(["flt-city-chips"], ["flt-period", "flt-type", "flt-airline", "flt-stops"].filter((id) => Boolean(byId(id))), "flt-sort", "price_asc", () => { if (byId("flt-budget")) byId("flt-budget").value = "17000"; renderFlights(); }); });
+    byId("pkg-reset").addEventListener("click", () => { state.pkgCity = "ALL"; state.pkgStay = "ALL"; state.pkgShowAll = false; if (byId("pkg-school-safe")) byId("pkg-school-safe").checked = true; resetSection(["pkg-city-chips", "pkg-stay-chips"], ["pkg-period", "pkg-source", "pkg-align", "pkg-transit", "pkg-onsen-area", "pkg-meal", "pkg-flt-budget", "pkg-htl-budget"].filter((id) => Boolean(byId(id))), "pkg-sort", "flt_asc", renderCombos); });
+    byId("flt-reset").addEventListener("click", () => { state.fltHub = "ALL"; state.fltVisibleLimit = 60; if (byId("flt-school-safe")) byId("flt-school-safe").checked = true; resetSection(["flt-city-chips"], ["flt-period", "flt-type", "flt-airline", "flt-stops", "flt-budget"].filter((id) => Boolean(byId(id))), "flt-sort", "price_asc", renderFlights); });
     byId("htl-reset").addEventListener("click", () => { state.htlCity = "ALL"; state.htlStay = "ALL"; state.htlMacro = "ALL"; state.htlArea = "ALL"; state.htlVisibleLimit = 48; byId("htl-search").value = ""; if (window.OnsenCatalogUI) window.OnsenCatalogUI.renderOnsenNav(hotelsCtx()); resetSection(["htl-city-chips", "htl-stay-chips"], ["htl-source", "htl-period", "htl-transit", "htl-meal", "htl-budget", "htl-onsen-area"].filter((id) => Boolean(byId(id))), "htl-sort", "value", renderHotels); });
     if (window.TransitRoutesUI) window.TransitRoutesUI.wireEvents(routesCtx());
     byId("global-bag-toggle").addEventListener("change", (e) => { state.includeBag = Boolean(e.target.checked); renderAll(); });

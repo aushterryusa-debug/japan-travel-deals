@@ -1,13 +1,8 @@
 """Live Google Flights HK (zh-HK, HKD, 2A+2C) scraper across 11 Japan hubs and all 4 Taiwan carriers."""
 from __future__ import annotations
-import argparse
-import asyncio
+import argparse, asyncio, json, logging, os, sys
 from datetime import date, datetime, timedelta, timezone
-import json
-import logging
-import os
 from pathlib import Path
-import sys
 from typing import Any
 from playwright.async_api import Error as PlaywrightError, Page, Response, async_playwright
 
@@ -17,29 +12,20 @@ if str(PROJECT_ROOT) not in sys.path:
 from scrapers import config as cfg, flight_meta as fm
 
 logger = logging.getLogger(__name__)
-CAPTCHA_MARKERS = ("captcha-form", "g-recaptcha", "verify you are human", "unusual traffic from your computer")
-TW_SLEEP_HUBS: tuple[str, ...] = ("KMQ", "TOY", "NGO", "NRT", "HND", "KIX", "FUK", "CTS", "OKA", "SDJ")
-TW_MAIN_HUBS: tuple[str, ...] = ("NRT", "HND", "KIX", "NGO", "FUK", "OKA", "KMQ", "CTS")
+TW_MAIN_HUBS: tuple[str, ...] = ("NRT", "HND", "KIX", "NGO", "FUK", "OKA", "KMQ", "TOY", "CTS")
 KHH_HUBS: tuple[str, ...] = ("NRT", "KIX", "NGO", "FUK", "OKA")
 TW_GWS: tuple[str, ...] = ("TPE", "KHH")
 TW_OJ_PAIRS: tuple[tuple[str, str], ...] = (
-    ("NGO", "KMQ"), ("KMQ", "NGO"), ("NGO", "NRT"), ("NGO", "HND"), ("NRT", "NGO"), ("HND", "NGO"),
+    ("NGO", "KMQ"), ("KMQ", "NGO"), ("NGO", "TOY"), ("TOY", "NGO"), ("NGO", "NRT"), ("NGO", "HND"), ("NRT", "NGO"), ("HND", "NGO"),
     ("KIX", "NGO"), ("NGO", "KIX"), ("KIX", "KMQ"), ("KMQ", "KIX"), ("KIX", "TAK"), ("TAK", "KIX"),
     ("KIX", "FUK"), ("FUK", "KIX"), ("NRT", "HND"), ("HND", "NRT"), ("KMQ", "NRT"), ("KMQ", "HND"), ("NRT", "KMQ"), ("HND", "KMQ"),
 )
-IT_HUBS: tuple[str, ...] = ("NRT", "HND", "NGO", "KIX", "KMQ", "FUK", "OKA", "CTS", "SDJ")
-OFFPEAK_OJ_HUBS: tuple[str, ...] = ("HND", "NRT", "NGO", "KIX", "KMQ", "TOY", "FUK", "TAK")
-TW_FSC: tuple[str, ...] = ("CI", "BR", "JX")
-TW_ALL4: tuple[str, ...] = ("CI", "BR", "JX", "IT")
+
+def _resolve_chrome_candidates() -> tuple[str, ...]:
+    return (os.environ.get("PLAYWRIGHT_CHROMIUM_PATH", ""), r"C:\Program Files\Google\Chrome\Application\chrome.exe", r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", r"C:\Users\User\AppData\Local\ms-playwright\chromium-1255\chrome-win64\chrome.exe", r"C:\Users\User\AppData\Local\ms-playwright\chromium-1228\chrome-win64\chrome.exe")
 
 def resolve_chrome_exe() -> str | None:
-    candidates = (
-        os.environ.get("PLAYWRIGHT_CHROMIUM_PATH", ""), r"C:\Program Files\Google\Chrome\Application\chrome.exe",
-        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-        r"C:\Users\User\AppData\Local\ms-playwright\chromium-1255\chrome-win64\chrome.exe",
-        r"C:\Users\User\AppData\Local\ms-playwright\chromium-1228\chrome-win64\chrome.exe",
-    )
-    return next((c for c in candidates if c and Path(c).exists()), None)
+    return next((c for c in _resolve_chrome_candidates() if c and Path(c).exists()), None)
 
 def _fmt_hm(tm: Any) -> str:
     return f"{int(tm[0] or 0):02d}:{int(tm[1] or 0) if len(tm) >= 2 else 0:02d}" if isinstance(tm, list) and tm else "00:00"
@@ -147,14 +133,14 @@ async def _query_gf_page(page: Page, url: str, expected_date: str, expand_more: 
         if await _is_gf_captcha(page):
             return [], "BLOCKED_CAPTCHA"
         nodes: list[list[Any]] = []
-        for tick in range(14):
-            await page.wait_for_timeout(360)
+        for tick in range(24):
+            await page.wait_for_timeout(380)
             if await _is_gf_captcha(page):
                 return [], "BLOCKED_CAPTCHA"
-            if any(len(t) > 45000 for t in rpc_texts) or (tick >= 6 and rpc_texts):
+            if any(len(t) > 45000 for t in rpc_texts) or (tick >= 8 and rpc_texts):
                 await page.wait_for_timeout(320)
                 break
-            if tick >= 5 and not rpc_texts:
+            if tick >= 7 and not rpc_texts:
                 b_txt = await page.evaluate("() => (document.body && document.body.innerText) ? document.body.innerText.slice(0, 600) : ''")
                 if "unusual traffic" in b_txt.lower() or "異常流量" in b_txt:
                     return [], "BLOCKED_CAPTCHA"
@@ -239,7 +225,7 @@ def _match_rt_deals(rt_items: list[tuple[dict[str, Any], int, str]], ow_out: lis
 def _tz_hours(ap: str) -> int:
     return 8 if ap in ("HKG", *fm.TAIWAN_AIRPORTS) else 9
 
-def _make_tw_composite_leg(l1: dict[str, Any], l2: dict[str, Any], orig: str, dest: str, lay_mins: int) -> dict[str, Any]:
+def _make_tw_composite_leg(l1: dict[str, Any], l2: dict[str, Any], orig: str, dest: str, lay_mins: int, is_overnight: bool) -> dict[str, Any]:
     t1 = datetime.fromisoformat(f"{l1['leg']['dep_date']}T{l1['leg']['dep_time']}:00") - timedelta(hours=_tz_hours(orig))
     t2 = datetime.fromisoformat(f"{l2['leg']['arr_date']}T{l2['leg']['arr_time']}:00") - timedelta(hours=_tz_hours(dest))
     elap_m = max(lay_mins + 180, int((t2 - t1).total_seconds() // 60))
@@ -250,7 +236,7 @@ def _make_tw_composite_leg(l1: dict[str, Any], l2: dict[str, Any], orig: str, de
     gw = str(l1["leg"]["dest"] or "TPE")
     gw_zh = fm.LAYOVER_CITY_ZH.get(gw, gw)
     c1, c2 = l1["leg"]["primary_code"], l2["leg"]["primary_code"]
-    suf = " · 台灣瞓1晚" if lay_mins > 360 else " · 需取行李再寄艙"
+    suf = " · 台灣瞓1晚" if (is_overnight and lay_mins > 360) else " · 需取行李再寄艙"
     lay_txt = f"經{gw_zh} {gw} 拆買2程轉機 {fm.fmt_mins_compact(lay_mins)} ({c1} {orig}→{gw} + {c2} {gw}→{dest}{suf})"
     inc, add = bool(l1["baggage_included"] and l2["baggage_included"]), int(l1["addon_hkd"]) + int(l2["addon_hkd"])
     return {"origin": orig, "dest": dest, "airline": disp, "airline_display": disp, "primary_code": jp_leg["primary_code"], "marketing_airline": disp, "operating_airline": jp_leg["operating_airline"], "is_codeshare": bool(l1["leg"]["is_codeshare"] or l2["leg"]["is_codeshare"]), "is_lcc_operated": bool(l1["leg"]["is_lcc_operated"] or l2["leg"]["is_lcc_operated"]), "all_fsc_operated": bool(l1["leg"]["all_fsc_operated"] and l2["leg"]["all_fsc_operated"]), "is_self_transfer": True, "flight_numbers": f"{l1['leg']['flight_numbers']}+{l2['leg']['flight_numbers']}", "dep_date": l1["leg"]["dep_date"], "dep_time": l1["leg"]["dep_time"], "arr_date": l2["leg"]["arr_date"], "arr_time": l2["leg"]["arr_time"], "arr_day_offset": max(0, (date.fromisoformat(l2["leg"]["arr_date"]) - date.fromisoformat(l1["leg"]["dep_date"])).days), "duration": f"{hrs}h {rem:02d}m", "stops": 1, "layover_airports": [gw], "max_layover_mins": lay_mins, "layover_zh": lay_txt, "baggage_included": inc, "baggage_addon_hkd": add, "ota_provider": l1["provider"] if same_c else f"{l1['provider']} + {l2['provider']}"}
@@ -263,17 +249,19 @@ def _build_tw_composite_legs(l1_raw: list[dict[str, Any]], l2_raw: list[dict[str
     for l1 in l1_pool:
         for l2 in l2_pool:
             lm = int((datetime.fromisoformat(f"{l2['leg']['dep_date']}T{l2['leg']['dep_time']}:00") - datetime.fromisoformat(f"{l1['leg']['arr_date']}T{l1['leg']['arr_time']}:00")).total_seconds() // 60)
-            if not (210 <= lm <= 2160):
+            is_ov = l1["leg"]["arr_date"] != l2["leg"]["dep_date"]
+            max_m = 1680 if is_ov else 360
+            if not (210 <= lm <= max_m):
                 continue
-            cl = _make_tw_composite_leg(l1, l2, orig, dest, lm)
+            cl = _make_tw_composite_leg(l1, l2, orig, dest, lm, is_ov)
             base_s = int(l1["total_4pax_base_hkd"]) + int(l2["total_4pax_base_hkd"])
             tot = base_s + int(cl["baggage_addon_hkd"])
             if tot <= max_hkd:
-                cands.append({"date": l1["leg"]["dep_date"], "leg": cl, "stops": 1, "lm": lm, "is_sleep": lm > 360, "total_4pax_base_hkd": base_s, "baggage_included": bool(cl["baggage_included"]), "addon_hkd": int(cl["baggage_addon_hkd"]), "true_4pax_hkd": tot, "provider": cl["ota_provider"], "booking_url": l2["booking_url"] if dest != cfg.ORIGIN else l1["booking_url"], "first_url": l1["booking_url"], "second_url": l2["booking_url"]})
+                cands.append({"date": l1["leg"]["dep_date"], "leg": cl, "stops": 1, "lm": lm, "is_sleep": bool(is_ov and lm > 360), "total_4pax_base_hkd": base_s, "baggage_included": bool(cl["baggage_included"]), "addon_hkd": int(cl["baggage_addon_hkd"]), "true_4pax_hkd": tot, "provider": cl["ota_provider"], "booking_url": l2["booking_url"] if dest != cfg.ORIGIN else l1["booking_url"], "first_url": l1["booking_url"], "second_url": l2["booking_url"]})
     cands.sort(key=lambda x: x["true_4pax_hkd"])
     kept, cnts = [], {}
     for it in cands:
-        band = "fast" if it["lm"] <= 360 else ("slp" if it["lm"] < 720 else "play")
+        band = "fast" if not it["is_sleep"] else ("slp" if it["lm"] < 720 else "play")
         k = (it["leg"]["airline_display"], it["leg"]["layover_airports"][0], band)
         if cnts.get(k, 0) < 2:
             cnts[k] = cnts.get(k, 0) + 1
@@ -282,73 +270,73 @@ def _build_tw_composite_legs(l1_raw: list[dict[str, Any]], l2_raw: list[dict[str
 
 def _is_safe_ow_leg(entry: dict[str, Any], is_ret: bool, safe_cut: str) -> bool:
     lg = entry["leg"]
-    is_tw_ov = any(a in fm.TAIWAN_AIRPORTS for a in (lg.get("layover_airports") or [])) and int(lg.get("max_layover_mins") or 0) > 360
+    is_tw_ov = any(a in fm.TAIWAN_AIRPORTS for a in (lg.get("layover_airports") or [])) and int(lg.get("arr_day_offset") or 0) > 0 and int(lg.get("max_layover_mins") or 0) > 360
     if not is_tw_ov and int(lg.get("max_layover_mins") or 0) > 360:
         return False
     if is_ret and lg["arr_date"] > safe_cut:
         return False
     return not (is_ret and not is_tw_ov and lg["arr_date"] > entry["date"])
 
+def _collect_tw_hub_legs(store: dict[str, Any], dep: str, ret: str, cut_tw: str, today_s: str) -> tuple[dict[str, list[dict[str, Any]]], dict[str, list[dict[str, Any]]]]:
+    d_prev, d_next = (date.fromisoformat(dep) - timedelta(days=1)).isoformat(), (date.fromisoformat(dep) + timedelta(days=1)).isoformat()
+    r_prev, r_next = (date.fromisoformat(ret) - timedelta(days=1)).isoformat(), (date.fromisoformat(ret) + timedelta(days=1)).isoformat()
+    outs_h, rets_h = {}, {}
+    for hub in TW_MAIN_HUBS:
+        ho, hr = [], []
+        for gw in TW_GWS:
+            if gw == "KHH" and hub not in KHH_HUBS:
+                continue
+            for d1, d2 in ((d_prev, dep), (dep, dep), (dep, d_next)):
+                if d1 > today_s and cfg.validate_window_date(d1) and cfg.validate_window_date(d2):
+                    ho.extend(_build_tw_composite_legs(store["tw1"].get((gw, d1), []), store["tw2"].get((gw, hub, d2), []), cfg.ORIGIN, hub))
+            for r1_d, r2_d in ((ret, ret), (r_prev, ret), (ret, r_next)):
+                if r1_d > dep and cfg.validate_window_date(r1_d) and cfg.validate_window_date(r2_d) and r2_d <= cut_tw:
+                    hr.extend(c for c in _build_tw_composite_legs(store["tw_ret1"].get((gw, hub, r1_d), []), store["tw_ret2"].get((gw, r2_d), []), hub, cfg.ORIGIN) if c["leg"]["arr_date"] <= cut_tw)
+        outs_h[hub] = sorted(ho, key=lambda x: x["true_4pax_hkd"])[:22]
+        rets_h[hub] = sorted(hr, key=lambda x: x["true_4pax_hkd"])[:22]
+    return outs_h, rets_h
+
+def _pair_tw_hub_pair(t_outs: list[dict[str, Any]], t_rets: list[dict[str, Any]], d_outs: list[dict[str, Any]], d_rets: list[dict[str, Any]], cfg_p: dict[str, Any]) -> list[dict[str, Any]]:
+    dep, ret, tag, def_tt, max_tot, scraped_at, same_hub = cfg_p["dep"], cfg_p["ret"], cfg_p["tag"], cfg_p["tt"], cfg_p["max_tot"], cfg_p["ts"], cfg_p["same_hub"]
+    out: list[dict[str, Any]] = []
+    def _emit(o_it: dict[str, Any], r_it: dict[str, Any], tt: str, is_slp: bool, lbl: str, urls: tuple[str, str, str, str, str]) -> None:
+        b4, add = o_it["total_4pax_base_hkd"] + r_it["total_4pax_base_hkd"], o_it["addon_hkd"] + r_it["addon_hkd"]
+        binc = bool(o_it["baggage_included"] and r_it["baggage_included"])
+        prov = o_it["provider"] if o_it["provider"] == r_it["provider"] else f"{o_it['provider']} + {r_it['provider']}"
+        rec = fm.build_deal_record(o_it["leg"], r_it["leg"], {"trip_type": tt, "dep_date": o_it["date"], "ret_date": r_it["date"], "nights": fm.validate_trip_dates(o_it["date"], r_it["date"]), "period_tag": tag, "base_4pax": b4, "bag_inc": binc, "addon": add, "ota_provider": prov, "taiwan_sleepover": is_slp, "price_verified": "gf_ow_exact_sum", "bag_detail": "Checked baggage included (HKD 0)." if binc else f"Taiwan transit split tickets (2x20kg estimate: HKD {add}).", "source_name": f"Google Flights HK ({lbl} · {prov})", "booking_url": urls[0], "out_url": urls[1], "ret_url": urls[2], "out_second_url": urls[3], "ret_second_url": urls[4], "google_flights_url": urls[0], "scraped_at": scraped_at})
+        if rec["school_safe_arrival"] and rec["school_safe_jan3"]:
+            out.append(rec)
+    for co in t_outs:
+        for dr in d_rets:
+            if co["true_4pax_hkd"] + dr["true_4pax_hkd"] <= max_tot and co["date"] < ret:
+                _emit(co, dr, def_tt, bool(co["is_sleep"]), "台灣過夜玩多日分段" if co["is_sleep"] else "台灣順暢轉機分段", (co["booking_url"], co["first_url"], dr["booking_url"], co["second_url"], ""))
+    for do in d_outs:
+        for cr in t_rets:
+            if do["true_4pax_hkd"] + cr["true_4pax_hkd"] <= max_tot and cr["date"] > dep:
+                _emit(do, cr, def_tt, bool(cr["is_sleep"]), "回程台灣過夜玩多日分段" if cr["is_sleep"] else "回程台灣順暢轉機分段", (do["booking_url"], do["booking_url"], cr["first_url"], "", cr["second_url"]))
+    for co in t_outs[:12]:
+        for cr in t_rets[:12]:
+            if co["true_4pax_hkd"] + cr["true_4pax_hkd"] <= max_tot and (date.fromisoformat(cr["date"]) - date.fromisoformat(co["date"])).days >= 3:
+                is_slp = bool(co["is_sleep"] or cr["is_sleep"])
+                tt = "round_trip" if (same_hub and co["leg"]["airline_display"] == cr["leg"]["airline_display"] and "+" not in co["leg"]["airline_display"]) else def_tt
+                _emit(co, cr, tt, is_slp, "雙程台灣轉機/過夜玩多日" if is_slp else "雙程台灣順暢轉機", (co["booking_url"], co["first_url"], cr["first_url"], co["second_url"], cr["second_url"]))
+    return out
+
 def _build_taiwan_splits(store: dict[str, Any], windows: list[tuple[str, str, str]], scraped_at: str) -> list[dict[str, Any]]:
-    tw1, tw2, tw_r1, tw_r2 = store["tw1"], store["tw2"], store["tw_ret1"], store["tw_ret2"]
-    ow_out, ow_ret, today_s = store["ow_out"], store["ow_ret"], date.today().isoformat()
-    splits: list[dict[str, Any]] = []
+    ow_out, ow_ret, today_s, splits = store["ow_out"], store["ow_ret"], date.today().isoformat(), []
     for dep, ret, tag in windows:
         if dep <= today_s:
             continue
         is_xmas = tag.startswith("xmas_")
         cut_dir = "2027-01-03" if (is_xmas or "2027-01-01" <= ret <= "2027-01-05") else ret
         cut_tw = "2027-01-03" if (is_xmas or "2027-01-01" <= ret <= "2027-01-05") else (date.fromisoformat(ret) + timedelta(days=1)).isoformat()
-        d_prev, d_next = (date.fromisoformat(dep) - timedelta(days=1)).isoformat(), (date.fromisoformat(dep) + timedelta(days=1)).isoformat()
-        r_prev, r_next = (date.fromisoformat(ret) - timedelta(days=1)).isoformat(), (date.fromisoformat(ret) + timedelta(days=1)).isoformat()
-        tw_outs_hub: dict[str, list[dict[str, Any]]] = {}
-        tw_rets_hub: dict[str, list[dict[str, Any]]] = {}
-        for hub in TW_MAIN_HUBS:
-            ho, hr = [], []
-            for gw in TW_GWS:
-                if gw == "KHH" and hub not in KHH_HUBS:
-                    continue
-                for d1, d2 in ((d_prev, dep), (dep, dep), (dep, d_next)):
-                    if d1 > today_s and cfg.validate_window_date(d1) and cfg.validate_window_date(d2):
-                        ho.extend(_build_tw_composite_legs(tw1.get((gw, d1), []), tw2.get((gw, hub, d2), []), cfg.ORIGIN, hub))
-                for r1_d, r2_d in ((ret, ret), (r_prev, ret), (ret, r_next)):
-                    if r1_d > dep and cfg.validate_window_date(r1_d) and cfg.validate_window_date(r2_d) and r2_d <= cut_tw:
-                        hr.extend(c for c in _build_tw_composite_legs(tw_r1.get((gw, hub, r1_d), []), tw_r2.get((gw, r2_d), []), hub, cfg.ORIGIN) if c["leg"]["arr_date"] <= cut_tw)
-            tw_outs_hub[hub] = sorted(ho, key=lambda x: x["true_4pax_hkd"])[:22]
-            tw_rets_hub[hub] = sorted(hr, key=lambda x: x["true_4pax_hkd"])[:22]
-
+        tw_outs_hub, tw_rets_hub = _collect_tw_hub_legs(store, dep, ret, cut_tw, today_s)
         max_tot = 22500 if is_xmas else 18500
         hub_pairs = [*[(h, h, "split_mixed_airline") for h in TW_MAIN_HUBS], *[(oh, rh, "split_open_jaw") for oh, rh in TW_OJ_PAIRS]]
         for o_hub, r_hub, def_tt in hub_pairs:
-            t_outs, t_rets = tw_outs_hub.get(o_hub, []), tw_rets_hub.get(r_hub, [])
             d_outs = sorted([x for x in ow_out.get((o_hub, dep), []) if _is_safe_ow_leg(x, False, cut_tw) and x["true_4pax_hkd"] <= 13500], key=lambda x: x["true_4pax_hkd"])[:6]
             d_rets = sorted([x for x in ow_ret.get((r_hub, ret), []) if _is_safe_ow_leg(x, True, cut_dir) and x["true_4pax_hkd"] <= 13500], key=lambda x: x["true_4pax_hkd"])[:6]
-            for co in t_outs:
-                for dr in d_rets:
-                    if co["true_4pax_hkd"] + dr["true_4pax_hkd"] <= max_tot and co["date"] < ret:
-                        b4, add, binc = co["total_4pax_base_hkd"] + dr["total_4pax_base_hkd"], co["addon_hkd"] + dr["addon_hkd"], bool(co["baggage_included"] and dr["baggage_included"])
-                        prov = f"{co['provider']} + {dr['provider']}"
-                        rec = fm.build_deal_record(co["leg"], dr["leg"], {"trip_type": def_tt, "dep_date": co["date"], "ret_date": ret, "nights": fm.validate_trip_dates(co["date"], ret), "period_tag": tag, "base_4pax": b4, "bag_inc": binc, "addon": add, "ota_provider": prov, "taiwan_sleepover": bool(co["is_sleep"]), "price_verified": "gf_ow_exact_sum", "bag_detail": "Checked baggage included (HKD 0)." if binc else f"Taiwan transit split tickets (2x20kg estimate: HKD {add}).", "source_name": f"Google Flights HK ({'台灣過夜玩多日分段' if co['is_sleep'] else '台灣順暢轉機分段'} · {prov})", "booking_url": co["booking_url"], "out_url": co["first_url"], "ret_url": dr["booking_url"], "google_flights_url": co["booking_url"], "scraped_at": scraped_at})
-                        if rec["school_safe_arrival"] and rec["school_safe_jan3"]:
-                            splits.append(rec)
-            for do in d_outs:
-                for cr in t_rets:
-                    if do["true_4pax_hkd"] + cr["true_4pax_hkd"] <= max_tot and cr["date"] > dep:
-                        b4, add, binc = do["total_4pax_base_hkd"] + cr["total_4pax_base_hkd"], do["addon_hkd"] + cr["addon_hkd"], bool(do["baggage_included"] and cr["baggage_included"])
-                        prov = f"{do['provider']} + {cr['provider']}"
-                        rec = fm.build_deal_record(do["leg"], cr["leg"], {"trip_type": def_tt, "dep_date": dep, "ret_date": cr["date"], "nights": fm.validate_trip_dates(dep, cr["date"]), "period_tag": tag, "base_4pax": b4, "bag_inc": binc, "addon": add, "ota_provider": prov, "taiwan_sleepover": bool(cr["is_sleep"]), "price_verified": "gf_ow_exact_sum", "bag_detail": "Checked baggage included (HKD 0)." if binc else f"Taiwan transit split tickets (2x20kg estimate: HKD {add}).", "source_name": f"Google Flights HK ({'回程台灣過夜玩多日分段' if cr['is_sleep'] else '回程台灣順暢轉機分段'} · {prov})", "booking_url": do["booking_url"], "out_url": do["booking_url"], "ret_url": cr["first_url"], "google_flights_url": do["booking_url"], "scraped_at": scraped_at})
-                        if rec["school_safe_arrival"] and rec["school_safe_jan3"]:
-                            splits.append(rec)
-            for co in t_outs[:12]:
-                for cr in t_rets[:12]:
-                    if co["true_4pax_hkd"] + cr["true_4pax_hkd"] <= max_tot and (date.fromisoformat(cr["date"]) - date.fromisoformat(co["date"])).days >= 3:
-                        b4, add, binc = co["total_4pax_base_hkd"] + cr["total_4pax_base_hkd"], co["addon_hkd"] + cr["addon_hkd"], bool(co["baggage_included"] and cr["baggage_included"])
-                        prov = co["provider"] if co["provider"] == cr["provider"] else f"{co['provider']} + {cr['provider']}"
-                        is_slp = bool(co["is_sleep"] or cr["is_sleep"])
-                        tt = "round_trip" if (o_hub == r_hub and co["leg"]["airline_display"] == cr["leg"]["airline_display"] and "+" not in co["leg"]["airline_display"]) else def_tt
-                        rec = fm.build_deal_record(co["leg"], cr["leg"], {"trip_type": tt, "dep_date": co["date"], "ret_date": cr["date"], "nights": fm.validate_trip_dates(co["date"], cr["date"]), "period_tag": tag, "base_4pax": b4, "bag_inc": binc, "addon": add, "ota_provider": prov, "taiwan_sleepover": is_slp, "price_verified": "gf_ow_exact_sum", "bag_detail": "Checked baggage included (HKD 0)." if binc else f"Taiwan round-trip split tickets (2x20kg estimate: HKD {add}).", "source_name": f"Google Flights HK ({'雙程台灣轉機/過夜玩多日' if is_slp else '雙程台灣順暢轉機'} · {prov})", "booking_url": co["booking_url"], "out_url": co["first_url"], "ret_url": cr["first_url"], "google_flights_url": co["booking_url"], "scraped_at": scraped_at})
-                        if rec["school_safe_arrival"] and rec["school_safe_jan3"]:
-                            splits.append(rec)
+            splits.extend(_pair_tw_hub_pair(tw_outs_hub.get(o_hub, []), tw_rets_hub.get(r_hub, []), d_outs, d_rets, {"dep": dep, "ret": ret, "tag": tag, "tt": def_tt, "max_tot": max_tot, "ts": scraped_at, "same_hub": o_hub == r_hub}))
     return splits
 
 def _enqueue_tw_split_tasks(q: asyncio.Queue[tuple[str, str, str, str, str, Any]], windows: list[tuple[str, str, str]], seen_ow: set[tuple[str, str, str, str]]) -> None:
@@ -433,9 +421,7 @@ async def scrape_google_flights_bundle(
     try:
         await asyncio.gather(*(_run_gf_worker(idx, p, q_queue, store) for idx, p in enumerate(pages)))
     finally:
-        await ctx.close()
-        await browser.close()
-        await pw.stop()
+        await ctx.close(); await browser.close(); await pw.stop()
     deals = [d for (hub, dep, ret, tag), items in store["rt"].items() for d in _match_rt_deals(items, store["ow_out"].get((hub, dep), []), store["ow_ret"].get((hub, ret), []), {"hub": hub, "dep": dep, "ret": ret, "tag": tag, "ts": scraped_at})]
     deals.extend(_build_taiwan_splits(store, windows, scraped_at))
     st_obj = {"status": "BLOCKED_CAPTCHA" if (store["blocked"] and not deals) else "OK", "detail": f"Google Flights HK (zh-HK, HKD, 2A+2C): {store['ok']} live queries across 11 hubs & TPE+KHH Taiwan gateways CI/BR/JX/IT ({len(deals)} RT/TW deals)"}

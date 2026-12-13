@@ -38,35 +38,35 @@ ONSEN_SUBAREAS: tuple[tuple[str, str, str, str, str, tuple[str, ...], tuple[str,
     ("atami", "熱海・伊豆山溫泉", "KANTO_IZU", "https://www.ikyu.com/onsen/220130/", "TYO_ATAMI", ("Tokyo",), ("熱海", "伊豆山", "網代", "多賀")),
     ("ito_izukogen", "伊東・伊豆高原溫泉", "KANTO_IZU", "https://www.ikyu.com/onsen/220010/", "TYO_ITO_IZUKOGEN", ("Tokyo",), ("伊東市", "伊東温泉", "伊東ホテル", "伊東小涌園", "伊東遊季亭", "伊東緑涌", "伊東パウエル", "伊豆高原", "川奈", "宇佐美", "赤沢", "城ヶ崎", "大室山", "一碧湖")),
     ("shuzenji_nakaizu", "修善寺・伊豆長岡溫泉", "KANTO_IZU", "https://www.ikyu.com/onsen/220090/", "TYO_SHUZENJI", ("Tokyo",), ("修善寺", "伊豆長岡", "中伊豆", "天城", "大仁", "畑毛", "伊豆の国")),
-    ("shimoda_minamiizu", "下田・稻取・南伊豆溫泉", "KANTO_IZU", "https://www.ikyu.com/onsen/220060/", "TYO_SHIMODA", ("Tokyo",), ("下田", "稲取", "河津", "熱川", "北川", "今井浜", "南伊豆", "弓ヶ浜", "東伊豆", "蓮台寺")),
-    ("nishiizu_dogashima", "西伊豆・堂ヶ島・土肥溫泉", "KANTO_IZU", "https://www.ikyu.com/onsen/220120/", "TYO_NISHIIZU", ("Tokyo",), ("西伊豆", "堂ヶ島", "土肥", "戸田", "雲見", "松崎", "宇久須")),
-    ("kusatsu", "草津溫泉", "KANTO_IZU", "https://www.ikyu.com/onsen/100040/", "TYO_KUSATSU", ("Tokyo",), ("草津", "万座")),
+    ("shimoda_minamiizu", "下田・稻取・南伊豆溫泉", "KANTO_IZU", "https://www.ikyu.com/onsen/220060/", "TYO_SHIMODA", ("Tokyo",), ("下田", "白浜海岸", "爪木崎", "伊豆白浜", "レスポ白浜", "伊豆急", "稲取", "河津", "熱川", "北川", "今井浜", "南伊豆", "弓ヶ浜", "東伊豆", "蓮台寺")),
+    ("nishiizu_dogashima", "西伊豆・堂ヶ島・土肥溫泉", "KANTO_IZU", "https://www.ikyu.com/onsen/220120/", "TYO_NISHIIZU", ("Tokyo",), ("西伊豆", "堂ヶ島", "土肥", "戸田温泉", "沼津市戸田", "雲見", "松崎", "宇久須")),
+    ("biwako_ogoto", "琵琶湖・おごと溫泉", "KINKI", "https://www.ikyu.com/onsen/250020/", "KYO_BIWAKO", ("Kyoto",), ("びわ湖", "琵琶湖", "おごと", "雄琴", "大津", "長浜", "近江", "草津駅", "南草津", "草津田上", "瀬田", "比良", "湖西", "滋賀", "栗東")),
+    ("kusatsu", "草津溫泉", "KANTO_IZU", "https://www.ikyu.com/onsen/100040/", "TYO_KUSATSU", ("Tokyo",), ("草津温泉", "草津町", "湯畑", "草津白根", "万座", "草津")),
     ("ikaho_shima_minakami", "伊香保・四萬・水上溫泉", "KANTO_IZU", "https://www.ikyu.com/onsen/100010/", "TYO_IKAHO_MINAKAMI", ("Tokyo",), ("伊香保", "四万", "水上", "みなかみ", "猿ヶ京", "老神", "磯部", "群馬")),
     ("kinugawa_nikko_nasu", "鬼怒川・日光・那須溫泉", "KANTO_IZU", "https://www.ikyu.com/onsen/090010/", "TYO_NIKKO_NASU", ("Tokyo",), ("鬼怒川", "日光", "那須", "塩原", "中禅寺", "川治", "湯西川")),
-    ("kamogawa_boso", "鴨川・房總海景溫泉", "KANTO_IZU", "https://www.ikyu.com/onsen/120010/", "TYO_BOSO_KAMOGAWA", ("Tokyo",), ("鴨川", "小湊", "勝浦", "館山", "南房総", "木更津", "犬吠埼", "房総", "白浜")),
-    ("kawaguchiko_fuji", "河口湖・山中湖・富士五湖", "KOSHINETSU", "https://www.ikyu.com/onsen/190010/", "TYO_FUJI", ("Tokyo",), ("河口湖", "山中湖", "富士吉田", "忍野", "精進湖", "本栖湖", "富士山", "富士")),
-    ("isawa_shimobe", "石和・下部・甲府溫泉", "KOSHINETSU", "https://www.ikyu.com/onsen/190030/", "TYO_ISAWA_SHIMOBE", ("Tokyo",), ("石和", "下部", "甲府", "湯村", "笛吹", "昇仙峡", "清里", "小淵沢", "八ヶ岳")),
+    ("kamogawa_boso", "鴨川・房總海景溫泉", "KANTO_IZU", "https://www.ikyu.com/onsen/120010/", "TYO_BOSO_KAMOGAWA", ("Tokyo",), ("鴨川", "小湊", "勝浦", "館山", "南房総", "木更津", "犬吠埼", "房総")),
+    ("kawaguchiko_fuji", "河口湖・山中湖・富士五湖", "KOSHINETSU", "https://www.ikyu.com/onsen/190010/", "TYO_FUJI", ("Tokyo",), ("河口湖", "山中湖", "富士吉田", "忍野", "精進湖", "本栖湖", "富士山", "富士急", "富士五湖", "西湖")),
+    ("kinosaki", "城崎・但馬溫泉", "KINKI", "https://www.ikyu.com/onsen/280010/", "OSA_KINOSAKI", ("Osaka", "Kyoto"), ("城崎", "豊岡", "竹野", "香住", "山陰湯村", "新温泉", "浜坂", "但馬", "八鹿氷ノ山")),
+    ("isawa_shimobe", "石和・下部・甲府溫泉", "KOSHINETSU", "https://www.ikyu.com/onsen/190030/", "TYO_ISAWA_SHIMOBE", ("Tokyo",), ("石和", "下部", "甲府", "甲府湯村", "信玄の湯", "笛吹", "昇仙峡", "清里", "小淵沢", "八ヶ岳")),
     ("karuizawa_komoro", "輕井澤・小諸溫泉", "KOSHINETSU", "https://www.ikyu.com/onsen/200030/", "NGN_KARUIZAWA", ("Nagano", "Tokyo"), ("軽井沢", "輕井澤", "小諸", "菱野", "北軽井沢", "星野")),
     ("suwa_tateshina", "上諏訪・蓼科・白樺湖溫泉", "KOSHINETSU", "https://www.ikyu.com/onsen/200020/", "NGN_SUWA", ("Nagano",), ("上諏訪", "下諏訪", "諏訪", "蓼科", "白樺湖", "茅野", "霧ヶ峰", "唐沢鉱泉", "明治温泉", "御射鹿")),
     ("hirugami_komagane", "昼神・駒ヶ根・南信州溫泉", "KOSHINETSU", "https://www.ikyu.com/onsen/200080/", "NGN_HIRUGAMI", ("Nagano",), ("昼神", "阿智", "駒ヶ根", "早太郎", "飯田", "伊那", "茶臼山", "木曽")),
+    ("hidatakayama_okuhida", "飛驒高山・奧飛驒溫泉", "TOKAI_HOKURIKU", "https://www.ikyu.com/onsen/210050/", "NGO_TAKAYAMA", ("Nagoya",), ("高山", "飛騨", "飛驒", "奥飛騨", "平湯", "新穂高", "牧戸", "白川郷")),
     ("matsumoto_shirahone", "松本・美ヶ原・白骨溫泉", "KOSHINETSU", "https://www.ikyu.com/onsen/000040/", "NGN_MATSUMOTO", ("Nagano",), ("松本", "美ヶ原", "美ケ原", "浅間", "白骨", "乗鞍", "上高地")),
     ("yudanaka_nozawa_bessho", "湯田中渋・野澤・別所溫泉", "KOSHINETSU", "https://www.ikyu.com/onsen/200070/", "NGN_HOKUSHIN", ("Nagano",), ("湯田中", "渋", "別所", "野沢", "志賀", "戸倉", "上田", "松代", "黒姫", "飯綱", "田沢")),
     ("hakuba_azumino", "白馬・大町・安曇野溫泉", "KOSHINETSU", "https://www.ikyu.com/onsen/000040/", "NGN_HAKUBA_AZUMINO", ("Nagano",), ("白馬", "大町", "安曇野", "穂高", "栂池", "八方", "葛温泉")),
     ("echigo_yuzawa", "越後湯澤・新潟溫泉", "KOSHINETSU", "https://www.ikyu.com/onsen/150020/", "TYO_ECHIGO_YUZAWA", ("Tokyo", "Nagano"), ("越後湯沢", "湯沢", "苗場", "月岡", "岩室", "瀬波", "弥彦", "赤倉", "妙高", "松之山", "新潟")),
     ("gero", "下呂溫泉", "TOKAI_HOKURIKU", "https://www.ikyu.com/onsen/210020/", "NGO_GERO", ("Nagoya",), ("下呂", "小川屋", "水明館", "山形屋", "望川館", "くさかべ")),
-    ("hidatakayama_okuhida", "飛驒高山・奧飛驒溫泉", "TOKAI_HOKURIKU", "https://www.ikyu.com/onsen/210050/", "NGO_TAKAYAMA", ("Nagoya",), ("高山", "飛騨", "飛驒", "奥飛騨", "平湯", "新穂高", "牧戸")),
     ("toba_iseshima", "鳥羽・伊勢志摩・賢島溫泉", "TOKAI_HOKURIKU", "https://www.ikyu.com/onsen/240040/", "NGO_ISESHIMA", ("Nagoya",), ("鳥羽", "伊勢", "志摩", "賢島", "相差", "奥伊勢")),
     ("hamanako_kanzanji", "濱名湖・舘山寺溫泉", "TOKAI_HOKURIKU", "https://www.ikyu.com/onsen/220150/", "NGO_HAMANAKO", ("Nagoya", "Tokyo"), ("浜名湖", "舘山寺", "かんざんじ", "弁天島", "三ヶ日", "浜松", "寸又峡", "川根")),
     ("gamagori_inuyama", "蒲郡・南知多・犬山溫泉", "TOKAI_HOKURIKU", "https://www.ikyu.com/onsen/230050/", "NGO_GAMAGORI", ("Nagoya",), ("蒲郡", "西浦", "三谷", "南知多", "伊良湖", "知多", "犬山")),
-    ("kaga_wakura_awara", "加賀・和倉・蘆原溫泉", "TOKAI_HOKURIKU", "https://www.ikyu.com/onsen/170090/", "NGO_KAGA_WAKURA", ("Nagoya", "Kyoto", "Osaka"), ("加賀", "山代", "山中", "片山津", "粟津", "和倉", "七尾", "能登", "金沢", "あわら", "芦原", "三国", "加賀屋")),
+    ("kaga_wakura_awara", "加賀・和倉・蘆原溫泉", "TOKAI_HOKURIKU", "https://www.ikyu.com/onsen/170090/", "NGO_KAGA_WAKURA", ("Nagoya", "Kyoto", "Osaka"), ("加賀", "山代", "山中温泉", "片山津", "粟津", "和倉", "七尾", "能登", "金沢", "金澤", "あわら", "芦原", "三国", "福井", "越前", "加賀屋")),
     ("arima", "有馬溫泉", "KINKI", "https://www.ikyu.com/onsen/280050/", "OSA_ARIMA", ("Osaka",), ("有馬", "太閤", "兵衛向陽閣", "兆楽", "竹取亭", "欽山", "中の坊", "銀水荘")),
-    ("kinosaki", "城崎溫泉", "KINKI", "https://www.ikyu.com/onsen/280010/", "OSA_KINOSAKI", ("Osaka", "Kyoto"), ("城崎", "豊岡", "竹野", "香住", "赤穂")),
     ("awaji", "淡路島溫泉", "KINKI", "https://www.ikyu.com/onsen/280070/", "OSA_AWAJI", ("Osaka",), ("淡路", "洲本", "南あわじ", "夢泉景", "ニューアワジ")),
-    ("kobe_rokko_minoh", "神戶六甲・箕面・寶塚溫泉", "KINKI", "https://www.ikyu.com/kansai/320707/", "OSA_KOBE_ROKKO", ("Osaka",), ("六甲", "神戸", "三宮", "宝塚", "箕面", "ネスタリゾート", "三木", "須磨", "不死王閣", "犬鳴山", "伏尾")),
-    ("shirahama_katsuura", "南紀白浜・勝浦溫泉", "KINKI", "https://www.ikyu.com/onsen/300020/", "OSA_SHIRAHAMA", ("Osaka",), ("白浜", "南紀", "勝浦", "串本", "龍神", "川湯", "椿", "和歌山", "すさみ")),
+    ("kobe_rokko_minoh", "神戶六甲・箕面・寶塚・赤穗溫泉", "KINKI", "https://www.ikyu.com/kansai/320707/", "OSA_KOBE_ROKKO", ("Osaka",), ("六甲", "神戸", "三宮", "宝塚", "箕面", "ネスタリゾート", "三木", "須磨", "不死王閣", "犬鳴山", "伏尾", "赤穂", "播州赤穂")),
+    ("shirahama_katsuura", "南紀白浜・勝浦溫泉", "KINKI", "https://www.ikyu.com/onsen/300020/", "OSA_SHIRAHAMA", ("Osaka",), ("南紀", "白浜", "勝浦", "串本", "龍神", "川湯", "椿", "和歌山", "すさみ")),
     ("arashiyama_kameoka", "嵐山・湯之花 (龜岡) 溫泉", "KINKI", "https://www.ikyu.com/onsen/260050/", "KYO_ARASHIYAMA", ("Kyoto",), ("嵐山", "亀岡", "龜岡", "湯の花", "湯之花", "るり渓", "美山")),
     ("tango_amanohashidate", "天橋立・夕日ヶ浦溫泉", "KINKI", "https://www.ikyu.com/onsen/260030/", "KYO_AMANOHASHIDATE", ("Kyoto",), ("天橋立", "宮津", "京丹後", "夕日ヶ浦", "網野", "伊根", "久美浜", "舞鶴")),
-    ("biwako_ogoto", "琵琶湖・おごと溫泉", "KINKI", "https://www.ikyu.com/onsen/250020/", "KYO_BIWAKO", ("Kyoto",), ("びわ湖", "琵琶湖", "おごと", "雄琴", "大津", "長浜", "近江", "草津駅", "南草津", "草津田上", "瀬田", "比良", "湖西", "滋賀")),
     ("yufuin", "由布院溫泉", "KYUSHU", "https://www.ikyu.com/onsen/440020/", "FUK_YUFUIN", ("Fukuoka",), ("由布院", "湯布院", "由布", "湯平", "塚原")),
     ("beppu", "別府八湯溫泉", "KYUSHU", "https://www.ikyu.com/onsen/440030/", "FUK_BEPPU", ("Fukuoka",), ("別府", "速見", "鉄輪", "観海寺", "明礬", "杉乃井", "日出")),
     ("kurokawa_aso", "黑川・阿蘇溫泉", "KYUSHU", "https://www.ikyu.com/onsen/430020/", "FUK_KUROKAWA_ASO", ("Fukuoka",), ("黒川", "阿蘇", "南阿蘇", "内牧", "杖立", "天草", "山鹿", "菊池", "熊本")),
@@ -213,7 +213,7 @@ def resolve_ikyu_taxonomy(hotel: dict[str, Any]) -> dict[str, str]:
         aid, azh, url, _ = CITY_SUBAREAS.get(city, CITY_SUBAREAS["Tokyo"])
         return _format_tax(aid, azh, "CITY_STAY", url)
 
-    hname = _nfkc(hotel.get("hotel_name", ""))
+    hname = _nfkc(hotel.get("hotel_name", "")).replace("伊東園ホテルズ", "").replace("伊東園ホテル", "").replace("伊東園", "")
     for row in ONSEN_SUBAREAS:
         if city in row[5] and any(kw in hname for kw in row[6]):
             return _format_tax(row[0], row[1], row[2], row[3])
@@ -225,7 +225,7 @@ def resolve_ikyu_taxonomy(hotel: dict[str, Any]) -> dict[str, str]:
         return _format_tax(row[0], row[1], row[2], row[3])
 
     scenic = _nfkc(f"{hname} {hotel.get('scenic_area', '')}")
-    full_text = _nfkc(f"{scenic} {hotel.get('area', '')}")
+    full_text = _nfkc(f"{scenic} {hotel.get('area', '')}").replace("伊東園ホテルズ", "").replace("伊東園ホテル", "").replace("伊東園", "")
     for text in (scenic, full_text):
         for pass_city in (True, False):
             for row in ONSEN_SUBAREAS:

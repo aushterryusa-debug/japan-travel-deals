@@ -13,8 +13,8 @@
   function periodBucket(isoDate) {
     const s = String(isoDate || "");
     if (!s) return "";
-    if (s >= "2026-12-23" && s <= "2027-01-03") return "XMAS";
-    if (s <= "2026-12-18") return "DEC_OFF";
+    if (s >= "2026-12-20" && s <= "2027-01-03") return "XMAS";
+    if (s <= "2026-12-19") return "DEC_OFF";
     if (s <= "2027-01-26") return "JAN_DIP";
     return s <= "2027-02-11" ? "FEB_CNY" : "FEB_POST";
   }

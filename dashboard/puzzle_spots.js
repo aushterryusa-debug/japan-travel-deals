@@ -33,11 +33,18 @@
   const mkBtn = (ctx, cls, txt, fn, attrs) => { const b = ctx.el("button", { type: "button", className: cls, textContent: txt, ...attrs }); b.addEventListener("click", fn); return b; };
   const goTab = (id) => { const t = document.getElementById(id); if (t) { t.checked = true; t.dispatchEvent(new Event("change")); window.scrollTo({ top: 0, behavior: "smooth" }); } };
 
-  function rerenderKeepFocus(ctx, inputId) {
-    const pos = (document.getElementById(inputId) || {}).selectionStart || 0;
-    window.TripPuzzleUI.render(ctx);
-    const next = document.getElementById(inputId);
-    if (next) { next.focus(); try { next.setSelectionRange(pos, pos); } catch (_e) { /* noop */ } }
+  function removeSpotEverywhere(plan, sid) {
+    plan.wishlistSpots = (plan.wishlistSpots || []).filter((x) => x !== sid);
+    (plan.stops || []).forEach((st) => {
+      if (Array.isArray(st.selectedSpots)) st.selectedSpots = st.selectedSpots.filter((x) => x !== sid);
+    });
+  }
+
+  function wireImeSearch(inputEl, onQuery) {
+    let composing = false;
+    inputEl.addEventListener("compositionstart", () => { composing = true; });
+    inputEl.addEventListener("compositionend", () => { composing = false; onQuery(inputEl.value.trim().toLowerCase()); });
+    inputEl.addEventListener("input", () => { if (!composing) onQuery(inputEl.value.trim().toLowerCase()); });
   }
 
   function kmDist(lat1, lng1, lat2, lng2) {
@@ -269,7 +276,7 @@
               spot.play_zh || spot.summary_zh ? ctx.el("div", { className: "pz-spot-sub", textContent: spot.play_zh ? `🎡 ${spot.play_zh} ｜ ✅ ${spot.why_go_zh || ""} ｜ ⚠️ ${spot.skip_if_zh || ""}` : spot.summary_zh }) : null,
             ].filter(Boolean)),
           ].filter(Boolean)),
-          mkBtn(ctx, "pz-step-btn pz-btn-danger", "移除景點", () => { plan.wishlistSpots = plan.wishlistSpots.filter((x) => x !== sid); onCommit(`已移除景點 ${spot.name_zh}`); }),
+          mkBtn(ctx, "pz-step-btn pz-btn-danger", "移除景點", () => { removeSpotEverywhere(plan, sid); onCommit(`已移除景點 ${spot.name_zh}`); }),
         ]),
       ]);
       if (covIdx >= 0) {
@@ -307,7 +314,7 @@
     }
     const reviewBox = gs && gs.buildSpotReviewBox ? gs.buildSpotReviewBox(s.media || s, false) : null;
     const actBtn = mkBtn(ctx, `btn-secondary puzzle-add-btn${on ? " is-in-puzzle" : ""}`, on ? "✓ 已選景點" : "+ 加入必去景點", () => {
-      if (on) plan.wishlistSpots = plan.wishlistSpots.filter((x) => x !== s.id);
+      if (on) removeSpotEverywhere(plan, s.id);
       else plan.wishlistSpots = [...(plan.wishlistSpots || []), s.id];
       onCommit(on ? `已取消景點 ${s.name_zh}` : `已加入必去景點 ${s.name_zh}`);
     }, { "aria-pressed": on ? "true" : "false" });
@@ -325,44 +332,58 @@
     const counts = { ALL: catalog.list.length, YURU_ONLY: 0 };
     catalog.list.forEach((s) => { counts[s.region] = (counts[s.region] || 0) + 1; if (s.isYuru) counts.YURU_ONLY += 1; });
     const chips = ctx.el("div", { className: "chip-row" }, REGIONS.map(([id, lbl]) => mkBtn(ctx, `chip-btn${ui.region === id ? " is-active" : ""}`, `${lbl} (${counts[id] || 0})`, () => { ui.region = id; ui.showAll = false; window.TripPuzzleUI.render(ctx); }, { "aria-pressed": ui.region === id ? "true" : "false", "data-spot-region": id })));
+    const lblEl = ctx.el("label", { for: "pz-spot-search" });
     const sIn = ctx.el("input", { type: "search", id: "pz-spot-search", className: "pz-input", value: ui.query, placeholder: "搜尋景點、吉卜力公園、白川鄉、福井恐龍、搖曳露營△聖地、車站..." });
-    sIn.addEventListener("input", () => { ui.query = sIn.value.trim().toLowerCase(); ui.showAll = false; rerenderKeepFocus(ctx, "pz-spot-search"); });
-    const filtered = catalog.list.filter((s) => (ui.region === "ALL" || (ui.region === "YURU_ONLY" ? s.isYuru : s.region === ui.region)) && (!ui.query || s._sq.includes(ui.query)));
-    const shown = ui.showAll ? filtered : filtered.slice(0, 12);
-    const wishSet = new Set(plan.wishlistSpots || []);
-    const grid = ctx.el("div", { className: "pz-spot-grid" }, shown.map((s) => buildSpotCard(ctx, s, wishSet, onCommit, plan)));
-    const out = [buildMatcherBox(ctx, meta, plan, catalog, onCommit), chips, ctx.el("div", { className: "field" }, [ctx.el("label", { for: "pz-spot-search", textContent: `搜尋必去景點（找到 ${filtered.length} 個）` }), sIn]), grid];
-    if (filtered.length > 12) out.push(mkBtn(ctx, "btn-secondary", ui.showAll ? "收起部分景點" : `顯示更多景點（尚餘 ${filtered.length - 12} 個）`, () => { ui.showAll = !ui.showAll; window.TripPuzzleUI.render(ctx); }));
-    return ctx.el("div", { className: "pz-mode-body" }, out);
+    const resWrap = ctx.el("div", { id: "pz-spot-results-wrap" });
+    const renderSpotResults = () => {
+      const filtered = catalog.list.filter((s) => (ui.region === "ALL" || (ui.region === "YURU_ONLY" ? s.isYuru : s.region === ui.region)) && (!ui.query || s._sq.includes(ui.query)));
+      lblEl.textContent = `搜尋必去景點（找到 ${filtered.length} 個）`;
+      ctx.clear(resWrap);
+      const shown = ui.showAll ? filtered : filtered.slice(0, 12), wishSet = new Set(plan.wishlistSpots || []);
+      resWrap.appendChild(ctx.el("div", { className: "pz-spot-grid" }, shown.map((s) => buildSpotCard(ctx, s, wishSet, onCommit, plan))));
+      if (filtered.length > 12) resWrap.appendChild(mkBtn(ctx, "btn-secondary", ui.showAll ? "收起部分景點" : `顯示更多景點（尚餘 ${filtered.length - 12} 個）`, () => { ui.showAll = !ui.showAll; renderSpotResults(); }));
+    };
+    wireImeSearch(sIn, (val) => { ui.query = val; ui.showAll = false; renderSpotResults(); });
+    renderSpotResults();
+    return ctx.el("div", { className: "pz-mode-body" }, [buildMatcherBox(ctx, meta, plan, catalog, onCommit), chips, ctx.el("div", { className: "field" }, [lblEl, sIn]), resWrap]);
   }
 
   function buildHotelFirstBody(ctx, meta, plan, onCommit) {
     const catUi = window.OnsenCatalogUI, hotels = (ctx.state.data && ctx.state.data.hotels) || [];
     const hIn = ctx.el("input", { type: "search", id: "pz-htl-search", className: "pz-input", value: ui.htlQuery, placeholder: "輸入酒店或溫泉區（如：箱根、あわら、由布院、河口湖）..." });
-    hIn.addEventListener("input", () => { ui.htlQuery = hIn.value.trim().toLowerCase(); rerenderKeepFocus(ctx, "pz-htl-search"); });
     const areaSel = ctx.el("select", { id: "pz-htl-area", className: "pz-input" }, [ctx.el("option", { value: "ALL", textContent: "全部一休溫泉／市區分區" })]);
     const areaMap = new Map();
     hotels.forEach((h) => { if (h.ikyu_area_id && h.ikyu_area_zh && !areaMap.has(h.ikyu_area_id)) areaMap.set(h.ikyu_area_id, h.ikyu_area_zh); });
     Array.from(areaMap.entries()).forEach(([id, zh]) => areaSel.appendChild(ctx.el("option", { value: id, selected: ui.htlArea === id ? "selected" : null, textContent: zh })));
-    areaSel.addEventListener("change", () => { ui.htlArea = areaSel.value; window.TripPuzzleUI.render(ctx); });
-    const matches = hotels.filter((h) => (ui.htlArea === "ALL" || h.ikyu_area_id === ui.htlArea) && (!ui.htlQuery || (h._q || "").includes(ui.htlQuery)))
-      .sort((a, b) => Number(b.deep_value_score || 0) - Number(a.deep_value_score || 0)).slice(0, 6);
     const ci = meta.gapNights > 0 ? meta.gapStart : meta.startDate;
-    const grid = ctx.el("div", { className: "pz-match-grid" }, matches.map((h) => {
-      const rq = catUi && catUi.resolveQuoteForDates ? catUi.resolveQuoteForDates(h, ci, "", h.nights) : null;
-      const unit = rq ? rq.unitHkd : Number(h.per_night_hkd || 0), on = plan.stops.some((s) => hKey(ctx.state.hotelMap[s.hotelId]) === hKey(h));
-      return ctx.el("div", { className: "pz-match-card" }, [
-        ctx.el("div", { className: "pz-match-title", textContent: h.hotel_name }),
-        ctx.el("div", { className: "card-meta", textContent: `${(catUi && catUi.locLabel) ? catUi.locLabel(h.city, h) : h.city} · ${ctx.money(unit)}/晚` }),
-        mkBtn(ctx, `btn-secondary puzzle-add-btn${on ? " is-in-puzzle" : ""}`, on ? "✓ 已在拼圖（下方勾選景點）" : "🧩 加入拼圖並配景點", () => {
-          if (!on) { plan.stops.push({ hotelId: h.deal_id || hKey(h), quoteDealId: h.deal_id || null, nights: Number(h.nights || 2), status: "planned", customNightHkd: null, selectedSpots: [] }); onCommit(`已加入 ${h.hotel_name}`); }
-        }),
-      ]);
-    }));
+    const gridWrap = ctx.el("div", { id: "pz-htl-results-wrap" });
+    const renderHotelResults = () => {
+      const matches = hotels.filter((h) => (ui.htlArea === "ALL" || h.ikyu_area_id === ui.htlArea) && (!ui.htlQuery || (h._q || "").includes(ui.htlQuery)))
+        .sort((a, b) => Number(b.deep_value_score || 0) - Number(a.deep_value_score || 0)).slice(0, 6);
+      ctx.clear(gridWrap);
+      gridWrap.appendChild(ctx.el("div", { className: "pz-match-grid" }, matches.map((h) => {
+        const rq = catUi && catUi.resolveQuoteForDates ? catUi.resolveQuoteForDates(h, ci, "", h.nights) : null;
+        const unit = rq ? rq.unitHkd : Number(h.per_night_hkd || 0), on = plan.stops.some((s) => hKey(ctx.state.hotelMap[s.hotelId]) === hKey(h));
+        return ctx.el("div", { className: "pz-match-card" }, [
+          ctx.el("div", { className: "pz-match-title", textContent: h.hotel_name }),
+          ctx.el("div", { className: "card-meta", textContent: `${(catUi && catUi.locLabel) ? catUi.locLabel(h.city, h) : h.city} · ${ctx.money(unit)}/晚` }),
+          mkBtn(ctx, `btn-secondary puzzle-add-btn${on ? " is-in-puzzle" : ""}`, on ? "✓ 已在拼圖（下方勾選景點）" : "🧩 加入拼圖並配景點", () => {
+            if (!on) {
+              const n = Math.min(Math.max(1, meta.gapNights > 0 ? Math.min(meta.gapNights, Number(h.nights || 3)) : Number(h.nights || 2)), 21);
+              plan.stops.push({ hotelId: h.deal_id || hKey(h), quoteDealId: h.deal_id || null, nights: n, status: "planned", customNightHkd: null, selectedSpots: [] });
+              onCommit(`已加入 ${h.hotel_name}`);
+            }
+          }),
+        ]);
+      })));
+    };
+    wireImeSearch(hIn, (val) => { ui.htlQuery = val; renderHotelResults(); });
+    areaSel.addEventListener("change", () => { ui.htlArea = areaSel.value; renderHotelResults(); });
+    renderHotelResults();
     return ctx.el("div", { className: "pz-mode-body" }, [
-      ctx.el("div", { className: "pz-sub-head" }, [ctx.el("strong", null, "快速加入酒店，再於下方站點卡片逐個勾選附近景點"), ctx.el("div", { className: "puzzle-toolbar-actions" }, [mkBtn(ctx, "btn-secondary", "去「酒店溫泉」揀全部 685 間", () => goTab("tab-hotels")), mkBtn(ctx, "btn-secondary", "去「機＋酒」睇組合", () => goTab("tab-combos"))])]),
+      ctx.el("div", { className: "pz-sub-head" }, [ctx.el("strong", null, "快速加入酒店，再於下方站點卡片逐個勾選附近景點"), ctx.el("div", { className: "puzzle-toolbar-actions" }, [mkBtn(ctx, "btn-secondary", `去「酒店溫泉」揀全部 ${hotels.length} 間`, () => goTab("tab-hotels")), mkBtn(ctx, "btn-secondary", "去「機＋酒」睇組合", () => goTab("tab-combos"))])]),
       ctx.el("div", { className: "pz-date-grid" }, [ctx.el("div", { className: "field" }, [ctx.el("label", { for: "pz-htl-search", textContent: "關鍵字搜尋酒店 / 溫泉" }), hIn]), ctx.el("div", { className: "field" }, [ctx.el("label", { for: "pz-htl-area", textContent: "一休溫泉分區" }), areaSel])]),
-      grid,
+      gridWrap,
     ]);
   }
 
