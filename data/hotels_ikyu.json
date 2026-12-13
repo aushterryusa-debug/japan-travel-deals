@@ -1,8 +1,8 @@
 {
   "scrape_timestamp": "2026-12-12T22:05:25.578921+00:00",
-  "fx_rate_jpy_to_hkd": 0.048542,
+  "fx_rate_jpy_to_hkd": 0.048544,
   "fx_source": "https://open.er-api.com/v6/latest/JPY",
-  "fx_timestamp": "Sat, 12 Dec 2026 00:02:32 +0000",
+  "fx_timestamp": "Sun, 13 Dec 2026 00:02:32 +0000",
   "party": {
     "adults": 2,
     "children": 2,
@@ -12,8 +12,9 @@
     ]
   },
   "sources_status": {
-    "ikyu_jp": "OK"
+    "ikyu_jp": "BLOCKED_WAF_KEPT_CACHE"
   },
+  "fresh_deals_count": 0,
   "total_deals": 297,
   "deals": [
     {
@@ -180,7 +181,7 @@
       "yad_no": "347970"
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20270114-002",
+      "deal_id": "HTL-IKYU-TOK-20270114-003",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -261,7 +262,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20270215-005",
+      "deal_id": "HTL-IKYU-SAP-20270215-004",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -342,7 +343,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20270114-003",
+      "deal_id": "HTL-IKYU-SAP-20270114-005",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -423,7 +424,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20270215-004",
+      "deal_id": "HTL-IKYU-SAP-20270215-006",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -504,7 +505,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20270114-225",
+      "deal_id": "HTL-IKYU-SAP-20270114-233",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -585,7 +586,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20270215-005",
+      "deal_id": "HTL-IKYU-SAP-20270215-007",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -666,7 +667,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20270215-007",
+      "deal_id": "HTL-IKYU-SAP-20270215-008",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -747,7 +748,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-KYO-20270114-008",
+      "deal_id": "HTL-IKYU-KYO-20270114-009",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -828,7 +829,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-KYO-20270215-226",
+      "deal_id": "HTL-IKYU-KYO-20270215-234",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -990,7 +991,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20270215-012",
+      "deal_id": "HTL-IKYU-TOK-20270215-011",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -1071,7 +1072,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NAG-20270114-013",
+      "deal_id": "HTL-IKYU-NAG-20270114-012",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -1152,7 +1153,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20270114-014",
+      "deal_id": "HTL-IKYU-SAP-20270114-013",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -1233,7 +1234,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-013",
+      "deal_id": "HTL-IKYU-TOK-20261223-014",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "鬼怒川・日光・那須溫泉",
@@ -1314,7 +1315,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-FUK-20261223-014",
+      "deal_id": "HTL-IKYU-FUK-20261223-015",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -1395,7 +1396,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20270215-015",
+      "deal_id": "HTL-IKYU-SAP-20270215-016",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -1476,7 +1477,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-KYO-20261223-016",
+      "deal_id": "HTL-IKYU-KYO-20261223-017",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -1557,7 +1558,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-KYO-20270114-017",
+      "deal_id": "HTL-IKYU-KYO-20270114-018",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -1638,7 +1639,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-KYO-20270215-227",
+      "deal_id": "HTL-IKYU-KYO-20270215-235",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -1719,7 +1720,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20270114-018",
+      "deal_id": "HTL-IKYU-TOK-20270114-019",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -1800,7 +1801,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-FUK-20261223-018",
+      "deal_id": "HTL-IKYU-FUK-20261223-020",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "嬉野・武雄溫泉",
@@ -1881,7 +1882,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-019",
+      "deal_id": "HTL-IKYU-TOK-20261223-021",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "下田・稻取・河津溫泉",
@@ -1962,7 +1963,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20270215-021",
+      "deal_id": "HTL-IKYU-OSA-20270215-022",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -2043,88 +2044,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20270114-229",
-      "primary_source": "Ikyu.com",
-      "stay_type": "city",
-      "scenic_area": "市區",
-      "ikyu_area_hint": "city",
-      "hotel_name": "ホテルマイステイズプレミア大森",
-      "city": "Tokyo",
-      "area": "JR大森駅北口徒歩5分",
-      "checkin": "2027-01-14",
-      "checkout": "2027-01-19",
-      "nights": 5,
-      "period": "jan_winter_dip",
-      "room_type": "スーペリアツイン（28.5平米／ベッド幅120cmx2台） 28.5m2 食事なし | ポイント即時利用",
-      "child_policy_note": "Explicitly priced for 2A+2C (cac=1, cbc=1: elementary upper age 10 & lower age 7) on Ikyu.com.",
-      "list_total_jpy": 111600,
-      "net_jpy": 106728,
-      "list_total_hkd": 5417.51,
-      "rakuten_total_jpy": 111600,
-      "rakuten_total_hkd": 5417.51,
-      "per_night_hkd": 1036.2,
-      "coupon_applied": "Instant Point 4.3% (-JPY 4,872)",
-      "post_coupon_total_hkd": 5181.0,
-      "benchmark_source": "Rakuten JP city-period 2A+2C median",
-      "benchmark_total_hkd": 5744.99,
-      "savings_vs_benchmark_pct": 9.8,
-      "deep_value_score": 65.4,
-      "rating": 3.92,
-      "review_count": 22,
-      "photo_candidates": [
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080918/1/org/10791732.jpg",
-          "caption_zh": "ホテルマイステイズプレミア大森 | コンフォートキング"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080918/1/org/10791734.jpg",
-          "caption_zh": "ホテルマイステイズプレミア大森 | グランドデラックスフォース"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080918/1/org/10770660.jpg",
-          "caption_zh": "ホテルマイステイズプレミア大森 | コンフォート・キング"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080918/1/org/10770658.jpg",
-          "caption_zh": "ホテルマイステイズプレミア大森 | コンフォート・キング"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080918/1/org/10765723.jpg",
-          "caption_zh": "ホテルマイステイズプレミア大森 | コンフォート・キング"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080918/1/org/12751683.jpg",
-          "caption_zh": "ホテルマイステイズプレミア大森 | スーペリアキング"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080918/1/org/10791742.jpg",
-          "caption_zh": "ホテルマイステイズプレミア大森 | スーペリアキング(ソファベッド)"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080918/1/org/10770656.jpg",
-          "caption_zh": "ホテルマイステイズプレミア大森 | コンフォート (2ベッド)"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080918/1/org/10770650.jpg",
-          "caption_zh": "ホテルマイステイズプレミア大森 | コンフォート (2ベッド)"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080918/1/org/10770663.jpg",
-          "caption_zh": "ホテルマイステイズプレミア大森 | コンフォート (2ベッド)"
-        }
-      ],
-      "booking_url": "https://www.ikyu.com/00080918/?adc=1&cac=1&cbc=1&cid=20270114&cod=20270119&lc=5&ppc=2&rc=1&si=1&top=rooms",
-      "scraped_at": "2026-12-12T22:05:25.566920+00:00",
-      "fx_rate": 0.048544,
-      "period_bucket": "JAN_DIP",
-      "official_website_url": "https://www.mystays.com/",
-      "official_website_direct": true,
-      "google_hotels_url": "https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=%E3%83%9B%E3%83%86%E3%83%AB%E3%83%9E%E3%82%A4%E3%82%B9%E3%83%86%E3%82%A4%E3%82%BA%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E5%A4%A7%E6%A3%AE+Tokyo+2027-01-14+2027-01-19",
-      "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=%E3%83%9B%E3%83%86%E3%83%AB%E3%83%9E%E3%82%A4%E3%82%B9%E3%83%86%E3%82%A4%E3%82%BA%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E5%A4%A7%E6%A3%AE+Tokyo&checkin=2027-01-14&checkout=2027-01-19&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
-      "jalan_url": ""
-    },
-    {
-      "deal_id": "HTL-IKYU-KYO-20270215-230",
+      "deal_id": "HTL-IKYU-KYO-20270215-023",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -2206,7 +2126,88 @@
       "yad_no": "318030"
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20270114-231",
+      "deal_id": "HTL-IKYU-TOK-20270114-236",
+      "primary_source": "Ikyu.com",
+      "stay_type": "city",
+      "scenic_area": "市區",
+      "ikyu_area_hint": "city",
+      "hotel_name": "ホテルマイステイズプレミア大森",
+      "city": "Tokyo",
+      "area": "JR大森駅北口徒歩5分",
+      "checkin": "2027-01-14",
+      "checkout": "2027-01-19",
+      "nights": 5,
+      "period": "jan_winter_dip",
+      "room_type": "スーペリアツイン（28.5平米／ベッド幅120cmx2台） 28.5m2 食事なし | ポイント即時利用",
+      "child_policy_note": "Explicitly priced for 2A+2C (cac=1, cbc=1: elementary upper age 10 & lower age 7) on Ikyu.com.",
+      "list_total_jpy": 111600,
+      "net_jpy": 106728,
+      "list_total_hkd": 5417.51,
+      "rakuten_total_jpy": 111600,
+      "rakuten_total_hkd": 5417.51,
+      "per_night_hkd": 1036.2,
+      "coupon_applied": "Instant Point 4.3% (-JPY 4,872)",
+      "post_coupon_total_hkd": 5181.0,
+      "benchmark_source": "Rakuten JP city-period 2A+2C median",
+      "benchmark_total_hkd": 5744.99,
+      "savings_vs_benchmark_pct": 9.8,
+      "deep_value_score": 65.4,
+      "rating": 3.92,
+      "review_count": 22,
+      "photo_candidates": [
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080918/1/org/10791732.jpg",
+          "caption_zh": "ホテルマイステイズプレミア大森 | コンフォートキング"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080918/1/org/10791734.jpg",
+          "caption_zh": "ホテルマイステイズプレミア大森 | グランドデラックスフォース"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080918/1/org/10770660.jpg",
+          "caption_zh": "ホテルマイステイズプレミア大森 | コンフォート・キング"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080918/1/org/10770658.jpg",
+          "caption_zh": "ホテルマイステイズプレミア大森 | コンフォート・キング"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080918/1/org/10765723.jpg",
+          "caption_zh": "ホテルマイステイズプレミア大森 | コンフォート・キング"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080918/1/org/12751683.jpg",
+          "caption_zh": "ホテルマイステイズプレミア大森 | スーペリアキング"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080918/1/org/10791742.jpg",
+          "caption_zh": "ホテルマイステイズプレミア大森 | スーペリアキング(ソファベッド)"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080918/1/org/10770656.jpg",
+          "caption_zh": "ホテルマイステイズプレミア大森 | コンフォート (2ベッド)"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080918/1/org/10770650.jpg",
+          "caption_zh": "ホテルマイステイズプレミア大森 | コンフォート (2ベッド)"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080918/1/org/10770663.jpg",
+          "caption_zh": "ホテルマイステイズプレミア大森 | コンフォート (2ベッド)"
+        }
+      ],
+      "booking_url": "https://www.ikyu.com/00080918/?adc=1&cac=1&cbc=1&cid=20270114&cod=20270119&lc=5&ppc=2&rc=1&si=1&top=rooms",
+      "scraped_at": "2026-12-12T22:05:25.566920+00:00",
+      "fx_rate": 0.048544,
+      "period_bucket": "JAN_DIP",
+      "official_website_url": "https://www.mystays.com/",
+      "official_website_direct": true,
+      "google_hotels_url": "https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=%E3%83%9B%E3%83%86%E3%83%AB%E3%83%9E%E3%82%A4%E3%82%B9%E3%83%86%E3%82%A4%E3%82%BA%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E5%A4%A7%E6%A3%AE+Tokyo+2027-01-14+2027-01-19",
+      "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=%E3%83%9B%E3%83%86%E3%83%AB%E3%83%9E%E3%82%A4%E3%82%B9%E3%83%86%E3%82%A4%E3%82%BA%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E5%A4%A7%E6%A3%AE+Tokyo&checkin=2027-01-14&checkout=2027-01-19&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
+      "jalan_url": ""
+    },
+    {
+      "deal_id": "HTL-IKYU-OSA-20270114-237",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -2287,7 +2288,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-KYO-20270215-022",
+      "deal_id": "HTL-IKYU-KYO-20270215-024",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -2368,7 +2369,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-KYO-20270215-023",
+      "deal_id": "HTL-IKYU-KYO-20270215-025",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -2450,7 +2451,7 @@
       "yad_no": "338631"
     },
     {
-      "deal_id": "HTL-IKYU-KYO-20261228-024",
+      "deal_id": "HTL-IKYU-KYO-20261228-026",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -2531,7 +2532,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20261228-025",
+      "deal_id": "HTL-IKYU-SAP-20261228-238",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -2612,7 +2613,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-KYO-20270114-233",
+      "deal_id": "HTL-IKYU-KYO-20270114-239",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -2694,7 +2695,7 @@
       "yad_no": "318030"
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-223",
+      "deal_id": "HTL-IKYU-TOK-20261223-240",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -2775,7 +2776,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20261228-026",
+      "deal_id": "HTL-IKYU-OKA-20261228-027",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -2856,7 +2857,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20270215-224",
+      "deal_id": "HTL-IKYU-TOK-20270215-241",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -2937,7 +2938,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-KYO-20261223-226",
+      "deal_id": "HTL-IKYU-KYO-20261223-242",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -3018,7 +3019,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-KYO-20261223-227",
+      "deal_id": "HTL-IKYU-KYO-20261223-243",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -3100,7 +3101,7 @@
       "yad_no": "318030"
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20270215-234",
+      "deal_id": "HTL-IKYU-TOK-20270215-244",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -3181,7 +3182,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20270215-025",
+      "deal_id": "HTL-IKYU-TOK-20270215-028",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -3262,7 +3263,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NAG-20270215-026",
+      "deal_id": "HTL-IKYU-NAG-20270215-029",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -3344,7 +3345,7 @@
       "yad_no": "316024"
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20270215-027",
+      "deal_id": "HTL-IKYU-SAP-20270215-030",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -3425,7 +3426,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20270114-028",
+      "deal_id": "HTL-IKYU-SAP-20270114-031",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -3506,7 +3507,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-FUK-20261223-031",
+      "deal_id": "HTL-IKYU-FUK-20261223-032",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -3588,7 +3589,7 @@
       "yad_no": "346759"
     },
     {
-      "deal_id": "HTL-IKYU-KYO-20270114-235",
+      "deal_id": "HTL-IKYU-KYO-20270114-245",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -3669,7 +3670,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20270215-030",
+      "deal_id": "HTL-IKYU-OKA-20270215-033",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -3750,7 +3751,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20270215-033",
+      "deal_id": "HTL-IKYU-OKA-20270215-034",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -3828,10 +3829,11 @@
       "official_website_direct": true,
       "google_hotels_url": "https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=%E3%82%B3%E3%83%B3%E3%83%95%E3%82%A9%E3%83%BC%E3%83%88%E3%82%A4%E3%83%B3%E9%82%A3%E8%A6%87%E6%B3%8A%E6%B8%AF+2027-02-15+2027-02-20",
       "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=%E3%82%B3%E3%83%B3%E3%83%95%E3%82%A9%E3%83%BC%E3%83%88%E3%82%A4%E3%83%B3%E9%82%A3%E8%A6%87%E6%B3%8A%E6%B8%AF&checkin=2027-02-15&checkout=2027-02-20&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
-      "jalan_url": ""
+      "jalan_url": "https://www.jalan.net/yad312407/plan/?stayYear=2027&stayMonth=2&stayDay=15&stayCount=5&roomCount=1&adultNum=2&child1Num=2&childPriceFlg=0,0,0,0,0&roomCrack=220000",
+      "yad_no": "312407"
     },
     {
-      "deal_id": "HTL-IKYU-FUK-20270215-236",
+      "deal_id": "HTL-IKYU-FUK-20270215-246",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -3912,7 +3914,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20261228-033",
+      "deal_id": "HTL-IKYU-OKA-20261228-035",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -4074,7 +4076,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20270114-035",
+      "deal_id": "HTL-IKYU-TOK-20270114-037",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -4155,7 +4157,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-FUK-20270114-237",
+      "deal_id": "HTL-IKYU-FUK-20270114-247",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -4236,7 +4238,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20270114-037",
+      "deal_id": "HTL-IKYU-SAP-20270114-038",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -4399,7 +4401,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20270114-038",
+      "deal_id": "HTL-IKYU-TOK-20270114-040",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -4480,7 +4482,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20261228-042",
+      "deal_id": "HTL-IKYU-OSA-20261228-041",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -4562,7 +4564,7 @@
       "yad_no": "314648"
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20270215-039",
+      "deal_id": "HTL-IKYU-OKA-20270215-042",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -4643,7 +4645,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20270114-040",
+      "deal_id": "HTL-IKYU-SAP-20270114-043",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -4724,7 +4726,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20270114-230",
+      "deal_id": "HTL-IKYU-SAP-20270114-248",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -4805,7 +4807,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20261223-045",
+      "deal_id": "HTL-IKYU-SAP-20261223-044",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "函館湯の川溫泉",
@@ -4886,7 +4888,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20270215-041",
+      "deal_id": "HTL-IKYU-OSA-20270215-045",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -5048,7 +5050,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-KYO-20270215-042",
+      "deal_id": "HTL-IKYU-KYO-20270215-047",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -5129,7 +5131,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20261228-232",
+      "deal_id": "HTL-IKYU-SAP-20261228-249",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -5210,7 +5212,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-KYO-20261228-233",
+      "deal_id": "HTL-IKYU-KYO-20261228-250",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -5291,7 +5293,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-KYO-20270114-241",
+      "deal_id": "HTL-IKYU-KYO-20270114-251",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -5372,7 +5374,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20270114-242",
+      "deal_id": "HTL-IKYU-TOK-20270114-252",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -5453,7 +5455,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-KYO-20270215-043",
+      "deal_id": "HTL-IKYU-KYO-20270215-048",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -5534,7 +5536,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20270215-044",
+      "deal_id": "HTL-IKYU-TOK-20270215-253",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -5615,7 +5617,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20270114-047",
+      "deal_id": "HTL-IKYU-SAP-20270114-049",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -5777,7 +5779,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-FUK-20270215-048",
+      "deal_id": "HTL-IKYU-FUK-20270215-254",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -5858,7 +5860,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20270114-239",
+      "deal_id": "HTL-IKYU-OSA-20270114-255",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -5939,7 +5941,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-KYO-20270114-243",
+      "deal_id": "HTL-IKYU-KYO-20270114-256",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -6020,7 +6022,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-KYO-20270215-244",
+      "deal_id": "HTL-IKYU-KYO-20270215-257",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -6101,7 +6103,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20261228-242",
+      "deal_id": "HTL-IKYU-SAP-20261228-258",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -6181,87 +6183,6 @@
       "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=%E6%9D%B1%E6%80%A5%E3%82%B9%E3%83%86%E3%82%A4%E6%9C%AD%E5%B9%8C&checkin=2026-12-28&checkout=2027-01-02&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
       "jalan_url": "https://www.jalan.net/yad304022/plan/?stayYear=2026&stayMonth=12&stayDay=28&stayCount=5&roomCount=1&adultNum=2&child1Num=2&childPriceFlg=0,0,0,0,0&roomCrack=220000",
       "yad_no": "304022"
-    },
-    {
-      "deal_id": "HTL-IKYU-KYO-20270114-246",
-      "primary_source": "Ikyu.com",
-      "stay_type": "city",
-      "scenic_area": "市區",
-      "ikyu_area_hint": "city",
-      "hotel_name": "ベッセルホテルカンパーナ京都五条",
-      "city": "Kyoto",
-      "area": "地下鉄烏丸線五条駅3番出口徒歩1分",
-      "checkin": "2027-01-14",
-      "checkout": "2027-01-19",
-      "nights": 5,
-      "period": "jan_winter_dip",
-      "room_type": "スーペリアルーム【禁煙】 25m2 食事なし | タイムセール",
-      "child_policy_note": "Explicitly priced for 2A+2C (cac=1, cbc=1: elementary upper age 10 & lower age 7) on Ikyu.com.",
-      "list_total_jpy": 78970,
-      "net_jpy": 77394,
-      "list_total_hkd": 3833.52,
-      "rakuten_total_jpy": 78970,
-      "rakuten_total_hkd": 3833.52,
-      "per_night_hkd": 751.4,
-      "coupon_applied": "Ikyu Time Sale (-5.0%) + Instant Point 2.0% (-JPY 1,576)",
-      "post_coupon_total_hkd": 3757.01,
-      "benchmark_source": "Rakuten JP city-period 2A+2C median",
-      "benchmark_total_hkd": 2576.71,
-      "savings_vs_benchmark_pct": -45.8,
-      "deep_value_score": 50.7,
-      "rating": 4.52,
-      "review_count": 109,
-      "photo_candidates": [
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc9/00081049/1/org/13105704.jpg",
-          "caption_zh": "ベッセルホテルカンパーナ京都五条 | デラックスツイン"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc9/00081049/1/org/13105705.jpg",
-          "caption_zh": "ベッセルホテルカンパーナ京都五条 | デラックスツイン"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc9/00081049/1/org/12948719.jpg",
-          "caption_zh": "ベッセルホテルカンパーナ京都五条 | デラックスツイン"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc9/00081049/1/org/13105706.jpg",
-          "caption_zh": "ベッセルホテルカンパーナ京都五条 | デラックストリプル"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc9/00081049/1/org/13105707.jpg",
-          "caption_zh": "ベッセルホテルカンパーナ京都五条 | デラックスフォース"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc9/00081049/1/org/13592752.jpg",
-          "caption_zh": "ベッセルホテルカンパーナ京都五条 | デラックスツイン"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc9/00081049/1/org/10535785.jpg",
-          "caption_zh": "ベッセルホテルカンパーナ京都五条 | 独立洗面台(デラックスルーム)"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc9/00081049/1/org/13105699.jpg",
-          "caption_zh": "ベッセルホテルカンパーナ京都五条 | スーペリアツイン"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc9/00081049/1/org/13105701.jpg",
-          "caption_zh": "ベッセルホテルカンパーナ京都五条 | スーペリアツイン"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc9/00081049/1/org/13592692.jpg",
-          "caption_zh": "ベッセルホテルカンパーナ京都五条 | スーペリアツイン"
-        }
-      ],
-      "booking_url": "https://www.ikyu.com/00081049/?adc=1&cac=1&cbc=1&cid=20270114&cod=20270119&lc=5&ppc=2&rc=1&si=1&top=rooms",
-      "scraped_at": "2026-12-12T22:05:25.558341+00:00",
-      "fx_rate": 0.048544,
-      "period_bucket": "JAN_DIP",
-      "official_website_url": "https://www.vessel-hotel.jp/",
-      "official_website_direct": true,
-      "google_hotels_url": "https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=%E3%83%99%E3%83%83%E3%82%BB%E3%83%AB%E3%83%9B%E3%83%86%E3%83%AB%E3%82%AB%E3%83%B3%E3%83%91%E3%83%BC%E3%83%8A%E4%BA%AC%E9%83%BD%E4%BA%94%E6%9D%A1+2027-01-14+2027-01-19",
-      "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=%E3%83%99%E3%83%83%E3%82%BB%E3%83%AB%E3%83%9B%E3%83%86%E3%83%AB%E3%82%AB%E3%83%B3%E3%83%91%E3%83%BC%E3%83%8A%E4%BA%AC%E9%83%BD%E4%BA%94%E6%9D%A1&checkin=2027-01-14&checkout=2027-01-19&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
-      "jalan_url": ""
     },
     {
       "deal_id": "HTL-IKYU-TOK-20261228-051",
@@ -6345,7 +6266,88 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20270114-050",
+      "deal_id": "HTL-IKYU-KYO-20270114-259",
+      "primary_source": "Ikyu.com",
+      "stay_type": "city",
+      "scenic_area": "市區",
+      "ikyu_area_hint": "city",
+      "hotel_name": "ベッセルホテルカンパーナ京都五条",
+      "city": "Kyoto",
+      "area": "地下鉄烏丸線五条駅3番出口徒歩1分",
+      "checkin": "2027-01-14",
+      "checkout": "2027-01-19",
+      "nights": 5,
+      "period": "jan_winter_dip",
+      "room_type": "スーペリアルーム【禁煙】 25m2 食事なし | タイムセール",
+      "child_policy_note": "Explicitly priced for 2A+2C (cac=1, cbc=1: elementary upper age 10 & lower age 7) on Ikyu.com.",
+      "list_total_jpy": 78970,
+      "net_jpy": 77394,
+      "list_total_hkd": 3833.52,
+      "rakuten_total_jpy": 78970,
+      "rakuten_total_hkd": 3833.52,
+      "per_night_hkd": 751.4,
+      "coupon_applied": "Ikyu Time Sale (-5.0%) + Instant Point 2.0% (-JPY 1,576)",
+      "post_coupon_total_hkd": 3757.01,
+      "benchmark_source": "Rakuten JP city-period 2A+2C median",
+      "benchmark_total_hkd": 2576.71,
+      "savings_vs_benchmark_pct": -45.8,
+      "deep_value_score": 50.7,
+      "rating": 4.52,
+      "review_count": 109,
+      "photo_candidates": [
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc9/00081049/1/org/13105704.jpg",
+          "caption_zh": "ベッセルホテルカンパーナ京都五条 | デラックスツイン"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc9/00081049/1/org/13105705.jpg",
+          "caption_zh": "ベッセルホテルカンパーナ京都五条 | デラックスツイン"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc9/00081049/1/org/12948719.jpg",
+          "caption_zh": "ベッセルホテルカンパーナ京都五条 | デラックスツイン"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc9/00081049/1/org/13105706.jpg",
+          "caption_zh": "ベッセルホテルカンパーナ京都五条 | デラックストリプル"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc9/00081049/1/org/13105707.jpg",
+          "caption_zh": "ベッセルホテルカンパーナ京都五条 | デラックスフォース"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc9/00081049/1/org/13592752.jpg",
+          "caption_zh": "ベッセルホテルカンパーナ京都五条 | デラックスツイン"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc9/00081049/1/org/10535785.jpg",
+          "caption_zh": "ベッセルホテルカンパーナ京都五条 | 独立洗面台(デラックスルーム)"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc9/00081049/1/org/13105699.jpg",
+          "caption_zh": "ベッセルホテルカンパーナ京都五条 | スーペリアツイン"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc9/00081049/1/org/13105701.jpg",
+          "caption_zh": "ベッセルホテルカンパーナ京都五条 | スーペリアツイン"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc9/00081049/1/org/13592692.jpg",
+          "caption_zh": "ベッセルホテルカンパーナ京都五条 | スーペリアツイン"
+        }
+      ],
+      "booking_url": "https://www.ikyu.com/00081049/?adc=1&cac=1&cbc=1&cid=20270114&cod=20270119&lc=5&ppc=2&rc=1&si=1&top=rooms",
+      "scraped_at": "2026-12-12T22:05:25.558341+00:00",
+      "fx_rate": 0.048544,
+      "period_bucket": "JAN_DIP",
+      "official_website_url": "https://www.vessel-hotel.jp/",
+      "official_website_direct": true,
+      "google_hotels_url": "https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=%E3%83%99%E3%83%83%E3%82%BB%E3%83%AB%E3%83%9B%E3%83%86%E3%83%AB%E3%82%AB%E3%83%B3%E3%83%91%E3%83%BC%E3%83%8A%E4%BA%AC%E9%83%BD%E4%BA%94%E6%9D%A1+2027-01-14+2027-01-19",
+      "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=%E3%83%99%E3%83%83%E3%82%BB%E3%83%AB%E3%83%9B%E3%83%86%E3%83%AB%E3%82%AB%E3%83%B3%E3%83%91%E3%83%BC%E3%83%8A%E4%BA%AC%E9%83%BD%E4%BA%94%E6%9D%A1&checkin=2027-01-14&checkout=2027-01-19&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
+      "jalan_url": ""
+    },
+    {
+      "deal_id": "HTL-IKYU-SAP-20270114-052",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -6426,7 +6428,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20270215-051",
+      "deal_id": "HTL-IKYU-OSA-20270215-053",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -6507,7 +6509,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-KYO-20270114-247",
+      "deal_id": "HTL-IKYU-KYO-20270114-260",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -6588,7 +6590,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20261223-053",
+      "deal_id": "HTL-IKYU-SAP-20261223-054",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "洞爺湖・北湯澤溫泉",
@@ -6669,7 +6671,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NGN-20270114-056",
+      "deal_id": "HTL-IKYU-NGN-20270114-055",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -6750,7 +6752,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20270114-244",
+      "deal_id": "HTL-IKYU-OSA-20270114-261",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -6831,7 +6833,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-054",
+      "deal_id": "HTL-IKYU-TOK-20261223-056",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -6912,7 +6914,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20270215-058",
+      "deal_id": "HTL-IKYU-OSA-20270215-057",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -6994,7 +6996,88 @@
       "yad_no": "388972"
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20270114-248",
+      "deal_id": "HTL-IKYU-NGN-20261223-058",
+      "primary_source": "Ikyu.com",
+      "stay_type": "onsen_scenic",
+      "scenic_area": "石和・下部溫泉",
+      "ikyu_area_hint": "shinshu_all",
+      "hotel_name": "天然温泉 勝運の湯 ドーミーイン甲府丸の内",
+      "city": "Nagano",
+      "area": "JR甲府駅南口から徒歩約8分",
+      "checkin": "2026-12-23",
+      "checkout": "2026-12-28",
+      "nights": 5,
+      "period": "leg1_23dec_28dec",
+      "room_type": "【禁煙】ツインルーム 22平米 22m2 食事なし | ポイント即時利用",
+      "child_policy_note": "Explicitly priced for 2A+2C (cac=1, cbc=1: elementary upper age 10 & lower age 7) on Ikyu.com.",
+      "list_total_jpy": 129000,
+      "net_jpy": 119830,
+      "list_total_hkd": 6262.18,
+      "rakuten_total_jpy": 129000,
+      "rakuten_total_hkd": 6262.18,
+      "per_night_hkd": 1163.41,
+      "coupon_applied": "Instant Point 7.1% (-JPY 9,170)",
+      "post_coupon_total_hkd": 5817.03,
+      "benchmark_source": "Rakuten JP onsen-period 2A+2C median",
+      "benchmark_total_hkd": 4776.48,
+      "savings_vs_benchmark_pct": -21.8,
+      "deep_value_score": 47.3,
+      "rating": 4.56,
+      "review_count": 73,
+      "photo_candidates": [
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc7/00081327/1/org/10897694.jpg",
+          "caption_zh": "天然温泉 勝運の湯 ドーミーイン甲府丸の内 | 溫泉與設施實景"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc7/00081327/1/org/13971732.jpg",
+          "caption_zh": "天然温泉 勝運の湯 ドーミーイン甲府丸の内 | ■ダブルルーム【禁煙】"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc7/00081327/1/org/13971733.jpg",
+          "caption_zh": "天然温泉 勝運の湯 ドーミーイン甲府丸の内 | ■エアウィーブダブルルーム【禁煙】"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc7/00081327/1/org/10897695.jpg",
+          "caption_zh": "天然温泉 勝運の湯 ドーミーイン甲府丸の内 | 溫泉與設施實景"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc7/00081327/1/org/13971734.jpg",
+          "caption_zh": "天然温泉 勝運の湯 ドーミーイン甲府丸の内 | ■ツインルーム【禁煙】"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc7/00081327/1/org/10897696.jpg",
+          "caption_zh": "天然温泉 勝運の湯 ドーミーイン甲府丸の内 | 溫泉與設施實景"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc7/00081327/1/org/13971735.jpg",
+          "caption_zh": "天然温泉 勝運の湯 ドーミーイン甲府丸の内 | ■キングルーム【禁煙】"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc7/00081327/3/org/10855783.jpg",
+          "caption_zh": "天然温泉 勝運の湯 ドーミーイン甲府丸の内 | 溫泉與設施實景"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc7/00081327/1/org/13856650.jpg",
+          "caption_zh": "天然温泉 勝運の湯 ドーミーイン甲府丸の内 | 溫泉與設施實景"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc7/00081327/1/org/13856652.jpg",
+          "caption_zh": "天然温泉 勝運の湯 ドーミーイン甲府丸の内 | 溫泉與設施實景"
+        }
+      ],
+      "booking_url": "https://www.ikyu.com/00081327/?adc=1&cac=1&cbc=1&cid=20261223&cod=20261228&lc=5&ppc=2&rc=1&si=1&top=rooms",
+      "scraped_at": "2026-12-11T11:03:44.574686+00:00",
+      "fx_rate": 0.048544,
+      "period_bucket": "XMAS",
+      "official_website_url": "https://dormy-hotels.com/",
+      "official_website_direct": true,
+      "google_hotels_url": "https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=%E5%A4%A9%E7%84%B6%E6%B8%A9%E6%B3%89+%E5%8B%9D%E9%81%8B%E3%81%AE%E6%B9%AF+%E3%83%89%E3%83%BC%E3%83%9F%E3%83%BC%E3%82%A4%E3%83%B3%E7%94%B2%E5%BA%9C%E4%B8%B8%E3%81%AE%E5%86%85+2026-12-23+2026-12-28",
+      "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=%E5%A4%A9%E7%84%B6%E6%B8%A9%E6%B3%89+%E5%8B%9D%E9%81%8B%E3%81%AE%E6%B9%AF+%E3%83%89%E3%83%BC%E3%83%9F%E3%83%BC%E3%82%A4%E3%83%B3%E7%94%B2%E5%BA%9C%E4%B8%B8%E3%81%AE%E5%86%85&checkin=2026-12-23&checkout=2026-12-28&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
+      "jalan_url": ""
+    },
+    {
+      "deal_id": "HTL-IKYU-OSA-20270114-262",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -7076,88 +7159,7 @@
       "yad_no": "388972"
     },
     {
-      "deal_id": "HTL-IKYU-NGN-20261223-055",
-      "primary_source": "Ikyu.com",
-      "stay_type": "onsen_scenic",
-      "scenic_area": "石和・下部溫泉",
-      "ikyu_area_hint": "shinshu_all",
-      "hotel_name": "天然温泉 勝運の湯 ドーミーイン甲府丸の内",
-      "city": "Nagano",
-      "area": "JR甲府駅南口から徒歩約8分",
-      "checkin": "2026-12-23",
-      "checkout": "2026-12-28",
-      "nights": 5,
-      "period": "leg1_23dec_28dec",
-      "room_type": "【禁煙】ツインルーム 22平米 22m2 食事なし | ポイント即時利用",
-      "child_policy_note": "Explicitly priced for 2A+2C (cac=1, cbc=1: elementary upper age 10 & lower age 7) on Ikyu.com.",
-      "list_total_jpy": 129000,
-      "net_jpy": 119830,
-      "list_total_hkd": 6262.18,
-      "rakuten_total_jpy": 129000,
-      "rakuten_total_hkd": 6262.18,
-      "per_night_hkd": 1163.41,
-      "coupon_applied": "Instant Point 7.1% (-JPY 9,170)",
-      "post_coupon_total_hkd": 5817.03,
-      "benchmark_source": "Rakuten JP onsen-period 2A+2C median",
-      "benchmark_total_hkd": 4776.48,
-      "savings_vs_benchmark_pct": -21.8,
-      "deep_value_score": 47.3,
-      "rating": 4.56,
-      "review_count": 73,
-      "photo_candidates": [
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc7/00081327/1/org/10897694.jpg",
-          "caption_zh": "天然温泉 勝運の湯 ドーミーイン甲府丸の内 | 溫泉與設施實景"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc7/00081327/1/org/13971732.jpg",
-          "caption_zh": "天然温泉 勝運の湯 ドーミーイン甲府丸の内 | ■ダブルルーム【禁煙】"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc7/00081327/1/org/13971733.jpg",
-          "caption_zh": "天然温泉 勝運の湯 ドーミーイン甲府丸の内 | ■エアウィーブダブルルーム【禁煙】"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc7/00081327/1/org/10897695.jpg",
-          "caption_zh": "天然温泉 勝運の湯 ドーミーイン甲府丸の内 | 溫泉與設施實景"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc7/00081327/1/org/13971734.jpg",
-          "caption_zh": "天然温泉 勝運の湯 ドーミーイン甲府丸の内 | ■ツインルーム【禁煙】"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc7/00081327/1/org/10897696.jpg",
-          "caption_zh": "天然温泉 勝運の湯 ドーミーイン甲府丸の内 | 溫泉與設施實景"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc7/00081327/1/org/13971735.jpg",
-          "caption_zh": "天然温泉 勝運の湯 ドーミーイン甲府丸の内 | ■キングルーム【禁煙】"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc7/00081327/3/org/10855783.jpg",
-          "caption_zh": "天然温泉 勝運の湯 ドーミーイン甲府丸の内 | 溫泉與設施實景"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc7/00081327/1/org/13856650.jpg",
-          "caption_zh": "天然温泉 勝運の湯 ドーミーイン甲府丸の内 | 溫泉與設施實景"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc7/00081327/1/org/13856652.jpg",
-          "caption_zh": "天然温泉 勝運の湯 ドーミーイン甲府丸の内 | 溫泉與設施實景"
-        }
-      ],
-      "booking_url": "https://www.ikyu.com/00081327/?adc=1&cac=1&cbc=1&cid=20261223&cod=20261228&lc=5&ppc=2&rc=1&si=1&top=rooms",
-      "scraped_at": "2026-12-11T11:03:44.574686+00:00",
-      "fx_rate": 0.048544,
-      "period_bucket": "XMAS",
-      "official_website_url": "https://dormy-hotels.com/",
-      "official_website_direct": true,
-      "google_hotels_url": "https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=%E5%A4%A9%E7%84%B6%E6%B8%A9%E6%B3%89+%E5%8B%9D%E9%81%8B%E3%81%AE%E6%B9%AF+%E3%83%89%E3%83%BC%E3%83%9F%E3%83%BC%E3%82%A4%E3%83%B3%E7%94%B2%E5%BA%9C%E4%B8%B8%E3%81%AE%E5%86%85+2026-12-23+2026-12-28",
-      "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=%E5%A4%A9%E7%84%B6%E6%B8%A9%E6%B3%89+%E5%8B%9D%E9%81%8B%E3%81%AE%E6%B9%AF+%E3%83%89%E3%83%BC%E3%83%9F%E3%83%BC%E3%82%A4%E3%83%B3%E7%94%B2%E5%BA%9C%E4%B8%B8%E3%81%AE%E5%86%85&checkin=2026-12-23&checkout=2026-12-28&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
-      "jalan_url": ""
-    },
-    {
-      "deal_id": "HTL-IKYU-OSA-20270215-056",
+      "deal_id": "HTL-IKYU-OSA-20270215-059",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -7238,7 +7240,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20261223-057",
+      "deal_id": "HTL-IKYU-OKA-20261223-060",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "恩納村海景度假村",
@@ -7319,7 +7321,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20261223-246",
+      "deal_id": "HTL-IKYU-OKA-20261223-263",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -7400,7 +7402,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20270114-059",
+      "deal_id": "HTL-IKYU-OKA-20270114-061",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -7481,88 +7483,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20270114-249",
-      "primary_source": "Ikyu.com",
-      "stay_type": "city",
-      "scenic_area": "市區",
-      "ikyu_area_hint": "city",
-      "hotel_name": "コンフォートホテル那覇県庁前",
-      "city": "Okinawa (Naha)",
-      "area": "沖縄都市モノレール県庁前駅より徒歩約3分",
-      "checkin": "2027-01-14",
-      "checkout": "2027-01-19",
-      "nights": 5,
-      "period": "jan_winter_dip",
-      "room_type": "2ベッド　【ツインエコノミー】（禁煙） 19m2 朝食付 | ポイント即時利用",
-      "child_policy_note": "Explicitly priced for 2A+2C (cac=1, cbc=1: elementary upper age 10 & lower age 7) on Ikyu.com.",
-      "list_total_jpy": 91200,
-      "net_jpy": 82080,
-      "list_total_hkd": 4427.21,
-      "rakuten_total_jpy": 91200,
-      "rakuten_total_hkd": 4427.21,
-      "per_night_hkd": 796.9,
-      "coupon_applied": "Instant Point 10.0% (-JPY 9,120)",
-      "post_coupon_total_hkd": 3984.49,
-      "benchmark_source": "Rakuten JP city-period 2A+2C median",
-      "benchmark_total_hkd": 3113.68,
-      "savings_vs_benchmark_pct": -28.0,
-      "deep_value_score": 45.7,
-      "rating": 4.43,
-      "review_count": 38,
-      "photo_candidates": [
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080218/1/org/12551092.jpg",
-          "caption_zh": "コンフォートホテル那覇県庁前 | 客房與設施實景"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080218/1/org/12551090.jpg",
-          "caption_zh": "コンフォートホテル那覇県庁前 | 客房與設施實景"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080218/1/org/12551133.jpg",
-          "caption_zh": "コンフォートホテル那覇県庁前 | 客房與設施實景"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080218/1/org/12551129.jpg",
-          "caption_zh": "コンフォートホテル那覇県庁前 | 客房與設施實景"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080218/1/org/12551127.jpg",
-          "caption_zh": "コンフォートホテル那覇県庁前 | 客房與設施實景"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080218/1/org/12551094.jpg",
-          "caption_zh": "コンフォートホテル那覇県庁前 | 客房與設施實景"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080218/3/org/10571982.jpg",
-          "caption_zh": "コンフォートホテル那覇県庁前 | ユニットバス"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080218/0/org/10571985.jpg",
-          "caption_zh": "コンフォートホテル那覇県庁前 | チョイスピロー"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080218/0/org/10571986.jpg",
-          "caption_zh": "コンフォートホテル那覇県庁前 | フットピロー"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080218/1/org/13243889.jpg",
-          "caption_zh": "コンフォートホテル那覇県庁前 | 客房與設施實景"
-        }
-      ],
-      "booking_url": "https://www.ikyu.com/00080218/?adc=1&cac=1&cbc=1&cid=20270114&cod=20270119&lc=5&ppc=2&rc=1&si=1&top=rooms",
-      "scraped_at": "2026-12-12T22:05:25.564881+00:00",
-      "fx_rate": 0.048544,
-      "period_bucket": "JAN_DIP",
-      "official_website_url": "https://www.choice-hotels.jp/",
-      "official_website_direct": true,
-      "google_hotels_url": "https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=%E3%82%B3%E3%83%B3%E3%83%95%E3%82%A9%E3%83%BC%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E9%82%A3%E8%A6%87%E7%9C%8C%E5%BA%81%E5%89%8D+2027-01-14+2027-01-19",
-      "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=%E3%82%B3%E3%83%B3%E3%83%95%E3%82%A9%E3%83%BC%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E9%82%A3%E8%A6%87%E7%9C%8C%E5%BA%81%E5%89%8D&checkin=2027-01-14&checkout=2027-01-19&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
-      "jalan_url": ""
-    },
-    {
-      "deal_id": "HTL-IKYU-KYO-20261223-059",
+      "deal_id": "HTL-IKYU-KYO-20261223-062",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "琵琶湖・おごと溫泉",
@@ -7643,7 +7564,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20261223-060",
+      "deal_id": "HTL-IKYU-SAP-20261223-063",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "十勝川・層雲峽溫泉",
@@ -7724,7 +7645,88 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20261223-061",
+      "deal_id": "HTL-IKYU-OKA-20270114-264",
+      "primary_source": "Ikyu.com",
+      "stay_type": "city",
+      "scenic_area": "市區",
+      "ikyu_area_hint": "city",
+      "hotel_name": "コンフォートホテル那覇県庁前",
+      "city": "Okinawa (Naha)",
+      "area": "沖縄都市モノレール県庁前駅より徒歩約3分",
+      "checkin": "2027-01-14",
+      "checkout": "2027-01-19",
+      "nights": 5,
+      "period": "jan_winter_dip",
+      "room_type": "2ベッド　【ツインエコノミー】（禁煙） 19m2 朝食付 | ポイント即時利用",
+      "child_policy_note": "Explicitly priced for 2A+2C (cac=1, cbc=1: elementary upper age 10 & lower age 7) on Ikyu.com.",
+      "list_total_jpy": 91200,
+      "net_jpy": 82080,
+      "list_total_hkd": 4427.21,
+      "rakuten_total_jpy": 91200,
+      "rakuten_total_hkd": 4427.21,
+      "per_night_hkd": 796.9,
+      "coupon_applied": "Instant Point 10.0% (-JPY 9,120)",
+      "post_coupon_total_hkd": 3984.49,
+      "benchmark_source": "Rakuten JP city-period 2A+2C median",
+      "benchmark_total_hkd": 3113.68,
+      "savings_vs_benchmark_pct": -28.0,
+      "deep_value_score": 45.7,
+      "rating": 4.43,
+      "review_count": 38,
+      "photo_candidates": [
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080218/1/org/12551092.jpg",
+          "caption_zh": "コンフォートホテル那覇県庁前 | 客房與設施實景"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080218/1/org/12551090.jpg",
+          "caption_zh": "コンフォートホテル那覇県庁前 | 客房與設施實景"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080218/1/org/12551133.jpg",
+          "caption_zh": "コンフォートホテル那覇県庁前 | 客房與設施實景"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080218/1/org/12551129.jpg",
+          "caption_zh": "コンフォートホテル那覇県庁前 | 客房與設施實景"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080218/1/org/12551127.jpg",
+          "caption_zh": "コンフォートホテル那覇県庁前 | 客房與設施實景"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080218/1/org/12551094.jpg",
+          "caption_zh": "コンフォートホテル那覇県庁前 | 客房與設施實景"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080218/3/org/10571982.jpg",
+          "caption_zh": "コンフォートホテル那覇県庁前 | ユニットバス"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080218/0/org/10571985.jpg",
+          "caption_zh": "コンフォートホテル那覇県庁前 | チョイスピロー"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080218/0/org/10571986.jpg",
+          "caption_zh": "コンフォートホテル那覇県庁前 | フットピロー"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00080218/1/org/13243889.jpg",
+          "caption_zh": "コンフォートホテル那覇県庁前 | 客房與設施實景"
+        }
+      ],
+      "booking_url": "https://www.ikyu.com/00080218/?adc=1&cac=1&cbc=1&cid=20270114&cod=20270119&lc=5&ppc=2&rc=1&si=1&top=rooms",
+      "scraped_at": "2026-12-12T22:05:25.564881+00:00",
+      "fx_rate": 0.048544,
+      "period_bucket": "JAN_DIP",
+      "official_website_url": "https://www.choice-hotels.jp/",
+      "official_website_direct": true,
+      "google_hotels_url": "https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=%E3%82%B3%E3%83%B3%E3%83%95%E3%82%A9%E3%83%BC%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E9%82%A3%E8%A6%87%E7%9C%8C%E5%BA%81%E5%89%8D+2027-01-14+2027-01-19",
+      "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=%E3%82%B3%E3%83%B3%E3%83%95%E3%82%A9%E3%83%BC%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E9%82%A3%E8%A6%87%E7%9C%8C%E5%BA%81%E5%89%8D&checkin=2027-01-14&checkout=2027-01-19&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
+      "jalan_url": ""
+    },
+    {
+      "deal_id": "HTL-IKYU-OSA-20261223-064",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -7805,7 +7807,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20261223-247",
+      "deal_id": "HTL-IKYU-SAP-20261223-265",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -7887,7 +7889,7 @@
       "yad_no": "304022"
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20261223-248",
+      "deal_id": "HTL-IKYU-OSA-20261223-266",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -7968,7 +7970,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20261223-062",
+      "deal_id": "HTL-IKYU-OKA-20261223-065",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "名護・本部海景度假村",
@@ -8049,7 +8051,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20261223-064",
+      "deal_id": "HTL-IKYU-SAP-20261223-066",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -8130,7 +8132,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20261223-065",
+      "deal_id": "HTL-IKYU-OKA-20261223-067",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "名護・本部海景度假村",
@@ -8211,7 +8213,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-066",
+      "deal_id": "HTL-IKYU-TOK-20261223-068",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "鬼怒川・日光・那須溫泉",
@@ -8292,7 +8294,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20261228-067",
+      "deal_id": "HTL-IKYU-SAP-20261228-069",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -8373,7 +8375,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20261223-249",
+      "deal_id": "HTL-IKYU-SAP-20261223-267",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -8454,7 +8456,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-KYO-20261223-250",
+      "deal_id": "HTL-IKYU-KYO-20261223-268",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -8535,7 +8537,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-FUK-20270215-065",
+      "deal_id": "HTL-IKYU-FUK-20270215-070",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -8616,7 +8618,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261228-068",
+      "deal_id": "HTL-IKYU-TOK-20261228-071",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -8697,7 +8699,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20270114-253",
+      "deal_id": "HTL-IKYU-OKA-20270114-269",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -8778,7 +8780,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20270114-066",
+      "deal_id": "HTL-IKYU-OKA-20270114-072",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -8859,88 +8861,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NAG-20270215-254",
-      "primary_source": "Ikyu.com",
-      "stay_type": "city",
-      "scenic_area": "市區",
-      "ikyu_area_hint": "city",
-      "hotel_name": "セトレ キャナル 名古屋",
-      "city": "Nagoya",
-      "area": "ささしまライブ駅から徒歩10分",
-      "checkin": "2027-02-15",
-      "checkout": "2027-02-20",
-      "nights": 5,
-      "period": "post_cny_dip",
-      "room_type": "コンセプトルーム／garage room／35平米 35m2 朝食付 | ポイント即時利用",
-      "child_policy_note": "Explicitly priced for 2A+2C (cac=1, cbc=1: elementary upper age 10 & lower age 7) on Ikyu.com.",
-      "list_total_jpy": 220800,
-      "net_jpy": 174432,
-      "list_total_hkd": 10718.52,
-      "rakuten_total_jpy": 220800,
-      "rakuten_total_hkd": 10718.52,
-      "per_night_hkd": 1693.53,
-      "coupon_applied": "Instant Point 21.0% (-JPY 46,368)",
-      "post_coupon_total_hkd": 8467.63,
-      "benchmark_source": "Rakuten JP city-period 2A+2C median",
-      "benchmark_total_hkd": 3371.19,
-      "savings_vs_benchmark_pct": -151.2,
-      "deep_value_score": 42.7,
-      "rating": 4.74,
-      "review_count": 23,
-      "photo_candidates": [
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc6/00082776/4/org/14304258.jpg",
-          "caption_zh": "セトレ キャナル 名古屋 | garage room"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc6/00082776/1/org/14188218.jpg",
-          "caption_zh": "セトレ キャナル 名古屋 | スーペリアツインルーム"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc6/00082776/1/org/14173535.jpg",
-          "caption_zh": "セトレ キャナル 名古屋 | noni room"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc6/00082776/1/org/14173534.jpg",
-          "caption_zh": "セトレ キャナル 名古屋 | Rust room"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc6/00082776/1/org/14173533.jpg",
-          "caption_zh": "セトレ キャナル 名古屋 | garage room"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc6/00082776/1/org/14173531.jpg",
-          "caption_zh": "セトレ キャナル 名古屋 | ダブルルーム"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc6/00082776/1/org/14173530.jpg",
-          "caption_zh": "セトレ キャナル 名古屋 | ハリウッドツインルーム"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc6/00082776/1/org/14145998.jpg",
-          "caption_zh": "セトレ キャナル 名古屋 | 客室からの眺望"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc6/00082776/0/org/14405131.jpg",
-          "caption_zh": "セトレ キャナル 名古屋 | Dinner"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc6/00082776/0/org/14396974.jpg",
-          "caption_zh": "セトレ キャナル 名古屋 | Dinner"
-        }
-      ],
-      "booking_url": "https://www.ikyu.com/00082776/?adc=1&cac=1&cbc=1&cid=20270215&cod=20270220&lc=5&ppc=2&rc=1&si=1&top=rooms",
-      "scraped_at": "2026-12-12T22:05:25.482597+00:00",
-      "fx_rate": 0.048544,
-      "period_bucket": "FEB_POST",
-      "official_website_url": "https://www.hotelsetre.com/nagoya/",
-      "official_website_direct": true,
-      "google_hotels_url": "https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=%E3%82%BB%E3%83%88%E3%83%AC+%E3%82%AD%E3%83%A3%E3%83%8A%E3%83%AB+%E5%90%8D%E5%8F%A4%E5%B1%8B+2027-02-15+2027-02-20",
-      "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=%E3%82%BB%E3%83%88%E3%83%AC+%E3%82%AD%E3%83%A3%E3%83%8A%E3%83%AB+%E5%90%8D%E5%8F%A4%E5%B1%8B&checkin=2027-02-15&checkout=2027-02-20&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
-      "jalan_url": ""
-    },
-    {
-      "deal_id": "HTL-IKYU-OKA-20261223-069",
+      "deal_id": "HTL-IKYU-OKA-20261223-073",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -9021,7 +8942,88 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20270114-068",
+      "deal_id": "HTL-IKYU-NAG-20270215-270",
+      "primary_source": "Ikyu.com",
+      "stay_type": "city",
+      "scenic_area": "市區",
+      "ikyu_area_hint": "city",
+      "hotel_name": "セトレ キャナル 名古屋",
+      "city": "Nagoya",
+      "area": "ささしまライブ駅から徒歩10分",
+      "checkin": "2027-02-15",
+      "checkout": "2027-02-20",
+      "nights": 5,
+      "period": "post_cny_dip",
+      "room_type": "コンセプトルーム／garage room／35平米 35m2 朝食付 | ポイント即時利用",
+      "child_policy_note": "Explicitly priced for 2A+2C (cac=1, cbc=1: elementary upper age 10 & lower age 7) on Ikyu.com.",
+      "list_total_jpy": 220800,
+      "net_jpy": 174432,
+      "list_total_hkd": 10718.52,
+      "rakuten_total_jpy": 220800,
+      "rakuten_total_hkd": 10718.52,
+      "per_night_hkd": 1693.53,
+      "coupon_applied": "Instant Point 21.0% (-JPY 46,368)",
+      "post_coupon_total_hkd": 8467.63,
+      "benchmark_source": "Rakuten JP city-period 2A+2C median",
+      "benchmark_total_hkd": 3371.19,
+      "savings_vs_benchmark_pct": -151.2,
+      "deep_value_score": 42.7,
+      "rating": 4.74,
+      "review_count": 23,
+      "photo_candidates": [
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc6/00082776/4/org/14304258.jpg",
+          "caption_zh": "セトレ キャナル 名古屋 | garage room"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc6/00082776/1/org/14188218.jpg",
+          "caption_zh": "セトレ キャナル 名古屋 | スーペリアツインルーム"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc6/00082776/1/org/14173535.jpg",
+          "caption_zh": "セトレ キャナル 名古屋 | noni room"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc6/00082776/1/org/14173534.jpg",
+          "caption_zh": "セトレ キャナル 名古屋 | Rust room"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc6/00082776/1/org/14173533.jpg",
+          "caption_zh": "セトレ キャナル 名古屋 | garage room"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc6/00082776/1/org/14173531.jpg",
+          "caption_zh": "セトレ キャナル 名古屋 | ダブルルーム"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc6/00082776/1/org/14173530.jpg",
+          "caption_zh": "セトレ キャナル 名古屋 | ハリウッドツインルーム"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc6/00082776/1/org/14145998.jpg",
+          "caption_zh": "セトレ キャナル 名古屋 | 客室からの眺望"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc6/00082776/0/org/14405131.jpg",
+          "caption_zh": "セトレ キャナル 名古屋 | Dinner"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc6/00082776/0/org/14396974.jpg",
+          "caption_zh": "セトレ キャナル 名古屋 | Dinner"
+        }
+      ],
+      "booking_url": "https://www.ikyu.com/00082776/?adc=1&cac=1&cbc=1&cid=20270215&cod=20270220&lc=5&ppc=2&rc=1&si=1&top=rooms",
+      "scraped_at": "2026-12-12T22:05:25.482597+00:00",
+      "fx_rate": 0.048544,
+      "period_bucket": "FEB_POST",
+      "official_website_url": "https://www.hotelsetre.com/nagoya/",
+      "official_website_direct": true,
+      "google_hotels_url": "https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=%E3%82%BB%E3%83%88%E3%83%AC+%E3%82%AD%E3%83%A3%E3%83%8A%E3%83%AB+%E5%90%8D%E5%8F%A4%E5%B1%8B+2027-02-15+2027-02-20",
+      "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=%E3%82%BB%E3%83%88%E3%83%AC+%E3%82%AD%E3%83%A3%E3%83%8A%E3%83%AB+%E5%90%8D%E5%8F%A4%E5%B1%8B&checkin=2027-02-15&checkout=2027-02-20&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
+      "jalan_url": ""
+    },
+    {
+      "deal_id": "HTL-IKYU-TOK-20270114-074",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "箱根溫泉",
@@ -9102,7 +9104,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20261228-070",
+      "deal_id": "HTL-IKYU-SAP-20261228-075",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -9183,7 +9185,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20261223-255",
+      "deal_id": "HTL-IKYU-OKA-20261223-271",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -9264,7 +9266,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20270114-070",
+      "deal_id": "HTL-IKYU-TOK-20270114-076",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "箱根溫泉",
@@ -9345,7 +9347,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20270215-071",
+      "deal_id": "HTL-IKYU-OSA-20270215-077",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -9426,7 +9428,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20270114-256",
+      "deal_id": "HTL-IKYU-TOK-20270114-272",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -9507,7 +9509,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NGN-20261223-074",
+      "deal_id": "HTL-IKYU-NGN-20261223-078",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "湯田中渋・別所溫泉",
@@ -9588,7 +9590,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-075",
+      "deal_id": "HTL-IKYU-TOK-20261223-079",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "強羅・宮ノ下溫泉",
@@ -9669,7 +9671,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20261228-257",
+      "deal_id": "HTL-IKYU-SAP-20261228-273",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -9750,7 +9752,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NGN-20270215-255",
+      "deal_id": "HTL-IKYU-NGN-20270215-274",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -9831,7 +9833,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20270114-256",
+      "deal_id": "HTL-IKYU-OKA-20270114-275",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -9912,7 +9914,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20261228-259",
+      "deal_id": "HTL-IKYU-SAP-20261228-276",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -9993,7 +9995,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20270215-257",
+      "deal_id": "HTL-IKYU-TOK-20270215-080",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -10074,7 +10076,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-FUK-20270114-073",
+      "deal_id": "HTL-IKYU-FUK-20270114-081",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -10155,7 +10157,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-260",
+      "deal_id": "HTL-IKYU-TOK-20261223-277",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -10236,7 +10238,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20270215-074",
+      "deal_id": "HTL-IKYU-OKA-20270215-082",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -10317,7 +10319,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NAG-20261223-077",
+      "deal_id": "HTL-IKYU-NAG-20261223-083",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "加賀・和倉溫泉",
@@ -10398,7 +10400,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-FUK-20270215-078",
+      "deal_id": "HTL-IKYU-FUK-20270215-084",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -10479,7 +10481,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20270114-076",
+      "deal_id": "HTL-IKYU-OSA-20270114-085",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -10560,7 +10562,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20270215-258",
+      "deal_id": "HTL-IKYU-OSA-20270215-278",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -10641,7 +10643,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-FUK-20270215-080",
+      "deal_id": "HTL-IKYU-FUK-20270215-086",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -10722,7 +10724,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20261223-080",
+      "deal_id": "HTL-IKYU-SAP-20261223-087",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "函館湯の川溫泉",
@@ -10803,7 +10805,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20270114-082",
+      "deal_id": "HTL-IKYU-OKA-20270114-088",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -10884,7 +10886,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20261223-081",
+      "deal_id": "HTL-IKYU-OKA-20261223-089",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "草津溫泉",
@@ -10965,7 +10967,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20261223-082",
+      "deal_id": "HTL-IKYU-OSA-20261223-090",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "南紀白濱・勝浦溫泉",
@@ -11046,7 +11048,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20261223-083",
+      "deal_id": "HTL-IKYU-OKA-20261223-091",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "讀谷・北谷海景度假村",
@@ -11127,7 +11129,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-084",
+      "deal_id": "HTL-IKYU-TOK-20261223-092",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "鬼怒川・日光・那須溫泉",
@@ -11208,7 +11210,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20270215-259",
+      "deal_id": "HTL-IKYU-OKA-20270215-279",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -11289,7 +11291,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20261223-085",
+      "deal_id": "HTL-IKYU-OSA-20261223-093",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "神戶六甲・寶塚・箕面溫泉",
@@ -11370,7 +11372,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-086",
+      "deal_id": "HTL-IKYU-TOK-20261223-094",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "湯河原溫泉",
@@ -11451,7 +11453,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20261223-087",
+      "deal_id": "HTL-IKYU-OKA-20261223-095",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "讀谷・北谷海景度假村",
@@ -11532,7 +11534,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20270215-088",
+      "deal_id": "HTL-IKYU-OKA-20270215-096",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -11613,7 +11615,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-KYO-20261223-088",
+      "deal_id": "HTL-IKYU-KYO-20261223-097",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "天橋立・夕日ヶ浦溫泉",
@@ -11694,7 +11696,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20261223-089",
+      "deal_id": "HTL-IKYU-OKA-20261223-098",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "名護・本部海景度假村",
@@ -11775,7 +11777,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NAG-20261223-090",
+      "deal_id": "HTL-IKYU-NAG-20261223-099",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "伊勢志摩・賢島溫泉",
@@ -11856,7 +11858,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20270114-263",
+      "deal_id": "HTL-IKYU-TOK-20270114-280",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -11937,7 +11939,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20261223-091",
+      "deal_id": "HTL-IKYU-OSA-20261223-100",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -12018,7 +12020,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20261223-092",
+      "deal_id": "HTL-IKYU-OSA-20261223-101",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "南紀白濱・勝浦溫泉",
@@ -12099,7 +12101,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NGN-20261223-093",
+      "deal_id": "HTL-IKYU-NGN-20261223-102",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "輕井澤・小諸溫泉",
@@ -12180,7 +12182,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20261223-262",
+      "deal_id": "HTL-IKYU-OKA-20261223-281",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -12261,7 +12263,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-FUK-20261228-263",
+      "deal_id": "HTL-IKYU-FUK-20261228-282",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -12342,7 +12344,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20270114-090",
+      "deal_id": "HTL-IKYU-OKA-20270114-103",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -12423,7 +12425,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20261223-095",
+      "deal_id": "HTL-IKYU-OKA-20261223-104",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "恩納村海景度假村",
@@ -12504,7 +12506,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-KYO-20261228-264",
+      "deal_id": "HTL-IKYU-KYO-20261228-283",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -12585,7 +12587,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-KYO-20261223-096",
+      "deal_id": "HTL-IKYU-NAG-20261223-105",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "あわら溫泉",
@@ -12666,7 +12668,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20261223-097",
+      "deal_id": "HTL-IKYU-OKA-20261223-106",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "讀谷・北谷海景度假村",
@@ -12747,7 +12749,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20270215-265",
+      "deal_id": "HTL-IKYU-OKA-20270215-284",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -12828,7 +12830,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20270215-266",
+      "deal_id": "HTL-IKYU-OKA-20270215-285",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -12909,7 +12911,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-KYO-20261223-266",
+      "deal_id": "HTL-IKYU-KYO-20261223-286",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -12990,7 +12992,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20270114-098",
+      "deal_id": "HTL-IKYU-OKA-20270114-107",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -13071,7 +13073,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20261223-267",
+      "deal_id": "HTL-IKYU-OKA-20261223-287",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -13152,7 +13154,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NAG-20261223-100",
+      "deal_id": "HTL-IKYU-NAG-20261223-108",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "飛驒高山・奧飛驒溫泉",
@@ -13233,7 +13235,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20261228-268",
+      "deal_id": "HTL-IKYU-OSA-20261228-288",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -13314,7 +13316,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NAG-20261223-101",
+      "deal_id": "HTL-IKYU-NAG-20261223-109",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "伊勢志摩・賢島溫泉",
@@ -13395,7 +13397,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NGN-20261223-102",
+      "deal_id": "HTL-IKYU-NGN-20261223-110",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "上諏訪・蓼科・白樺湖溫泉",
@@ -13476,7 +13478,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20261223-103",
+      "deal_id": "HTL-IKYU-OKA-20261223-111",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "名護・本部海景度假村",
@@ -13557,7 +13559,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20261223-104",
+      "deal_id": "HTL-IKYU-OKA-20261223-112",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -13638,7 +13640,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NGN-20261223-105",
+      "deal_id": "HTL-IKYU-NGN-20261223-113",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "松本/美ヶ原溫泉",
@@ -13719,7 +13721,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NGN-20261223-106",
+      "deal_id": "HTL-IKYU-NGN-20261223-114",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "上諏訪・蓼科・白樺湖溫泉",
@@ -13800,7 +13802,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NAG-20261223-107",
+      "deal_id": "HTL-IKYU-NAG-20261223-115",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "加賀・和倉溫泉",
@@ -13881,7 +13883,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20270215-105",
+      "deal_id": "HTL-IKYU-OKA-20270215-289",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -13962,7 +13964,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-108",
+      "deal_id": "HTL-IKYU-TOK-20261223-116",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "伊香保・四萬・水上溫泉",
@@ -14043,7 +14045,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20261223-109",
+      "deal_id": "HTL-IKYU-OKA-20261223-117",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "名護・本部海景度假村",
@@ -14124,7 +14126,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-110",
+      "deal_id": "HTL-IKYU-TOK-20261223-118",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "草津溫泉",
@@ -14206,7 +14208,7 @@
       "yad_no": "302253"
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20270114-110",
+      "deal_id": "HTL-IKYU-TOK-20270114-119",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "箱根溫泉",
@@ -14287,88 +14289,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20270215-269",
-      "primary_source": "Ikyu.com",
-      "stay_type": "city",
-      "scenic_area": "市區",
-      "ikyu_area_hint": "city",
-      "hotel_name": "ホテルグレイスリー札幌",
-      "city": "Sapporo",
-      "area": "札幌駅地下通路直結徒歩1分",
-      "checkin": "2027-02-15",
-      "checkout": "2027-02-20",
-      "nights": 5,
-      "period": "post_cny_dip",
-      "room_type": "・【2026年改装】【高層階】デラックスツイン禁煙・30平米 30m2 食事なし | タイムセール",
-      "child_policy_note": "Explicitly priced for 2A+2C (cac=1, cbc=1: elementary upper age 10 & lower age 7) on Ikyu.com.",
-      "list_total_jpy": 201400,
-      "net_jpy": 197372,
-      "list_total_hkd": 9776.76,
-      "rakuten_total_jpy": 201400,
-      "rakuten_total_hkd": 9776.76,
-      "per_night_hkd": 1916.25,
-      "coupon_applied": "Ikyu Time Sale (-5.0%) + Instant Point 2.0% (-JPY 4,028)",
-      "post_coupon_total_hkd": 9581.23,
-      "benchmark_source": "Rakuten Travel JP (post-VISAGLOBAL5)",
-      "benchmark_total_hkd": 5533.79,
-      "savings_vs_benchmark_pct": -73.1,
-      "deep_value_score": 32.4,
-      "rating": 4.19,
-      "review_count": 199,
-      "photo_candidates": [
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc4/00080284/1/org/13946866.jpg",
-          "caption_zh": "ホテルグレイスリー札幌 | 客房與設施實景"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc4/00080284/1/org/13946868.jpg",
-          "caption_zh": "ホテルグレイスリー札幌 | 客房與設施實景"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc4/00080284/1/org/13946863.jpg",
-          "caption_zh": "ホテルグレイスリー札幌 | 客房與設施實景"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc4/00080284/1/org/13946860.jpg",
-          "caption_zh": "ホテルグレイスリー札幌 | 客房與設施實景"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc4/00080284/1/org/13946859.jpg",
-          "caption_zh": "ホテルグレイスリー札幌 | 客房與設施實景"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc4/00080284/1/org/13946858.jpg",
-          "caption_zh": "ホテルグレイスリー札幌 | 客房與設施實景"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc4/00080284/1/org/13946857.jpg",
-          "caption_zh": "ホテルグレイスリー札幌 | 客房與設施實景"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc4/00080284/1/org/13946855.jpg",
-          "caption_zh": "ホテルグレイスリー札幌 | 客房與設施實景"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc4/00080284/0/org/13185903.jpg",
-          "caption_zh": "ホテルグレイスリー札幌 | 客房與設施實景"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc4/00080284/0/org/13185902.jpg",
-          "caption_zh": "ホテルグレイスリー札幌 | 客房與設施實景"
-        }
-      ],
-      "booking_url": "https://www.ikyu.com/00080284/?adc=1&cac=1&cbc=1&cid=20270215&cod=20270220&lc=5&ppc=2&rc=1&si=1&top=rooms",
-      "scraped_at": "2026-12-12T22:05:25.555340+00:00",
-      "fx_rate": 0.048544,
-      "period_bucket": "FEB_POST",
-      "official_website_url": "https://washington-hotels.jp/",
-      "official_website_direct": true,
-      "google_hotels_url": "https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=%E3%83%9B%E3%83%86%E3%83%AB%E3%82%B0%E3%83%AC%E3%82%A4%E3%82%B9%E3%83%AA%E3%83%BC%E6%9C%AD%E5%B9%8C+2027-02-15+2027-02-20",
-      "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=%E3%83%9B%E3%83%86%E3%83%AB%E3%82%B0%E3%83%AC%E3%82%A4%E3%82%B9%E3%83%AA%E3%83%BC%E6%9C%AD%E5%B9%8C&checkin=2027-02-15&checkout=2027-02-20&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
-      "jalan_url": ""
-    },
-    {
-      "deal_id": "HTL-IKYU-TOK-20261223-111",
+      "deal_id": "HTL-IKYU-TOK-20261223-120",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "伊豆溫泉",
@@ -14449,7 +14370,88 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20261228-112",
+      "deal_id": "HTL-IKYU-SAP-20270215-290",
+      "primary_source": "Ikyu.com",
+      "stay_type": "city",
+      "scenic_area": "市區",
+      "ikyu_area_hint": "city",
+      "hotel_name": "ホテルグレイスリー札幌",
+      "city": "Sapporo",
+      "area": "札幌駅地下通路直結徒歩1分",
+      "checkin": "2027-02-15",
+      "checkout": "2027-02-20",
+      "nights": 5,
+      "period": "post_cny_dip",
+      "room_type": "・【2026年改装】【高層階】デラックスツイン禁煙・30平米 30m2 食事なし | タイムセール",
+      "child_policy_note": "Explicitly priced for 2A+2C (cac=1, cbc=1: elementary upper age 10 & lower age 7) on Ikyu.com.",
+      "list_total_jpy": 201400,
+      "net_jpy": 197372,
+      "list_total_hkd": 9776.76,
+      "rakuten_total_jpy": 201400,
+      "rakuten_total_hkd": 9776.76,
+      "per_night_hkd": 1916.25,
+      "coupon_applied": "Ikyu Time Sale (-5.0%) + Instant Point 2.0% (-JPY 4,028)",
+      "post_coupon_total_hkd": 9581.23,
+      "benchmark_source": "Rakuten Travel JP (post-VISAGLOBAL5)",
+      "benchmark_total_hkd": 5533.79,
+      "savings_vs_benchmark_pct": -73.1,
+      "deep_value_score": 32.4,
+      "rating": 4.19,
+      "review_count": 199,
+      "photo_candidates": [
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc4/00080284/1/org/13946866.jpg",
+          "caption_zh": "ホテルグレイスリー札幌 | 客房與設施實景"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc4/00080284/1/org/13946868.jpg",
+          "caption_zh": "ホテルグレイスリー札幌 | 客房與設施實景"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc4/00080284/1/org/13946863.jpg",
+          "caption_zh": "ホテルグレイスリー札幌 | 客房與設施實景"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc4/00080284/1/org/13946860.jpg",
+          "caption_zh": "ホテルグレイスリー札幌 | 客房與設施實景"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc4/00080284/1/org/13946859.jpg",
+          "caption_zh": "ホテルグレイスリー札幌 | 客房與設施實景"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc4/00080284/1/org/13946858.jpg",
+          "caption_zh": "ホテルグレイスリー札幌 | 客房與設施實景"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc4/00080284/1/org/13946857.jpg",
+          "caption_zh": "ホテルグレイスリー札幌 | 客房與設施實景"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc4/00080284/1/org/13946855.jpg",
+          "caption_zh": "ホテルグレイスリー札幌 | 客房與設施實景"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc4/00080284/0/org/13185903.jpg",
+          "caption_zh": "ホテルグレイスリー札幌 | 客房與設施實景"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc4/00080284/0/org/13185902.jpg",
+          "caption_zh": "ホテルグレイスリー札幌 | 客房與設施實景"
+        }
+      ],
+      "booking_url": "https://www.ikyu.com/00080284/?adc=1&cac=1&cbc=1&cid=20270215&cod=20270220&lc=5&ppc=2&rc=1&si=1&top=rooms",
+      "scraped_at": "2026-12-12T22:05:25.555340+00:00",
+      "fx_rate": 0.048544,
+      "period_bucket": "FEB_POST",
+      "official_website_url": "https://washington-hotels.jp/",
+      "official_website_direct": true,
+      "google_hotels_url": "https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=%E3%83%9B%E3%83%86%E3%83%AB%E3%82%B0%E3%83%AC%E3%82%A4%E3%82%B9%E3%83%AA%E3%83%BC%E6%9C%AD%E5%B9%8C+2027-02-15+2027-02-20",
+      "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=%E3%83%9B%E3%83%86%E3%83%AB%E3%82%B0%E3%83%AC%E3%82%A4%E3%82%B9%E3%83%AA%E3%83%BC%E6%9C%AD%E5%B9%8C&checkin=2027-02-15&checkout=2027-02-20&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
+      "jalan_url": ""
+    },
+    {
+      "deal_id": "HTL-IKYU-OKA-20261228-121",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -14530,7 +14532,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NGN-20261223-113",
+      "deal_id": "HTL-IKYU-NGN-20261223-122",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "上諏訪・蓼科・白樺湖溫泉",
@@ -14611,7 +14613,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NAG-20261223-114",
+      "deal_id": "HTL-IKYU-NAG-20261223-123",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "伊勢志摩・賢島溫泉",
@@ -14692,7 +14694,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20261223-115",
+      "deal_id": "HTL-IKYU-OKA-20261223-124",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "恩納村海景度假村",
@@ -14773,7 +14775,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-116",
+      "deal_id": "HTL-IKYU-TOK-20261223-125",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "修善寺・伊豆長岡溫泉",
@@ -14854,7 +14856,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20261228-271",
+      "deal_id": "HTL-IKYU-OKA-20261228-291",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -14935,7 +14937,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-117",
+      "deal_id": "HTL-IKYU-TOK-20261223-126",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "伊豆高原溫泉",
@@ -15016,7 +15018,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-FUK-20270114-271",
+      "deal_id": "HTL-IKYU-FUK-20270114-292",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -15097,7 +15099,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20261223-118",
+      "deal_id": "HTL-IKYU-OKA-20261223-127",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "讀谷・北谷海景度假村",
@@ -15178,7 +15180,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-119",
+      "deal_id": "HTL-IKYU-TOK-20261223-128",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "鬼怒川・日光・那須溫泉",
@@ -15259,7 +15261,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20270114-116",
+      "deal_id": "HTL-IKYU-TOK-20270114-129",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "仙石原溫泉",
@@ -15340,7 +15342,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-120",
+      "deal_id": "HTL-IKYU-TOK-20261223-130",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "伊東溫泉",
@@ -15422,7 +15424,7 @@
       "yad_no": "384645"
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-121",
+      "deal_id": "HTL-IKYU-TOK-20261223-131",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "鬼怒川・日光・那須溫泉",
@@ -15503,7 +15505,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NAG-20261223-122",
+      "deal_id": "HTL-IKYU-NAG-20261223-132",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "飛驒高山・奧飛驒溫泉",
@@ -15584,7 +15586,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NAG-20261223-123",
+      "deal_id": "HTL-IKYU-NAG-20261223-133",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "飛驒高山・奧飛驒溫泉",
@@ -15665,7 +15667,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-124",
+      "deal_id": "HTL-IKYU-TOK-20261223-134",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "鬼怒川・日光・那須溫泉",
@@ -15746,7 +15748,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NGN-20261223-125",
+      "deal_id": "HTL-IKYU-NGN-20261223-135",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "上諏訪・蓼科・白樺湖溫泉",
@@ -15827,7 +15829,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NGN-20261223-126",
+      "deal_id": "HTL-IKYU-NGN-20261223-136",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "輕井澤・小諸溫泉",
@@ -15908,7 +15910,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-127",
+      "deal_id": "HTL-IKYU-TOK-20261223-137",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "下田・稻取・河津溫泉",
@@ -15989,7 +15991,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NGN-20261223-128",
+      "deal_id": "HTL-IKYU-NGN-20261223-138",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "上諏訪・蓼科・白樺湖溫泉",
@@ -16071,7 +16073,7 @@
       "yad_no": "349122"
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20261223-129",
+      "deal_id": "HTL-IKYU-SAP-20261223-139",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "小樽・二世古溫泉",
@@ -16152,7 +16154,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20261223-130",
+      "deal_id": "HTL-IKYU-OKA-20261223-140",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "輕井澤・小諸溫泉",
@@ -16233,7 +16235,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-131",
+      "deal_id": "HTL-IKYU-TOK-20261223-141",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "伊豆高原溫泉",
@@ -16314,7 +16316,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NGN-20261223-132",
+      "deal_id": "HTL-IKYU-NGN-20261223-142",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "上諏訪・蓼科・白樺湖溫泉",
@@ -16395,7 +16397,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-133",
+      "deal_id": "HTL-IKYU-TOK-20261223-143",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "下田・稻取・河津溫泉",
@@ -16476,7 +16478,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20270114-127",
+      "deal_id": "HTL-IKYU-TOK-20270114-144",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "強羅・宮ノ下溫泉",
@@ -16557,7 +16559,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20270114-130",
+      "deal_id": "HTL-IKYU-TOK-20270114-145",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "強羅・宮ノ下溫泉",
@@ -16638,7 +16640,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20261223-134",
+      "deal_id": "HTL-IKYU-OSA-20261223-146",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "南紀白濱・勝浦溫泉",
@@ -16719,7 +16721,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-135",
+      "deal_id": "HTL-IKYU-TOK-20261223-147",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "伊東溫泉",
@@ -16800,7 +16802,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20261223-136",
+      "deal_id": "HTL-IKYU-OSA-20261223-148",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "南紀白濱・勝浦溫泉",
@@ -16881,7 +16883,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-FUK-20261223-137",
+      "deal_id": "HTL-IKYU-FUK-20261223-149",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -16962,7 +16964,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20261223-138",
+      "deal_id": "HTL-IKYU-SAP-20261223-150",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "函館湯の川溫泉",
@@ -17043,7 +17045,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NGN-20261223-139",
+      "deal_id": "HTL-IKYU-NGN-20261223-151",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "上諏訪・蓼科・白樺湖溫泉",
@@ -17124,7 +17126,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NAG-20261223-140",
+      "deal_id": "HTL-IKYU-NAG-20261223-152",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "鳥羽溫泉",
@@ -17205,7 +17207,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20261223-141",
+      "deal_id": "HTL-IKYU-OSA-20261223-153",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "淡路島溫泉",
@@ -17286,7 +17288,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-142",
+      "deal_id": "HTL-IKYU-TOK-20261223-154",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "鬼怒川・日光・那須溫泉",
@@ -17367,7 +17369,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20261228-273",
+      "deal_id": "HTL-IKYU-OKA-20261228-293",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -17448,7 +17450,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-FUK-20261223-143",
+      "deal_id": "HTL-IKYU-FUK-20261223-155",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "嬉野・武雄溫泉",
@@ -17529,7 +17531,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NAG-20261223-144",
+      "deal_id": "HTL-IKYU-NAG-20261223-156",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "飛驒高山・奧飛驒溫泉",
@@ -17610,7 +17612,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20261223-145",
+      "deal_id": "HTL-IKYU-OSA-20261223-157",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "城崎・但馬溫泉",
@@ -17691,7 +17693,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20261223-146",
+      "deal_id": "HTL-IKYU-OSA-20261223-158",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "淡路島溫泉",
@@ -17772,7 +17774,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20270114-151",
+      "deal_id": "HTL-IKYU-TOK-20270114-159",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "箱根湯本溫泉",
@@ -17853,7 +17855,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20261223-147",
+      "deal_id": "HTL-IKYU-OSA-20261223-160",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "南紀白濱・勝浦溫泉",
@@ -17934,7 +17936,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-148",
+      "deal_id": "HTL-IKYU-TOK-20261223-161",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "鬼怒川・日光・那須溫泉",
@@ -18015,7 +18017,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-FUK-20261223-149",
+      "deal_id": "HTL-IKYU-FUK-20261223-162",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "原鶴・筑後川溫泉",
@@ -18096,7 +18098,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20261223-150",
+      "deal_id": "HTL-IKYU-SAP-20261223-163",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "函館湯の川溫泉",
@@ -18177,7 +18179,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20261223-151",
+      "deal_id": "HTL-IKYU-OSA-20261223-164",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "南紀白濱・勝浦溫泉",
@@ -18258,7 +18260,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20261223-152",
+      "deal_id": "HTL-IKYU-SAP-20261223-165",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -18339,7 +18341,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NAG-20261223-153",
+      "deal_id": "HTL-IKYU-NAG-20261223-166",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "伊勢志摩・賢島溫泉",
@@ -18420,7 +18422,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-KYO-20261223-154",
+      "deal_id": "HTL-IKYU-NAG-20261223-167",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "あわら溫泉",
@@ -18502,7 +18504,7 @@
       "yad_no": "314440"
     },
     {
-      "deal_id": "HTL-IKYU-NAG-20261223-155",
+      "deal_id": "HTL-IKYU-NAG-20261223-168",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "加賀・和倉溫泉",
@@ -18583,7 +18585,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-156",
+      "deal_id": "HTL-IKYU-TOK-20261223-169",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "伊豆溫泉",
@@ -18664,7 +18666,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20261223-157",
+      "deal_id": "HTL-IKYU-OSA-20261223-170",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "南紀白濱・勝浦溫泉",
@@ -18745,7 +18747,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NGN-20261223-158",
+      "deal_id": "HTL-IKYU-NGN-20261223-171",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "上諏訪・蓼科・白樺湖溫泉",
@@ -18826,7 +18828,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-FUK-20261223-159",
+      "deal_id": "HTL-IKYU-FUK-20261223-172",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -18907,7 +18909,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NGN-20261223-160",
+      "deal_id": "HTL-IKYU-NGN-20261223-173",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -18988,7 +18990,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20261223-161",
+      "deal_id": "HTL-IKYU-SAP-20261223-174",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "函館湯の川溫泉",
@@ -19069,7 +19071,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20261223-162",
+      "deal_id": "HTL-IKYU-OKA-20261223-175",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "讀谷・北谷海景度假村",
@@ -19150,7 +19152,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-163",
+      "deal_id": "HTL-IKYU-TOK-20261223-176",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "修善寺・伊豆長岡溫泉",
@@ -19231,7 +19233,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NAG-20261223-164",
+      "deal_id": "HTL-IKYU-NAG-20261223-177",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "加賀・和倉溫泉",
@@ -19312,7 +19314,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NAG-20261223-165",
+      "deal_id": "HTL-IKYU-NAG-20261223-178",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "伊勢志摩・賢島溫泉",
@@ -19393,7 +19395,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20261223-166",
+      "deal_id": "HTL-IKYU-OSA-20261223-179",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "淡路島溫泉",
@@ -19474,7 +19476,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-KYO-20261223-167",
+      "deal_id": "HTL-IKYU-KYO-20261223-180",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "嵐山・湯之花溫泉",
@@ -19556,7 +19558,7 @@
       "yad_no": "357641"
     },
     {
-      "deal_id": "HTL-IKYU-FUK-20261223-168",
+      "deal_id": "HTL-IKYU-FUK-20261223-181",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "指宿・霧島溫泉",
@@ -19637,7 +19639,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-169",
+      "deal_id": "HTL-IKYU-TOK-20261223-182",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "伊東溫泉",
@@ -19718,7 +19720,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-170",
+      "deal_id": "HTL-IKYU-TOK-20261223-183",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "鬼怒川・日光・那須溫泉",
@@ -19799,7 +19801,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-FUK-20261223-274",
+      "deal_id": "HTL-IKYU-FUK-20261223-294",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -19880,7 +19882,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NAG-20261223-171",
+      "deal_id": "HTL-IKYU-NAG-20261223-184",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "飛驒高山・奧飛驒溫泉",
@@ -19961,7 +19963,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NAG-20270215-180",
+      "deal_id": "HTL-IKYU-NAG-20270215-185",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -20042,7 +20044,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-173",
+      "deal_id": "HTL-IKYU-TOK-20261223-186",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "下田・稻取・河津溫泉",
@@ -20123,7 +20125,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NAG-20261223-174",
+      "deal_id": "HTL-IKYU-NAG-20261223-187",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "蒲郡・南知多・犬山溫泉",
@@ -20204,7 +20206,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20261223-175",
+      "deal_id": "HTL-IKYU-OSA-20261223-188",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "淡路島溫泉",
@@ -20285,7 +20287,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-176",
+      "deal_id": "HTL-IKYU-TOK-20261223-189",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "伊香保・四萬・水上溫泉",
@@ -20366,7 +20368,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-177",
+      "deal_id": "HTL-IKYU-TOK-20261223-190",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "鬼怒川・日光・那須溫泉",
@@ -20447,7 +20449,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NAG-20261223-178",
+      "deal_id": "HTL-IKYU-NAG-20261223-191",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "濱名湖・舘山寺溫泉",
@@ -20528,7 +20530,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-179",
+      "deal_id": "HTL-IKYU-TOK-20261223-192",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "草津溫泉",
@@ -20609,7 +20611,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NAG-20261223-180",
+      "deal_id": "HTL-IKYU-NAG-20261223-193",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "伊勢志摩・賢島溫泉",
@@ -20690,7 +20692,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NAG-20261223-181",
+      "deal_id": "HTL-IKYU-NAG-20261223-194",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "加賀・和倉溫泉",
@@ -20771,7 +20773,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-182",
+      "deal_id": "HTL-IKYU-TOK-20261223-195",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "西伊豆・堂ヶ島・土肥溫泉",
@@ -20852,7 +20854,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20261223-183",
+      "deal_id": "HTL-IKYU-OKA-20261223-196",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "讀谷・北谷海景度假村",
@@ -20933,7 +20935,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20261223-184",
+      "deal_id": "HTL-IKYU-OSA-20261223-197",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "淡路島溫泉",
@@ -21014,7 +21016,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-KYO-20261223-185",
+      "deal_id": "HTL-IKYU-KYO-20261223-198",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "天橋立・夕日ヶ浦溫泉",
@@ -21095,7 +21097,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-186",
+      "deal_id": "HTL-IKYU-TOK-20261223-199",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "熱海溫泉",
@@ -21176,7 +21178,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20270114-194",
+      "deal_id": "HTL-IKYU-TOK-20270114-200",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "箱根湯本溫泉",
@@ -21257,7 +21259,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20261228-187",
+      "deal_id": "HTL-IKYU-OKA-20261228-201",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -21338,7 +21340,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-KYO-20261223-188",
+      "deal_id": "HTL-IKYU-KYO-20261223-202",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "天橋立・夕日ヶ浦溫泉",
@@ -21419,7 +21421,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NAG-20261223-189",
+      "deal_id": "HTL-IKYU-NAG-20261223-203",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "加賀・和倉溫泉",
@@ -21500,7 +21502,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-190",
+      "deal_id": "HTL-IKYU-TOK-20261223-204",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "熱海溫泉",
@@ -21581,7 +21583,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-191",
+      "deal_id": "HTL-IKYU-TOK-20261223-205",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "越後湯澤・月岡溫泉",
@@ -21662,7 +21664,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20261223-192",
+      "deal_id": "HTL-IKYU-OKA-20261223-206",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "讀谷・北谷海景度假村",
@@ -21743,7 +21745,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20261223-193",
+      "deal_id": "HTL-IKYU-OSA-20261223-207",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "有馬溫泉",
@@ -21825,7 +21827,7 @@
       "yad_no": "349968"
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20261228-194",
+      "deal_id": "HTL-IKYU-OSA-20261228-208",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -21906,7 +21908,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-195",
+      "deal_id": "HTL-IKYU-TOK-20261223-209",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "伊香保・四萬・水上溫泉",
@@ -21987,7 +21989,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20270114-203",
+      "deal_id": "HTL-IKYU-TOK-20270114-210",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "強羅・宮ノ下溫泉",
@@ -22068,7 +22070,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NGN-20261223-196",
+      "deal_id": "HTL-IKYU-NGN-20261223-211",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "輕井澤・小諸溫泉",
@@ -22149,7 +22151,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20270114-204",
+      "deal_id": "HTL-IKYU-TOK-20270114-212",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "箱根湯本溫泉",
@@ -22230,88 +22232,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-197",
-      "primary_source": "Ikyu.com",
-      "stay_type": "onsen_scenic",
-      "scenic_area": "箱根湯本溫泉",
-      "ikyu_area_hint": "hakone_yumoto",
-      "hotel_name": "ヒルトン小田原リゾート&スパ",
-      "city": "Tokyo",
-      "area": "小田原・根府川",
-      "checkin": "2026-12-23",
-      "checkout": "2026-12-28",
-      "nights": 5,
-      "period": "leg1_23dec_28dec",
-      "room_type": "＜全室オーシャンビュー＞ドッグフレンドリールーム（禁煙） 54m2 食事なし | ポイント即時利用",
-      "child_policy_note": "Explicitly priced for 2A+2C (cac=1, cbc=1: elementary upper age 10 & lower age 7) on Ikyu.com.",
-      "list_total_jpy": 598028,
-      "net_jpy": 598028,
-      "list_total_hkd": 29030.67,
-      "rakuten_total_jpy": 598028,
-      "rakuten_total_hkd": 29030.67,
-      "per_night_hkd": 5806.13,
-      "coupon_applied": "Ikyu Instant Point Discount",
-      "post_coupon_total_hkd": 29030.67,
-      "benchmark_source": "Rakuten JP onsen-period 2A+2C median",
-      "benchmark_total_hkd": 5695.07,
-      "savings_vs_benchmark_pct": -409.7,
-      "deep_value_score": 20.2,
-      "rating": 4.23,
-      "review_count": 81,
-      "photo_candidates": [
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000770/1/org/10143026.jpg",
-          "caption_zh": "ヒルトン小田原リゾート&スパ | ヒルトンツイン(禁煙)"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000770/1/org/10463262.jpg",
-          "caption_zh": "ヒルトン小田原リゾート&スパ | コーナーツイン(禁煙)"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000770/1/org/10470101.jpg",
-          "caption_zh": "ヒルトン小田原リゾート&スパ | スーペリアツイン(禁煙)"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000770/1/org/13469216.jpg",
-          "caption_zh": "ヒルトン小田原リゾート&スパ | 和洋室デラックス(禁煙)"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000770/1/org/12090177.jpg",
-          "caption_zh": "ヒルトン小田原リゾート&スパ | ジャパニーズコーナースイート(禁煙)"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000770/1/org/10518255.jpg",
-          "caption_zh": "ヒルトン小田原リゾート&スパ | 和洋室コーナースイート(禁煙)"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000770/1/org/10513435.jpg",
-          "caption_zh": "ヒルトン小田原リゾート&スパ | 和洋室プレミアムスイート(禁煙)"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000770/1/org/13698854.jpg",
-          "caption_zh": "ヒルトン小田原リゾート&スパ | ヒルトンアクセシブルツイン"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000770/1/org/13698855.jpg",
-          "caption_zh": "ヒルトン小田原リゾート&スパ | ヒルトンアクセシブルツイン"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000770/1/org/12895204.jpg",
-          "caption_zh": "ヒルトン小田原リゾート&スパ | 溫泉與設施實景"
-        }
-      ],
-      "booking_url": "https://www.ikyu.com/00000770/?adc=1&cac=1&cbc=1&cid=20261223&cod=20261228&lc=5&ppc=2&rc=1&si=1&top=rooms",
-      "scraped_at": "2026-12-11T11:03:44.589179+00:00",
-      "fx_rate": 0.048544,
-      "period_bucket": "XMAS",
-      "official_website_url": "https://hiltonhotels.jp/",
-      "official_website_direct": true,
-      "google_hotels_url": "https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=%E3%83%92%E3%83%AB%E3%83%88%E3%83%B3%E5%B0%8F%E7%94%B0%E5%8E%9F%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88%26%E3%82%B9%E3%83%91+2026-12-23+2026-12-28",
-      "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=%E3%83%92%E3%83%AB%E3%83%88%E3%83%B3%E5%B0%8F%E7%94%B0%E5%8E%9F%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88%26%E3%82%B9%E3%83%91&checkin=2026-12-23&checkout=2026-12-28&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
-      "jalan_url": ""
-    },
-    {
-      "deal_id": "HTL-IKYU-TOK-20261223-198",
+      "deal_id": "HTL-IKYU-TOK-20261223-213",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "房總鴨川溫泉",
@@ -22392,7 +22313,88 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-SAP-20261223-199",
+      "deal_id": "HTL-IKYU-TOK-20261223-295",
+      "primary_source": "Ikyu.com",
+      "stay_type": "onsen_scenic",
+      "scenic_area": "箱根湯本溫泉",
+      "ikyu_area_hint": "hakone_yumoto",
+      "hotel_name": "ヒルトン小田原リゾート&スパ",
+      "city": "Tokyo",
+      "area": "小田原・根府川",
+      "checkin": "2026-12-23",
+      "checkout": "2026-12-28",
+      "nights": 5,
+      "period": "leg1_23dec_28dec",
+      "room_type": "＜全室オーシャンビュー＞ドッグフレンドリールーム（禁煙） 54m2 食事なし | ポイント即時利用",
+      "child_policy_note": "Explicitly priced for 2A+2C (cac=1, cbc=1: elementary upper age 10 & lower age 7) on Ikyu.com.",
+      "list_total_jpy": 598028,
+      "net_jpy": 598028,
+      "list_total_hkd": 29030.67,
+      "rakuten_total_jpy": 598028,
+      "rakuten_total_hkd": 29030.67,
+      "per_night_hkd": 5806.13,
+      "coupon_applied": "Ikyu Instant Point Discount",
+      "post_coupon_total_hkd": 29030.67,
+      "benchmark_source": "Rakuten JP onsen-period 2A+2C median",
+      "benchmark_total_hkd": 5695.07,
+      "savings_vs_benchmark_pct": -409.7,
+      "deep_value_score": 20.2,
+      "rating": 4.23,
+      "review_count": 81,
+      "photo_candidates": [
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000770/1/org/10143026.jpg",
+          "caption_zh": "ヒルトン小田原リゾート&スパ | ヒルトンツイン(禁煙)"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000770/1/org/10463262.jpg",
+          "caption_zh": "ヒルトン小田原リゾート&スパ | コーナーツイン(禁煙)"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000770/1/org/10470101.jpg",
+          "caption_zh": "ヒルトン小田原リゾート&スパ | スーペリアツイン(禁煙)"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000770/1/org/13469216.jpg",
+          "caption_zh": "ヒルトン小田原リゾート&スパ | 和洋室デラックス(禁煙)"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000770/1/org/12090177.jpg",
+          "caption_zh": "ヒルトン小田原リゾート&スパ | ジャパニーズコーナースイート(禁煙)"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000770/1/org/10518255.jpg",
+          "caption_zh": "ヒルトン小田原リゾート&スパ | 和洋室コーナースイート(禁煙)"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000770/1/org/10513435.jpg",
+          "caption_zh": "ヒルトン小田原リゾート&スパ | 和洋室プレミアムスイート(禁煙)"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000770/1/org/13698854.jpg",
+          "caption_zh": "ヒルトン小田原リゾート&スパ | ヒルトンアクセシブルツイン"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000770/1/org/13698855.jpg",
+          "caption_zh": "ヒルトン小田原リゾート&スパ | ヒルトンアクセシブルツイン"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000770/1/org/12895204.jpg",
+          "caption_zh": "ヒルトン小田原リゾート&スパ | 溫泉與設施實景"
+        }
+      ],
+      "booking_url": "https://www.ikyu.com/00000770/?adc=1&cac=1&cbc=1&cid=20261223&cod=20261228&lc=5&ppc=2&rc=1&si=1&top=rooms",
+      "scraped_at": "2026-12-11T11:03:44.589179+00:00",
+      "fx_rate": 0.048544,
+      "period_bucket": "XMAS",
+      "official_website_url": "https://hiltonhotels.jp/",
+      "official_website_direct": true,
+      "google_hotels_url": "https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=%E3%83%92%E3%83%AB%E3%83%88%E3%83%B3%E5%B0%8F%E7%94%B0%E5%8E%9F%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88%26%E3%82%B9%E3%83%91+2026-12-23+2026-12-28",
+      "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=%E3%83%92%E3%83%AB%E3%83%88%E3%83%B3%E5%B0%8F%E7%94%B0%E5%8E%9F%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88%26%E3%82%B9%E3%83%91&checkin=2026-12-23&checkout=2026-12-28&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
+      "jalan_url": ""
+    },
+    {
+      "deal_id": "HTL-IKYU-SAP-20261223-214",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "函館湯の川溫泉",
@@ -22473,7 +22475,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NAG-20261223-200",
+      "deal_id": "HTL-IKYU-NAG-20261223-215",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "鳥羽溫泉",
@@ -22554,7 +22556,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20261223-201",
+      "deal_id": "HTL-IKYU-OSA-20261223-216",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "淡路島溫泉",
@@ -22635,7 +22637,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-202",
+      "deal_id": "HTL-IKYU-TOK-20261223-217",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "熱海溫泉",
@@ -22716,7 +22718,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OKA-20261223-203",
+      "deal_id": "HTL-IKYU-OKA-20261223-218",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "讀谷・北谷海景度假村",
@@ -22797,7 +22799,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NGN-20261223-204",
+      "deal_id": "HTL-IKYU-NGN-20261223-219",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "上諏訪・蓼科・白樺湖溫泉",
@@ -22878,7 +22880,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20261223-205",
+      "deal_id": "HTL-IKYU-OSA-20261223-220",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "南紀白濱・勝浦溫泉",
@@ -22959,7 +22961,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-206",
+      "deal_id": "HTL-IKYU-TOK-20261223-221",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "熱海溫泉",
@@ -23040,7 +23042,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-OSA-20261223-207",
+      "deal_id": "HTL-IKYU-OSA-20261223-222",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "神戶六甲・寶塚・箕面溫泉",
@@ -23121,7 +23123,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-208",
+      "deal_id": "HTL-IKYU-TOK-20261223-223",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "伊豆高原溫泉",
@@ -23202,7 +23204,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-NAG-20261223-209",
+      "deal_id": "HTL-IKYU-NAG-20261223-224",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "鳥羽溫泉",
@@ -23283,7 +23285,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-210",
+      "deal_id": "HTL-IKYU-TOK-20261223-225",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "草津溫泉",
@@ -23364,7 +23366,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-211",
+      "deal_id": "HTL-IKYU-TOK-20261223-226",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "熱海溫泉",
@@ -23445,7 +23447,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-KYO-20261228-212",
+      "deal_id": "HTL-IKYU-KYO-20261228-227",
       "primary_source": "Ikyu.com",
       "stay_type": "city",
       "scenic_area": "市區",
@@ -23526,7 +23528,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20270114-275",
+      "deal_id": "HTL-IKYU-TOK-20270114-296",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "強羅・宮ノ下溫泉",
@@ -23607,7 +23609,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-213",
+      "deal_id": "HTL-IKYU-TOK-20261223-228",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "西伊豆・堂ヶ島・土肥溫泉",
@@ -23688,7 +23690,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20270114-221",
+      "deal_id": "HTL-IKYU-TOK-20270114-229",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "強羅・宮ノ下溫泉",
@@ -23770,7 +23772,88 @@
       "yad_no": "371898"
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-214",
+      "deal_id": "HTL-IKYU-TOK-20261223-230",
+      "primary_source": "Ikyu.com",
+      "stay_type": "onsen_scenic",
+      "scenic_area": "草津溫泉",
+      "ikyu_area_hint": "kusatsu",
+      "hotel_name": "湯宿 季の庭(共立リゾート)",
+      "city": "Tokyo",
+      "area": "草津",
+      "checkin": "2026-12-23",
+      "checkout": "2026-12-28",
+      "nights": 5,
+      "period": "leg1_23dec_28dec",
+      "room_type": "温泉露天風呂付き和洋室B（4名定員）40～46平米 40m2 食事なし | ポイント即時利用",
+      "child_policy_note": "Explicitly priced for 2A+2C (cac=1, cbc=1: elementary upper age 10 & lower age 7) on Ikyu.com.",
+      "list_total_jpy": 1104186,
+      "net_jpy": 899797,
+      "list_total_hkd": 53601.61,
+      "rakuten_total_jpy": 1104186,
+      "rakuten_total_hkd": 53601.61,
+      "per_night_hkd": 8735.95,
+      "coupon_applied": "Instant Point 18.5% (-JPY 204,389)",
+      "post_coupon_total_hkd": 43679.75,
+      "benchmark_source": "Rakuten JP onsen-period 2A+2C median",
+      "benchmark_total_hkd": 5695.07,
+      "savings_vs_benchmark_pct": -666.9,
+      "deep_value_score": 15.9,
+      "rating": 3.92,
+      "review_count": 79,
+      "photo_candidates": [
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00001698/1/org/10263052.jpg",
+          "caption_zh": "湯宿 季の庭(共立リゾート) | 温泉露天風呂付きダブルルーム(2名定員)"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00001698/1/org/11481835.jpg",
+          "caption_zh": "湯宿 季の庭(共立リゾート) | 温泉露天風呂付きダブルルーム(2名定員)"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00001698/1/org/11710629.jpg",
+          "caption_zh": "湯宿 季の庭(共立リゾート) | 温泉露天風呂付き和洋室A(3名定員)"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00001698/1/org/10263058.jpg",
+          "caption_zh": "湯宿 季の庭(共立リゾート) | 溫泉與設施實景"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00001698/1/org/10263063.jpg",
+          "caption_zh": "湯宿 季の庭(共立リゾート) | 溫泉與設施實景"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00001698/1/org/10276809.jpg",
+          "caption_zh": "湯宿 季の庭(共立リゾート) | 温泉露天風呂付き和洋室(4名定員)...40平米"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00001698/1/org/10276828.jpg",
+          "caption_zh": "湯宿 季の庭(共立リゾート) | 温泉露天風呂付きスイートルーム...5名定員"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00001698/1/org/10306317.jpg",
+          "caption_zh": "湯宿 季の庭(共立リゾート) | 【上層階】温泉露天風呂付きスイートルーム"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00001698/1/org/10351422.jpg",
+          "caption_zh": "湯宿 季の庭(共立リゾート) | 温泉露天風呂付きデラックススイートルーム"
+        },
+        {
+          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00001698/3/org/11716957.jpg",
+          "caption_zh": "湯宿 季の庭(共立リゾート) | 溫泉與設施實景"
+        }
+      ],
+      "booking_url": "https://www.ikyu.com/00001698/?adc=1&cac=1&cbc=1&cid=20261223&cod=20261228&lc=5&ppc=2&rc=1&si=1&top=rooms",
+      "scraped_at": "2026-12-11T11:03:44.622841+00:00",
+      "fx_rate": 0.048544,
+      "period_bucket": "XMAS",
+      "official_website_url": "https://dormy-hotels.com/",
+      "official_website_direct": true,
+      "google_hotels_url": "https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=%E6%B9%AF%E5%AE%BF+%E5%AD%A3%E3%81%AE%E5%BA%AD%28%E5%85%B1%E7%AB%8B%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88%29+2026-12-23+2026-12-28",
+      "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=%E6%B9%AF%E5%AE%BF+%E5%AD%A3%E3%81%AE%E5%BA%AD%28%E5%85%B1%E7%AB%8B%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88%29&checkin=2026-12-23&checkout=2026-12-28&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
+      "jalan_url": ""
+    },
+    {
+      "deal_id": "HTL-IKYU-TOK-20261223-297",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "強羅・宮ノ下溫泉",
@@ -23852,88 +23935,7 @@
       "yad_no": "371898"
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-215",
-      "primary_source": "Ikyu.com",
-      "stay_type": "onsen_scenic",
-      "scenic_area": "草津溫泉",
-      "ikyu_area_hint": "kusatsu",
-      "hotel_name": "湯宿 季の庭(共立リゾート)",
-      "city": "Tokyo",
-      "area": "草津",
-      "checkin": "2026-12-23",
-      "checkout": "2026-12-28",
-      "nights": 5,
-      "period": "leg1_23dec_28dec",
-      "room_type": "温泉露天風呂付き和洋室B（4名定員）40～46平米 40m2 食事なし | ポイント即時利用",
-      "child_policy_note": "Explicitly priced for 2A+2C (cac=1, cbc=1: elementary upper age 10 & lower age 7) on Ikyu.com.",
-      "list_total_jpy": 1104186,
-      "net_jpy": 899797,
-      "list_total_hkd": 53601.61,
-      "rakuten_total_jpy": 1104186,
-      "rakuten_total_hkd": 53601.61,
-      "per_night_hkd": 8735.95,
-      "coupon_applied": "Instant Point 18.5% (-JPY 204,389)",
-      "post_coupon_total_hkd": 43679.75,
-      "benchmark_source": "Rakuten JP onsen-period 2A+2C median",
-      "benchmark_total_hkd": 5695.07,
-      "savings_vs_benchmark_pct": -666.9,
-      "deep_value_score": 15.9,
-      "rating": 3.92,
-      "review_count": 79,
-      "photo_candidates": [
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00001698/1/org/10263052.jpg",
-          "caption_zh": "湯宿 季の庭(共立リゾート) | 温泉露天風呂付きダブルルーム(2名定員)"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00001698/1/org/11481835.jpg",
-          "caption_zh": "湯宿 季の庭(共立リゾート) | 温泉露天風呂付きダブルルーム(2名定員)"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00001698/1/org/11710629.jpg",
-          "caption_zh": "湯宿 季の庭(共立リゾート) | 温泉露天風呂付き和洋室A(3名定員)"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00001698/1/org/10263058.jpg",
-          "caption_zh": "湯宿 季の庭(共立リゾート) | 溫泉與設施實景"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00001698/1/org/10263063.jpg",
-          "caption_zh": "湯宿 季の庭(共立リゾート) | 溫泉與設施實景"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00001698/1/org/10276809.jpg",
-          "caption_zh": "湯宿 季の庭(共立リゾート) | 温泉露天風呂付き和洋室(4名定員)...40平米"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00001698/1/org/10276828.jpg",
-          "caption_zh": "湯宿 季の庭(共立リゾート) | 温泉露天風呂付きスイートルーム...5名定員"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00001698/1/org/10306317.jpg",
-          "caption_zh": "湯宿 季の庭(共立リゾート) | 【上層階】温泉露天風呂付きスイートルーム"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00001698/1/org/10351422.jpg",
-          "caption_zh": "湯宿 季の庭(共立リゾート) | 温泉露天風呂付きデラックススイートルーム"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc8/00001698/3/org/11716957.jpg",
-          "caption_zh": "湯宿 季の庭(共立リゾート) | 溫泉與設施實景"
-        }
-      ],
-      "booking_url": "https://www.ikyu.com/00001698/?adc=1&cac=1&cbc=1&cid=20261223&cod=20261228&lc=5&ppc=2&rc=1&si=1&top=rooms",
-      "scraped_at": "2026-12-11T11:03:44.622841+00:00",
-      "fx_rate": 0.048544,
-      "period_bucket": "XMAS",
-      "official_website_url": "https://dormy-hotels.com/",
-      "official_website_direct": true,
-      "google_hotels_url": "https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=%E6%B9%AF%E5%AE%BF+%E5%AD%A3%E3%81%AE%E5%BA%AD%28%E5%85%B1%E7%AB%8B%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88%29+2026-12-23+2026-12-28",
-      "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=%E6%B9%AF%E5%AE%BF+%E5%AD%A3%E3%81%AE%E5%BA%AD%28%E5%85%B1%E7%AB%8B%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88%29&checkin=2026-12-23&checkout=2026-12-28&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
-      "jalan_url": ""
-    },
-    {
-      "deal_id": "HTL-IKYU-OSA-20261223-216",
+      "deal_id": "HTL-IKYU-OSA-20261223-231",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "城崎・但馬溫泉",
@@ -24014,7 +24016,7 @@
       "jalan_url": ""
     },
     {
-      "deal_id": "HTL-IKYU-TOK-20261223-217",
+      "deal_id": "HTL-IKYU-TOK-20261223-232",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
       "scenic_area": "河口湖・山中湖溫泉",
