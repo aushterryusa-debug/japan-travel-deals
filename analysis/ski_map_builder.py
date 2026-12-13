@@ -21,29 +21,39 @@ html,body{width:100%;height:100dvh;overflow:hidden;font-family:-apple-system,Bli
 .bm-btn.on,.flt-btn.on{background:#0F2D52;color:#fff;border-color:#0F2D52}
 .chip-strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%;pointer-events:auto}
 .chip-strip::-webkit-scrollbar{display:none}
-.pin-wrap{display:flex;align-items:center;gap:4px;transform:translate(-13px,-13px)}
-.pin-num{width:26px;height:26px;border-radius:999px;color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);flex:0 0 26px}
+.pin-wrap{display:flex;align-items:center;gap:4px;transform:translate(-22px,-12px)}
+.pin-num{height:24px;padding:0 6px;border-radius:999px;color:#fff;font-weight:800;font-size:11px;display:inline-flex;align-items:center;justify-content:center;gap:2px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);white-space:nowrap}
 .pin-num.star{box-shadow:0 0 0 2.5px #FACC15,0 2px 8px rgba(0,0,0,.4)}
-.pin-num.sel{transform:scale(1.22);box-shadow:0 0 0 3px #111827,0 4px 12px rgba(0,0,0,.45)}
+.pin-num.sel{transform:scale(1.18);box-shadow:0 0 0 3px #111827,0 4px 12px rgba(0,0,0,.45)}
 .pin-lbl{background:rgba(255,255,255,.94);color:#0F172A;font-size:11px;font-weight:700;padding:2px 6px;border-radius:6px;border:1px solid rgba(15,23,42,.22);white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.htl-wrap{display:flex;align-items:center;gap:3px;transform:translate(-11px,-11px)}
+.htl-dot{width:22px;height:22px;border-radius:999px;background:#EA580C;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(154,52,18,.48);flex:0 0 22px}
+.htl-dot.sel{transform:scale(1.22);box-shadow:0 0 0 2.5px #111827,0 3px 10px rgba(0,0,0,.45)}
+.htl-lbl{background:rgba(255,247,237,.96);color:#9A3412;font-size:10.5px;font-weight:700;padding:1.5px 5px;border-radius:6px;border:1px solid #FDBA74;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.18)}
 .anchor-wrap{display:flex;align-items:center;gap:4px;transform:translate(-14px,-14px)}
 .anchor-dot{width:28px;height:28px;border-radius:8px;color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 .anchor-lbl{background:#0F172A;color:#fff;font-size:11.5px;font-weight:800;padding:3px 7px;border-radius:6px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.28)}
-.detail-card{position:fixed;left:12px;bottom:12px;z-index:520;width:min(430px,calc(100vw - 24px));max-height:54dvh;overflow-y:auto;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border:1px solid #CBD5E1;border-radius:14px;padding:12px 14px;box-shadow:0 12px 32px rgba(15,23,42,.25)}
+.detail-card{position:fixed;left:12px;bottom:12px;z-index:520;width:min(450px,calc(100vw - 24px));max-height:60dvh;overflow-y:auto;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border:1px solid #CBD5E1;border-radius:14px;padding:12px 14px;box-shadow:0 12px 32px rgba(15,23,42,.25)}
 .detail-card[hidden]{display:none}
 .dc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .dc-close{border:none;background:#F1F5F9;color:#334155;width:28px;height:28px;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer;flex:0 0 28px}
 .dc-badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
 .tag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:#EFF6FF;color:#1D4ED8}
-.tag-g{background:#DCFCE7;color:#166534}.tag-o{background:#FEF3C7;color:#92400E}
+.tag-g{background:#DCFCE7;color:#166534}.tag-b{background:#E0F2FE;color:#0369A1}.tag-o{background:#FEF3C7;color:#92400E}.tag-r{background:#FEE2E2;color:#B91C1C}
 .dc-ja{font-size:15px;font-weight:800;color:#0F172A;line-height:1.35}
 .dc-zh{font-size:12.5px;font-weight:700;color:#334155;margin:2px 0 6px}
 .dc-meta{font-size:12px;color:#334155;line-height:1.45;margin-bottom:4px}
+.dc-hi{border-radius:8px;padding:7px 9px;margin:6px 0;font-size:12px;line-height:1.45;border:1px solid #CBD5E1}
+.dc-hi-slope{background:#F0FDF4;border-color:#86EFAC;color:#14532D}
+.dc-hi-slope.warn{background:#FFFBEB;border-color:#FCD34D;color:#78350F}
+.dc-hi-bus{background:#EFF6FF;border-color:#93C5FD;color:#1E3A8A}
+.dc-hi-bus.warn{background:#FFF7ED;border-color:#FDBA74;color:#9A3412}
 .dc-transit{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:7px 9px;margin:7px 0;font-size:12px;line-height:1.45}
 .dc-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
-.act-btn{text-align:center;text-decoration:none;font-size:12px;font-weight:700;padding:7px 8px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;color:#0F2D52}
+.act-btn{text-align:center;text-decoration:none;font-size:11.5px;font-weight:700;padding:7px 8px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;color:#0F2D52}
 .act-btn.pri{background:#0F2D52;color:#fff;border-color:#0F2D52}
-.list-drawer{position:fixed;right:12px;top:116px;bottom:12px;z-index:510;width:min(340px,calc(100vw - 24px));background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border:1px solid #CBD5E1;border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.22);display:flex;flex-direction:column;overflow:hidden}
+.act-btn.bus{background:#0284C7;color:#fff;border-color:#0284C7}
+.list-drawer{position:fixed;right:12px;top:116px;bottom:64px;z-index:510;width:min(340px,calc(100vw - 24px));background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border:1px solid #CBD5E1;border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.22);display:flex;flex-direction:column;overflow:hidden}
 .list-drawer[hidden]{display:none}
 .ld-head{padding:9px 12px;border-bottom:1px solid #E2E8F0;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px;color:#0F2D52}
 .ld-body{overflow-y:auto;padding:6px}
@@ -51,14 +61,17 @@ html,body{width:100%;height:100dvh;overflow:hidden;font-family:-apple-system,Bli
 .ld-row:hover,.ld-row.sel{background:#EFF6FF}
 .ld-num{width:22px;height:22px;border-radius:999px;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 22px;margin-top:2px}
 .ld-txt{min-width:0}.ld-ja{font-size:12px;font-weight:700;color:#0F172A;line-height:1.3}.ld-sub{font-size:11px;color:#475569;margin-top:2px}
-.leaflet-top.leaflet-left{top:auto;bottom:14px;left:auto;right:12px}
+.legend-pill{position:fixed;right:12px;bottom:24px;z-index:480;max-width:calc(100vw - 24px);background:rgba(15,23,42,.92);color:#F8FAFC;backdrop-filter:blur(8px);font-size:11px;font-weight:700;line-height:1.4;padding:6px 11px;border-radius:999px;box-shadow:0 4px 14px rgba(15,23,42,.28)}
+.leaflet-top.leaflet-left{top:auto;bottom:68px;left:auto;right:12px}
 @media (max-width:640px){
   .top-bar{top:6px;left:6px;right:6px;gap:5px}
   .pill-card{padding:5px 8px;gap:5px}
   .brand{font-size:12.5px}
   .bm-btn,.flt-btn{font-size:11.5px;padding:4px 8px}
-  .detail-card{left:8px;right:8px;bottom:8px;width:auto;max-height:48dvh}
+  .detail-card{left:8px;right:8px;bottom:8px;width:auto;max-height:54dvh}
   .list-drawer{top:124px;right:8px;left:8px;width:auto;bottom:8px}
+  .legend-pill{left:8px;right:8px;bottom:22px;border-radius:10px;font-size:10.5px;padding:5px 8px}
+  .leaflet-top.leaflet-left{bottom:88px;right:8px}
 }
 """
 
@@ -66,13 +79,18 @@ _JS = r"""
 (function () {
   "use strict";
   const RESORTS = Array.isArray(window.SKI_RESORTS) ? window.SKI_RESORTS : [];
-  const CORRIDOR_COLORS = {
-    GIFU_HIDA: "#D97706",
-    HOKURIKU: "#DC2626",
-    NAGANO_WEST_EAST: "#0284C7",
-    NAGANO_NORTH: "#7C3AED",
-    MYOKO: "#059669",
+  const TIER_COLORS = { S: "#16A34A", A: "#0284C7", B: "#D97706" };
+  const TIER_BADGES = {
+    S: ["tag-g", "🟢 S級大人小童零經驗首選"],
+    A: ["tag-b", "🔵 A級初學友善"],
+    B: ["tag-o", "⚠️ B級斜度偏急"],
   };
+  const BUS_BADGES = {
+    no_rsv: ["tag-g", "🟢 巴士免預約/純鐵路"],
+    rsv_req: ["tag-o", "🟠 須事前預約巴士"],
+    tour_taxi: ["tag-r", "⚠️ 需直通巴或轉的士"],
+  };
+  const HASH_FILTERS = { "#beginner": "TIER_S", "#best": "BEST_FIT", "#no-rsv": "NO_RSV" };
   const BASEMAPS = {
     gmap_zh: { url: "https://mt1.google.com/vt/lyrs=m&hl=zh-TW&x={x}&y={y}&z={z}", maxZoom: 20, attr: "Map data &copy; Google" },
     gmap_ja: { url: "https://mt1.google.com/vt/lyrs=m&hl=ja&x={x}&y={y}&z={z}", maxZoom: 20, attr: "Map data &copy; Google (日本語)" },
@@ -91,15 +109,17 @@ _JS = r"""
     { color: "#0284C7", name: "長野＋北陸新幹線東線：名古屋 ➔ 松本 ➔ 長野・上越妙高 ➔ 北陸新幹線直達小松 KMQ", pts: [[35.1709,136.8815],[36.2308,137.9645],[36.6431,138.1887],[36.88631,138.15349],[36.9899,138.18214],[36.7017,137.2133],[36.578,136.648],[36.3946,136.4065]] },
   ];
 
-  const st = { filter: "ALL", basemap: "gmap_zh", showLabels: true, showList: false, selectedId: null, tileErr: 0, fallback: false };
+  const st = { filter: "ALL", basemap: "gmap_zh", showHotels: true, showLabels: true, showList: false, selectedId: null, tileErr: 0, fallback: false };
   const byId = (id) => document.getElementById(id);
   const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const fmtBusLbl = (r) => { const raw = r.bus_official_label_zh || "官方巴士預約"; return /^[🚌🚆🎿]/.test(raw) ? raw : `🚌 ${raw}`; };
 
   const map = L.map("map", { center: [36.22, 137.45], zoom: 8, zoomControl: true, attributionControl: true });
   let tileLayer = null;
   const lineLayer = L.layerGroup().addTo(map);
   const anchorLayer = L.layerGroup().addTo(map);
   const skiLayer = L.layerGroup().addTo(map);
+  const hotelLayer = L.layerGroup().addTo(map);
 
   function setBasemap(key) {
     const bm = BASEMAPS[key] || BASEMAPS.gmap_zh;
@@ -116,7 +136,7 @@ _JS = r"""
   function drawStatic() {
     lineLayer.clearLayers(); anchorLayer.clearLayers();
     CORRIDOR_LINES.forEach((c) => {
-      L.polyline(c.pts, { color: c.color, weight: 2.5, opacity: 0.55, dashArray: "7, 6" }).bindTooltip(c.name, { sticky: true }).addTo(lineLayer);
+      L.polyline(c.pts, { color: c.color, weight: 2.5, opacity: 0.5, dashArray: "7, 6" }).bindTooltip(c.name, { sticky: true }).addTo(lineLayer);
     });
     ANCHORS.forEach((a) => {
       const icon = L.divIcon({
@@ -130,8 +150,12 @@ _JS = r"""
   function filteredResorts() {
     return RESORTS.map((r, i) => ({ ...r, idx: i + 1 })).filter((r) => {
       if (st.filter === "ALL") return true;
-      if (st.filter === "NGO_KMQ") return Boolean(r.ngo_kmq_fit);
-      if (st.filter === "DIRECT") return r.access_type === "direct";
+      if (st.filter === "TIER_S") return r.beginner_tier === "S";
+      if (st.filter === "BEST_FIT") return r.beginner_tier === "S" && Boolean(r.ngo_kmq_fit) && r.bus_booking_status !== "tour_taxi";
+      if (st.filter === "NO_RSV") return r.bus_booking_status === "no_rsv";
+      if (st.filter === "RSV_REQ") return r.bus_booking_status === "rsv_req";
+      if (st.filter === "TIER_A") return r.beginner_tier === "A";
+      if (st.filter === "TIER_B") return r.beginner_tier === "B";
       return r.corridor === st.filter;
     });
   }
@@ -152,31 +176,39 @@ _JS = r"""
   function showDetail(r) {
     st.selectedId = r.resort_id;
     const card = byId("detail-card");
-    const isDirect = r.access_type === "direct";
-    const star = r.ngo_kmq_fit ? '<span class="tag tag-o">⭐ 名古屋→小松順路</span>' : "";
+    const tierCol = TIER_COLORS[r.beginner_tier] || "#0284C7";
+    const [tCls, tTxt] = TIER_BADGES[r.beginner_tier] || TIER_BADGES.A;
+    const [bCls, bTxt] = BUS_BADGES[r.bus_booking_status] || BUS_BADGES.rsv_req;
+    const star = r.ngo_kmq_fit ? '<span class="tag tag-o">⭐ 順路小松</span>' : "";
+    const hotelJa = r.hotel_ja || r.name_ja;
+    const linkZh = r.link_zh || (r.access_type === "direct" ? "徒歩0-3分直結" : "接駁車／至近");
     card.innerHTML = `
       <div class="dc-head">
         <div class="dc-badges">
-          <span class="tag" style="background:${CORRIDOR_COLORS[r.corridor] || "#0284C7"};color:#fff">#${r.idx}</span>
-          <span class="tag ${isDirect ? "tag-g" : ""}">${isDirect ? "⛷️ ゲレンデ直結・徒歩0-3分" : "🚌 溫泉宿送迎／至近"}</span>
+          <span class="tag" style="background:${tierCol};color:#fff">#${r.idx}</span>
+          <span class="tag ${tCls}">${tTxt}</span>
+          <span class="tag ${bCls}">${bTxt}</span>
           ${star}
         </div>
         <button type="button" class="dc-close" id="dc-close-btn" aria-label="關閉">✕</button>
       </div>
       <div class="dc-ja">${esc(r.name_ja)}</div>
       <div class="dc-zh">${esc(r.title_zh)}</div>
-      <div class="dc-meta">🎿 <b>スキー場：</b>${esc(r.ski_ja)}</div>
-      <div class="dc-meta">♨️ <b>温泉・源泉：</b>${esc(r.onsen_ja)}</div>
-      <div class="dc-meta">⛄ <b>親子玩雪：</b>${esc(r.kids_zh)}</div>
-      <div class="dc-meta">❄️ <b>12月下旬雪況：</b>${esc(r.dec_snow_zh)}</div>
-      <div class="dc-meta">${esc(r.summary_zh)}</div>
+      <div class="dc-meta">⛷️ <b>滑雪場：</b>${esc(r.ski_ja)}</div>
+      <div class="dc-meta">♨️ <b>溫泉酒店：</b>${esc(hotelJa)}（${esc(r.onsen_ja)}）</div>
+      <div class="dc-meta">🔗 <b>雪場⇄酒店距離：</b>${esc(linkZh)}</div>
+      <div class="dc-hi dc-hi-slope${r.beginner_tier === "B" ? " warn" : ""}">🔰 <b>大人＋小童初學斜度：</b>${esc(r.beginner_slope_ja || r.kids_zh)}</div>
+      <div class="dc-hi dc-hi-bus${r.bus_booking_status === "no_rsv" ? "" : " warn"}">🚌 <b>免自駕巴士預約＆班次：</b>${esc(r.bus_booking_zh || r.from_nagoya_zh)}</div>
+      <div class="dc-meta">⛄ ${esc(r.kids_zh)} ｜ ❄️ ${esc(r.dec_snow_zh)}</div>
       <div class="dc-transit">
         <div>🚆 <b>名古屋出發：</b>${esc(r.from_nagoya_zh)}</div>
         <div style="margin-top:3px">✈️ <b>往小松機場 KMQ：</b>${esc(r.to_komatsu_zh)}</div>
       </div>
       <div class="dc-actions">
         <a class="act-btn pri" target="_blank" rel="noopener noreferrer" href="${esc(r.jalan_2a2c_url)}">🏨 Jalan 2大2小 查房</a>
-        <a class="act-btn" target="_blank" rel="noopener noreferrer" href="${esc(r.maps_url)}">📍 Google Maps 開啟</a>
+        <a class="act-btn bus" target="_blank" rel="noopener noreferrer" href="${esc(r.bus_official_url || r.maps_url)}">${esc(fmtBusLbl(r))}</a>
+        <a class="act-btn" target="_blank" rel="noopener noreferrer" href="${esc(r.ski_maps_url || r.maps_url)}">⛷️ Google Maps 睇滑雪場</a>
+        <a class="act-btn" target="_blank" rel="noopener noreferrer" href="${esc(r.hotel_maps_url || r.maps_url)}">♨️ Google Maps 睇溫泉酒店</a>
         <a class="act-btn" target="_blank" rel="noopener noreferrer" href="${esc(r.gmap_from_nagoya_url)}">🚆 名古屋出發路線</a>
         <a class="act-btn" target="_blank" rel="noopener noreferrer" href="${esc(r.gmap_to_komatsu_url)}">✈️ 往小松機場路線</a>
       </div>`;
@@ -188,44 +220,86 @@ _JS = r"""
 
   function plotPins(shouldFit) {
     skiLayer.clearLayers();
+    hotelLayer.clearLayers();
     const list = filteredResorts();
     const bounds = L.latLngBounds([[35.1709, 136.8815], [36.3946, 136.4065]]);
     const occ = [];
-    const showTxt = st.showLabels;
+    const zoom = map.getZoom();
     list.forEach((r) => {
-      bounds.extend([r.lat, r.lng]);
-      const col = CORRIDOR_COLORS[r.corridor] || "#0284C7";
+      const sLat = Number(r.ski_lat ?? r.lat), sLng = Number(r.ski_lng ?? r.lng);
+      const hLat = Number(r.hotel_lat ?? r.lat), hLng = Number(r.hotel_lng ?? r.lng);
+      const tierCol = TIER_COLORS[r.beginner_tier] || "#0284C7";
       const sel = st.selectedId === r.resort_id;
-      const ll = separatePx(r.lat, r.lng, occ, 26);
-      const lbl = (showTxt || sel) ? `<span class="pin-lbl">${esc(r.pin_short_zh)}${r.ngo_kmq_fit ? " ⭐" : ""}</span>` : "";
-      const icon = L.divIcon({
-        className: "", iconSize: [26, 26], iconAnchor: [0, 0],
-        html: `<div class="pin-wrap"><span class="pin-num${r.ngo_kmq_fit ? " star" : ""}${sel ? " sel" : ""}" style="background:${col}">${r.idx}</span>${lbl}</div>`,
+      bounds.extend([sLat, sLng]);
+      if (st.showHotels) bounds.extend([hLat, hLng]);
+
+      L.circle([sLat, sLng], {
+        radius: 600, color: tierCol, weight: sel ? 3 : 2, fillColor: "#38BDF8", fillOpacity: sel ? 0.3 : 0.22,
+      }).on("click", () => showDetail(r)).addTo(skiLayer);
+
+      const sLL = separatePx(sLat, sLng, occ, 26);
+      const sLbl = (st.showLabels || sel) ? `<span class="pin-lbl">⛷️ ${esc(r.pin_short_zh)}${r.ngo_kmq_fit ? " ⭐" : ""}</span>` : "";
+      const sIcon = L.divIcon({
+        className: "", iconSize: [44, 24], iconAnchor: [0, 0],
+        html: `<div class="pin-wrap"><span class="pin-num${r.ngo_kmq_fit ? " star" : ""}${sel ? " sel" : ""}" style="background:${tierCol}">⛷️ #${r.idx}</span>${sLbl}</div>`,
       });
-      const m = L.marker(ll, { icon, zIndexOffset: sel ? 600 : 350 });
-      m.on("click", () => showDetail(r));
-      m.addTo(skiLayer);
+      L.marker(sLL, { icon: sIcon, zIndexOffset: sel ? 650 : 380 })
+        .bindTooltip(`⛷️ ${r.ski_ja}（${r.beginner_tier || "A"}級）`, { direction: "top", offset: [0, -14] })
+        .on("click", () => showDetail(r))
+        .addTo(skiLayer);
+
+      if (st.showHotels) {
+        const hotelJa = r.hotel_ja || r.name_ja;
+        const linkZh = r.link_zh || (r.access_type === "direct" ? "徒歩0-3分直結" : "接駁車／至近");
+        const isDirect = r.access_type === "direct";
+        const connOpts = isDirect
+          ? { color: "#16A34A", weight: sel ? 4 : 2.5, opacity: 0.9 }
+          : { color: "#EA580C", weight: sel ? 4 : 2.5, opacity: 0.9, dashArray: "6,5" };
+        L.polyline([[sLat, sLng], [hLat, hLng]], connOpts)
+          .bindTooltip(`${r.ski_ja} ⇄ ${hotelJa}：${linkZh}`, { sticky: true })
+          .addTo(hotelLayer);
+
+        const hLL = separatePx(hLat, hLng, occ, 20);
+        const hLbl = (zoom >= 11 || sel) ? `<span class="htl-lbl">♨️ ${esc(hotelJa)}</span>` : "";
+        const hIcon = L.divIcon({
+          className: "", iconSize: [22, 22], iconAnchor: [0, 0],
+          html: `<div class="htl-wrap"><span class="htl-dot${sel ? " sel" : ""}">♨️</span>${hLbl}</div>`,
+        });
+        L.marker(hLL, { icon: hIcon, zIndexOffset: sel ? 620 : 320 })
+          .bindTooltip(`♨️ ${hotelJa}（${linkZh}）`, { direction: "top", offset: [0, -10] })
+          .on("click", () => showDetail(r))
+          .addTo(hotelLayer);
+      }
     });
-    if (shouldFit && bounds.isValid()) map.fitBounds(bounds, { paddingTopLeft: [24, 118], paddingBottomRight: [24, 34], maxZoom: 10 });
+    if (shouldFit && bounds.isValid()) map.fitBounds(bounds, { paddingTopLeft: [24, 124], paddingBottomRight: [24, 64], maxZoom: 10 });
   }
 
   function renderList() {
     const body = byId("ld-body");
     const list = filteredResorts();
-    byId("ld-title").textContent = `⛷️ 名古屋以北滑雪溫泉渡假村 (${list.length} 間)`;
+    byId("ld-title").textContent = `⛷️♨️ 名古屋以北滑雪溫泉 (${list.length} 間)`;
     body.innerHTML = "";
     list.forEach((r) => {
+      const tierCol = TIER_COLORS[r.beginner_tier] || "#0284C7";
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "ld-row" + (st.selectedId === r.resort_id ? " sel" : "");
-      btn.innerHTML = `<span class="ld-num" style="background:${CORRIDOR_COLORS[r.corridor] || "#0284C7"}">${r.idx}</span><div class="ld-txt"><div class="ld-ja">${esc(r.name_ja)}</div><div class="ld-sub">${r.ngo_kmq_fit ? "⭐ 順路小松 · " : ""}${esc(r.onsen_ja.slice(0, 28))}</div></div>`;
+      btn.innerHTML = `<span class="ld-num" style="background:${tierCol}">${r.idx}</span><div class="ld-txt"><div class="ld-ja">${esc(r.name_ja)}</div><div class="ld-sub">${esc(r.beginner_tier || "A")}級${r.ngo_kmq_fit ? " · ⭐順路小松" : ""} · ${esc((r.link_zh || r.onsen_ja || "").slice(0, 26))}</div></div>`;
       btn.addEventListener("click", () => {
-        map.setView([r.lat, r.lng], Math.max(map.getZoom(), 10), { animate: true });
+        const sLat = Number(r.ski_lat ?? r.lat), sLng = Number(r.ski_lng ?? r.lng);
+        map.setView([sLat, sLng], Math.max(map.getZoom(), 12), { animate: true });
         showDetail(r);
         if (window.innerWidth <= 640) { st.showList = false; syncListDrawer(); }
       });
       body.appendChild(btn);
     });
+  }
+
+  function setFilter(flt, shouldFit) {
+    st.filter = flt || "ALL";
+    document.querySelectorAll(".flt-btn[data-flt]").forEach((x) => x.classList.toggle("on", x.dataset.flt === st.filter));
+    plotPins(shouldFit);
+    renderList();
   }
 
   function syncListDrawer() {
@@ -234,11 +308,12 @@ _JS = r"""
   }
 
   document.querySelectorAll(".bm-btn[data-bm]").forEach((b) => b.addEventListener("click", () => setBasemap(b.dataset.bm)));
-  document.querySelectorAll(".flt-btn[data-flt]").forEach((b) => b.addEventListener("click", () => {
-    st.filter = b.dataset.flt;
-    document.querySelectorAll(".flt-btn[data-flt]").forEach((x) => x.classList.toggle("on", x === b));
-    plotPins(true); renderList();
-  }));
+  document.querySelectorAll(".flt-btn[data-flt]").forEach((b) => b.addEventListener("click", () => setFilter(b.dataset.flt, true)));
+  byId("btn-hotels").addEventListener("click", () => {
+    st.showHotels = !st.showHotels;
+    byId("btn-hotels").classList.toggle("on", st.showHotels);
+    plotPins(false);
+  });
   byId("btn-labels").addEventListener("click", () => {
     st.showLabels = !st.showLabels;
     byId("btn-labels").classList.toggle("on", st.showLabels);
@@ -247,11 +322,15 @@ _JS = r"""
   byId("btn-list").addEventListener("click", () => { st.showList = !st.showList; syncListDrawer(); });
   byId("ld-close").addEventListener("click", () => { st.showList = false; syncListDrawer(); });
   map.on("zoomend", () => plotPins(false));
+  window.addEventListener("hashchange", () => {
+    const h = HASH_FILTERS[String(window.location.hash || "").toLowerCase()];
+    if (h) setFilter(h, true);
+  });
 
   setBasemap("gmap_zh");
   drawStatic();
-  plotPins(true);
-  renderList();
+  const initHash = HASH_FILTERS[String(window.location.hash || "").toLowerCase()];
+  setFilter(initHash || "ALL", true);
 })();
 """
 
@@ -265,8 +344,17 @@ def write_standalone_ski_map(
     leaflet_js = (leaflet_dir / "leaflet.js").read_text(encoding="utf-8")
     data_json = json.dumps(list(resorts), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     total = len(resorts)
-    fit_cnt = sum(1 for r in resorts if r.get("ngo_kmq_fit"))
-    dir_cnt = sum(1 for r in resorts if r.get("access_type") == "direct")
+    s_cnt = sum(1 for r in resorts if r.get("beginner_tier") == "S")
+    best_cnt = sum(
+        1 for r in resorts
+        if r.get("beginner_tier") == "S"
+        and r.get("ngo_kmq_fit")
+        and r.get("bus_booking_status") != "tour_taxi"
+    )
+    no_rsv_cnt = sum(1 for r in resorts if r.get("bus_booking_status") == "no_rsv")
+    rsv_req_cnt = sum(1 for r in resorts if r.get("bus_booking_status") == "rsv_req")
+    a_cnt = sum(1 for r in resorts if r.get("beginner_tier") == "A")
+    b_cnt = sum(1 for r in resorts if r.get("beginner_tier") == "B")
     c_cnt = lambda c: sum(1 for r in resorts if r.get("corridor") == c)
 
     html = f"""<!DOCTYPE html>
@@ -274,15 +362,15 @@ def write_standalone_ski_map(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>名古屋以北 28 大滑雪溫泉渡假村 · 單一 Google Map 總覽</title>
+<title>名古屋以北 28 大滑雪場＋溫泉酒店 · 單一 Google Map 總覽</title>
 <style>{leaflet_css}\n{_CSS}</style>
 </head>
 <body>
-<div id="map" role="region" aria-label="名古屋以北 28 大滑雪溫泉渡假村 Google Map"></div>
+<div id="map" role="region" aria-label="名古屋以北 28 大滑雪場與溫泉酒店 Google Map"></div>
 <div class="top-bar">
   <div class="bar-row">
     <div class="pill-card">
-      <span class="brand">⛷️♨️ 名古屋以北 {total} 大滑雪溫泉渡假村 · 單一 Google Map</span>
+      <span class="brand">⛷️♨️ 名古屋以北 {total} 大滑雪場＋溫泉酒店 · 單一 Google Map</span>
       <a class="top-link" href="/">← 返回主頁</a>
       <a class="top-link" href="/nagoya_north_ski_onsen_resorts.kml" download="nagoya_north_ski_onsen_resorts.kml">📥 KML</a>
     </div>
@@ -293,22 +381,28 @@ def write_standalone_ski_map(
       <button type="button" class="bm-btn" data-bm="gmap_sat">🛰️ 衛星雪場實景</button>
     </div>
   </div>
-  <div class="chip-strip" role="group" aria-label="走廊篩選">
-    <button type="button" class="flt-btn on" data-flt="ALL">全部 ({total})</button>
-    <button type="button" class="flt-btn" data-flt="NGO_KMQ">⭐ 名古屋→小松順路 ({fit_cnt})</button>
-    <button type="button" class="flt-btn" data-flt="GIFU_HIDA">🟠 岐阜・飛驒 ({c_cnt("GIFU_HIDA")})</button>
-    <button type="button" class="flt-btn" data-flt="HOKURIKU">🔴 北陸・勝山・白山 ({c_cnt("HOKURIKU")})</button>
-    <button type="button" class="flt-btn" data-flt="NAGANO_WEST_EAST">🔵 長野・白馬・輕井澤 ({c_cnt("NAGANO_WEST_EAST")})</button>
-    <button type="button" class="flt-btn" data-flt="NAGANO_NORTH">🟣 北信州・志賀・野澤 ({c_cnt("NAGANO_NORTH")})</button>
-    <button type="button" class="flt-btn" data-flt="MYOKO">🟢 妙高・Lotte Arai ({c_cnt("MYOKO")})</button>
-    <button type="button" class="flt-btn" data-flt="DIRECT">⛷️ 徒歩0分直結 ({dir_cnt})</button>
-    <button type="button" class="flt-btn on" id="btn-labels">🏷️ 名稱標籤</button>
-    <button type="button" class="flt-btn" id="btn-list">📋 {total}間清單</button>
+  <div class="chip-strip" role="group" aria-label="初學等級・巴士預約與走廊篩選">
+    <button type="button" class="flt-btn on" data-flt="ALL">全部 ⛷️+♨️ ({total})</button>
+    <button type="button" class="flt-btn" data-flt="TIER_S">🟢 大人＋小童初學S級 ({s_cnt})</button>
+    <button type="button" class="flt-btn" data-flt="BEST_FIT">⭐ 初學S級＋順路小松＋免自駕 ({best_cnt})</button>
+    <button type="button" class="flt-btn" data-flt="NO_RSV">🚆 巴士免預約／純鐵路 ({no_rsv_cnt})</button>
+    <button type="button" class="flt-btn" data-flt="RSV_REQ">🚌 須事前預約接駁巴 ({rsv_req_cnt})</button>
+    <button type="button" class="flt-btn" data-flt="TIER_A">🔵 初學友善A級 ({a_cnt})</button>
+    <button type="button" class="flt-btn" data-flt="TIER_B">⚠️ 偏急12°+ B級 ({b_cnt})</button>
+    <button type="button" class="flt-btn" data-flt="GIFU_HIDA">岐阜 ({c_cnt("GIFU_HIDA")})</button>
+    <button type="button" class="flt-btn" data-flt="HOKURIKU">北陸 ({c_cnt("HOKURIKU")})</button>
+    <button type="button" class="flt-btn" data-flt="NAGANO_WEST_EAST">長野白馬/輕井澤 ({c_cnt("NAGANO_WEST_EAST")})</button>
+    <button type="button" class="flt-btn" data-flt="NAGANO_NORTH">北信州 ({c_cnt("NAGANO_NORTH")})</button>
+    <button type="button" class="flt-btn" data-flt="MYOKO">妙高 ({c_cnt("MYOKO")})</button>
+    <button type="button" class="flt-btn on" id="btn-hotels">♨️ 溫泉酒店位置</button>
+    <button type="button" class="flt-btn on" id="btn-labels">🏷️ 雪場名稱</button>
+    <button type="button" class="flt-btn" id="btn-list">📋 清單</button>
   </div>
 </div>
+<div class="legend-pill" role="note" aria-label="地圖圖例">⛷️藍圈＝滑雪場雪道 · ♨️＝溫泉酒店 · 🟢S級(4-10°零經驗首選) · 🔵A級 · 🟠B級(12°+偏急) · ⭐順路小松</div>
 <aside id="detail-card" class="detail-card" hidden aria-live="polite"></aside>
 <aside id="list-drawer" class="list-drawer" hidden>
-  <div class="ld-head"><span id="ld-title">⛷️ 渡假村清單</span><button type="button" class="dc-close" id="ld-close" aria-label="關閉清單">✕</button></div>
+  <div class="ld-head"><span id="ld-title">⛷️♨️ 渡假村清單</span><button type="button" class="dc-close" id="ld-close" aria-label="關閉清單">✕</button></div>
   <div id="ld-body" class="ld-body"></div>
 </aside>
 <script>{leaflet_js}</script>
