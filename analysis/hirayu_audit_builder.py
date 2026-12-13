@@ -1,4 +1,4 @@
-"""Build dedicated Hirayu Onsen + Miyama Ouan 23-hotel live audit page (public/hirayu.html)."""
+"""Build dedicated Hirayu Onsen + Miyama Ouan 27-hotel live audit page (public/hirayu.html)."""
 
 from __future__ import annotations
 

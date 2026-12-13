@@ -1,5 +1,5 @@
 /* Offline-first PWA Service Worker with network-only bypass for /ski-map, KML, and API calls. */
-const CACHE_NAME = "jp-family-deals-v12";
+const CACHE_NAME = "jp-family-deals-v13";
 const PRECACHE_URLS = ["/", "/manifest.webmanifest", "/icon.svg"];
 
 function isLiveBypassUrl(rawUrl, pathname) {
