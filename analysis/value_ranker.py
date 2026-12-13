@@ -10,6 +10,7 @@ from typing import Any
 
 from analysis.chubu_hokuriku_spots import EXTRA_CATALOG_SPOTS
 from analysis.dashboard_builder import is_school_safe_flight, pool_multiwindow_packages, write_standalone_html
+from analysis.hirayu_audit_builder import write_hirayu_audit_html
 from analysis.hotel_deduper import assign_canonical_ids, deduplicate_hotels, normalize_hotel_pricing
 from analysis.nearby_spots import (
     annotate_hotels_with_nearby, compact_spot_media, enrich_hotels_with_photos,
@@ -411,6 +412,7 @@ def write_outputs() -> tuple[Path, Path]:
     index_path, _ = write_standalone_html(PROJECT_ROOT, matched_payload, bundle_payload)
     write_ski_onsen_kml(SKI_ONSEN_RESORTS, PROJECT_ROOT / "public" / "nagoya_north_ski_onsen_resorts.kml")
     write_standalone_ski_map(PROJECT_ROOT, SKI_ONSEN_RESORTS)
+    write_hirayu_audit_html(PROJECT_ROOT)
     return MATCHED_JSON_PATH, index_path
 
 

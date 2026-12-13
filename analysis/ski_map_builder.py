@@ -383,6 +383,7 @@ def write_standalone_ski_map(
     <div class="pill-card">
       <h1 class="brand">⛷️♨️ 名古屋以北 {total} 大滑雪場＋溫泉酒店 · 單一 Google Map</h1>
       <a class="top-link" href="/">← 返回主頁</a>
+      <a class="top-link" href="/hirayu">♨️ 平湯23間</a>
       <a class="top-link" href="/nagoya_north_ski_onsen_resorts.kml" download="nagoya_north_ski_onsen_resorts.kml">📥 KML</a>
     </div>
     <div class="bm-group" role="group" aria-label="切換 Google Maps 底圖">
