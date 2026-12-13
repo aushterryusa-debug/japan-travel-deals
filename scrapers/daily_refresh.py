@@ -58,37 +58,51 @@ def resolve_python_cli() -> str:
     return str(exe)
 
 
-def _pid_alive(pid: int) -> bool:
-    if pid <= 0:
-        return False
+def _try_lock_fd(fd: int) -> bool:
     try:
-        os.kill(pid, 0)
+        if sys.platform == "win32":
+            import msvcrt
+            os.lseek(fd, 0, os.SEEK_SET)
+            msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
         return True
     except OSError:
         return False
 
 
+def _unlock_fd(fd: int) -> None:
+    try:
+        if sys.platform == "win32":
+            import msvcrt
+            os.lseek(fd, 0, os.SEEK_SET)
+            msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(fd, fcntl.LOCK_UN)
+    except OSError as exc:
+        logger.debug("Could not unlock refresh lock fd: %s", exc)
+
+
 @contextmanager
 def _refresh_lock() -> Iterator[bool]:
     LOCK_FILE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    if LOCK_FILE_PATH.exists():
-        try:
-            old_pid = int(LOCK_FILE_PATH.read_text(encoding="utf-8").strip().splitlines()[0])
-            age_s = datetime.now(timezone.utc).timestamp() - LOCK_FILE_PATH.stat().st_mtime
-            if old_pid != os.getpid() and age_s < 7200 and _pid_alive(old_pid):
-                logger.warning("Another daily_refresh instance (PID %d) is active; skipping overlapping run.", old_pid)
-                yield False
-                return
-        except (OSError, ValueError, IndexError) as exc:
-            logger.debug("Ignoring stale refresh lock file: %s", exc)
-    LOCK_FILE_PATH.write_text(f"{os.getpid()}\n{datetime.now(timezone.utc).isoformat()}\n", encoding="utf-8")
+    fp = LOCK_FILE_PATH.open("a+", encoding="utf-8")
+    if not _try_lock_fd(fp.fileno()):
+        fp.close()
+        logger.warning("Another daily_refresh instance holds %s; skipping overlapping run.", LOCK_FILE_PATH.name)
+        yield False
+        return
     try:
+        fp.seek(0)
+        fp.truncate()
+        fp.write(f"{os.getpid()}\n{datetime.now(timezone.utc).isoformat()}\n")
+        fp.flush()
         yield True
     finally:
-        try:
-            LOCK_FILE_PATH.unlink(missing_ok=True)
-        except OSError as exc:
-            logger.debug("Could not unlink refresh lock file: %s", exc)
+        _unlock_fd(fp.fileno())
+        fp.close()
 
 
 def _run_subproc(cmd: list[str], headless: bool, log_tag: str = "subproc") -> int:
@@ -349,8 +363,8 @@ def main() -> None:
     parser.add_argument("--no-deploy", action="store_true", help="Skip Firebase Hosting deployment.")
     parser.add_argument("--with-spot-media", action="store_true", help="Re-scrape verified_spot_media.json.")
     parser.add_argument("--fast-hourly", action="store_true", help="Schedule-gated refresh at 06/10/14/19 HKT.")
-    parser.add_argument("--flights-only", action="store_true", help="Refresh live flights, packages, and deals_live.json only.")
-    parser.add_argument("--full", action="store_true", help="Force full 7-source hotel + flight refresh immediately.")
+    parser.add_argument("--flights-only", action="store_true", help="Refresh live flights, packages, and standalone HTML only.")
+    parser.add_argument("--full", action="store_true", help="Force full 4-OTA hotel + flight refresh immediately.")
     parser.add_argument("--headless", action="store_true", help="Run silently without console windows.")
     args = parser.parse_args()
     active_headless = _is_headless(args.headless)

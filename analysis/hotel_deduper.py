@@ -25,7 +25,10 @@ CITY_CODES: dict[str, str] = {
     "Nagano": "NGN", "Fukuoka": "FUK", "Sapporo": "SAP", "Okinawa (Naha)": "OKA",
 }
 _BRACKET_STRIP_RE = re.compile(r"【[^】]*】|<[^>]*>|＜[^＞]*＞|\[[^\]]*\]")
-_PAREN_END_RE = re.compile(r"\([^)]*\)$")
+_PAREN_END_RE = re.compile(r"(?:\([^)]*\)|[~〜～][^~〜～]{2,}[~〜～])$")
+_QUOTED_NAME_RE = re.compile(r"[「『]([^」』]{4,})[」』]$")
+_BRAND_WRAP_RE = re.compile(r"^(?:住友不動産ホテル|富士急オフィシャルホテル)[\s\u3000]+|^ホテル(?=リゾーピア)")
+_TAIL_LOC_RE = re.compile(r"(?:[\s\u3000]+(?:函館[\s\u3000]+湯の川温泉|ヨミタンリゾート沖縄)|(?<=エンゼルフォレスト熱海)自然郷)$")
 _ONSEN_PREFIX_RE = re.compile(
     r"^(?:[^\s\u3000]{2,14}?(?:温泉郷?|高原|渓谷|白浜)|"
     r"飛騨高山|飛驒高山|奥飛騨|高山|平湯|下呂|箱根|強羅|仙石原|熱海|伊東|伊豆|下田|"
@@ -50,15 +53,19 @@ def normalized_display_name(raw_name: Any) -> str:
     """Normalize display hotel_name while stripping regional prefixes and preserving distinct annexes."""
     txt = _nfkc(raw_name).split("|")[0].strip()
     txt = _BRACKET_STRIP_RE.sub("", txt).strip()
+    if m_q := _QUOTED_NAME_RE.search(txt):
+        txt = m_q.group(1).strip()
     stripped_paren = _PAREN_END_RE.sub("", txt).strip()
     if len(stripped_paren) >= 4:
         txt = stripped_paren
+    txt = _BRAND_WRAP_RE.sub("", txt).strip()
     for _ in range(2):
         stripped_pref = _ONSEN_PREFIX_RE.sub("", txt).strip()
         if len(stripped_pref) >= 4 and stripped_pref != txt and stripped_pref not in ("ホテル", "旅館", "リゾート", "温泉ホテル"):
             txt = stripped_pref
         else:
             break
+    txt = _TAIL_LOC_RE.sub("", txt).strip()
     txt = _MEAL_SUFFIX_RE.sub("", txt).strip()
     return _PUNCT_RE.sub("", txt).lower()
 
@@ -299,7 +306,7 @@ def deduplicate_hotels(raw_quotes: list[dict[str, Any]], fx_rate: float = JPY_TO
 
 def _flight_window_bucket(flight: dict[str, Any]) -> str:
     out_d, ret_d = str(flight.get("outbound_date") or ""), str(flight.get("return_date") or "")
-    if "2026-12-20" <= out_d <= "2026-12-26":
+    if str(flight.get("period_tag") or "").startswith("xmas_") or "2026-12-20" <= out_d <= "2026-12-26":
         return f"XMAS_{out_d[-2:]}_{ret_d[-2:]}"
     return _period_bucket(out_d)
 

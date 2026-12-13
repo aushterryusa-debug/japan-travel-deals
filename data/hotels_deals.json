@@ -18,7 +18,7 @@
     "jtb_jp": "OK",
     "jalan_net": "OK"
   },
-  "total_deals": 827,
+  "total_deals": 819,
   "deals": [
     {
       "deal_id": "HTL-JLN-OSA-20270114-001",
@@ -20691,7 +20691,7 @@
       "ikyu_area_id": "shirahama_katsuura",
       "ikyu_area_zh": "南紀白浜・勝浦溫泉",
       "ikyu_onsen_url": "https://www.ikyu.com/onsen/300020/",
-      "canonical_id": "HTL-OSA-6F6236E0",
+      "canonical_id": "HTL-OSA-7A9000C7",
       "ota_sources": [
         "Rakuten Travel JP"
       ],
@@ -26297,9 +26297,10 @@
       "ikyu_area_id": "city_tokyo",
       "ikyu_area_zh": "東京市區樞紐",
       "ikyu_onsen_url": "https://www.ikyu.com/tokyo/140000/",
-      "canonical_id": "HTL-TYO-96F3966B",
+      "canonical_id": "HTL-TYO-61AB8B24",
       "ota_sources": [
-        "Ikyu.com"
+        "Ikyu.com",
+        "JTB Japan"
       ],
       "ota_best_quotes": [
         {
@@ -26323,6 +26324,28 @@
           "savings_vs_benchmark_pct": 11.5,
           "deep_value_score": 67.7,
           "booking_url": "https://www.ikyu.com/00000107/?adc=1&cac=1&cbc=1&cid=20270114&cod=20270119&lc=5&ppc=2&rc=1&si=1&top=rooms"
+        },
+        {
+          "deal_id": "HTL-JTB-TOK-20270204-010",
+          "primary_source": "JTB Japan",
+          "checkin": "2027-02-04",
+          "checkout": "2027-02-09",
+          "nights": 5,
+          "period": "cny_peak",
+          "period_bucket": "FEB_CNY",
+          "room_type": "【禁煙】エコノミカルフォース 31平米 食事なし | 【早期でお得】45日前までの早期予約プラン 食事なし",
+          "list_total_jpy": 159744,
+          "net_jpy": 159744,
+          "coupon_applied": "JTB Japan Online Direct Rate",
+          "per_night_hkd": 1550.92,
+          "post_coupon_total_hkd": 7754.61,
+          "rakuten_total_hkd": 7754.61,
+          "list_total_hkd": 7754.61,
+          "benchmark_total_hkd": 6906.45,
+          "benchmark_source": "Rakuten Travel JP (post-VISAGLOBAL5)",
+          "savings_vs_benchmark_pct": -12.3,
+          "deep_value_score": 53.1,
+          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/4011003/plan/?godate=20270204&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
         }
       ],
       "same_period_ota_quotes": [
@@ -26371,9 +26394,31 @@
           "savings_vs_benchmark_pct": 11.5,
           "deep_value_score": 67.7,
           "booking_url": "https://www.ikyu.com/00000107/?adc=1&cac=1&cbc=1&cid=20270114&cod=20270119&lc=5&ppc=2&rc=1&si=1&top=rooms"
+        },
+        "FEB_CNY": {
+          "deal_id": "HTL-JTB-TOK-20270204-010",
+          "primary_source": "JTB Japan",
+          "checkin": "2027-02-04",
+          "checkout": "2027-02-09",
+          "nights": 5,
+          "period": "cny_peak",
+          "period_bucket": "FEB_CNY",
+          "room_type": "【禁煙】エコノミカルフォース 31平米 食事なし | 【早期でお得】45日前までの早期予約プラン 食事なし",
+          "list_total_jpy": 159744,
+          "net_jpy": 159744,
+          "coupon_applied": "JTB Japan Online Direct Rate",
+          "per_night_hkd": 1550.92,
+          "post_coupon_total_hkd": 7754.61,
+          "rakuten_total_hkd": 7754.61,
+          "list_total_hkd": 7754.61,
+          "benchmark_total_hkd": 6906.45,
+          "benchmark_source": "Rakuten Travel JP (post-VISAGLOBAL5)",
+          "savings_vs_benchmark_pct": -12.3,
+          "deep_value_score": 53.1,
+          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/4011003/plan/?godate=20270204&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
         }
       },
-      "quotes_merged_count": 1
+      "quotes_merged_count": 2
     },
     {
       "deal_id": "HTL-OSA-20270204-051",
@@ -44774,8 +44819,9 @@
       "ikyu_area_id": "atami",
       "ikyu_area_zh": "熱海・伊豆山溫泉",
       "ikyu_onsen_url": "https://www.ikyu.com/onsen/220130/",
-      "canonical_id": "HTL-TYO-CD8395F9",
+      "canonical_id": "HTL-TYO-0ED460FA",
       "ota_sources": [
+        "Jalan.net",
         "Rakuten Travel JP"
       ],
       "ota_best_quotes": [
@@ -44800,6 +44846,28 @@
           "savings_vs_benchmark_pct": 5.0,
           "deep_value_score": 62.5,
           "booking_url": "https://hotel.travel.rakuten.co.jp/hotelinfo/plan/176941?f_nen2=2026&f_tuki1=12&f_tuki2=12&f_nen1=2026&f_heya_su=1&f_hi2=19&f_camp_id=6645152&f_s2=1&f_s1=1&f_y4=0&f_syu=k-1-617&f_y3=0&f_hi1=14&f_y2=0&f_otona_su=2&f_y1=0&l-id=hotelList_31_176941"
+        },
+        {
+          "deal_id": "HTL-JLN-TYO-20270114-072",
+          "primary_source": "Jalan.net",
+          "checkin": "2027-01-14",
+          "checkout": "2027-01-19",
+          "nights": 5,
+          "period": "jan_winter_dip",
+          "period_bucket": "JAN_DIP",
+          "room_type": "その他 食事なし | ◆1棟貸プラン◆☆人数が多いほどお得!伊豆の自然を満喫☆温泉&サウナ付きプライベートドッグヴィラ",
+          "list_total_jpy": 206280,
+          "net_jpy": 206280,
+          "coupon_applied": "Jalan.net Online Direct Rate (+16,833 pt Jalan Points)",
+          "per_night_hkd": 2002.73,
+          "post_coupon_total_hkd": 10013.66,
+          "rakuten_total_hkd": 10013.66,
+          "list_total_hkd": 10013.66,
+          "benchmark_total_hkd": 7102.0,
+          "benchmark_source": "Rakuten JP city-period 2A+2C median",
+          "savings_vs_benchmark_pct": -41.0,
+          "deep_value_score": 38.5,
+          "booking_url": "https://www.jalan.net/yad342530/plan/?stayYear=2027&stayMonth=1&stayDay=14&stayCount=5&roomCount=1&adultNum=2&child1Num=2&childPriceFlg=0,0,0,0,0&roomCrack=220000"
         }
       ],
       "same_period_ota_quotes": [
@@ -44848,9 +44916,31 @@
           "savings_vs_benchmark_pct": 5.0,
           "deep_value_score": 62.5,
           "booking_url": "https://hotel.travel.rakuten.co.jp/hotelinfo/plan/176941?f_nen2=2026&f_tuki1=12&f_tuki2=12&f_nen1=2026&f_heya_su=1&f_hi2=19&f_camp_id=6645152&f_s2=1&f_s1=1&f_y4=0&f_syu=k-1-617&f_y3=0&f_hi1=14&f_y2=0&f_otona_su=2&f_y1=0&l-id=hotelList_31_176941"
+        },
+        "JAN_DIP": {
+          "deal_id": "HTL-JLN-TYO-20270114-072",
+          "primary_source": "Jalan.net",
+          "checkin": "2027-01-14",
+          "checkout": "2027-01-19",
+          "nights": 5,
+          "period": "jan_winter_dip",
+          "period_bucket": "JAN_DIP",
+          "room_type": "その他 食事なし | ◆1棟貸プラン◆☆人数が多いほどお得!伊豆の自然を満喫☆温泉&サウナ付きプライベートドッグヴィラ",
+          "list_total_jpy": 206280,
+          "net_jpy": 206280,
+          "coupon_applied": "Jalan.net Online Direct Rate (+16,833 pt Jalan Points)",
+          "per_night_hkd": 2002.73,
+          "post_coupon_total_hkd": 10013.66,
+          "rakuten_total_hkd": 10013.66,
+          "list_total_hkd": 10013.66,
+          "benchmark_total_hkd": 7102.0,
+          "benchmark_source": "Rakuten JP city-period 2A+2C median",
+          "savings_vs_benchmark_pct": -41.0,
+          "deep_value_score": 38.5,
+          "booking_url": "https://www.jalan.net/yad342530/plan/?stayYear=2027&stayMonth=1&stayDay=14&stayCount=5&roomCount=1&adultNum=2&child1Num=2&childPriceFlg=0,0,0,0,0&roomCrack=220000"
         }
       },
-      "quotes_merged_count": 1
+      "quotes_merged_count": 2
     },
     {
       "deal_id": "HTL-NGN-20270114-151",
@@ -45910,7 +46000,6 @@
       "ikyu_onsen_url": "https://www.ikyu.com/onsen/250020/",
       "canonical_id": "HTL-KYO-71B19CF5",
       "ota_sources": [
-        "JTB Japan",
         "Rakuten Travel JP"
       ],
       "ota_best_quotes": [
@@ -45935,28 +46024,6 @@
           "savings_vs_benchmark_pct": 4.9,
           "deep_value_score": 62.2,
           "booking_url": "https://hotel.travel.rakuten.co.jp/hotelinfo/plan/71934?f_nen2=2027&f_tuki1=01&f_tuki2=01&f_nen1=2027&f_heya_su=1&f_hi2=19&f_camp_id=6517598&f_s2=1&f_s1=1&f_y4=0&f_syu=c&f_y3=0&f_hi1=14&f_y2=0&f_otona_su=2&f_y1=0&l-id=hotelList_12_71934"
-        },
-        {
-          "deal_id": "HTL-JTB-KYO-20270204-035",
-          "primary_source": "JTB Japan",
-          "checkin": "2027-02-04",
-          "checkout": "2027-02-09",
-          "nights": 5,
-          "period": "cny_peak",
-          "period_bucket": "FEB_CNY",
-          "room_type": "和室 禁煙 食事なし | 【素泊まり】あがりゃんせ当日・翌日無料入館券付★朝10時~深夜0時まで",
-          "list_total_jpy": 162690,
-          "net_jpy": 162690,
-          "coupon_applied": "JTB Japan Online Direct Rate",
-          "per_night_hkd": 1579.52,
-          "post_coupon_total_hkd": 7897.62,
-          "rakuten_total_hkd": 7897.62,
-          "list_total_hkd": 7897.62,
-          "benchmark_total_hkd": 2901.57,
-          "benchmark_source": "Rakuten JP city-period 2A+2C median",
-          "savings_vs_benchmark_pct": -172.2,
-          "deep_value_score": 40.7,
-          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/6221017/plan/?godate=20270204&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
         }
       ],
       "same_period_ota_quotes": [
@@ -46005,31 +46072,9 @@
           "savings_vs_benchmark_pct": 4.9,
           "deep_value_score": 62.2,
           "booking_url": "https://hotel.travel.rakuten.co.jp/hotelinfo/plan/71934?f_nen2=2027&f_tuki1=01&f_tuki2=01&f_nen1=2027&f_heya_su=1&f_hi2=19&f_camp_id=6517598&f_s2=1&f_s1=1&f_y4=0&f_syu=c&f_y3=0&f_hi1=14&f_y2=0&f_otona_su=2&f_y1=0&l-id=hotelList_12_71934"
-        },
-        "FEB_CNY": {
-          "deal_id": "HTL-JTB-KYO-20270204-035",
-          "primary_source": "JTB Japan",
-          "checkin": "2027-02-04",
-          "checkout": "2027-02-09",
-          "nights": 5,
-          "period": "cny_peak",
-          "period_bucket": "FEB_CNY",
-          "room_type": "和室 禁煙 食事なし | 【素泊まり】あがりゃんせ当日・翌日無料入館券付★朝10時~深夜0時まで",
-          "list_total_jpy": 162690,
-          "net_jpy": 162690,
-          "coupon_applied": "JTB Japan Online Direct Rate",
-          "per_night_hkd": 1579.52,
-          "post_coupon_total_hkd": 7897.62,
-          "rakuten_total_hkd": 7897.62,
-          "list_total_hkd": 7897.62,
-          "benchmark_total_hkd": 2901.57,
-          "benchmark_source": "Rakuten JP city-period 2A+2C median",
-          "savings_vs_benchmark_pct": -172.2,
-          "deep_value_score": 40.7,
-          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/6221017/plan/?godate=20270204&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
         }
       },
-      "quotes_merged_count": 2
+      "quotes_merged_count": 1
     },
     {
       "deal_id": "HTL-TOK-20261214-130",
@@ -46597,191 +46642,6 @@
           "savings_vs_benchmark_pct": 5.0,
           "deep_value_score": 61.6,
           "booking_url": "https://hotel.travel.rakuten.co.jp/hotelinfo/plan/14784?f_nen2=2027&f_tuki1=01&f_tuki2=01&f_nen1=2027&f_heya_su=1&f_hi2=19&f_camp_id=2247406&f_s2=1&f_s1=1&f_y4=0&f_syu=wa&f_y3=0&f_hi1=14&f_y2=0&f_otona_su=2&f_y1=0&l-id=hotelList_5_14784"
-        }
-      },
-      "quotes_merged_count": 1
-    },
-    {
-      "deal_id": "HTL-JLN-SAP-20270215-035",
-      "primary_source": "Jalan.net",
-      "yad_no": "320921",
-      "stay_type": "onsen_scenic",
-      "scenic_area": "函館湯の川溫泉",
-      "hotel_name": "Tabist 竹葉新葉亭",
-      "city": "Sapporo",
-      "area": "函館空港より、タクシーで5分",
-      "checkin": "2027-02-15",
-      "checkout": "2027-02-20",
-      "nights": 5,
-      "period": "post_cny_dip",
-      "room_type": "和室 食事なし | 【素泊まり】函館・湯の川温泉 老舗和風旅館で気軽に温泉満喫",
-      "child_policy_note": "Explicitly priced for 2A+2C (ages 10 & 7 elementary, adultNum=2, child1Num=2, roomCrack=220000) in 1 room on Jalan.net.",
-      "list_total_jpy": 92730,
-      "net_jpy": 92730,
-      "list_total_hkd": 4501.49,
-      "rakuten_total_jpy": 92730,
-      "rakuten_total_hkd": 4501.49,
-      "per_night_hkd": 900.3,
-      "coupon_applied": "Jalan.net Online Direct Rate (+1,850 pt Jalan Points)",
-      "post_coupon_total_hkd": 4501.49,
-      "benchmark_source": "Rakuten JP city-period 2A+2C median",
-      "benchmark_total_hkd": 4484.4,
-      "savings_vs_benchmark_pct": -0.4,
-      "deep_value_score": 61.4,
-      "rating": 4.0,
-      "review_count": 507,
-      "booking_url": "https://www.jalan.net/yad320921/plan/?stayYear=2027&stayMonth=2&stayDay=15&stayCount=5&roomCount=1&adultNum=2&child1Num=2&childPriceFlg=0,0,0,0,0&roomCrack=220000",
-      "fx_rate": 0.048544,
-      "scraped_at": "2026-12-13T06:01:54.405194+00:00",
-      "photo_url": "https://cdn.jalan.jp/jalan/images/pictL/Y1/Y320921/Y320921618.jpg",
-      "photos": [
-        {
-          "url": "https://cdn.jalan.jp/jalan/images/pictL/Y1/Y320921/Y320921618.jpg",
-          "caption_zh": "Tabist 竹葉新葉亭 | 施設写真1"
-        },
-        {
-          "url": "https://cdn.jalan.jp/jalan/images/pictL/Y1/Y320921/Y320921654.jpg",
-          "caption_zh": "Tabist 竹葉新葉亭 | 施設写真2"
-        },
-        {
-          "url": "https://cdn.jalan.jp/jalan/images/pictL/Y1/Y320921/Y320921437.jpg",
-          "caption_zh": "Tabist 竹葉新葉亭 | 施設写真3"
-        },
-        {
-          "url": "https://cdn.jalan.jp/jalan/images/pictL/Y1/Y320921/Y320921652.jpg",
-          "caption_zh": "Tabist 竹葉新葉亭 | 外観写真"
-        }
-      ],
-      "period_bucket": "FEB_POST",
-      "official_website_url": "https://www.google.com/search?hl=ja&q=Tabist+%E7%AB%B9%E8%91%89%E6%96%B0%E8%91%89%E4%BA%AD+%E5%85%AC%E5%BC%8F",
-      "official_website_direct": false,
-      "google_hotels_url": "https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=Tabist+%E7%AB%B9%E8%91%89%E6%96%B0%E8%91%89%E4%BA%AD+2027-02-15+2027-02-20",
-      "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=Tabist+%E7%AB%B9%E8%91%89%E6%96%B0%E8%91%89%E4%BA%AD&checkin=2027-02-15&checkout=2027-02-20&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
-      "jalan_url": "https://www.jalan.net/yad320921/plan/?stayYear=2027&stayMonth=2&stayDay=15&stayCount=5&roomCount=1&adultNum=2&child1Num=2&childPriceFlg=0,0,0,0,0&roomCrack=220000",
-      "transit": {
-        "region_id": "HOKKAIDO",
-        "zone_id": "SAP_HAKODATE",
-        "zone_label_zh": "函館・湯之川溫泉",
-        "lat": 41.7789,
-        "lng": 140.7867,
-        "from_city_mins": 220,
-        "from_airport_mins": 195,
-        "from_city_route_zh": "札幌搭 JR 特急北斗約 215 分直達函館站 + 函館市電 25 分到湯之川溫泉",
-        "from_airport_route_zh": "CTS 經南千歲搭 JR 特急北斗約 3 小時 15 分到函館",
-        "last_mile_zh": "函館市電「湯の川温泉」站步行 3-8 分鐘",
-        "transit_tier": "long",
-        "penalty_pts": 6.5,
-        "transit_badge_zh": "路程較遠 · 市區約220分",
-        "car_free_friendly": false,
-        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Tabist+%E7%AB%B9%E8%91%89%E6%96%B0%E8%91%89%E4%BA%AD",
-        "nearest_station_zh": "函館市電 湯の川温泉站 / JR 函館站",
-        "step1_trunk_zh": "札幌搭 JR 特急北斗約 215 分直達函館站 + 函館市電 25 分到湯之川溫泉",
-        "step2_local_zh": "JR 特急北斗直達函館站轉路面電車 25 分",
-        "step3_last_mile_zh": "函館市電「湯の川温泉」站步行 3-8 分鐘",
-        "last_mile_type": "long_taxi_warn",
-        "google_maps_transit_url": "https://www.google.com/maps/dir/?api=1&origin=Hakodate+Station&destination=Tabist+%E7%AB%B9%E8%91%89%E6%96%B0%E8%91%89%E4%BA%AD&travelmode=transit",
-        "navitime_url": "https://japantravel.navitime.com/en/area/jp/route/",
-        "navitime_hint_zh": "NAVITIME 輸入起點「Sapporo」-> 終點「Yunokawaonsen」查最新 JR / 巴士時刻表"
-      },
-      "nearby_spots": [
-        {
-          "name_zh": "函館山夜景纜車 · 元町教會群",
-          "tag_zh": "世界三大夜景",
-          "access_zh": "函館市電「十字街」站步行 10 分",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Mount+Hakodate+Ropeway"
-        },
-        {
-          "name_zh": "五稜郭公園 · 五稜郭塔",
-          "tag_zh": "星形要塞",
-          "access_zh": "函館市電「五稜郭公園前」步行 15 分",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Goryokaku+Tower+Hakodate"
-        },
-        {
-          "name_zh": "函館市熱帶植物園 (猴子浸溫泉)",
-          "tag_zh": "親子動物",
-          "access_zh": "湯之川溫泉步行約 12 分鐘",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Hakodate+Tropical+Botanical+Garden"
-        }
-      ],
-      "ikyu_macro_id": "HOKKAIDO",
-      "ikyu_macro_zh": "北海道",
-      "ikyu_area_id": "hakodate_yunokawa",
-      "ikyu_area_zh": "函館・湯之川溫泉",
-      "ikyu_onsen_url": "https://www.ikyu.com/onsen/010100/",
-      "canonical_id": "HTL-SAP-6BBA58EA",
-      "ota_sources": [
-        "Jalan.net"
-      ],
-      "ota_best_quotes": [
-        {
-          "deal_id": "HTL-JLN-SAP-20270215-035",
-          "primary_source": "Jalan.net",
-          "checkin": "2027-02-15",
-          "checkout": "2027-02-20",
-          "nights": 5,
-          "period": "post_cny_dip",
-          "period_bucket": "FEB_POST",
-          "room_type": "和室 食事なし | 【素泊まり】函館・湯の川温泉 老舗和風旅館で気軽に温泉満喫",
-          "list_total_jpy": 92730,
-          "net_jpy": 92730,
-          "coupon_applied": "Jalan.net Online Direct Rate (+1,850 pt Jalan Points)",
-          "per_night_hkd": 900.3,
-          "post_coupon_total_hkd": 4501.49,
-          "rakuten_total_hkd": 4501.49,
-          "list_total_hkd": 4501.49,
-          "benchmark_total_hkd": 4484.4,
-          "benchmark_source": "Rakuten JP city-period 2A+2C median",
-          "savings_vs_benchmark_pct": -0.4,
-          "deep_value_score": 61.4,
-          "booking_url": "https://www.jalan.net/yad320921/plan/?stayYear=2027&stayMonth=2&stayDay=15&stayCount=5&roomCount=1&adultNum=2&child1Num=2&childPriceFlg=0,0,0,0,0&roomCrack=220000"
-        }
-      ],
-      "same_period_ota_quotes": [
-        {
-          "deal_id": "HTL-JLN-SAP-20270215-035",
-          "primary_source": "Jalan.net",
-          "checkin": "2027-02-15",
-          "checkout": "2027-02-20",
-          "nights": 5,
-          "period": "post_cny_dip",
-          "period_bucket": "FEB_POST",
-          "room_type": "和室 食事なし | 【素泊まり】函館・湯の川温泉 老舗和風旅館で気軽に温泉満喫",
-          "list_total_jpy": 92730,
-          "net_jpy": 92730,
-          "coupon_applied": "Jalan.net Online Direct Rate (+1,850 pt Jalan Points)",
-          "per_night_hkd": 900.3,
-          "post_coupon_total_hkd": 4501.49,
-          "rakuten_total_hkd": 4501.49,
-          "list_total_hkd": 4501.49,
-          "benchmark_total_hkd": 4484.4,
-          "benchmark_source": "Rakuten JP city-period 2A+2C median",
-          "savings_vs_benchmark_pct": -0.4,
-          "deep_value_score": 61.4,
-          "booking_url": "https://www.jalan.net/yad320921/plan/?stayYear=2027&stayMonth=2&stayDay=15&stayCount=5&roomCount=1&adultNum=2&child1Num=2&childPriceFlg=0,0,0,0,0&roomCrack=220000"
-        }
-      ],
-      "period_quotes": {
-        "FEB_POST": {
-          "deal_id": "HTL-JLN-SAP-20270215-035",
-          "primary_source": "Jalan.net",
-          "checkin": "2027-02-15",
-          "checkout": "2027-02-20",
-          "nights": 5,
-          "period": "post_cny_dip",
-          "period_bucket": "FEB_POST",
-          "room_type": "和室 食事なし | 【素泊まり】函館・湯の川温泉 老舗和風旅館で気軽に温泉満喫",
-          "list_total_jpy": 92730,
-          "net_jpy": 92730,
-          "coupon_applied": "Jalan.net Online Direct Rate (+1,850 pt Jalan Points)",
-          "per_night_hkd": 900.3,
-          "post_coupon_total_hkd": 4501.49,
-          "rakuten_total_hkd": 4501.49,
-          "list_total_hkd": 4501.49,
-          "benchmark_total_hkd": 4484.4,
-          "benchmark_source": "Rakuten JP city-period 2A+2C median",
-          "savings_vs_benchmark_pct": -0.4,
-          "deep_value_score": 61.4,
-          "booking_url": "https://www.jalan.net/yad320921/plan/?stayYear=2027&stayMonth=2&stayDay=15&stayCount=5&roomCount=1&adultNum=2&child1Num=2&childPriceFlg=0,0,0,0,0&roomCrack=220000"
         }
       },
       "quotes_merged_count": 1
@@ -53272,8 +53132,9 @@
       "ikyu_area_id": "atami",
       "ikyu_area_zh": "熱海・伊豆山溫泉",
       "ikyu_onsen_url": "https://www.ikyu.com/onsen/220130/",
-      "canonical_id": "HTL-TYO-48B2A819",
+      "canonical_id": "HTL-TYO-A3CF3E50",
       "ota_sources": [
+        "JTB Japan",
         "Rakuten Travel JP"
       ],
       "ota_best_quotes": [
@@ -53298,6 +53159,28 @@
           "savings_vs_benchmark_pct": 5.0,
           "deep_value_score": 59.6,
           "booking_url": "https://hotel.travel.rakuten.co.jp/hotelinfo/plan/50212?f_nen2=2026&f_tuki1=12&f_tuki2=12&f_nen1=2026&f_heya_su=1&f_hi2=19&f_camp_id=5704636&f_s2=1&f_s1=1&f_y4=0&f_syu=npc&f_y3=0&f_hi1=14&f_y2=0&f_otona_su=2&f_y1=0&l-id=hotelList_12_50212"
+        },
+        {
+          "deal_id": "HTL-JTB-TOK-20261214-061",
+          "primary_source": "JTB Japan",
+          "checkin": "2026-12-14",
+          "checkout": "2026-12-19",
+          "nights": 5,
+          "period": "mid_dec_offpeak",
+          "period_bucket": "DEC_OFF",
+          "room_type": "スタンダード和洋室 禁煙 6畳+洋間24.78平米 食事なし | 【直前割★】観光帰り・お仕事終わりに!お食事なしの気軽に熱海ステイ♪ 《素泊まり》",
+          "list_total_jpy": 138000,
+          "net_jpy": 138000,
+          "coupon_applied": "JTB Japan Online Direct Rate",
+          "per_night_hkd": 1339.81,
+          "post_coupon_total_hkd": 6699.07,
+          "rakuten_total_hkd": 6699.07,
+          "list_total_hkd": 6699.07,
+          "benchmark_total_hkd": 3906.09,
+          "benchmark_source": "Rakuten JP city-period 2A+2C median",
+          "savings_vs_benchmark_pct": -71.5,
+          "deep_value_score": 36.5,
+          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/4329076/plan/?godate=20261214&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
         }
       ],
       "same_period_ota_quotes": [
@@ -53322,6 +53205,28 @@
           "savings_vs_benchmark_pct": 5.0,
           "deep_value_score": 59.6,
           "booking_url": "https://hotel.travel.rakuten.co.jp/hotelinfo/plan/50212?f_nen2=2026&f_tuki1=12&f_tuki2=12&f_nen1=2026&f_heya_su=1&f_hi2=19&f_camp_id=5704636&f_s2=1&f_s1=1&f_y4=0&f_syu=npc&f_y3=0&f_hi1=14&f_y2=0&f_otona_su=2&f_y1=0&l-id=hotelList_12_50212"
+        },
+        {
+          "deal_id": "HTL-JTB-TOK-20261214-061",
+          "primary_source": "JTB Japan",
+          "checkin": "2026-12-14",
+          "checkout": "2026-12-19",
+          "nights": 5,
+          "period": "mid_dec_offpeak",
+          "period_bucket": "DEC_OFF",
+          "room_type": "スタンダード和洋室 禁煙 6畳+洋間24.78平米 食事なし | 【直前割★】観光帰り・お仕事終わりに!お食事なしの気軽に熱海ステイ♪ 《素泊まり》",
+          "list_total_jpy": 138000,
+          "net_jpy": 138000,
+          "coupon_applied": "JTB Japan Online Direct Rate",
+          "per_night_hkd": 1339.81,
+          "post_coupon_total_hkd": 6699.07,
+          "rakuten_total_hkd": 6699.07,
+          "list_total_hkd": 6699.07,
+          "benchmark_total_hkd": 3906.09,
+          "benchmark_source": "Rakuten JP city-period 2A+2C median",
+          "savings_vs_benchmark_pct": -71.5,
+          "deep_value_score": 36.5,
+          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/4329076/plan/?godate=20261214&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
         }
       ],
       "period_quotes": {
@@ -53348,13 +53253,13 @@
           "booking_url": "https://hotel.travel.rakuten.co.jp/hotelinfo/plan/50212?f_nen2=2026&f_tuki1=12&f_tuki2=12&f_nen1=2026&f_heya_su=1&f_hi2=19&f_camp_id=5704636&f_s2=1&f_s1=1&f_y4=0&f_syu=npc&f_y3=0&f_hi1=14&f_y2=0&f_otona_su=2&f_y1=0&l-id=hotelList_12_50212"
         }
       },
-      "quotes_merged_count": 1
+      "quotes_merged_count": 2
     },
     {
       "deal_id": "HTL-NGN-20261214-020",
       "primary_source": "Rakuten Travel JP",
       "stay_type": "onsen_scenic",
-      "scenic_area": "伊勢志摩・賢島溫泉",
+      "scenic_area": "昼神・早太郎溫泉",
       "hotel_name": "茶臼山温泉 森の宿 遊星館",
       "city": "Nagano",
       "area": "飯田山本ICより45分、名古屋ICよりグリーンロード系由で1時間40分、伊勢湾岸・東海環状の場合豊田環八ICより80分",
@@ -53389,53 +53294,47 @@
       "jalan_url": "",
       "transit": {
         "region_id": "NAGANO",
-        "zone_id": "NGN_MATSUMOTO",
-        "zone_label_zh": "松本淺間/美ヶ原溫泉",
-        "lat": 36.2462,
-        "lng": 138.0015,
-        "from_city_mins": 180,
-        "from_airport_mins": 210,
-        "from_city_route_zh": "名古屋搭 JR 特急しなの 125 分直達松本 (新宿搭あずさ 158 分)",
-        "from_airport_route_zh": "NGO 搭名鐵轉 JR 特急しなの直達松本站",
-        "last_mile_zh": "此酒店位於鄰縣沿海，非長野信州交通圈 (須長途轉乘)",
+        "zone_id": "NGN_HIRUGAMI",
+        "zone_label_zh": "阿智村·昼神溫泉",
+        "lat": 35.4479,
+        "lng": 137.7161,
+        "from_city_mins": 160,
+        "from_airport_mins": 195,
+        "from_city_route_zh": "名鐵巴士中心搭高速巴 100 分直達昼神溫泉 (日3班予約制)",
+        "from_airport_route_zh": "NGO 搭名鐵 28 分到名鐵名古屋轉高速巴約 135 分直達",
+        "last_mile_zh": "山區無鐵路直達，須由飯田山本IC轉長途接駁或自駕",
         "transit_tier": "long",
-        "penalty_pts": 9.0,
-        "transit_badge_zh": "路程較遠 · 市區約180分",
+        "penalty_pts": 7.5,
+        "transit_badge_zh": "路程較遠 · 市區約160分",
         "car_free_friendly": false,
         "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E8%8C%B6%E8%87%BC%E5%B1%B1%E6%B8%A9%E6%B3%89+%E6%A3%AE%E3%81%AE%E5%AE%BF+%E9%81%8A%E6%98%9F%E9%A4%A8",
-        "nearest_station_zh": "JR 松本站 / 穂高・白馬・木曽福島站",
-        "step1_trunk_zh": "名古屋搭 JR 特急しなの 125 分直達松本 (新宿搭あずさ 158 分)",
-        "step2_local_zh": "松本站轉淺間/美ヶ原巴士或旅館接駁車",
-        "step3_last_mile_zh": "此酒店位於鄰縣沿海，非長野信州交通圈 (須長途轉乘)",
+        "nearest_station_zh": "名鐵 昼神溫泉高速巴士站",
+        "step1_trunk_zh": "名鐵巴士中心搭高速巴 100 分直達昼神溫泉 (日3班予約制)",
+        "step2_local_zh": "名鐵巴士中心直通高速巴直達 (無鐵路直達)",
+        "step3_last_mile_zh": "山區無鐵路直達，須由飯田山本IC轉長途接駁或自駕",
         "last_mile_type": "long_taxi_warn",
         "google_maps_transit_url": "https://www.google.com/maps/dir/?api=1&origin=Nagoya+Station&destination=%E8%8C%B6%E8%87%BC%E5%B1%B1%E6%B8%A9%E6%B3%89+%E6%A3%AE%E3%81%AE%E5%AE%BF+%E9%81%8A%E6%98%9F%E9%A4%A8&travelmode=transit",
         "navitime_url": "https://japantravel.navitime.com/en/area/jp/route/",
-        "navitime_hint_zh": "NAVITIME 輸入起點「Nagoya」-> 終點「Matsumoto」查最新 JR / 巴士時刻表"
+        "navitime_hint_zh": "NAVITIME 輸入起點「Meitetsu Bus Center」-> 終點「Hirugami Onsen」查最新 JR / 巴士時刻表"
       },
       "nearby_spots": [
         {
-          "name_zh": "伊勢神宮 (內宮) · 托福橫丁 (おかげ横丁)",
-          "tag_zh": "日本聖宮",
-          "access_zh": "近鐵五十鈴川站搭巴士約 6 分鐘",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Ise+Grand+Shrine+Naiku"
+          "name_zh": "茶臼山高原 (冬雪/展望纜車)",
+          "tag_zh": "高原展望",
+          "access_zh": "茶臼山區短程接駁約 10 分",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Chausuyama+Kogen"
         },
         {
-          "name_zh": "鳥羽水族館 (日本飼養種類第一)",
-          "tag_zh": "親子水族館",
-          "access_zh": "JR/近鐵鳥羽站步行約 10 分鐘",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Toba+Aquarium"
+          "name_zh": "昼神溫泉朝市",
+          "tag_zh": "早市體驗",
+          "access_zh": "南信州阿智村巴士圈",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Hirugami+Onsen+Morning+Market"
         },
         {
-          "name_zh": "志摩西班牙村 & 橫山展望台",
-          "tag_zh": "親子樂園",
-          "access_zh": "近鐵鵜方站搭直通巴士約 13 分鐘",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Shima+Spain+Village"
-        },
-        {
-          "name_zh": "長島溫泉樂園 · 名古屋麵包超人兒童博物館 & 爵士之夢 Outlet",
-          "tag_zh": "親子樂園",
-          "access_zh": "名古屋名鐵巴士中心搭直巴約 50 分直達",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Nagashima+Spa+Land"
+          "name_zh": "飯田元善光寺 · 天龍峽",
+          "tag_zh": "峽谷名勝",
+          "access_zh": "飯田IC 轉 JR 飯田線可達",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Tenryukyo+Gorge+Iida"
         }
       ],
       "photo_url": "https://trvimg.r10s.jp/share/image_up/5277/origin/abfe690a858e48f9190caba868a26ddb39180409.47.9.26.3.jpg?fit=inside%7C888:498",
@@ -69638,194 +69537,6 @@
       "quotes_merged_count": 1
     },
     {
-      "deal_id": "HTL-JTB-TOK-20270204-010",
-      "primary_source": "JTB Japan",
-      "stay_type": "city",
-      "scenic_area": "市區",
-      "hotel_name": "ホテルイースト21東京(オークラホテルズ&リゾーツ)",
-      "city": "Tokyo",
-      "area": "亀戸・門前仲町",
-      "checkin": "2027-02-04",
-      "checkout": "2027-02-09",
-      "nights": 5,
-      "period": "cny_peak",
-      "room_type": "【禁煙】エコノミカルフォース 31平米 食事なし | 【早期でお得】45日前までの早期予約プラン 食事なし",
-      "child_policy_note": "Explicitly priced for 2A+2C on JTB Japan (roomassign=m2a2: 2 adults + 2 elementary childA with bed/meal for ages 10 & 7; max 4 pax) (adult JPY 39,936/pax vs 4-pax total JPY 159,744).",
-      "list_total_jpy": 159744,
-      "list_total_hkd": 7754.61,
-      "rakuten_total_jpy": 159744,
-      "rakuten_total_hkd": 7754.61,
-      "per_night_hkd": 1550.92,
-      "coupon_applied": "JTB Japan Online Direct Rate",
-      "post_coupon_total_hkd": 7754.61,
-      "benchmark_source": "Rakuten Travel JP (post-VISAGLOBAL5)",
-      "benchmark_total_hkd": 6906.45,
-      "savings_vs_benchmark_pct": -12.3,
-      "deep_value_score": 53.1,
-      "rating": 4.5,
-      "review_count": 335,
-      "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/4011003/plan/?godate=20270204&staynight=5&room=1&roomassign=m2a2&planlistsort=low",
-      "scraped_at": "2026-12-13T06:01:39.269660+00:00",
-      "net_jpy": 159744,
-      "fx_rate": 0.048544,
-      "period_bucket": "FEB_CNY",
-      "official_website_url": "https://www.okura-nikko.com/ja/",
-      "official_website_direct": true,
-      "google_hotels_url": "https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=%E3%83%9B%E3%83%86%E3%83%AB%E3%82%A4%E3%83%BC%E3%82%B9%E3%83%8821%E6%9D%B1%E4%BA%AC%28%E3%82%AA%E3%83%BC%E3%82%AF%E3%83%A9%E3%83%9B%E3%83%86%E3%83%AB%E3%82%BA%26%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%84%29+2027-02-04+2027-02-09",
-      "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=%E3%83%9B%E3%83%86%E3%83%AB%E3%82%A4%E3%83%BC%E3%82%B9%E3%83%8821%E6%9D%B1%E4%BA%AC%28%E3%82%AA%E3%83%BC%E3%82%AF%E3%83%A9%E3%83%9B%E3%83%86%E3%83%AB%E3%82%BA%26%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%84%29&checkin=2027-02-04&checkout=2027-02-09&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
-      "jalan_url": "",
-      "transit": {
-        "region_id": "TOKYO",
-        "zone_id": "TYO_CITY",
-        "zone_label_zh": "東京市區",
-        "lat": 35.6895,
-        "lng": 139.7005,
-        "from_city_mins": 15,
-        "from_airport_mins": 55,
-        "from_city_route_zh": "JR 山手線 / 東京メトロ直達",
-        "from_airport_route_zh": "羽田單軌約 30 分 · 成田 Skyliner/N'EX 約 55 分",
-        "last_mile_zh": "鐵路沿線步行 4-9 分鐘",
-        "transit_tier": "easy",
-        "penalty_pts": 0.0,
-        "transit_badge_zh": "免自駕 · 市區約15分",
-        "car_free_friendly": true,
-        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E3%83%9B%E3%83%86%E3%83%AB%E3%82%A4%E3%83%BC%E3%82%B9%E3%83%8821%E6%9D%B1%E4%BA%AC%28%E3%82%AA%E3%83%BC%E3%82%AF%E3%83%A9%E3%83%9B%E3%83%86%E3%83%AB%E3%82%BA%26%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%84%29+Tokyo",
-        "nearest_station_zh": "JR 山手線 / 東京メトロ各站",
-        "step1_trunk_zh": "JR 山手線 / 東京メトロ直達",
-        "step2_local_zh": "羽田單軌/京急或成田 Skyliner 直進市區",
-        "step3_last_mile_zh": "鐵路沿線步行 4-9 分鐘",
-        "last_mile_type": "walk",
-        "google_maps_transit_url": "https://www.google.com/maps/dir/?api=1&origin=Haneda+Airport&destination=%E3%83%9B%E3%83%86%E3%83%AB%E3%82%A4%E3%83%BC%E3%82%B9%E3%83%8821%E6%9D%B1%E4%BA%AC%28%E3%82%AA%E3%83%BC%E3%82%AF%E3%83%A9%E3%83%9B%E3%83%86%E3%83%AB%E3%82%BA%26%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%84%29+Tokyo&travelmode=transit",
-        "navitime_url": "https://japantravel.navitime.com/en/area/jp/route/",
-        "navitime_hint_zh": "NAVITIME 輸入起點「Haneda Airport」-> 終點「Tokyo」查最新 JR / 巴士時刻表"
-      },
-      "nearby_spots": [
-        {
-          "name_zh": "東京晴空塔 · 墨田水族館",
-          "tag_zh": "水族館",
-          "access_zh": "JR/半藏門線 1 站約 5 分鐘",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Sumida+Aquarium+Tokyo+Skytree"
-        },
-        {
-          "name_zh": "錦糸公園 · Olinas 商場",
-          "tag_zh": "親子公園",
-          "access_zh": "錦糸町/龜戶步行約 5 分鐘",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Kinshi+Park+Tokyo"
-        },
-        {
-          "name_zh": "富岡八幡宮 · 清澄庭園",
-          "tag_zh": "名園古社",
-          "access_zh": "門前仲町/東陽町步行或巴士",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Kiyosumi+Garden+Tokyo"
-        }
-      ],
-      "photo_url": "https://dom.jtb.co.jp/yado/photo2/LL/4/4011003/40110031000551570.jpg",
-      "photos": [
-        {
-          "url": "https://dom.jtb.co.jp/yado/photo2/LL/4/4011003/40110031000551570.jpg",
-          "caption_zh": "ホテルイースト21東京(オークラホテルズ&リゾーツ) | レストラン"
-        },
-        {
-          "url": "https://dom.jtb.co.jp/yado/photo2/LL/4/4011003/40110031000551526.jpg",
-          "caption_zh": "ホテルイースト21東京(オークラホテルズ&リゾーツ) | 外観"
-        },
-        {
-          "url": "https://dom.jtb.co.jp/yado/photo2/LL/4/4011003/40110031000551654.jpg",
-          "caption_zh": "ホテルイースト21東京(オークラホテルズ&リゾーツ) | 客房與設施實景"
-        },
-        {
-          "url": "https://dom.jtb.co.jp/yado/photo2/LL/4/4011003/40110031300000084.jpg",
-          "caption_zh": "ホテルイースト21東京(オークラホテルズ&リゾーツ) | 客房與設施實景"
-        },
-        {
-          "url": "https://dom.jtb.co.jp/yado/photo2/LL/4/4011003/40110031300000021.jpg",
-          "caption_zh": "ホテルイースト21東京(オークラホテルズ&リゾーツ) | 客房與設施實景"
-        }
-      ],
-      "ikyu_macro_id": "CITY_STAY",
-      "ikyu_macro_zh": "市區樞紐酒店",
-      "ikyu_area_id": "city_tokyo",
-      "ikyu_area_zh": "東京市區樞紐",
-      "ikyu_onsen_url": "https://www.ikyu.com/tokyo/140000/",
-      "canonical_id": "HTL-TYO-61AB8B24",
-      "ota_sources": [
-        "JTB Japan"
-      ],
-      "ota_best_quotes": [
-        {
-          "deal_id": "HTL-JTB-TOK-20270204-010",
-          "primary_source": "JTB Japan",
-          "checkin": "2027-02-04",
-          "checkout": "2027-02-09",
-          "nights": 5,
-          "period": "cny_peak",
-          "period_bucket": "FEB_CNY",
-          "room_type": "【禁煙】エコノミカルフォース 31平米 食事なし | 【早期でお得】45日前までの早期予約プラン 食事なし",
-          "list_total_jpy": 159744,
-          "net_jpy": 159744,
-          "coupon_applied": "JTB Japan Online Direct Rate",
-          "per_night_hkd": 1550.92,
-          "post_coupon_total_hkd": 7754.61,
-          "rakuten_total_hkd": 7754.61,
-          "list_total_hkd": 7754.61,
-          "benchmark_total_hkd": 6906.45,
-          "benchmark_source": "Rakuten Travel JP (post-VISAGLOBAL5)",
-          "savings_vs_benchmark_pct": -12.3,
-          "deep_value_score": 53.1,
-          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/4011003/plan/?godate=20270204&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
-        }
-      ],
-      "same_period_ota_quotes": [
-        {
-          "deal_id": "HTL-JTB-TOK-20270204-010",
-          "primary_source": "JTB Japan",
-          "checkin": "2027-02-04",
-          "checkout": "2027-02-09",
-          "nights": 5,
-          "period": "cny_peak",
-          "period_bucket": "FEB_CNY",
-          "room_type": "【禁煙】エコノミカルフォース 31平米 食事なし | 【早期でお得】45日前までの早期予約プラン 食事なし",
-          "list_total_jpy": 159744,
-          "net_jpy": 159744,
-          "coupon_applied": "JTB Japan Online Direct Rate",
-          "per_night_hkd": 1550.92,
-          "post_coupon_total_hkd": 7754.61,
-          "rakuten_total_hkd": 7754.61,
-          "list_total_hkd": 7754.61,
-          "benchmark_total_hkd": 6906.45,
-          "benchmark_source": "Rakuten Travel JP (post-VISAGLOBAL5)",
-          "savings_vs_benchmark_pct": -12.3,
-          "deep_value_score": 53.1,
-          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/4011003/plan/?godate=20270204&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
-        }
-      ],
-      "period_quotes": {
-        "FEB_CNY": {
-          "deal_id": "HTL-JTB-TOK-20270204-010",
-          "primary_source": "JTB Japan",
-          "checkin": "2027-02-04",
-          "checkout": "2027-02-09",
-          "nights": 5,
-          "period": "cny_peak",
-          "period_bucket": "FEB_CNY",
-          "room_type": "【禁煙】エコノミカルフォース 31平米 食事なし | 【早期でお得】45日前までの早期予約プラン 食事なし",
-          "list_total_jpy": 159744,
-          "net_jpy": 159744,
-          "coupon_applied": "JTB Japan Online Direct Rate",
-          "per_night_hkd": 1550.92,
-          "post_coupon_total_hkd": 7754.61,
-          "rakuten_total_hkd": 7754.61,
-          "list_total_hkd": 7754.61,
-          "benchmark_total_hkd": 6906.45,
-          "benchmark_source": "Rakuten Travel JP (post-VISAGLOBAL5)",
-          "savings_vs_benchmark_pct": -12.3,
-          "deep_value_score": 53.1,
-          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/4011003/plan/?godate=20270204&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
-        }
-      },
-      "quotes_merged_count": 1
-    },
-    {
       "deal_id": "HTL-TOK-20261214-131",
       "primary_source": "Rakuten Travel JP",
       "stay_type": "onsen_scenic",
@@ -70123,7 +69834,7 @@
       "ikyu_area_id": "ibusuki_kirishima",
       "ikyu_area_zh": "指宿・霧島溫泉",
       "ikyu_onsen_url": "https://www.ikyu.com/onsen/460020/",
-      "canonical_id": "HTL-FUK-E77601B8",
+      "canonical_id": "HTL-FUK-E5C54A1D",
       "ota_sources": [
         "Rakuten Travel JP"
       ],
@@ -72569,7 +72280,8 @@
       "ikyu_onsen_url": "https://www.ikyu.com/tokyo/140000/",
       "canonical_id": "HTL-TYO-5B22FC81",
       "ota_sources": [
-        "Ikyu.com"
+        "Ikyu.com",
+        "JTB Japan"
       ],
       "ota_best_quotes": [
         {
@@ -72593,6 +72305,28 @@
           "savings_vs_benchmark_pct": -24.6,
           "deep_value_score": 41.7,
           "booking_url": "https://www.ikyu.com/00002770/?adc=1&cac=1&cbc=1&cid=20270114&cod=20270119&lc=5&ppc=2&rc=1&si=1&top=rooms"
+        },
+        {
+          "deal_id": "HTL-JTB-TOK-20270204-084",
+          "primary_source": "JTB Japan",
+          "checkin": "2027-02-04",
+          "checkout": "2027-02-09",
+          "nights": 5,
+          "period": "cny_peak",
+          "period_bucket": "FEB_CNY",
+          "room_type": "和洋室ベッド2台禁煙 28平米 食事なし | 【早期28◆素泊り】≪10%off≫有明ガーデン・東京ガーデンシアター・天然温泉:泉天空の湯隣接",
+          "list_total_jpy": 172680,
+          "net_jpy": 172680,
+          "coupon_applied": "JTB Japan Online Direct Rate",
+          "per_night_hkd": 1676.52,
+          "post_coupon_total_hkd": 8382.58,
+          "rakuten_total_hkd": 8382.58,
+          "list_total_hkd": 8382.58,
+          "benchmark_total_hkd": 5552.46,
+          "benchmark_source": "Rakuten JP city-period 2A+2C median",
+          "savings_vs_benchmark_pct": -51.0,
+          "deep_value_score": 33.8,
+          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/4012020/plan/?godate=20270204&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
         }
       ],
       "same_period_ota_quotes": [
@@ -72663,9 +72397,31 @@
           "savings_vs_benchmark_pct": -24.6,
           "deep_value_score": 41.7,
           "booking_url": "https://www.ikyu.com/00002770/?adc=1&cac=1&cbc=1&cid=20270114&cod=20270119&lc=5&ppc=2&rc=1&si=1&top=rooms"
+        },
+        "FEB_CNY": {
+          "deal_id": "HTL-JTB-TOK-20270204-084",
+          "primary_source": "JTB Japan",
+          "checkin": "2027-02-04",
+          "checkout": "2027-02-09",
+          "nights": 5,
+          "period": "cny_peak",
+          "period_bucket": "FEB_CNY",
+          "room_type": "和洋室ベッド2台禁煙 28平米 食事なし | 【早期28◆素泊り】≪10%off≫有明ガーデン・東京ガーデンシアター・天然温泉:泉天空の湯隣接",
+          "list_total_jpy": 172680,
+          "net_jpy": 172680,
+          "coupon_applied": "JTB Japan Online Direct Rate",
+          "per_night_hkd": 1676.52,
+          "post_coupon_total_hkd": 8382.58,
+          "rakuten_total_hkd": 8382.58,
+          "list_total_hkd": 8382.58,
+          "benchmark_total_hkd": 5552.46,
+          "benchmark_source": "Rakuten JP city-period 2A+2C median",
+          "savings_vs_benchmark_pct": -51.0,
+          "deep_value_score": 33.8,
+          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/4012020/plan/?godate=20270204&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
         }
       },
-      "quotes_merged_count": 2
+      "quotes_merged_count": 3
     },
     {
       "deal_id": "HTL-NAG-20270114-034",
@@ -74895,7 +74651,7 @@
       "ikyu_area_id": "kinosaki",
       "ikyu_area_zh": "城崎・但馬溫泉",
       "ikyu_onsen_url": "https://www.ikyu.com/onsen/280010/",
-      "canonical_id": "HTL-OSA-B547F629",
+      "canonical_id": "HTL-OSA-DC2AB019",
       "ota_sources": [
         "Rakuten Travel JP"
       ],
@@ -84976,7 +84732,7 @@
       "ikyu_area_id": "hirugami_komagane",
       "ikyu_area_zh": "昼神・駒ヶ根・南信州溫泉",
       "ikyu_onsen_url": "https://www.ikyu.com/onsen/200080/",
-      "canonical_id": "HTL-NGN-1D6EEA16",
+      "canonical_id": "HTL-NGN-6739EDD4",
       "ota_sources": [
         "JTB Japan"
       ],
@@ -89559,6 +89315,194 @@
         }
       },
       "quotes_merged_count": 3
+    },
+    {
+      "deal_id": "HTL-JTB-KYO-20270204-035",
+      "primary_source": "JTB Japan",
+      "stay_type": "onsen_scenic",
+      "scenic_area": "琵琶湖・おごと溫泉",
+      "hotel_name": "天然源泉の宿「ことゆう」",
+      "city": "Kyoto",
+      "area": "大津市郊外・おごと温泉",
+      "checkin": "2027-02-04",
+      "checkout": "2027-02-09",
+      "nights": 5,
+      "period": "cny_peak",
+      "room_type": "和室 禁煙 食事なし | 【素泊まり】あがりゃんせ当日・翌日無料入館券付★朝10時~深夜0時まで",
+      "child_policy_note": "Explicitly priced for 2A+2C on JTB Japan (roomassign=m2a2: 2 adults + 2 elementary childA with bed/meal for ages 10 & 7; max 4 pax) (adult JPY 47,850/pax vs 4-pax total JPY 162,690).",
+      "list_total_jpy": 162690,
+      "list_total_hkd": 7897.62,
+      "rakuten_total_jpy": 162690,
+      "rakuten_total_hkd": 7897.62,
+      "per_night_hkd": 1579.52,
+      "coupon_applied": "JTB Japan Online Direct Rate",
+      "post_coupon_total_hkd": 7897.62,
+      "benchmark_source": "Rakuten JP city-period 2A+2C median",
+      "benchmark_total_hkd": 2901.57,
+      "savings_vs_benchmark_pct": -172.2,
+      "deep_value_score": 40.7,
+      "rating": 4.5,
+      "review_count": 58,
+      "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/6221017/plan/?godate=20270204&staynight=5&room=1&roomassign=m2a2&planlistsort=low",
+      "scraped_at": "2026-12-13T06:01:39.296307+00:00",
+      "net_jpy": 162690,
+      "fx_rate": 0.048544,
+      "period_bucket": "FEB_CNY",
+      "official_website_url": "https://www.google.com/search?hl=ja&q=%E5%A4%A9%E7%84%B6%E6%BA%90%E6%B3%89%E3%81%AE%E5%AE%BF%E3%80%8C%E3%81%93%E3%81%A8%E3%82%86%E3%81%86%E3%80%8D+%E5%85%AC%E5%BC%8F",
+      "official_website_direct": false,
+      "google_hotels_url": "https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=%E5%A4%A9%E7%84%B6%E6%BA%90%E6%B3%89%E3%81%AE%E5%AE%BF%E3%80%8C%E3%81%93%E3%81%A8%E3%82%86%E3%81%86%E3%80%8D+2027-02-04+2027-02-09",
+      "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=%E5%A4%A9%E7%84%B6%E6%BA%90%E6%B3%89%E3%81%AE%E5%AE%BF%E3%80%8C%E3%81%93%E3%81%A8%E3%82%86%E3%81%86%E3%80%8D&checkin=2027-02-04&checkout=2027-02-09&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
+      "jalan_url": "",
+      "transit": {
+        "region_id": "KANSAI",
+        "zone_id": "KYO_BIWAKO",
+        "zone_label_zh": "琵琶湖溫泉",
+        "lat": 35.0942,
+        "lng": 135.8942,
+        "from_city_mins": 25,
+        "from_airport_mins": 100,
+        "from_city_route_zh": "京都站搭 JR 10 分到大津 / 20 分到おごと温泉",
+        "from_airport_route_zh": "KIX 經京都轉 JR 琵琶湖線/湖西線約 100 分",
+        "last_mile_zh": "車站免費接駁巴士 5-10 分鐘",
+        "transit_tier": "easy",
+        "penalty_pts": 0.0,
+        "transit_badge_zh": "免自駕 · 市區約25分",
+        "car_free_friendly": true,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E7%84%B6%E6%BA%90%E6%B3%89%E3%81%AE%E5%AE%BF%E3%80%8C%E3%81%93%E3%81%A8%E3%82%86%E3%81%86%E3%80%8D",
+        "nearest_station_zh": "JR おごと温泉站 / 大津站",
+        "step1_trunk_zh": "京都站搭 JR 10 分到大津 / 20 分到おごと温泉",
+        "step2_local_zh": "京都站轉 JR 湖西線或琵琶湖線 10-20 分",
+        "step3_last_mile_zh": "車站免費接駁巴士 5-10 分鐘",
+        "last_mile_type": "shuttle",
+        "google_maps_transit_url": "https://www.google.com/maps/dir/?api=1&origin=Kyoto+Station&destination=%E5%A4%A9%E7%84%B6%E6%BA%90%E6%B3%89%E3%81%AE%E5%AE%BF%E3%80%8C%E3%81%93%E3%81%A8%E3%82%86%E3%81%86%E3%80%8D&travelmode=transit",
+        "navitime_url": "https://japantravel.navitime.com/en/area/jp/route/",
+        "navitime_hint_zh": "NAVITIME 輸入起點「Kyoto」-> 終點「Ogotoonsen」查最新 JR / 巴士時刻表"
+      },
+      "nearby_spots": [
+        {
+          "name_zh": "比叡山延曆寺 (坂本纜車)",
+          "tag_zh": "世界遺產",
+          "access_zh": "おごと温泉搭 JR 轉纜車約 30 分",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Enryaku-ji+Temple+Mount+Hiei"
+        },
+        {
+          "name_zh": "琵琶湖密西根遊覽船",
+          "tag_zh": "湖上遊船",
+          "access_zh": "JR 大津站步行約 15 分至大津港",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Otsu+Port+Biwako+Michigan+Cruise"
+        },
+        {
+          "name_zh": "浮御堂 (滿月寺)",
+          "tag_zh": "近江八景",
+          "access_zh": "JR 堅田站搭巴士約 7 分鐘",
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Ukimido+Mangetsu-ji+Otsu"
+        }
+      ],
+      "photo_url": "https://dom.jtb.co.jp/yado/photo2/ll/6/6221017/62210171300000060.jpg",
+      "photos": [
+        {
+          "url": "https://dom.jtb.co.jp/yado/photo2/ll/6/6221017/62210171300000060.jpg",
+          "caption_zh": "天然源泉の宿「ことゆう」 | お風呂"
+        },
+        {
+          "url": "https://dom.jtb.co.jp/yado/photo2/LL/6/6221017/62210171000000056.jpg",
+          "caption_zh": "天然源泉の宿「ことゆう」 | 外観"
+        },
+        {
+          "url": "https://dom.jtb.co.jp/yado/photo2/LL/6/6221017/62210174000000075.jpg",
+          "caption_zh": "天然源泉の宿「ことゆう」 | ビュッフェ"
+        },
+        {
+          "url": "https://dom.jtb.co.jp/yado/photo2/LL/6/6221017/62210171300000055.jpg",
+          "caption_zh": "天然源泉の宿「ことゆう」 | 溫泉與設施實景"
+        },
+        {
+          "url": "https://dom.jtb.co.jp/yado/photo2/LL/6/6221017/62210171300000057.jpg",
+          "caption_zh": "天然源泉の宿「ことゆう」 | 溫泉與設施實景"
+        }
+      ],
+      "ikyu_macro_id": "KINKI",
+      "ikyu_macro_zh": "近畿",
+      "ikyu_area_id": "biwako_ogoto",
+      "ikyu_area_zh": "琵琶湖・おごと溫泉",
+      "ikyu_onsen_url": "https://www.ikyu.com/onsen/250020/",
+      "canonical_id": "HTL-KYO-62AFE252",
+      "ota_sources": [
+        "JTB Japan"
+      ],
+      "ota_best_quotes": [
+        {
+          "deal_id": "HTL-JTB-KYO-20270204-035",
+          "primary_source": "JTB Japan",
+          "checkin": "2027-02-04",
+          "checkout": "2027-02-09",
+          "nights": 5,
+          "period": "cny_peak",
+          "period_bucket": "FEB_CNY",
+          "room_type": "和室 禁煙 食事なし | 【素泊まり】あがりゃんせ当日・翌日無料入館券付★朝10時~深夜0時まで",
+          "list_total_jpy": 162690,
+          "net_jpy": 162690,
+          "coupon_applied": "JTB Japan Online Direct Rate",
+          "per_night_hkd": 1579.52,
+          "post_coupon_total_hkd": 7897.62,
+          "rakuten_total_hkd": 7897.62,
+          "list_total_hkd": 7897.62,
+          "benchmark_total_hkd": 2901.57,
+          "benchmark_source": "Rakuten JP city-period 2A+2C median",
+          "savings_vs_benchmark_pct": -172.2,
+          "deep_value_score": 40.7,
+          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/6221017/plan/?godate=20270204&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
+        }
+      ],
+      "same_period_ota_quotes": [
+        {
+          "deal_id": "HTL-JTB-KYO-20270204-035",
+          "primary_source": "JTB Japan",
+          "checkin": "2027-02-04",
+          "checkout": "2027-02-09",
+          "nights": 5,
+          "period": "cny_peak",
+          "period_bucket": "FEB_CNY",
+          "room_type": "和室 禁煙 食事なし | 【素泊まり】あがりゃんせ当日・翌日無料入館券付★朝10時~深夜0時まで",
+          "list_total_jpy": 162690,
+          "net_jpy": 162690,
+          "coupon_applied": "JTB Japan Online Direct Rate",
+          "per_night_hkd": 1579.52,
+          "post_coupon_total_hkd": 7897.62,
+          "rakuten_total_hkd": 7897.62,
+          "list_total_hkd": 7897.62,
+          "benchmark_total_hkd": 2901.57,
+          "benchmark_source": "Rakuten JP city-period 2A+2C median",
+          "savings_vs_benchmark_pct": -172.2,
+          "deep_value_score": 40.7,
+          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/6221017/plan/?godate=20270204&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
+        }
+      ],
+      "period_quotes": {
+        "FEB_CNY": {
+          "deal_id": "HTL-JTB-KYO-20270204-035",
+          "primary_source": "JTB Japan",
+          "checkin": "2027-02-04",
+          "checkout": "2027-02-09",
+          "nights": 5,
+          "period": "cny_peak",
+          "period_bucket": "FEB_CNY",
+          "room_type": "和室 禁煙 食事なし | 【素泊まり】あがりゃんせ当日・翌日無料入館券付★朝10時~深夜0時まで",
+          "list_total_jpy": 162690,
+          "net_jpy": 162690,
+          "coupon_applied": "JTB Japan Online Direct Rate",
+          "per_night_hkd": 1579.52,
+          "post_coupon_total_hkd": 7897.62,
+          "rakuten_total_hkd": 7897.62,
+          "list_total_hkd": 7897.62,
+          "benchmark_total_hkd": 2901.57,
+          "benchmark_source": "Rakuten JP city-period 2A+2C median",
+          "savings_vs_benchmark_pct": -172.2,
+          "deep_value_score": 40.7,
+          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/6221017/plan/?godate=20270204&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
+        }
+      },
+      "quotes_merged_count": 1
     },
     {
       "deal_id": "HTL-TOK-20261223-285",
@@ -96591,191 +96535,6 @@
       "quotes_merged_count": 1
     },
     {
-      "deal_id": "HTL-JLN-TYO-20270114-072",
-      "primary_source": "Jalan.net",
-      "yad_no": "342530",
-      "stay_type": "onsen_scenic",
-      "scenic_area": "熱海溫泉",
-      "hotel_name": "エンゼルフォレスト熱海",
-      "city": "Tokyo",
-      "area": "JR熱海駅より車で約25分",
-      "checkin": "2027-01-14",
-      "checkout": "2027-01-19",
-      "nights": 5,
-      "period": "jan_winter_dip",
-      "room_type": "その他 食事なし | ◆1棟貸プラン◆☆人数が多いほどお得!伊豆の自然を満喫☆温泉&サウナ付きプライベートドッグヴィラ",
-      "child_policy_note": "Explicitly priced for 2A+2C (ages 10 & 7 elementary, adultNum=2, child1Num=2, roomCrack=220000) in 1 room on Jalan.net.",
-      "list_total_jpy": 206280,
-      "net_jpy": 206280,
-      "list_total_hkd": 10013.66,
-      "rakuten_total_jpy": 206280,
-      "rakuten_total_hkd": 10013.66,
-      "per_night_hkd": 2002.73,
-      "coupon_applied": "Jalan.net Online Direct Rate (+16,833 pt Jalan Points)",
-      "post_coupon_total_hkd": 10013.66,
-      "benchmark_source": "Rakuten JP city-period 2A+2C median",
-      "benchmark_total_hkd": 7102.0,
-      "savings_vs_benchmark_pct": -41.0,
-      "deep_value_score": 38.5,
-      "rating": 4.7,
-      "review_count": 24,
-      "booking_url": "https://www.jalan.net/yad342530/plan/?stayYear=2027&stayMonth=1&stayDay=14&stayCount=5&roomCount=1&adultNum=2&child1Num=2&childPriceFlg=0,0,0,0,0&roomCrack=220000",
-      "fx_rate": 0.048544,
-      "scraped_at": "2026-12-13T06:01:54.405194+00:00",
-      "photo_url": "https://cdn.jalan.jp/jalan/images/pictL/Y0/Y342530/Y342530043.jpg",
-      "photos": [
-        {
-          "url": "https://cdn.jalan.jp/jalan/images/pictL/Y0/Y342530/Y342530043.jpg",
-          "caption_zh": "エンゼルフォレスト熱海 | 施設写真1"
-        },
-        {
-          "url": "https://cdn.jalan.jp/jalan/images/pictL/Y0/Y342530/Y342530001.jpg",
-          "caption_zh": "エンゼルフォレスト熱海 | 施設写真2"
-        },
-        {
-          "url": "https://cdn.jalan.jp/jalan/images/pictL/Y0/Y342530/Y342530007.jpg",
-          "caption_zh": "エンゼルフォレスト熱海 | 施設写真3"
-        },
-        {
-          "url": "https://cdn.jalan.jp/jalan/images/pictL/Y0/Y342530/Y342530083.jpg",
-          "caption_zh": "エンゼルフォレスト熱海 | 外観写真"
-        }
-      ],
-      "period_bucket": "JAN_DIP",
-      "official_website_url": "https://www.google.com/search?hl=ja&q=%E3%82%A8%E3%83%B3%E3%82%BC%E3%83%AB%E3%83%95%E3%82%A9%E3%83%AC%E3%82%B9%E3%83%88%E7%86%B1%E6%B5%B7+%E5%85%AC%E5%BC%8F",
-      "official_website_direct": false,
-      "google_hotels_url": "https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=%E3%82%A8%E3%83%B3%E3%82%BC%E3%83%AB%E3%83%95%E3%82%A9%E3%83%AC%E3%82%B9%E3%83%88%E7%86%B1%E6%B5%B7+2027-01-14+2027-01-19",
-      "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=%E3%82%A8%E3%83%B3%E3%82%BC%E3%83%AB%E3%83%95%E3%82%A9%E3%83%AC%E3%82%B9%E3%83%88%E7%86%B1%E6%B5%B7&checkin=2027-01-14&checkout=2027-01-19&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
-      "jalan_url": "https://www.jalan.net/yad342530/plan/?stayYear=2027&stayMonth=1&stayDay=14&stayCount=5&roomCount=1&adultNum=2&child1Num=2&childPriceFlg=0,0,0,0,0&roomCrack=220000",
-      "transit": {
-        "region_id": "TOKYO",
-        "zone_id": "TYO_ATAMI",
-        "zone_label_zh": "熱海/伊豆溫泉",
-        "lat": 35.1037,
-        "lng": 139.0777,
-        "from_city_mins": 55,
-        "from_airport_mins": 110,
-        "from_city_route_zh": "東京站搭東海道新幹線 45 分直達熱海",
-        "from_airport_route_zh": "羽田經品川轉新幹線約 75 分 · 成田約 115 分",
-        "last_mile_zh": "距最近車站約 25 分車程，不自駕較不便",
-        "transit_tier": "long",
-        "penalty_pts": 5.5,
-        "transit_badge_zh": "路程較遠 · 市區約55分",
-        "car_free_friendly": false,
-        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E3%82%A8%E3%83%B3%E3%82%BC%E3%83%AB%E3%83%95%E3%82%A9%E3%83%AC%E3%82%B9%E3%83%88%E7%86%B1%E6%B5%B7",
-        "nearest_station_zh": "JR 熱海站",
-        "step1_trunk_zh": "東京站搭東海道新幹線 45 分直達熱海",
-        "step2_local_zh": "無需支線轉乘 (新幹線直達熱海站)",
-        "step3_last_mile_zh": "距最近車站約 25 分車程，不自駕較不便",
-        "last_mile_type": "long_taxi_warn",
-        "google_maps_transit_url": "https://www.google.com/maps/dir/?api=1&origin=Tokyo+Station&destination=%E3%82%A8%E3%83%B3%E3%82%BC%E3%83%AB%E3%83%95%E3%82%A9%E3%83%AC%E3%82%B9%E3%83%88%E7%86%B1%E6%B5%B7&travelmode=transit",
-        "navitime_url": "https://japantravel.navitime.com/en/area/jp/route/",
-        "navitime_hint_zh": "NAVITIME 輸入起點「Tokyo」-> 終點「Atami」查最新 JR / 巴士時刻表"
-      },
-      "nearby_spots": [
-        {
-          "name_zh": "來宮神社 (大楠神木)",
-          "tag_zh": "能量神社",
-          "access_zh": "JR 來宮站步行約 5 分鐘",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Kinomiya+Shrine+Atami"
-        },
-        {
-          "name_zh": "熱海城 · 錦浦絕景",
-          "tag_zh": "展望名城",
-          "access_zh": "熱海站搭湯遊巴約 15 分鐘",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Atami+Castle+Shizuoka"
-        },
-        {
-          "name_zh": "MOA 美術館",
-          "tag_zh": "海景藝術",
-          "access_zh": "熱海站搭巴士約 7 分鐘",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=MOA+Museum+of+Art+Atami"
-        }
-      ],
-      "ikyu_macro_id": "KANTO_IZU",
-      "ikyu_macro_zh": "關東・箱根・伊豆",
-      "ikyu_area_id": "atami",
-      "ikyu_area_zh": "熱海・伊豆山溫泉",
-      "ikyu_onsen_url": "https://www.ikyu.com/onsen/220130/",
-      "canonical_id": "HTL-TYO-0ED460FA",
-      "ota_sources": [
-        "Jalan.net"
-      ],
-      "ota_best_quotes": [
-        {
-          "deal_id": "HTL-JLN-TYO-20270114-072",
-          "primary_source": "Jalan.net",
-          "checkin": "2027-01-14",
-          "checkout": "2027-01-19",
-          "nights": 5,
-          "period": "jan_winter_dip",
-          "period_bucket": "JAN_DIP",
-          "room_type": "その他 食事なし | ◆1棟貸プラン◆☆人数が多いほどお得!伊豆の自然を満喫☆温泉&サウナ付きプライベートドッグヴィラ",
-          "list_total_jpy": 206280,
-          "net_jpy": 206280,
-          "coupon_applied": "Jalan.net Online Direct Rate (+16,833 pt Jalan Points)",
-          "per_night_hkd": 2002.73,
-          "post_coupon_total_hkd": 10013.66,
-          "rakuten_total_hkd": 10013.66,
-          "list_total_hkd": 10013.66,
-          "benchmark_total_hkd": 7102.0,
-          "benchmark_source": "Rakuten JP city-period 2A+2C median",
-          "savings_vs_benchmark_pct": -41.0,
-          "deep_value_score": 38.5,
-          "booking_url": "https://www.jalan.net/yad342530/plan/?stayYear=2027&stayMonth=1&stayDay=14&stayCount=5&roomCount=1&adultNum=2&child1Num=2&childPriceFlg=0,0,0,0,0&roomCrack=220000"
-        }
-      ],
-      "same_period_ota_quotes": [
-        {
-          "deal_id": "HTL-JLN-TYO-20270114-072",
-          "primary_source": "Jalan.net",
-          "checkin": "2027-01-14",
-          "checkout": "2027-01-19",
-          "nights": 5,
-          "period": "jan_winter_dip",
-          "period_bucket": "JAN_DIP",
-          "room_type": "その他 食事なし | ◆1棟貸プラン◆☆人数が多いほどお得!伊豆の自然を満喫☆温泉&サウナ付きプライベートドッグヴィラ",
-          "list_total_jpy": 206280,
-          "net_jpy": 206280,
-          "coupon_applied": "Jalan.net Online Direct Rate (+16,833 pt Jalan Points)",
-          "per_night_hkd": 2002.73,
-          "post_coupon_total_hkd": 10013.66,
-          "rakuten_total_hkd": 10013.66,
-          "list_total_hkd": 10013.66,
-          "benchmark_total_hkd": 7102.0,
-          "benchmark_source": "Rakuten JP city-period 2A+2C median",
-          "savings_vs_benchmark_pct": -41.0,
-          "deep_value_score": 38.5,
-          "booking_url": "https://www.jalan.net/yad342530/plan/?stayYear=2027&stayMonth=1&stayDay=14&stayCount=5&roomCount=1&adultNum=2&child1Num=2&childPriceFlg=0,0,0,0,0&roomCrack=220000"
-        }
-      ],
-      "period_quotes": {
-        "JAN_DIP": {
-          "deal_id": "HTL-JLN-TYO-20270114-072",
-          "primary_source": "Jalan.net",
-          "checkin": "2027-01-14",
-          "checkout": "2027-01-19",
-          "nights": 5,
-          "period": "jan_winter_dip",
-          "period_bucket": "JAN_DIP",
-          "room_type": "その他 食事なし | ◆1棟貸プラン◆☆人数が多いほどお得!伊豆の自然を満喫☆温泉&サウナ付きプライベートドッグヴィラ",
-          "list_total_jpy": 206280,
-          "net_jpy": 206280,
-          "coupon_applied": "Jalan.net Online Direct Rate (+16,833 pt Jalan Points)",
-          "per_night_hkd": 2002.73,
-          "post_coupon_total_hkd": 10013.66,
-          "rakuten_total_hkd": 10013.66,
-          "list_total_hkd": 10013.66,
-          "benchmark_total_hkd": 7102.0,
-          "benchmark_source": "Rakuten JP city-period 2A+2C median",
-          "savings_vs_benchmark_pct": -41.0,
-          "deep_value_score": 38.5,
-          "booking_url": "https://www.jalan.net/yad342530/plan/?stayYear=2027&stayMonth=1&stayDay=14&stayCount=5&roomCount=1&adultNum=2&child1Num=2&childPriceFlg=0,0,0,0,0&roomCrack=220000"
-        }
-      },
-      "quotes_merged_count": 1
-    },
-    {
       "deal_id": "HTL-JTB-SAP-20270204-049",
       "primary_source": "JTB Japan",
       "stay_type": "onsen_scenic",
@@ -101494,194 +101253,6 @@
           "savings_vs_benchmark_pct": -147.7,
           "deep_value_score": 36.7,
           "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/5365016/plan/?godate=20270204&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
-        }
-      },
-      "quotes_merged_count": 1
-    },
-    {
-      "deal_id": "HTL-JTB-TOK-20261214-061",
-      "primary_source": "JTB Japan",
-      "stay_type": "onsen_scenic",
-      "scenic_area": "熱海溫泉",
-      "hotel_name": "リゾーピア熱海",
-      "city": "Tokyo",
-      "area": "熱海",
-      "checkin": "2026-12-14",
-      "checkout": "2026-12-19",
-      "nights": 5,
-      "period": "mid_dec_offpeak",
-      "room_type": "スタンダード和洋室 禁煙 6畳+洋間24.78平米 食事なし | 【直前割★】観光帰り・お仕事終わりに!お食事なしの気軽に熱海ステイ♪ 《素泊まり》",
-      "child_policy_note": "Explicitly priced for 2A+2C on JTB Japan (roomassign=m2a2: 2 adults + 2 elementary childA with bed/meal for ages 10 & 7; max 4 pax) (adult JPY 34,500/pax vs 4-pax total JPY 138,000).",
-      "list_total_jpy": 138000,
-      "list_total_hkd": 6699.07,
-      "rakuten_total_jpy": 138000,
-      "rakuten_total_hkd": 6699.07,
-      "per_night_hkd": 1339.81,
-      "coupon_applied": "JTB Japan Online Direct Rate",
-      "post_coupon_total_hkd": 6699.07,
-      "benchmark_source": "Rakuten JP city-period 2A+2C median",
-      "benchmark_total_hkd": 3906.09,
-      "savings_vs_benchmark_pct": -71.5,
-      "deep_value_score": 36.5,
-      "rating": 4.0,
-      "review_count": 83,
-      "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/4329076/plan/?godate=20261214&staynight=5&room=1&roomassign=m2a2&planlistsort=low",
-      "scraped_at": "2026-12-13T06:01:39.271659+00:00",
-      "net_jpy": 138000,
-      "fx_rate": 0.048544,
-      "period_bucket": "DEC_OFF",
-      "official_website_url": "https://www.google.com/search?hl=ja&q=%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%94%E3%82%A2%E7%86%B1%E6%B5%B7+%E5%85%AC%E5%BC%8F",
-      "official_website_direct": false,
-      "google_hotels_url": "https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%94%E3%82%A2%E7%86%B1%E6%B5%B7+2026-12-14+2026-12-19",
-      "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%94%E3%82%A2%E7%86%B1%E6%B5%B7&checkin=2026-12-14&checkout=2026-12-19&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
-      "jalan_url": "",
-      "transit": {
-        "region_id": "TOKYO",
-        "zone_id": "TYO_ATAMI",
-        "zone_label_zh": "熱海/伊豆溫泉",
-        "lat": 35.1037,
-        "lng": 139.0777,
-        "from_city_mins": 55,
-        "from_airport_mins": 110,
-        "from_city_route_zh": "東京站搭東海道新幹線 45 分直達熱海",
-        "from_airport_route_zh": "羽田經品川轉新幹線約 75 分 · 成田約 115 分",
-        "last_mile_zh": "熱海站接駁車或短程的士約 8 分鐘",
-        "transit_tier": "easy",
-        "penalty_pts": 0.0,
-        "transit_badge_zh": "免自駕 · 市區約55分",
-        "car_free_friendly": true,
-        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%94%E3%82%A2%E7%86%B1%E6%B5%B7",
-        "nearest_station_zh": "JR 熱海站",
-        "step1_trunk_zh": "東京站搭東海道新幹線 45 分直達熱海",
-        "step2_local_zh": "無需支線轉乘 (新幹線直達熱海站)",
-        "step3_last_mile_zh": "熱海站接駁車或短程的士約 8 分鐘",
-        "last_mile_type": "walk",
-        "google_maps_transit_url": "https://www.google.com/maps/dir/?api=1&origin=Tokyo+Station&destination=%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%94%E3%82%A2%E7%86%B1%E6%B5%B7&travelmode=transit",
-        "navitime_url": "https://japantravel.navitime.com/en/area/jp/route/",
-        "navitime_hint_zh": "NAVITIME 輸入起點「Tokyo」-> 終點「Atami」查最新 JR / 巴士時刻表"
-      },
-      "nearby_spots": [
-        {
-          "name_zh": "來宮神社 (大楠神木)",
-          "tag_zh": "能量神社",
-          "access_zh": "JR 來宮站步行約 5 分鐘",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Kinomiya+Shrine+Atami"
-        },
-        {
-          "name_zh": "熱海城 · 錦浦絕景",
-          "tag_zh": "展望名城",
-          "access_zh": "熱海站搭湯遊巴約 15 分鐘",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Atami+Castle+Shizuoka"
-        },
-        {
-          "name_zh": "MOA 美術館",
-          "tag_zh": "海景藝術",
-          "access_zh": "熱海站搭巴士約 7 分鐘",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=MOA+Museum+of+Art+Atami"
-        }
-      ],
-      "photo_url": "https://dom.jtb.co.jp/yado/photo2/ll/4/4329076/43290761300000031.jpg",
-      "photos": [
-        {
-          "url": "https://dom.jtb.co.jp/yado/photo2/ll/4/4329076/43290761300000031.jpg",
-          "caption_zh": "リゾーピア熱海 | お風呂"
-        },
-        {
-          "url": "https://dom.jtb.co.jp/yado/photo2/LL/4/4329076/43290761000000258.jpg",
-          "caption_zh": "リゾーピア熱海 | 外観"
-        },
-        {
-          "url": "https://dom.jtb.co.jp/yado/photo2/LL/4/4329076/43290761300000036.jpg",
-          "caption_zh": "リゾーピア熱海 | レストラン"
-        },
-        {
-          "url": "https://dom.jtb.co.jp/yado/photo2/LL/4/4329076/43290761000000368.jpg",
-          "caption_zh": "リゾーピア熱海 | 溫泉與設施實景"
-        },
-        {
-          "url": "https://dom.jtb.co.jp/yado/photo2/LL/4/4329076/43290761000000393.jpg",
-          "caption_zh": "リゾーピア熱海 | 溫泉與設施實景"
-        }
-      ],
-      "ikyu_macro_id": "KANTO_IZU",
-      "ikyu_macro_zh": "關東・箱根・伊豆",
-      "ikyu_area_id": "atami",
-      "ikyu_area_zh": "熱海・伊豆山溫泉",
-      "ikyu_onsen_url": "https://www.ikyu.com/onsen/220130/",
-      "canonical_id": "HTL-TYO-A3CF3E50",
-      "ota_sources": [
-        "JTB Japan"
-      ],
-      "ota_best_quotes": [
-        {
-          "deal_id": "HTL-JTB-TOK-20261214-061",
-          "primary_source": "JTB Japan",
-          "checkin": "2026-12-14",
-          "checkout": "2026-12-19",
-          "nights": 5,
-          "period": "mid_dec_offpeak",
-          "period_bucket": "DEC_OFF",
-          "room_type": "スタンダード和洋室 禁煙 6畳+洋間24.78平米 食事なし | 【直前割★】観光帰り・お仕事終わりに!お食事なしの気軽に熱海ステイ♪ 《素泊まり》",
-          "list_total_jpy": 138000,
-          "net_jpy": 138000,
-          "coupon_applied": "JTB Japan Online Direct Rate",
-          "per_night_hkd": 1339.81,
-          "post_coupon_total_hkd": 6699.07,
-          "rakuten_total_hkd": 6699.07,
-          "list_total_hkd": 6699.07,
-          "benchmark_total_hkd": 3906.09,
-          "benchmark_source": "Rakuten JP city-period 2A+2C median",
-          "savings_vs_benchmark_pct": -71.5,
-          "deep_value_score": 36.5,
-          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/4329076/plan/?godate=20261214&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
-        }
-      ],
-      "same_period_ota_quotes": [
-        {
-          "deal_id": "HTL-JTB-TOK-20261214-061",
-          "primary_source": "JTB Japan",
-          "checkin": "2026-12-14",
-          "checkout": "2026-12-19",
-          "nights": 5,
-          "period": "mid_dec_offpeak",
-          "period_bucket": "DEC_OFF",
-          "room_type": "スタンダード和洋室 禁煙 6畳+洋間24.78平米 食事なし | 【直前割★】観光帰り・お仕事終わりに!お食事なしの気軽に熱海ステイ♪ 《素泊まり》",
-          "list_total_jpy": 138000,
-          "net_jpy": 138000,
-          "coupon_applied": "JTB Japan Online Direct Rate",
-          "per_night_hkd": 1339.81,
-          "post_coupon_total_hkd": 6699.07,
-          "rakuten_total_hkd": 6699.07,
-          "list_total_hkd": 6699.07,
-          "benchmark_total_hkd": 3906.09,
-          "benchmark_source": "Rakuten JP city-period 2A+2C median",
-          "savings_vs_benchmark_pct": -71.5,
-          "deep_value_score": 36.5,
-          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/4329076/plan/?godate=20261214&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
-        }
-      ],
-      "period_quotes": {
-        "DEC_OFF": {
-          "deal_id": "HTL-JTB-TOK-20261214-061",
-          "primary_source": "JTB Japan",
-          "checkin": "2026-12-14",
-          "checkout": "2026-12-19",
-          "nights": 5,
-          "period": "mid_dec_offpeak",
-          "period_bucket": "DEC_OFF",
-          "room_type": "スタンダード和洋室 禁煙 6畳+洋間24.78平米 食事なし | 【直前割★】観光帰り・お仕事終わりに!お食事なしの気軽に熱海ステイ♪ 《素泊まり》",
-          "list_total_jpy": 138000,
-          "net_jpy": 138000,
-          "coupon_applied": "JTB Japan Online Direct Rate",
-          "per_night_hkd": 1339.81,
-          "post_coupon_total_hkd": 6699.07,
-          "rakuten_total_hkd": 6699.07,
-          "list_total_hkd": 6699.07,
-          "benchmark_total_hkd": 3906.09,
-          "benchmark_source": "Rakuten JP city-period 2A+2C median",
-          "savings_vs_benchmark_pct": -71.5,
-          "deep_value_score": 36.5,
-          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/4329076/plan/?godate=20261214&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
         }
       },
       "quotes_merged_count": 1
@@ -109837,194 +109408,6 @@
       "quotes_merged_count": 1
     },
     {
-      "deal_id": "HTL-JTB-TOK-20270204-084",
-      "primary_source": "JTB Japan",
-      "stay_type": "city",
-      "scenic_area": "市區",
-      "hotel_name": "住友不動産ホテル ヴィラフォンテーヌグランド東京有明",
-      "city": "Tokyo",
-      "area": "お台場・有明・豊洲",
-      "checkin": "2027-02-04",
-      "checkout": "2027-02-09",
-      "nights": 5,
-      "period": "cny_peak",
-      "room_type": "和洋室ベッド2台禁煙 28平米 食事なし | 【早期28◆素泊り】≪10%off≫有明ガーデン・東京ガーデンシアター・天然温泉:泉天空の湯隣接",
-      "child_policy_note": "Explicitly priced for 2A+2C on JTB Japan (roomassign=m2a2: 2 adults + 2 elementary childA with bed/meal for ages 10 & 7; max 4 pax) (adult JPY 43,170/pax vs 4-pax total JPY 172,680).",
-      "list_total_jpy": 172680,
-      "list_total_hkd": 8382.58,
-      "rakuten_total_jpy": 172680,
-      "rakuten_total_hkd": 8382.58,
-      "per_night_hkd": 1676.52,
-      "coupon_applied": "JTB Japan Online Direct Rate",
-      "post_coupon_total_hkd": 8382.58,
-      "benchmark_source": "Rakuten JP city-period 2A+2C median",
-      "benchmark_total_hkd": 5552.46,
-      "savings_vs_benchmark_pct": -51.0,
-      "deep_value_score": 33.8,
-      "rating": 4.09,
-      "review_count": 72,
-      "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/4012020/plan/?godate=20270204&staynight=5&room=1&roomassign=m2a2&planlistsort=low",
-      "scraped_at": "2026-12-13T06:01:39.301306+00:00",
-      "net_jpy": 172680,
-      "fx_rate": 0.048544,
-      "period_bucket": "FEB_CNY",
-      "official_website_url": "https://www.google.com/search?hl=ja&q=%E4%BD%8F%E5%8F%8B%E4%B8%8D%E5%8B%95%E7%94%A3%E3%83%9B%E3%83%86%E3%83%AB+%E3%83%B4%E3%82%A3%E3%83%A9%E3%83%95%E3%82%A9%E3%83%B3%E3%83%86%E3%83%BC%E3%83%8C%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%89%E6%9D%B1%E4%BA%AC%E6%9C%89%E6%98%8E+%E5%85%AC%E5%BC%8F",
-      "official_website_direct": false,
-      "google_hotels_url": "https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=%E4%BD%8F%E5%8F%8B%E4%B8%8D%E5%8B%95%E7%94%A3%E3%83%9B%E3%83%86%E3%83%AB+%E3%83%B4%E3%82%A3%E3%83%A9%E3%83%95%E3%82%A9%E3%83%B3%E3%83%86%E3%83%BC%E3%83%8C%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%89%E6%9D%B1%E4%BA%AC%E6%9C%89%E6%98%8E+2027-02-04+2027-02-09",
-      "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=%E4%BD%8F%E5%8F%8B%E4%B8%8D%E5%8B%95%E7%94%A3%E3%83%9B%E3%83%86%E3%83%AB+%E3%83%B4%E3%82%A3%E3%83%A9%E3%83%95%E3%82%A9%E3%83%B3%E3%83%86%E3%83%BC%E3%83%8C%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%89%E6%9D%B1%E4%BA%AC%E6%9C%89%E6%98%8E&checkin=2027-02-04&checkout=2027-02-09&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
-      "jalan_url": "",
-      "transit": {
-        "region_id": "TOKYO",
-        "zone_id": "TYO_CITY",
-        "zone_label_zh": "東京市區",
-        "lat": 35.6895,
-        "lng": 139.7005,
-        "from_city_mins": 15,
-        "from_airport_mins": 55,
-        "from_city_route_zh": "JR 山手線 / 東京メトロ直達",
-        "from_airport_route_zh": "羽田單軌約 30 分 · 成田 Skyliner/N'EX 約 55 分",
-        "last_mile_zh": "鐵路沿線步行 4-9 分鐘",
-        "transit_tier": "easy",
-        "penalty_pts": 0.0,
-        "transit_badge_zh": "免自駕 · 市區約15分",
-        "car_free_friendly": true,
-        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BD%8F%E5%8F%8B%E4%B8%8D%E5%8B%95%E7%94%A3%E3%83%9B%E3%83%86%E3%83%AB+%E3%83%B4%E3%82%A3%E3%83%A9%E3%83%95%E3%82%A9%E3%83%B3%E3%83%86%E3%83%BC%E3%83%8C%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%89%E6%9D%B1%E4%BA%AC%E6%9C%89%E6%98%8E+Tokyo",
-        "nearest_station_zh": "JR 山手線 / 東京メトロ各站",
-        "step1_trunk_zh": "JR 山手線 / 東京メトロ直達",
-        "step2_local_zh": "羽田單軌/京急或成田 Skyliner 直進市區",
-        "step3_last_mile_zh": "鐵路沿線步行 4-9 分鐘",
-        "last_mile_type": "walk",
-        "google_maps_transit_url": "https://www.google.com/maps/dir/?api=1&origin=Haneda+Airport&destination=%E4%BD%8F%E5%8F%8B%E4%B8%8D%E5%8B%95%E7%94%A3%E3%83%9B%E3%83%86%E3%83%AB+%E3%83%B4%E3%82%A3%E3%83%A9%E3%83%95%E3%82%A9%E3%83%B3%E3%83%86%E3%83%BC%E3%83%8C%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%89%E6%9D%B1%E4%BA%AC%E6%9C%89%E6%98%8E+Tokyo&travelmode=transit",
-        "navitime_url": "https://japantravel.navitime.com/en/area/jp/route/",
-        "navitime_hint_zh": "NAVITIME 輸入起點「Haneda Airport」-> 終點「Tokyo」查最新 JR / 巴士時刻表"
-      },
-      "nearby_spots": [
-        {
-          "name_zh": "台場海濱公園 · 獨角獸高達",
-          "tag_zh": "海濱購物",
-          "access_zh": "百合海鷗號約 5 分鐘",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=DiverCity+Tokyo+Plaza+Unicorn+Gundam"
-        },
-        {
-          "name_zh": "teamLab Planets TOKYO",
-          "tag_zh": "沉浸藝術",
-          "access_zh": "有明/豐洲步行或新豐洲站",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=teamLab+Planets+TOKYO+Toyosu"
-        },
-        {
-          "name_zh": "豐洲千客萬來",
-          "tag_zh": "美食溫泉",
-          "access_zh": "ゆりかもめ市場前站直達",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Toyosu+Senkyaku+Banrai"
-        }
-      ],
-      "photo_url": "https://dom.jtb.co.jp/yado/photo2/LL/4/4012020/40120201300000146.jpg",
-      "photos": [
-        {
-          "url": "https://dom.jtb.co.jp/yado/photo2/LL/4/4012020/40120201300000146.jpg",
-          "caption_zh": "住友不動産ホテル ヴィラフォンテーヌグランド東京有明 | レストラン"
-        },
-        {
-          "url": "https://dom.jtb.co.jp/yado/photo2/LL/4/4012020/40120201300000157.jpg",
-          "caption_zh": "住友不動産ホテル ヴィラフォンテーヌグランド東京有明 | 大浴場"
-        },
-        {
-          "url": "https://dom.jtb.co.jp/yado/photo2/LL/4/4012020/40120201300000138.jpg",
-          "caption_zh": "住友不動産ホテル ヴィラフォンテーヌグランド東京有明 | 外観"
-        },
-        {
-          "url": "https://dom.jtb.co.jp/yado/photo2/LL/4/4012020/40120201300000141.jpg",
-          "caption_zh": "住友不動産ホテル ヴィラフォンテーヌグランド東京有明 | 客房與設施實景"
-        },
-        {
-          "url": "https://dom.jtb.co.jp/yado/photo2/LL/4/4012020/40120201300000195.jpg",
-          "caption_zh": "住友不動産ホテル ヴィラフォンテーヌグランド東京有明 | 客房與設施實景"
-        }
-      ],
-      "ikyu_macro_id": "CITY_STAY",
-      "ikyu_macro_zh": "市區樞紐酒店",
-      "ikyu_area_id": "city_tokyo",
-      "ikyu_area_zh": "東京市區樞紐",
-      "ikyu_onsen_url": "https://www.ikyu.com/tokyo/140000/",
-      "canonical_id": "HTL-TYO-A29E4E96",
-      "ota_sources": [
-        "JTB Japan"
-      ],
-      "ota_best_quotes": [
-        {
-          "deal_id": "HTL-JTB-TOK-20270204-084",
-          "primary_source": "JTB Japan",
-          "checkin": "2027-02-04",
-          "checkout": "2027-02-09",
-          "nights": 5,
-          "period": "cny_peak",
-          "period_bucket": "FEB_CNY",
-          "room_type": "和洋室ベッド2台禁煙 28平米 食事なし | 【早期28◆素泊り】≪10%off≫有明ガーデン・東京ガーデンシアター・天然温泉:泉天空の湯隣接",
-          "list_total_jpy": 172680,
-          "net_jpy": 172680,
-          "coupon_applied": "JTB Japan Online Direct Rate",
-          "per_night_hkd": 1676.52,
-          "post_coupon_total_hkd": 8382.58,
-          "rakuten_total_hkd": 8382.58,
-          "list_total_hkd": 8382.58,
-          "benchmark_total_hkd": 5552.46,
-          "benchmark_source": "Rakuten JP city-period 2A+2C median",
-          "savings_vs_benchmark_pct": -51.0,
-          "deep_value_score": 33.8,
-          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/4012020/plan/?godate=20270204&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
-        }
-      ],
-      "same_period_ota_quotes": [
-        {
-          "deal_id": "HTL-JTB-TOK-20270204-084",
-          "primary_source": "JTB Japan",
-          "checkin": "2027-02-04",
-          "checkout": "2027-02-09",
-          "nights": 5,
-          "period": "cny_peak",
-          "period_bucket": "FEB_CNY",
-          "room_type": "和洋室ベッド2台禁煙 28平米 食事なし | 【早期28◆素泊り】≪10%off≫有明ガーデン・東京ガーデンシアター・天然温泉:泉天空の湯隣接",
-          "list_total_jpy": 172680,
-          "net_jpy": 172680,
-          "coupon_applied": "JTB Japan Online Direct Rate",
-          "per_night_hkd": 1676.52,
-          "post_coupon_total_hkd": 8382.58,
-          "rakuten_total_hkd": 8382.58,
-          "list_total_hkd": 8382.58,
-          "benchmark_total_hkd": 5552.46,
-          "benchmark_source": "Rakuten JP city-period 2A+2C median",
-          "savings_vs_benchmark_pct": -51.0,
-          "deep_value_score": 33.8,
-          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/4012020/plan/?godate=20270204&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
-        }
-      ],
-      "period_quotes": {
-        "FEB_CNY": {
-          "deal_id": "HTL-JTB-TOK-20270204-084",
-          "primary_source": "JTB Japan",
-          "checkin": "2027-02-04",
-          "checkout": "2027-02-09",
-          "nights": 5,
-          "period": "cny_peak",
-          "period_bucket": "FEB_CNY",
-          "room_type": "和洋室ベッド2台禁煙 28平米 食事なし | 【早期28◆素泊り】≪10%off≫有明ガーデン・東京ガーデンシアター・天然温泉:泉天空の湯隣接",
-          "list_total_jpy": 172680,
-          "net_jpy": 172680,
-          "coupon_applied": "JTB Japan Online Direct Rate",
-          "per_night_hkd": 1676.52,
-          "post_coupon_total_hkd": 8382.58,
-          "rakuten_total_hkd": 8382.58,
-          "list_total_hkd": 8382.58,
-          "benchmark_total_hkd": 5552.46,
-          "benchmark_source": "Rakuten JP city-period 2A+2C median",
-          "savings_vs_benchmark_pct": -51.0,
-          "deep_value_score": 33.8,
-          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/4012020/plan/?godate=20270204&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
-        }
-      },
-      "quotes_merged_count": 1
-    },
-    {
       "deal_id": "HTL-JLN-FUK-20261223-087",
       "primary_source": "Jalan.net",
       "yad_no": "352354",
@@ -115094,9 +114477,10 @@
       "ikyu_area_id": "suwa_tateshina",
       "ikyu_area_zh": "上諏訪・蓼科・白樺湖溫泉",
       "ikyu_onsen_url": "https://www.ikyu.com/onsen/200020/",
-      "canonical_id": "HTL-NGN-2AE845EE",
+      "canonical_id": "HTL-NGN-1FB11535",
       "ota_sources": [
-        "Ikyu.com"
+        "Ikyu.com",
+        "JTB Japan"
       ],
       "ota_best_quotes": [
         {
@@ -115120,6 +114504,28 @@
           "savings_vs_benchmark_pct": -149.5,
           "deep_value_score": 32.1,
           "booking_url": "https://www.ikyu.com/00001268/?adc=1&cac=1&cbc=1&cid=20261223&cod=20261228&lc=5&ppc=2&rc=1&si=1&top=rooms"
+        },
+        {
+          "deal_id": "HTL-JTB-NGN-20261214-142",
+          "primary_source": "JTB Japan",
+          "checkin": "2026-12-14",
+          "checkout": "2026-12-19",
+          "nights": 5,
+          "period": "mid_dec_offpeak",
+          "period_bucket": "DEC_OFF",
+          "room_type": "秀蘆閣 諏訪湖を望むレイクビュー【禁煙】 10畳 夕食/朝食付き | 赤ちゃん温泉デビュープラン♪【添い寝無料】",
+          "list_total_jpy": 308550,
+          "net_jpy": 308550,
+          "coupon_applied": "JTB Japan Online Direct Rate (夕食/朝食付き)",
+          "per_night_hkd": 2995.65,
+          "post_coupon_total_hkd": 14978.25,
+          "rakuten_total_hkd": 14978.25,
+          "list_total_hkd": 14978.25,
+          "benchmark_total_hkd": 4157.43,
+          "benchmark_source": "Rakuten JP city-period 2A+2C median",
+          "savings_vs_benchmark_pct": -260.3,
+          "deep_value_score": 25.5,
+          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/5184007/plan/?godate=20261214&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
         }
       ],
       "same_period_ota_quotes": [
@@ -115168,9 +114574,31 @@
           "savings_vs_benchmark_pct": -149.5,
           "deep_value_score": 32.1,
           "booking_url": "https://www.ikyu.com/00001268/?adc=1&cac=1&cbc=1&cid=20261223&cod=20261228&lc=5&ppc=2&rc=1&si=1&top=rooms"
+        },
+        "DEC_OFF": {
+          "deal_id": "HTL-JTB-NGN-20261214-142",
+          "primary_source": "JTB Japan",
+          "checkin": "2026-12-14",
+          "checkout": "2026-12-19",
+          "nights": 5,
+          "period": "mid_dec_offpeak",
+          "period_bucket": "DEC_OFF",
+          "room_type": "秀蘆閣 諏訪湖を望むレイクビュー【禁煙】 10畳 夕食/朝食付き | 赤ちゃん温泉デビュープラン♪【添い寝無料】",
+          "list_total_jpy": 308550,
+          "net_jpy": 308550,
+          "coupon_applied": "JTB Japan Online Direct Rate (夕食/朝食付き)",
+          "per_night_hkd": 2995.65,
+          "post_coupon_total_hkd": 14978.25,
+          "rakuten_total_hkd": 14978.25,
+          "list_total_hkd": 14978.25,
+          "benchmark_total_hkd": 4157.43,
+          "benchmark_source": "Rakuten JP city-period 2A+2C median",
+          "savings_vs_benchmark_pct": -260.3,
+          "deep_value_score": 25.5,
+          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/5184007/plan/?godate=20261214&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
         }
       },
-      "quotes_merged_count": 1
+      "quotes_merged_count": 2
     },
     {
       "deal_id": "HTL-JTB-OKA-20270204-092",
@@ -115284,6 +114712,7 @@
       "ikyu_onsen_url": "https://www.ikyu.com/okinawa/36201002/",
       "canonical_id": "HTL-OKA-7AB7DD2D",
       "ota_sources": [
+        "Ikyu.com",
         "JTB Japan"
       ],
       "ota_best_quotes": [
@@ -115308,6 +114737,28 @@
           "savings_vs_benchmark_pct": -346.1,
           "deep_value_score": 32.0,
           "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/8741001/plan/?godate=20270204&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
+        },
+        {
+          "deal_id": "HTL-IKYU-OKA-20261223-118",
+          "primary_source": "Ikyu.com",
+          "checkin": "2026-12-23",
+          "checkout": "2026-12-28",
+          "nights": 5,
+          "period": "leg1_23dec_28dec",
+          "period_bucket": "XMAS",
+          "room_type": "＜禁煙・5-8階＞プレミアツイン 43m2 食事なし | ポイント即時利用",
+          "list_total_jpy": 317520,
+          "net_jpy": 234967,
+          "coupon_applied": "Instant Point 26.0% (-JPY 82,553)",
+          "per_night_hkd": 2281.25,
+          "post_coupon_total_hkd": 11406.24,
+          "rakuten_total_hkd": 15413.69,
+          "list_total_hkd": 15413.69,
+          "benchmark_total_hkd": 2510.9,
+          "benchmark_source": "Rakuten JP onsen-period 2A+2C median",
+          "savings_vs_benchmark_pct": -354.2,
+          "deep_value_score": 31.2,
+          "booking_url": "https://www.ikyu.com/00000330/?adc=1&cac=1&cbc=1&cid=20261223&cod=20261228&lc=5&ppc=2&rc=1&si=1&top=rooms"
         }
       ],
       "same_period_ota_quotes": [
@@ -115356,9 +114807,31 @@
           "savings_vs_benchmark_pct": -346.1,
           "deep_value_score": 32.0,
           "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/8741001/plan/?godate=20270204&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
+        },
+        "XMAS": {
+          "deal_id": "HTL-IKYU-OKA-20261223-118",
+          "primary_source": "Ikyu.com",
+          "checkin": "2026-12-23",
+          "checkout": "2026-12-28",
+          "nights": 5,
+          "period": "leg1_23dec_28dec",
+          "period_bucket": "XMAS",
+          "room_type": "＜禁煙・5-8階＞プレミアツイン 43m2 食事なし | ポイント即時利用",
+          "list_total_jpy": 317520,
+          "net_jpy": 234967,
+          "coupon_applied": "Instant Point 26.0% (-JPY 82,553)",
+          "per_night_hkd": 2281.25,
+          "post_coupon_total_hkd": 11406.24,
+          "rakuten_total_hkd": 15413.69,
+          "list_total_hkd": 15413.69,
+          "benchmark_total_hkd": 2510.9,
+          "benchmark_source": "Rakuten JP onsen-period 2A+2C median",
+          "savings_vs_benchmark_pct": -354.2,
+          "deep_value_score": 31.2,
+          "booking_url": "https://www.ikyu.com/00000330/?adc=1&cac=1&cbc=1&cid=20261223&cod=20261228&lc=5&ppc=2&rc=1&si=1&top=rooms"
         }
       },
-      "quotes_merged_count": 1
+      "quotes_merged_count": 2
     },
     {
       "deal_id": "HTL-IKYU-OKA-20261223-115",
@@ -117698,237 +117171,6 @@
           "savings_vs_benchmark_pct": -36.9,
           "deep_value_score": 31.2,
           "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/1523016/plan/?godate=20261214&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
-        }
-      },
-      "quotes_merged_count": 1
-    },
-    {
-      "deal_id": "HTL-IKYU-OKA-20261223-118",
-      "primary_source": "Ikyu.com",
-      "stay_type": "onsen_scenic",
-      "scenic_area": "讀谷・北谷海景度假村",
-      "ikyu_area_hint": "onna",
-      "hotel_name": "ホテル日航アリビラ ヨミタンリゾート沖縄",
-      "city": "Okinawa (Naha)",
-      "area": "読谷",
-      "checkin": "2026-12-23",
-      "checkout": "2026-12-28",
-      "nights": 5,
-      "period": "leg1_23dec_28dec",
-      "room_type": "＜禁煙・5-8階＞プレミアツイン 43m2 食事なし | ポイント即時利用",
-      "child_policy_note": "Explicitly priced for 2A+2C (cac=1, cbc=1: elementary upper age 10 & lower age 7) on Ikyu.com.",
-      "list_total_jpy": 317520,
-      "net_jpy": 234967,
-      "list_total_hkd": 15413.69,
-      "rakuten_total_jpy": 317520,
-      "rakuten_total_hkd": 15413.69,
-      "per_night_hkd": 2281.25,
-      "coupon_applied": "Instant Point 26.0% (-JPY 82,553)",
-      "post_coupon_total_hkd": 11406.24,
-      "benchmark_source": "Rakuten JP onsen-period 2A+2C median",
-      "benchmark_total_hkd": 2510.9,
-      "savings_vs_benchmark_pct": -354.2,
-      "deep_value_score": 31.2,
-      "rating": 4.41,
-      "review_count": 446,
-      "photo_candidates": [
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000330/1/org/12680250.jpg",
-          "caption_zh": "ホテル日航アリビラ ヨミタンリゾート沖縄 | アリビラスイート"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000330/1/org/12680184.jpg",
-          "caption_zh": "ホテル日航アリビラ ヨミタンリゾート沖縄 | コーナーラグジュアリーツイン"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000330/1/org/12680199.jpg",
-          "caption_zh": "ホテル日航アリビラ ヨミタンリゾート沖縄 | コーナーデラックスツイン"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000330/1/org/12680180.jpg",
-          "caption_zh": "ホテル日航アリビラ ヨミタンリゾート沖縄 | 客室内装一例"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000330/1/org/12680177.jpg",
-          "caption_zh": "ホテル日航アリビラ ヨミタンリゾート沖縄 | 客室内装一例"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000330/1/org/12680173.jpg",
-          "caption_zh": "ホテル日航アリビラ ヨミタンリゾート沖縄 | トップフロアオーシャンパティオツイン"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000330/1/org/12680167.jpg",
-          "caption_zh": "ホテル日航アリビラ ヨミタンリゾート沖縄 | 客室内装一例"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000330/1/org/12680163.jpg",
-          "caption_zh": "ホテル日航アリビラ ヨミタンリゾート沖縄 | トップフロアツイン"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000330/1/org/12680161.jpg",
-          "caption_zh": "ホテル日航アリビラ ヨミタンリゾート沖縄 | 客室内装一例"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000330/1/org/12680160.jpg",
-          "caption_zh": "ホテル日航アリビラ ヨミタンリゾート沖縄 | スーペリアテラス"
-        }
-      ],
-      "booking_url": "https://www.ikyu.com/00000330/?adc=1&cac=1&cbc=1&cid=20261223&cod=20261228&lc=5&ppc=2&rc=1&si=1&top=rooms",
-      "scraped_at": "2026-12-11T11:03:44.610262+00:00",
-      "fx_rate": 0.048544,
-      "period_bucket": "XMAS",
-      "official_website_url": "https://www.okura-nikko.com/ja/",
-      "official_website_direct": true,
-      "google_hotels_url": "https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=%E3%83%9B%E3%83%86%E3%83%AB%E6%97%A5%E8%88%AA%E3%82%A2%E3%83%AA%E3%83%93%E3%83%A9+%E3%83%A8%E3%83%9F%E3%82%BF%E3%83%B3%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88%E6%B2%96%E7%B8%84+2026-12-23+2026-12-28",
-      "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=%E3%83%9B%E3%83%86%E3%83%AB%E6%97%A5%E8%88%AA%E3%82%A2%E3%83%AA%E3%83%93%E3%83%A9+%E3%83%A8%E3%83%9F%E3%82%BF%E3%83%B3%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88%E6%B2%96%E7%B8%84&checkin=2026-12-23&checkout=2026-12-28&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
-      "jalan_url": "",
-      "transit": {
-        "region_id": "OKINAWA",
-        "zone_id": "OKA_CHATAN",
-        "zone_label_zh": "北谷/宜野灣海景",
-        "lat": 26.3164,
-        "lng": 127.7578,
-        "from_city_mins": 35,
-        "from_airport_mins": 40,
-        "from_city_route_zh": "那霸搭利木津巴士 35 分或單軌轉短的 15 分",
-        "from_airport_route_zh": "OKA 搭機場利木津巴士約 40 分直達門口",
-        "last_mile_zh": "無火車，利木津巴士直停門口或短的 12 分鐘",
-        "transit_tier": "easy",
-        "penalty_pts": 0.5,
-        "transit_badge_zh": "免自駕 · 市區約35分",
-        "car_free_friendly": true,
-        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E3%83%9B%E3%83%86%E3%83%AB%E6%97%A5%E8%88%AA%E3%82%A2%E3%83%AA%E3%83%93%E3%83%A9+%E3%83%A8%E3%83%9F%E3%82%BF%E3%83%B3%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88%E6%B2%96%E7%B8%84",
-        "nearest_station_zh": "北谷/宜野灣 機場利木津巴士站",
-        "step1_trunk_zh": "那霸搭利木津巴士 35 分或單軌轉短的 15 分",
-        "step2_local_zh": "沖繩無鐵路，搭機場利木津巴士約 40 分",
-        "step3_last_mile_zh": "無火車，利木津巴士直停門口或短的 12 分鐘",
-        "last_mile_type": "short_taxi",
-        "google_maps_transit_url": "https://www.google.com/maps/dir/?api=1&origin=Naha+Airport&destination=%E3%83%9B%E3%83%86%E3%83%AB%E6%97%A5%E8%88%AA%E3%82%A2%E3%83%AA%E3%83%93%E3%83%A9+%E3%83%A8%E3%83%9F%E3%82%BF%E3%83%B3%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88%E6%B2%96%E7%B8%84&travelmode=transit",
-        "navitime_url": "https://japantravel.navitime.com/en/area/jp/route/",
-        "navitime_hint_zh": "NAVITIME 輸入起點「Naha Airport」-> 終點「Chatan」查最新 JR / 巴士時刻表"
-      },
-      "nearby_spots": [
-        {
-          "name_zh": "美國村 (Depot Island)",
-          "tag_zh": "海濱商場",
-          "access_zh": "北谷區步行或巴士約 5 分鐘",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Mihama+American+Village+Chatan"
-        },
-        {
-          "name_zh": "日落海灘 (Sunset Beach)",
-          "tag_zh": "海景沙灘",
-          "access_zh": "美國村步行約 3 分鐘",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Sunset+Beach+Chatan"
-        },
-        {
-          "name_zh": "宜野灣熱帶海灘 · 海濱公園",
-          "tag_zh": "親子海灘",
-          "access_zh": "宜野灣區步行約 8 分鐘",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Tropical+Beach+Ginowan"
-        }
-      ],
-      "photo_url": "https://www.img-ikyu.com/contents/common/image/acc0/00000330/1/org/12680250.jpg",
-      "photos": [
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000330/1/org/12680250.jpg",
-          "caption_zh": "ホテル日航アリビラ ヨミタンリゾート沖縄 | アリビラスイート"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000330/1/org/12680184.jpg",
-          "caption_zh": "ホテル日航アリビラ ヨミタンリゾート沖縄 | コーナーラグジュアリーツイン"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000330/1/org/12680199.jpg",
-          "caption_zh": "ホテル日航アリビラ ヨミタンリゾート沖縄 | コーナーデラックスツイン"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000330/1/org/12680180.jpg",
-          "caption_zh": "ホテル日航アリビラ ヨミタンリゾート沖縄 | 客室内装一例"
-        },
-        {
-          "url": "https://www.img-ikyu.com/contents/common/image/acc0/00000330/1/org/12680177.jpg",
-          "caption_zh": "ホテル日航アリビラ ヨミタンリゾート沖縄 | 客室内装一例"
-        }
-      ],
-      "ikyu_macro_id": "OKINAWA_RESORT",
-      "ikyu_macro_zh": "沖繩海景度假",
-      "ikyu_area_id": "onna_yomitan",
-      "ikyu_area_zh": "恩納村・讀谷海景度假村",
-      "ikyu_onsen_url": "https://www.ikyu.com/okinawa/36201002/",
-      "canonical_id": "HTL-OKA-56D1EEC7",
-      "ota_sources": [
-        "Ikyu.com"
-      ],
-      "ota_best_quotes": [
-        {
-          "deal_id": "HTL-IKYU-OKA-20261223-118",
-          "primary_source": "Ikyu.com",
-          "checkin": "2026-12-23",
-          "checkout": "2026-12-28",
-          "nights": 5,
-          "period": "leg1_23dec_28dec",
-          "period_bucket": "XMAS",
-          "room_type": "＜禁煙・5-8階＞プレミアツイン 43m2 食事なし | ポイント即時利用",
-          "list_total_jpy": 317520,
-          "net_jpy": 234967,
-          "coupon_applied": "Instant Point 26.0% (-JPY 82,553)",
-          "per_night_hkd": 2281.25,
-          "post_coupon_total_hkd": 11406.24,
-          "rakuten_total_hkd": 15413.69,
-          "list_total_hkd": 15413.69,
-          "benchmark_total_hkd": 2510.9,
-          "benchmark_source": "Rakuten JP onsen-period 2A+2C median",
-          "savings_vs_benchmark_pct": -354.2,
-          "deep_value_score": 31.2,
-          "booking_url": "https://www.ikyu.com/00000330/?adc=1&cac=1&cbc=1&cid=20261223&cod=20261228&lc=5&ppc=2&rc=1&si=1&top=rooms"
-        }
-      ],
-      "same_period_ota_quotes": [
-        {
-          "deal_id": "HTL-IKYU-OKA-20261223-118",
-          "primary_source": "Ikyu.com",
-          "checkin": "2026-12-23",
-          "checkout": "2026-12-28",
-          "nights": 5,
-          "period": "leg1_23dec_28dec",
-          "period_bucket": "XMAS",
-          "room_type": "＜禁煙・5-8階＞プレミアツイン 43m2 食事なし | ポイント即時利用",
-          "list_total_jpy": 317520,
-          "net_jpy": 234967,
-          "coupon_applied": "Instant Point 26.0% (-JPY 82,553)",
-          "per_night_hkd": 2281.25,
-          "post_coupon_total_hkd": 11406.24,
-          "rakuten_total_hkd": 15413.69,
-          "list_total_hkd": 15413.69,
-          "benchmark_total_hkd": 2510.9,
-          "benchmark_source": "Rakuten JP onsen-period 2A+2C median",
-          "savings_vs_benchmark_pct": -354.2,
-          "deep_value_score": 31.2,
-          "booking_url": "https://www.ikyu.com/00000330/?adc=1&cac=1&cbc=1&cid=20261223&cod=20261228&lc=5&ppc=2&rc=1&si=1&top=rooms"
-        }
-      ],
-      "period_quotes": {
-        "XMAS": {
-          "deal_id": "HTL-IKYU-OKA-20261223-118",
-          "primary_source": "Ikyu.com",
-          "checkin": "2026-12-23",
-          "checkout": "2026-12-28",
-          "nights": 5,
-          "period": "leg1_23dec_28dec",
-          "period_bucket": "XMAS",
-          "room_type": "＜禁煙・5-8階＞プレミアツイン 43m2 食事なし | ポイント即時利用",
-          "list_total_jpy": 317520,
-          "net_jpy": 234967,
-          "coupon_applied": "Instant Point 26.0% (-JPY 82,553)",
-          "per_night_hkd": 2281.25,
-          "post_coupon_total_hkd": 11406.24,
-          "rakuten_total_hkd": 15413.69,
-          "list_total_hkd": 15413.69,
-          "benchmark_total_hkd": 2510.9,
-          "benchmark_source": "Rakuten JP onsen-period 2A+2C median",
-          "savings_vs_benchmark_pct": -354.2,
-          "deep_value_score": 31.2,
-          "booking_url": "https://www.ikyu.com/00000330/?adc=1&cac=1&cbc=1&cid=20261223&cod=20261228&lc=5&ppc=2&rc=1&si=1&top=rooms"
         }
       },
       "quotes_merged_count": 1
@@ -136209,194 +135451,6 @@
       "quotes_merged_count": 1
     },
     {
-      "deal_id": "HTL-JTB-NGN-20261214-142",
-      "primary_source": "JTB Japan",
-      "stay_type": "onsen_scenic",
-      "scenic_area": "上諏訪・蓼科・白樺湖溫泉",
-      "hotel_name": "ホテル鷺乃湯",
-      "city": "Nagano",
-      "area": "上諏訪",
-      "checkin": "2026-12-14",
-      "checkout": "2026-12-19",
-      "nights": 5,
-      "period": "mid_dec_offpeak",
-      "room_type": "秀蘆閣 諏訪湖を望むレイクビュー【禁煙】 10畳 夕食/朝食付き | 赤ちゃん温泉デビュープラン♪【添い寝無料】",
-      "child_policy_note": "Explicitly priced for 2A+2C on JTB Japan (roomassign=m2a2: 2 adults + 2 elementary childA with bed/meal for ages 10 & 7; max 5 pax) (adult JPY 90,750/pax vs 4-pax total JPY 308,550).",
-      "list_total_jpy": 308550,
-      "list_total_hkd": 14978.25,
-      "rakuten_total_jpy": 308550,
-      "rakuten_total_hkd": 14978.25,
-      "per_night_hkd": 2995.65,
-      "coupon_applied": "JTB Japan Online Direct Rate (夕食/朝食付き)",
-      "post_coupon_total_hkd": 14978.25,
-      "benchmark_source": "Rakuten JP city-period 2A+2C median",
-      "benchmark_total_hkd": 4157.43,
-      "savings_vs_benchmark_pct": -260.3,
-      "deep_value_score": 25.5,
-      "rating": 4.6,
-      "review_count": 72,
-      "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/5184007/plan/?godate=20261214&staynight=5&room=1&roomassign=m2a2&planlistsort=low",
-      "scraped_at": "2026-12-13T06:01:39.312781+00:00",
-      "net_jpy": 308550,
-      "fx_rate": 0.048544,
-      "period_bucket": "DEC_OFF",
-      "official_website_url": "https://www.google.com/search?hl=ja&q=%E3%83%9B%E3%83%86%E3%83%AB%E9%B7%BA%E4%B9%83%E6%B9%AF+%E5%85%AC%E5%BC%8F",
-      "official_website_direct": false,
-      "google_hotels_url": "https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=%E3%83%9B%E3%83%86%E3%83%AB%E9%B7%BA%E4%B9%83%E6%B9%AF+2026-12-14+2026-12-19",
-      "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=%E3%83%9B%E3%83%86%E3%83%AB%E9%B7%BA%E4%B9%83%E6%B9%AF&checkin=2026-12-14&checkout=2026-12-19&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
-      "jalan_url": "",
-      "transit": {
-        "region_id": "NAGANO",
-        "zone_id": "NGN_TATESHINA",
-        "zone_label_zh": "蓼科/白樺湖溫泉",
-        "lat": 36.0825,
-        "lng": 138.261,
-        "from_city_mins": 145,
-        "from_airport_mins": 190,
-        "from_city_route_zh": "新宿搭 JR 特急あずさ 122 分到茅野站轉旅館送迎巴 25-35 分",
-        "from_airport_route_zh": "TYO 轉あずさ到茅野站或 NGO 經塩尻到茅野轉送迎巴",
-        "last_mile_zh": "JR 茅野站預約免費接駁巴士 25-35 分直達溫泉旅館",
-        "transit_tier": "moderate",
-        "penalty_pts": 2.0,
-        "transit_badge_zh": "火車/直通巴 · 市區約145分",
-        "car_free_friendly": true,
-        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E3%83%9B%E3%83%86%E3%83%AB%E9%B7%BA%E4%B9%83%E6%B9%AF",
-        "nearest_station_zh": "JR 茅野站",
-        "step1_trunk_zh": "新宿搭 JR 特急あずさ 122 分到茅野站轉旅館送迎巴 25-35 分",
-        "step2_local_zh": "新宿特急あずさ直達茅野站後轉旅館送迎巴",
-        "step3_last_mile_zh": "JR 茅野站預約免費接駁巴士 25-35 分直達溫泉旅館",
-        "last_mile_type": "shuttle",
-        "google_maps_transit_url": "https://www.google.com/maps/dir/?api=1&origin=Shinjuku+Station&destination=%E3%83%9B%E3%83%86%E3%83%AB%E9%B7%BA%E4%B9%83%E6%B9%AF&travelmode=transit",
-        "navitime_url": "https://japantravel.navitime.com/en/area/jp/route/",
-        "navitime_hint_zh": "NAVITIME 輸入起點「Shinjuku」-> 終點「Chino」查最新 JR / 巴士時刻表"
-      },
-      "nearby_spots": [
-        {
-          "name_zh": "白樺湖 · 池之平家庭樂園",
-          "tag_zh": "親子雪樂園",
-          "access_zh": "JR 茅野站巴士直達白樺湖區",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Lake+Shirakaba+Chino"
-        },
-        {
-          "name_zh": "御射鹿池",
-          "tag_zh": "鏡面名池",
-          "access_zh": "奧蓼科溫泉步行或旅館接駁",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Mishaka+Pond+Chino"
-        },
-        {
-          "name_zh": "北八岳空中纜車 (坪庭)",
-          "tag_zh": "雪原纜車",
-          "access_zh": "茅野站搭巴士約 60 分鐘",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Kita-Yatsugatake+Ropeway"
-        }
-      ],
-      "photo_url": "https://dom.jtb.co.jp/yado/photo2/LL/5/5184007/51840070000192310.jpg",
-      "photos": [
-        {
-          "url": "https://dom.jtb.co.jp/yado/photo2/LL/5/5184007/51840070000192310.jpg",
-          "caption_zh": "ホテル鷺乃湯 | お風呂"
-        },
-        {
-          "url": "https://dom.jtb.co.jp/yado/photo2/LL/5/5184007/51840071000192310.jpg",
-          "caption_zh": "ホテル鷺乃湯 | 外観"
-        },
-        {
-          "url": "https://dom.jtb.co.jp/yado/photo2/LL/5/5184007/51840071000192361.jpg",
-          "caption_zh": "ホテル鷺乃湯 | 溫泉與設施實景"
-        },
-        {
-          "url": "https://dom.jtb.co.jp/yado/photo2/LL/5/5184007/51840071000192354.jpg",
-          "caption_zh": "ホテル鷺乃湯 | 溫泉與設施實景"
-        },
-        {
-          "url": "https://dom.jtb.co.jp/yado/photo2/LL/5/5184007/51840074000000006.jpg",
-          "caption_zh": "ホテル鷺乃湯 | 溫泉與設施實景"
-        }
-      ],
-      "ikyu_macro_id": "KOSHINETSU",
-      "ikyu_macro_zh": "甲信越 (長野・山梨・新潟)",
-      "ikyu_area_id": "suwa_tateshina",
-      "ikyu_area_zh": "上諏訪・蓼科・白樺湖溫泉",
-      "ikyu_onsen_url": "https://www.ikyu.com/onsen/200020/",
-      "canonical_id": "HTL-NGN-1FB11535",
-      "ota_sources": [
-        "JTB Japan"
-      ],
-      "ota_best_quotes": [
-        {
-          "deal_id": "HTL-JTB-NGN-20261214-142",
-          "primary_source": "JTB Japan",
-          "checkin": "2026-12-14",
-          "checkout": "2026-12-19",
-          "nights": 5,
-          "period": "mid_dec_offpeak",
-          "period_bucket": "DEC_OFF",
-          "room_type": "秀蘆閣 諏訪湖を望むレイクビュー【禁煙】 10畳 夕食/朝食付き | 赤ちゃん温泉デビュープラン♪【添い寝無料】",
-          "list_total_jpy": 308550,
-          "net_jpy": 308550,
-          "coupon_applied": "JTB Japan Online Direct Rate (夕食/朝食付き)",
-          "per_night_hkd": 2995.65,
-          "post_coupon_total_hkd": 14978.25,
-          "rakuten_total_hkd": 14978.25,
-          "list_total_hkd": 14978.25,
-          "benchmark_total_hkd": 4157.43,
-          "benchmark_source": "Rakuten JP city-period 2A+2C median",
-          "savings_vs_benchmark_pct": -260.3,
-          "deep_value_score": 25.5,
-          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/5184007/plan/?godate=20261214&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
-        }
-      ],
-      "same_period_ota_quotes": [
-        {
-          "deal_id": "HTL-JTB-NGN-20261214-142",
-          "primary_source": "JTB Japan",
-          "checkin": "2026-12-14",
-          "checkout": "2026-12-19",
-          "nights": 5,
-          "period": "mid_dec_offpeak",
-          "period_bucket": "DEC_OFF",
-          "room_type": "秀蘆閣 諏訪湖を望むレイクビュー【禁煙】 10畳 夕食/朝食付き | 赤ちゃん温泉デビュープラン♪【添い寝無料】",
-          "list_total_jpy": 308550,
-          "net_jpy": 308550,
-          "coupon_applied": "JTB Japan Online Direct Rate (夕食/朝食付き)",
-          "per_night_hkd": 2995.65,
-          "post_coupon_total_hkd": 14978.25,
-          "rakuten_total_hkd": 14978.25,
-          "list_total_hkd": 14978.25,
-          "benchmark_total_hkd": 4157.43,
-          "benchmark_source": "Rakuten JP city-period 2A+2C median",
-          "savings_vs_benchmark_pct": -260.3,
-          "deep_value_score": 25.5,
-          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/5184007/plan/?godate=20261214&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
-        }
-      ],
-      "period_quotes": {
-        "DEC_OFF": {
-          "deal_id": "HTL-JTB-NGN-20261214-142",
-          "primary_source": "JTB Japan",
-          "checkin": "2026-12-14",
-          "checkout": "2026-12-19",
-          "nights": 5,
-          "period": "mid_dec_offpeak",
-          "period_bucket": "DEC_OFF",
-          "room_type": "秀蘆閣 諏訪湖を望むレイクビュー【禁煙】 10畳 夕食/朝食付き | 赤ちゃん温泉デビュープラン♪【添い寝無料】",
-          "list_total_jpy": 308550,
-          "net_jpy": 308550,
-          "coupon_applied": "JTB Japan Online Direct Rate (夕食/朝食付き)",
-          "per_night_hkd": 2995.65,
-          "post_coupon_total_hkd": 14978.25,
-          "rakuten_total_hkd": 14978.25,
-          "list_total_hkd": 14978.25,
-          "benchmark_total_hkd": 4157.43,
-          "benchmark_source": "Rakuten JP city-period 2A+2C median",
-          "savings_vs_benchmark_pct": -260.3,
-          "deep_value_score": 25.5,
-          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/5184007/plan/?godate=20261214&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
-        }
-      },
-      "quotes_merged_count": 1
-    },
-    {
       "deal_id": "HTL-IKYU-NGN-20261223-158",
       "primary_source": "Ikyu.com",
       "stay_type": "onsen_scenic",
@@ -141550,7 +140604,7 @@
       "ikyu_area_id": "awaji",
       "ikyu_area_zh": "淡路島溫泉",
       "ikyu_onsen_url": "https://www.ikyu.com/onsen/280070/",
-      "canonical_id": "HTL-OSA-1E35F500",
+      "canonical_id": "HTL-OSA-B8448039",
       "ota_sources": [
         "Ikyu.com"
       ],
@@ -144944,11 +143998,34 @@
       "ikyu_area_id": "ikaho_shima_minakami",
       "ikyu_area_zh": "伊香保・四萬・水上溫泉",
       "ikyu_onsen_url": "https://www.ikyu.com/onsen/100010/",
-      "canonical_id": "HTL-TYO-E454DD6C",
+      "canonical_id": "HTL-TYO-37C2C560",
       "ota_sources": [
-        "Ikyu.com"
+        "Ikyu.com",
+        "JTB Japan"
       ],
       "ota_best_quotes": [
+        {
+          "deal_id": "HTL-JTB-TOK-20270204-155",
+          "primary_source": "JTB Japan",
+          "checkin": "2027-02-04",
+          "checkout": "2027-02-09",
+          "nights": 5,
+          "period": "cny_peak",
+          "period_bucket": "FEB_CNY",
+          "room_type": "スタンダード和室 禁煙 10畳 夕食/朝食付き | 【WEBセレクト】(早期45)夕食は上州牛を使ったお料理メインの四季会席を愉しむ(基本料理)",
+          "list_total_jpy": 307190,
+          "net_jpy": 307190,
+          "coupon_applied": "JTB Japan Online Direct Rate (夕食/朝食付き)",
+          "per_night_hkd": 2982.45,
+          "post_coupon_total_hkd": 14912.23,
+          "rakuten_total_hkd": 14912.23,
+          "list_total_hkd": 14912.23,
+          "benchmark_total_hkd": 3689.34,
+          "benchmark_source": "Rakuten JP city-period 2A+2C median",
+          "savings_vs_benchmark_pct": -304.2,
+          "deep_value_score": 23.5,
+          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/3228013/plan/?godate=20270204&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
+        },
         {
           "deal_id": "HTL-IKYU-TOK-20261223-176",
           "primary_source": "Ikyu.com",
@@ -145018,9 +144095,31 @@
           "savings_vs_benchmark_pct": -245.4,
           "deep_value_score": 23.6,
           "booking_url": "https://www.ikyu.com/00030027/?adc=1&cac=1&cbc=1&cid=20261223&cod=20261228&lc=5&ppc=2&rc=1&si=1&top=rooms"
+        },
+        "FEB_CNY": {
+          "deal_id": "HTL-JTB-TOK-20270204-155",
+          "primary_source": "JTB Japan",
+          "checkin": "2027-02-04",
+          "checkout": "2027-02-09",
+          "nights": 5,
+          "period": "cny_peak",
+          "period_bucket": "FEB_CNY",
+          "room_type": "スタンダード和室 禁煙 10畳 夕食/朝食付き | 【WEBセレクト】(早期45)夕食は上州牛を使ったお料理メインの四季会席を愉しむ(基本料理)",
+          "list_total_jpy": 307190,
+          "net_jpy": 307190,
+          "coupon_applied": "JTB Japan Online Direct Rate (夕食/朝食付き)",
+          "per_night_hkd": 2982.45,
+          "post_coupon_total_hkd": 14912.23,
+          "rakuten_total_hkd": 14912.23,
+          "list_total_hkd": 14912.23,
+          "benchmark_total_hkd": 3689.34,
+          "benchmark_source": "Rakuten JP city-period 2A+2C median",
+          "savings_vs_benchmark_pct": -304.2,
+          "deep_value_score": 23.5,
+          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/3228013/plan/?godate=20270204&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
         }
       },
-      "quotes_merged_count": 1
+      "quotes_merged_count": 2
     },
     {
       "deal_id": "HTL-IKYU-OSA-20261223-175",
@@ -145907,194 +145006,6 @@
           "savings_vs_benchmark_pct": -248.1,
           "deep_value_score": 23.5,
           "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/4329121/plan/?godate=20270204&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
-        }
-      },
-      "quotes_merged_count": 1
-    },
-    {
-      "deal_id": "HTL-JTB-TOK-20270204-155",
-      "primary_source": "JTB Japan",
-      "stay_type": "onsen_scenic",
-      "scenic_area": "伊香保・四萬・水上溫泉",
-      "hotel_name": "岸権旅館",
-      "city": "Tokyo",
-      "area": "渋川・伊香保温泉",
-      "checkin": "2027-02-04",
-      "checkout": "2027-02-09",
-      "nights": 5,
-      "period": "cny_peak",
-      "room_type": "スタンダード和室 禁煙 10畳 夕食/朝食付き | 【WEBセレクト】(早期45)夕食は上州牛を使ったお料理メインの四季会席を愉しむ(基本料理)",
-      "child_policy_note": "Explicitly priced for 2A+2C on JTB Japan (roomassign=m2a2: 2 adults + 2 elementary childA with bed/meal for ages 10 & 7; max 5 pax) (adult JPY 90,350/pax vs 4-pax total JPY 307,190).",
-      "list_total_jpy": 307190,
-      "list_total_hkd": 14912.23,
-      "rakuten_total_jpy": 307190,
-      "rakuten_total_hkd": 14912.23,
-      "per_night_hkd": 2982.45,
-      "coupon_applied": "JTB Japan Online Direct Rate (夕食/朝食付き)",
-      "post_coupon_total_hkd": 14912.23,
-      "benchmark_source": "Rakuten JP city-period 2A+2C median",
-      "benchmark_total_hkd": 3689.34,
-      "savings_vs_benchmark_pct": -304.2,
-      "deep_value_score": 23.5,
-      "rating": 4.45,
-      "review_count": 308,
-      "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/3228013/plan/?godate=20270204&staynight=5&room=1&roomassign=m2a2&planlistsort=low",
-      "scraped_at": "2026-12-13T06:01:39.306272+00:00",
-      "net_jpy": 307190,
-      "fx_rate": 0.048544,
-      "period_bucket": "FEB_CNY",
-      "official_website_url": "https://www.google.com/search?hl=ja&q=%E5%B2%B8%E6%A8%A9%E6%97%85%E9%A4%A8+%E5%85%AC%E5%BC%8F",
-      "official_website_direct": false,
-      "google_hotels_url": "https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=%E5%B2%B8%E6%A8%A9%E6%97%85%E9%A4%A8+%E4%BC%8A%E9%A6%99%E4%BF%9D+2027-02-04+2027-02-09",
-      "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=%E5%B2%B8%E6%A8%A9%E6%97%85%E9%A4%A8+%E4%BC%8A%E9%A6%99%E4%BF%9D&checkin=2027-02-04&checkout=2027-02-09&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
-      "jalan_url": "",
-      "transit": {
-        "region_id": "TOKYO",
-        "zone_id": "TYO_IKAHO_MINAKAMI",
-        "zone_label_zh": "伊香保・四萬・水上溫泉",
-        "lat": 36.4979,
-        "lng": 138.9182,
-        "from_city_mins": 115,
-        "from_airport_mins": 165,
-        "from_city_route_zh": "上野搭 JR 特急/上越新幹線到高崎・渋川轉巴士 25 分 (或新宿高速巴 150 分)",
-        "from_airport_route_zh": "HND/NRT 經東京/上野轉上越新幹線或特急約 165 分",
-        "last_mile_zh": "渋川/水上/中之条站搭路線巴 20-40 分或旅館預約送迎",
-        "transit_tier": "moderate",
-        "penalty_pts": 2.5,
-        "transit_badge_zh": "火車/直通巴 · 市區約115分",
-        "car_free_friendly": true,
-        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%B2%B8%E6%A8%A9%E6%97%85%E9%A4%A8+%E4%BC%8A%E9%A6%99%E4%BF%9D",
-        "nearest_station_zh": "JR 渋川站 / JR 上毛高原站 / 水上站",
-        "step1_trunk_zh": "上野搭 JR 特急/上越新幹線到高崎・渋川轉巴士 25 分 (或新宿高速巴 150 分)",
-        "step2_local_zh": "上越新幹線到高崎/上毛高原或特急到渋川轉巴士",
-        "step3_last_mile_zh": "渋川/水上/中之条站搭路線巴 20-40 分或旅館預約送迎",
-        "last_mile_type": "shuttle",
-        "google_maps_transit_url": "https://www.google.com/maps/dir/?api=1&origin=Tokyo+Station&destination=%E5%B2%B8%E6%A8%A9%E6%97%85%E9%A4%A8+%E4%BC%8A%E9%A6%99%E4%BF%9D&travelmode=transit",
-        "navitime_url": "https://japantravel.navitime.com/en/area/jp/route/",
-        "navitime_hint_zh": "NAVITIME 輸入起點「Ueno」-> 終點「Ikaho Onsen」查最新 JR / 巴士時刻表"
-      },
-      "nearby_spots": [
-        {
-          "name_zh": "伊香保石段街 (365級階梯)",
-          "tag_zh": "百年老街",
-          "access_zh": "伊香保巴士停步行即達",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Ikaho+Stone+Steps+Gunma"
-        },
-        {
-          "name_zh": "河鹿橋 · 伊香保露天風呂",
-          "tag_zh": "紅葉名所",
-          "access_zh": "石段街頂端步行約 10 分鐘",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Kajika+Bridge+Ikaho"
-        },
-        {
-          "name_zh": "谷川岳纜車 · 水上溫泉峽谷",
-          "tag_zh": "雪山纜車",
-          "access_zh": "JR 水上站搭關越巴士約 25 分",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Tanigawadake+Ropeway+Minakami"
-        }
-      ],
-      "photo_url": "https://dom.jtb.co.jp/yado/photo2/ll/3/3228013/32280131100003074.jpg",
-      "photos": [
-        {
-          "url": "https://dom.jtb.co.jp/yado/photo2/ll/3/3228013/32280131100003074.jpg",
-          "caption_zh": "岸権旅館 | 大浴場"
-        },
-        {
-          "url": "https://dom.jtb.co.jp/yado/photo2/LL/3/3228013/32280131100003087.jpg",
-          "caption_zh": "岸権旅館 | 外観"
-        },
-        {
-          "url": "https://dom.jtb.co.jp/yado/photo2/LL/3/3228013/32280134000000163.jpg",
-          "caption_zh": "岸権旅館 | レストラン"
-        },
-        {
-          "url": "https://dom.jtb.co.jp/yado/photo2/LL/3/3228013/32280130002452300.jpg",
-          "caption_zh": "岸権旅館 | 溫泉與設施實景"
-        },
-        {
-          "url": "https://dom.jtb.co.jp/yado/photo2/LL/3/3228013/32280131100003081.jpg",
-          "caption_zh": "岸権旅館 | 溫泉與設施實景"
-        }
-      ],
-      "ikyu_macro_id": "KANTO_IZU",
-      "ikyu_macro_zh": "關東・箱根・伊豆",
-      "ikyu_area_id": "ikaho_shima_minakami",
-      "ikyu_area_zh": "伊香保・四萬・水上溫泉",
-      "ikyu_onsen_url": "https://www.ikyu.com/onsen/100010/",
-      "canonical_id": "HTL-TYO-37C2C560",
-      "ota_sources": [
-        "JTB Japan"
-      ],
-      "ota_best_quotes": [
-        {
-          "deal_id": "HTL-JTB-TOK-20270204-155",
-          "primary_source": "JTB Japan",
-          "checkin": "2027-02-04",
-          "checkout": "2027-02-09",
-          "nights": 5,
-          "period": "cny_peak",
-          "period_bucket": "FEB_CNY",
-          "room_type": "スタンダード和室 禁煙 10畳 夕食/朝食付き | 【WEBセレクト】(早期45)夕食は上州牛を使ったお料理メインの四季会席を愉しむ(基本料理)",
-          "list_total_jpy": 307190,
-          "net_jpy": 307190,
-          "coupon_applied": "JTB Japan Online Direct Rate (夕食/朝食付き)",
-          "per_night_hkd": 2982.45,
-          "post_coupon_total_hkd": 14912.23,
-          "rakuten_total_hkd": 14912.23,
-          "list_total_hkd": 14912.23,
-          "benchmark_total_hkd": 3689.34,
-          "benchmark_source": "Rakuten JP city-period 2A+2C median",
-          "savings_vs_benchmark_pct": -304.2,
-          "deep_value_score": 23.5,
-          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/3228013/plan/?godate=20270204&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
-        }
-      ],
-      "same_period_ota_quotes": [
-        {
-          "deal_id": "HTL-JTB-TOK-20270204-155",
-          "primary_source": "JTB Japan",
-          "checkin": "2027-02-04",
-          "checkout": "2027-02-09",
-          "nights": 5,
-          "period": "cny_peak",
-          "period_bucket": "FEB_CNY",
-          "room_type": "スタンダード和室 禁煙 10畳 夕食/朝食付き | 【WEBセレクト】(早期45)夕食は上州牛を使ったお料理メインの四季会席を愉しむ(基本料理)",
-          "list_total_jpy": 307190,
-          "net_jpy": 307190,
-          "coupon_applied": "JTB Japan Online Direct Rate (夕食/朝食付き)",
-          "per_night_hkd": 2982.45,
-          "post_coupon_total_hkd": 14912.23,
-          "rakuten_total_hkd": 14912.23,
-          "list_total_hkd": 14912.23,
-          "benchmark_total_hkd": 3689.34,
-          "benchmark_source": "Rakuten JP city-period 2A+2C median",
-          "savings_vs_benchmark_pct": -304.2,
-          "deep_value_score": 23.5,
-          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/3228013/plan/?godate=20270204&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
-        }
-      ],
-      "period_quotes": {
-        "FEB_CNY": {
-          "deal_id": "HTL-JTB-TOK-20270204-155",
-          "primary_source": "JTB Japan",
-          "checkin": "2027-02-04",
-          "checkout": "2027-02-09",
-          "nights": 5,
-          "period": "cny_peak",
-          "period_bucket": "FEB_CNY",
-          "room_type": "スタンダード和室 禁煙 10畳 夕食/朝食付き | 【WEBセレクト】(早期45)夕食は上州牛を使ったお料理メインの四季会席を愉しむ(基本料理)",
-          "list_total_jpy": 307190,
-          "net_jpy": 307190,
-          "coupon_applied": "JTB Japan Online Direct Rate (夕食/朝食付き)",
-          "per_night_hkd": 2982.45,
-          "post_coupon_total_hkd": 14912.23,
-          "rakuten_total_hkd": 14912.23,
-          "list_total_hkd": 14912.23,
-          "benchmark_total_hkd": 3689.34,
-          "benchmark_source": "Rakuten JP city-period 2A+2C median",
-          "savings_vs_benchmark_pct": -304.2,
-          "deep_value_score": 23.5,
-          "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/3228013/plan/?godate=20270204&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
         }
       },
       "quotes_merged_count": 1
@@ -149729,7 +148640,8 @@
       "ikyu_onsen_url": "https://www.ikyu.com/onsen/190010/",
       "canonical_id": "HTL-TYO-29664120",
       "ota_sources": [
-        "JTB Japan"
+        "JTB Japan",
+        "Jalan.net"
       ],
       "ota_best_quotes": [
         {
@@ -149753,6 +148665,28 @@
           "savings_vs_benchmark_pct": -500.4,
           "deep_value_score": 22.6,
           "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/4300001/plan/?godate=20261214&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
+        },
+        {
+          "deal_id": "HTL-JLN-TYO-20270114-150",
+          "primary_source": "Jalan.net",
+          "checkin": "2027-01-14",
+          "checkout": "2027-01-19",
+          "nights": 5,
+          "period": "jan_winter_dip",
+          "period_bucket": "JAN_DIP",
+          "room_type": "4ベッド 朝・夕 | 【温泉休業期間限定・特別価格】飲み放題(90分)で会話も弾む!イタリアンディナーコースを楽しむ|2食付",
+          "list_total_jpy": 562360,
+          "net_jpy": 562360,
+          "coupon_applied": "Jalan.net Online Direct Rate (朝・夕) (+45,992 pt Jalan Points)",
+          "per_night_hkd": 5459.84,
+          "post_coupon_total_hkd": 27299.2,
+          "rakuten_total_hkd": 27299.2,
+          "list_total_hkd": 27299.2,
+          "benchmark_total_hkd": 7102.0,
+          "benchmark_source": "Rakuten JP city-period 2A+2C median",
+          "savings_vs_benchmark_pct": -284.4,
+          "deep_value_score": 21.2,
+          "booking_url": "https://www.jalan.net/yad367926/plan/?stayYear=2027&stayMonth=1&stayDay=14&stayCount=5&roomCount=1&adultNum=2&child1Num=2&childPriceFlg=0,0,0,0,0&roomCrack=220000"
         }
       ],
       "same_period_ota_quotes": [
@@ -149801,9 +148735,31 @@
           "savings_vs_benchmark_pct": -500.4,
           "deep_value_score": 22.6,
           "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/4300001/plan/?godate=20261214&staynight=5&room=1&roomassign=m2a2&planlistsort=low"
+        },
+        "JAN_DIP": {
+          "deal_id": "HTL-JLN-TYO-20270114-150",
+          "primary_source": "Jalan.net",
+          "checkin": "2027-01-14",
+          "checkout": "2027-01-19",
+          "nights": 5,
+          "period": "jan_winter_dip",
+          "period_bucket": "JAN_DIP",
+          "room_type": "4ベッド 朝・夕 | 【温泉休業期間限定・特別価格】飲み放題(90分)で会話も弾む!イタリアンディナーコースを楽しむ|2食付",
+          "list_total_jpy": 562360,
+          "net_jpy": 562360,
+          "coupon_applied": "Jalan.net Online Direct Rate (朝・夕) (+45,992 pt Jalan Points)",
+          "per_night_hkd": 5459.84,
+          "post_coupon_total_hkd": 27299.2,
+          "rakuten_total_hkd": 27299.2,
+          "list_total_hkd": 27299.2,
+          "benchmark_total_hkd": 7102.0,
+          "benchmark_source": "Rakuten JP city-period 2A+2C median",
+          "savings_vs_benchmark_pct": -284.4,
+          "deep_value_score": 21.2,
+          "booking_url": "https://www.jalan.net/yad367926/plan/?stayYear=2027&stayMonth=1&stayDay=14&stayCount=5&roomCount=1&adultNum=2&child1Num=2&childPriceFlg=0,0,0,0,0&roomCrack=220000"
         }
       },
-      "quotes_merged_count": 1
+      "quotes_merged_count": 2
     },
     {
       "deal_id": "HTL-JTB-TOK-20261214-167",
@@ -156606,191 +155562,6 @@
       "quotes_merged_count": 1
     },
     {
-      "deal_id": "HTL-JLN-TYO-20270114-150",
-      "primary_source": "Jalan.net",
-      "yad_no": "367926",
-      "stay_type": "onsen_scenic",
-      "scenic_area": "河口湖・山中湖溫泉",
-      "hotel_name": "富士急オフィシャルホテル ハイランドリゾート ホテル&スパ",
-      "city": "Tokyo",
-      "area": "中央自動車道河口湖IC隣接(新宿より80分)。JR中央線大月駅経由富士急行線富士山駅下車タクシーで5分。",
-      "checkin": "2027-01-14",
-      "checkout": "2027-01-19",
-      "nights": 5,
-      "period": "jan_winter_dip",
-      "room_type": "4ベッド 朝・夕 | 【温泉休業期間限定・特別価格】飲み放題(90分)で会話も弾む!イタリアンディナーコースを楽しむ|2食付",
-      "child_policy_note": "Explicitly priced for 2A+2C (ages 10 & 7 elementary, adultNum=2, child1Num=2, roomCrack=220000) in 1 room on Jalan.net (朝・夕).",
-      "list_total_jpy": 562360,
-      "net_jpy": 562360,
-      "list_total_hkd": 27299.2,
-      "rakuten_total_jpy": 562360,
-      "rakuten_total_hkd": 27299.2,
-      "per_night_hkd": 5459.84,
-      "coupon_applied": "Jalan.net Online Direct Rate (朝・夕) (+45,992 pt Jalan Points)",
-      "post_coupon_total_hkd": 27299.2,
-      "benchmark_source": "Rakuten JP city-period 2A+2C median",
-      "benchmark_total_hkd": 7102.0,
-      "savings_vs_benchmark_pct": -284.4,
-      "deep_value_score": 21.2,
-      "rating": 4.3,
-      "review_count": 2040,
-      "booking_url": "https://www.jalan.net/yad367926/plan/?stayYear=2027&stayMonth=1&stayDay=14&stayCount=5&roomCount=1&adultNum=2&child1Num=2&childPriceFlg=0,0,0,0,0&roomCrack=220000",
-      "fx_rate": 0.048544,
-      "scraped_at": "2026-12-13T06:01:54.405194+00:00",
-      "photo_url": "https://cdn.jalan.jp/jalan/images/pictL/Y6/Y367926/Y367926901.jpg",
-      "photos": [
-        {
-          "url": "https://cdn.jalan.jp/jalan/images/pictL/Y6/Y367926/Y367926901.jpg",
-          "caption_zh": "富士急オフィシャルホテル ハイランドリゾート ホテル&スパ | 施設写真1"
-        },
-        {
-          "url": "https://cdn.jalan.jp/jalan/images/pictL/Y6/Y367926/Y367926664.jpg",
-          "caption_zh": "富士急オフィシャルホテル ハイランドリゾート ホテル&スパ | 施設写真2"
-        },
-        {
-          "url": "https://cdn.jalan.jp/jalan/images/pictL/Y6/Y367926/Y367926904.jpg",
-          "caption_zh": "富士急オフィシャルホテル ハイランドリゾート ホテル&スパ | 施設写真3"
-        },
-        {
-          "url": "https://cdn.jalan.jp/jalan/images/pictL/Y6/Y367926/Y367926589.jpg",
-          "caption_zh": "富士急オフィシャルホテル ハイランドリゾート ホテル&スパ | 外観写真"
-        }
-      ],
-      "period_bucket": "JAN_DIP",
-      "official_website_url": "https://www.google.com/search?hl=ja&q=%E5%AF%8C%E5%A3%AB%E6%80%A5%E3%82%AA%E3%83%95%E3%82%A3%E3%82%B7%E3%83%A3%E3%83%AB%E3%83%9B%E3%83%86%E3%83%AB+%E3%83%8F%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88+%E3%83%9B%E3%83%86%E3%83%AB%26%E3%82%B9%E3%83%91+%E5%85%AC%E5%BC%8F",
-      "official_website_direct": false,
-      "google_hotels_url": "https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=%E5%AF%8C%E5%A3%AB%E6%80%A5%E3%82%AA%E3%83%95%E3%82%A3%E3%82%B7%E3%83%A3%E3%83%AB%E3%83%9B%E3%83%86%E3%83%AB+%E3%83%8F%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88+%E3%83%9B%E3%83%86%E3%83%AB%26%E3%82%B9%E3%83%91+2027-01-14+2027-01-19",
-      "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=%E5%AF%8C%E5%A3%AB%E6%80%A5%E3%82%AA%E3%83%95%E3%82%A3%E3%82%B7%E3%83%A3%E3%83%AB%E3%83%9B%E3%83%86%E3%83%AB+%E3%83%8F%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88+%E3%83%9B%E3%83%86%E3%83%AB%26%E3%82%B9%E3%83%91&checkin=2027-01-14&checkout=2027-01-19&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
-      "jalan_url": "https://www.jalan.net/yad367926/plan/?stayYear=2027&stayMonth=1&stayDay=14&stayCount=5&roomCount=1&adultNum=2&child1Num=2&childPriceFlg=0,0,0,0,0&roomCrack=220000",
-      "transit": {
-        "region_id": "TOKYO",
-        "zone_id": "TYO_FUJI",
-        "zone_label_zh": "河口湖富士山",
-        "lat": 35.4983,
-        "lng": 138.7686,
-        "from_city_mins": 135,
-        "from_airport_mins": 165,
-        "from_city_route_zh": "新宿高速巴士約 135 分直達山中湖",
-        "from_airport_route_zh": "成田/羽田直通或經新宿高速巴士",
-        "last_mile_zh": "河口湖站免費接駁車或短程的士",
-        "transit_tier": "long",
-        "penalty_pts": 5.5,
-        "transit_badge_zh": "路程較遠 · 市區約135分",
-        "car_free_friendly": false,
-        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%AF%8C%E5%A3%AB%E6%80%A5%E3%82%AA%E3%83%95%E3%82%A3%E3%82%B7%E3%83%A3%E3%83%AB%E3%83%9B%E3%83%86%E3%83%AB+%E3%83%8F%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88+%E3%83%9B%E3%83%86%E3%83%AB%26%E3%82%B9%E3%83%91",
-        "nearest_station_zh": "富士急 河口湖站 / 富士山站",
-        "step1_trunk_zh": "新宿高速巴士約 135 分直達山中湖",
-        "step2_local_zh": "無需支線轉乘 (富士回遊/高速巴直達)",
-        "step3_last_mile_zh": "河口湖站免費接駁車或短程的士",
-        "last_mile_type": "long_taxi_warn",
-        "google_maps_transit_url": "https://www.google.com/maps/dir/?api=1&origin=Shinjuku+Station&destination=%E5%AF%8C%E5%A3%AB%E6%80%A5%E3%82%AA%E3%83%95%E3%82%A3%E3%82%B7%E3%83%A3%E3%83%AB%E3%83%9B%E3%83%86%E3%83%AB+%E3%83%8F%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88+%E3%83%9B%E3%83%86%E3%83%AB%26%E3%82%B9%E3%83%91&travelmode=transit",
-        "navitime_url": "https://japantravel.navitime.com/en/area/jp/route/",
-        "navitime_hint_zh": "NAVITIME 輸入起點「Shinjuku」-> 終點「Kawaguchiko」查最新 JR / 巴士時刻表"
-      },
-      "nearby_spots": [
-        {
-          "name_zh": "山中湖遊覽船 (白鳥之湖)",
-          "tag_zh": "富士山遊船",
-          "access_zh": "山中湖旭日丘棧橋步行 5 分",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Lake+Yamanaka+Swan+Boat"
-        },
-        {
-          "name_zh": "忍野八海",
-          "tag_zh": "湧泉古村",
-          "access_zh": "山中湖搭富士急巴士約 15 分",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Oshino+Hakkai+Yamanashi"
-        },
-        {
-          "name_zh": "山中湖花之都公園",
-          "tag_zh": "富士山花海",
-          "access_zh": "山中湖路線巴士直達",
-          "maps_url": "https://www.google.com/maps/search/?api=1&query=Yamanakako+Hananomiyako+Park"
-        }
-      ],
-      "ikyu_macro_id": "KOSHINETSU",
-      "ikyu_macro_zh": "甲信越 (長野・山梨・新潟)",
-      "ikyu_area_id": "kawaguchiko_fuji",
-      "ikyu_area_zh": "河口湖・山中湖・富士五湖",
-      "ikyu_onsen_url": "https://www.ikyu.com/onsen/190010/",
-      "canonical_id": "HTL-TYO-FF68792F",
-      "ota_sources": [
-        "Jalan.net"
-      ],
-      "ota_best_quotes": [
-        {
-          "deal_id": "HTL-JLN-TYO-20270114-150",
-          "primary_source": "Jalan.net",
-          "checkin": "2027-01-14",
-          "checkout": "2027-01-19",
-          "nights": 5,
-          "period": "jan_winter_dip",
-          "period_bucket": "JAN_DIP",
-          "room_type": "4ベッド 朝・夕 | 【温泉休業期間限定・特別価格】飲み放題(90分)で会話も弾む!イタリアンディナーコースを楽しむ|2食付",
-          "list_total_jpy": 562360,
-          "net_jpy": 562360,
-          "coupon_applied": "Jalan.net Online Direct Rate (朝・夕) (+45,992 pt Jalan Points)",
-          "per_night_hkd": 5459.84,
-          "post_coupon_total_hkd": 27299.2,
-          "rakuten_total_hkd": 27299.2,
-          "list_total_hkd": 27299.2,
-          "benchmark_total_hkd": 7102.0,
-          "benchmark_source": "Rakuten JP city-period 2A+2C median",
-          "savings_vs_benchmark_pct": -284.4,
-          "deep_value_score": 21.2,
-          "booking_url": "https://www.jalan.net/yad367926/plan/?stayYear=2027&stayMonth=1&stayDay=14&stayCount=5&roomCount=1&adultNum=2&child1Num=2&childPriceFlg=0,0,0,0,0&roomCrack=220000"
-        }
-      ],
-      "same_period_ota_quotes": [
-        {
-          "deal_id": "HTL-JLN-TYO-20270114-150",
-          "primary_source": "Jalan.net",
-          "checkin": "2027-01-14",
-          "checkout": "2027-01-19",
-          "nights": 5,
-          "period": "jan_winter_dip",
-          "period_bucket": "JAN_DIP",
-          "room_type": "4ベッド 朝・夕 | 【温泉休業期間限定・特別価格】飲み放題(90分)で会話も弾む!イタリアンディナーコースを楽しむ|2食付",
-          "list_total_jpy": 562360,
-          "net_jpy": 562360,
-          "coupon_applied": "Jalan.net Online Direct Rate (朝・夕) (+45,992 pt Jalan Points)",
-          "per_night_hkd": 5459.84,
-          "post_coupon_total_hkd": 27299.2,
-          "rakuten_total_hkd": 27299.2,
-          "list_total_hkd": 27299.2,
-          "benchmark_total_hkd": 7102.0,
-          "benchmark_source": "Rakuten JP city-period 2A+2C median",
-          "savings_vs_benchmark_pct": -284.4,
-          "deep_value_score": 21.2,
-          "booking_url": "https://www.jalan.net/yad367926/plan/?stayYear=2027&stayMonth=1&stayDay=14&stayCount=5&roomCount=1&adultNum=2&child1Num=2&childPriceFlg=0,0,0,0,0&roomCrack=220000"
-        }
-      ],
-      "period_quotes": {
-        "JAN_DIP": {
-          "deal_id": "HTL-JLN-TYO-20270114-150",
-          "primary_source": "Jalan.net",
-          "checkin": "2027-01-14",
-          "checkout": "2027-01-19",
-          "nights": 5,
-          "period": "jan_winter_dip",
-          "period_bucket": "JAN_DIP",
-          "room_type": "4ベッド 朝・夕 | 【温泉休業期間限定・特別価格】飲み放題(90分)で会話も弾む!イタリアンディナーコースを楽しむ|2食付",
-          "list_total_jpy": 562360,
-          "net_jpy": 562360,
-          "coupon_applied": "Jalan.net Online Direct Rate (朝・夕) (+45,992 pt Jalan Points)",
-          "per_night_hkd": 5459.84,
-          "post_coupon_total_hkd": 27299.2,
-          "rakuten_total_hkd": 27299.2,
-          "list_total_hkd": 27299.2,
-          "benchmark_total_hkd": 7102.0,
-          "benchmark_source": "Rakuten JP city-period 2A+2C median",
-          "savings_vs_benchmark_pct": -284.4,
-          "deep_value_score": 21.2,
-          "booking_url": "https://www.jalan.net/yad367926/plan/?stayYear=2027&stayMonth=1&stayDay=14&stayCount=5&roomCount=1&adultNum=2&child1Num=2&childPriceFlg=0,0,0,0,0&roomCrack=220000"
-        }
-      },
-      "quotes_merged_count": 1
-    },
-    {
       "deal_id": "HTL-JLN-NGO-20261228-151",
       "primary_source": "Jalan.net",
       "yad_no": "343091",
@@ -161429,11 +160200,34 @@
       "ikyu_area_id": "hakodate_yunokawa",
       "ikyu_area_zh": "函館・湯之川溫泉",
       "ikyu_onsen_url": "https://www.ikyu.com/onsen/010100/",
-      "canonical_id": "HTL-SAP-5216D2B3",
+      "canonical_id": "HTL-SAP-6BBA58EA",
       "ota_sources": [
-        "Ikyu.com"
+        "Ikyu.com",
+        "Jalan.net"
       ],
       "ota_best_quotes": [
+        {
+          "deal_id": "HTL-JLN-SAP-20270215-035",
+          "primary_source": "Jalan.net",
+          "checkin": "2027-02-15",
+          "checkout": "2027-02-20",
+          "nights": 5,
+          "period": "post_cny_dip",
+          "period_bucket": "FEB_POST",
+          "room_type": "和室 食事なし | 【素泊まり】函館・湯の川温泉 老舗和風旅館で気軽に温泉満喫",
+          "list_total_jpy": 92730,
+          "net_jpy": 92730,
+          "coupon_applied": "Jalan.net Online Direct Rate (+1,850 pt Jalan Points)",
+          "per_night_hkd": 900.3,
+          "post_coupon_total_hkd": 4501.49,
+          "rakuten_total_hkd": 4501.49,
+          "list_total_hkd": 4501.49,
+          "benchmark_total_hkd": 4484.4,
+          "benchmark_source": "Rakuten JP city-period 2A+2C median",
+          "savings_vs_benchmark_pct": -0.4,
+          "deep_value_score": 61.4,
+          "booking_url": "https://www.jalan.net/yad320921/plan/?stayYear=2027&stayMonth=2&stayDay=15&stayCount=5&roomCount=1&adultNum=2&child1Num=2&childPriceFlg=0,0,0,0,0&roomCrack=220000"
+        },
         {
           "deal_id": "HTL-IKYU-SAP-20261223-199",
           "primary_source": "Ikyu.com",
@@ -161482,6 +160276,28 @@
         }
       ],
       "period_quotes": {
+        "FEB_POST": {
+          "deal_id": "HTL-JLN-SAP-20270215-035",
+          "primary_source": "Jalan.net",
+          "checkin": "2027-02-15",
+          "checkout": "2027-02-20",
+          "nights": 5,
+          "period": "post_cny_dip",
+          "period_bucket": "FEB_POST",
+          "room_type": "和室 食事なし | 【素泊まり】函館・湯の川温泉 老舗和風旅館で気軽に温泉満喫",
+          "list_total_jpy": 92730,
+          "net_jpy": 92730,
+          "coupon_applied": "Jalan.net Online Direct Rate (+1,850 pt Jalan Points)",
+          "per_night_hkd": 900.3,
+          "post_coupon_total_hkd": 4501.49,
+          "rakuten_total_hkd": 4501.49,
+          "list_total_hkd": 4501.49,
+          "benchmark_total_hkd": 4484.4,
+          "benchmark_source": "Rakuten JP city-period 2A+2C median",
+          "savings_vs_benchmark_pct": -0.4,
+          "deep_value_score": 61.4,
+          "booking_url": "https://www.jalan.net/yad320921/plan/?stayYear=2027&stayMonth=2&stayDay=15&stayCount=5&roomCount=1&adultNum=2&child1Num=2&childPriceFlg=0,0,0,0,0&roomCrack=220000"
+        },
         "XMAS": {
           "deal_id": "HTL-IKYU-SAP-20261223-199",
           "primary_source": "Ikyu.com",
@@ -161505,7 +160321,7 @@
           "booking_url": "https://www.ikyu.com/00001333/?adc=1&cac=1&cbc=1&cid=20261223&cod=20261228&lc=5&ppc=2&rc=1&si=1&top=rooms"
         }
       },
-      "quotes_merged_count": 1
+      "quotes_merged_count": 2
     },
     {
       "deal_id": "HTL-JTB-NAG-20270204-205",
@@ -169288,7 +168104,7 @@
       "ikyu_area_id": "nishiizu_dogashima",
       "ikyu_area_zh": "西伊豆・堂ヶ島・土肥溫泉",
       "ikyu_onsen_url": "https://www.ikyu.com/onsen/220120/",
-      "canonical_id": "HTL-TYO-46BC1801",
+      "canonical_id": "HTL-TYO-0A2A34C2",
       "ota_sources": [
         "Ikyu.com"
       ],
@@ -170688,9 +169504,9 @@
   "ikyu_taxonomy": {
     "base_url": "https://www.ikyu.com/onsen/",
     "source_url": "https://www.ikyu.com/onsen/",
-    "total_unique_hotels": 827,
-    "total_onsen_hotels": 627,
-    "total_city_hotels": 200,
+    "total_unique_hotels": 819,
+    "total_onsen_hotels": 621,
+    "total_city_hotels": 198,
     "total_onsen_subareas_defined": 49,
     "populated_onsen_subareas": 49,
     "macros": [
@@ -170698,7 +169514,7 @@
         "macro_id": "KANTO_IZU",
         "macro_zh": "關東・箱根・伊豆",
         "ikyu_url": "https://www.ikyu.com/onsen/000030/",
-        "hotel_count": 154,
+        "hotel_count": 151,
         "populated_areas_count": 13,
         "min_night_hkd": 526,
         "areas": [
@@ -170749,7 +169565,7 @@
             "macro_zh": "關東・箱根・伊豆",
             "ikyu_url": "https://www.ikyu.com/onsen/220130/",
             "zone_id": "TYO_ATAMI",
-            "hotel_count": 17,
+            "hotel_count": 15,
             "min_night_hkd": 1027
           },
           {
@@ -170809,7 +169625,7 @@
             "macro_zh": "關東・箱根・伊豆",
             "ikyu_url": "https://www.ikyu.com/onsen/100010/",
             "zone_id": "TYO_IKAHO_MINAKAMI",
-            "hotel_count": 18,
+            "hotel_count": 17,
             "min_night_hkd": 781
           },
           {
@@ -170838,7 +169654,7 @@
         "macro_id": "KOSHINETSU",
         "macro_zh": "甲信越 (長野・山梨・新潟)",
         "ikyu_url": "https://www.ikyu.com/onsen/000040/",
-        "hotel_count": 113,
+        "hotel_count": 111,
         "populated_areas_count": 9,
         "min_night_hkd": 659,
         "areas": [
@@ -170849,7 +169665,7 @@
             "macro_zh": "甲信越 (長野・山梨・新潟)",
             "ikyu_url": "https://www.ikyu.com/onsen/190010/",
             "zone_id": "TYO_FUJI",
-            "hotel_count": 14,
+            "hotel_count": 13,
             "min_night_hkd": 897
           },
           {
@@ -170879,7 +169695,7 @@
             "macro_zh": "甲信越 (長野・山梨・新潟)",
             "ikyu_url": "https://www.ikyu.com/onsen/200020/",
             "zone_id": "NGN_SUWA",
-            "hotel_count": 22,
+            "hotel_count": 21,
             "min_night_hkd": 944
           },
           {
@@ -171008,7 +169824,7 @@
         "macro_id": "KINKI",
         "macro_zh": "近畿",
         "ikyu_url": "https://www.ikyu.com/onsen/000060/",
-        "hotel_count": 97,
+        "hotel_count": 98,
         "populated_areas_count": 8,
         "min_night_hkd": 531,
         "areas": [
@@ -171019,7 +169835,7 @@
             "macro_zh": "近畿",
             "ikyu_url": "https://www.ikyu.com/onsen/250020/",
             "zone_id": "KYO_BIWAKO",
-            "hotel_count": 14,
+            "hotel_count": 15,
             "min_night_hkd": 659
           },
           {
@@ -171168,7 +169984,7 @@
         "macro_id": "HOKKAIDO",
         "macro_zh": "北海道",
         "ikyu_url": "https://www.ikyu.com/onsen/000010/",
-        "hotel_count": 65,
+        "hotel_count": 64,
         "populated_areas_count": 4,
         "min_night_hkd": 329,
         "areas": [
@@ -171199,7 +170015,7 @@
             "macro_zh": "北海道",
             "ikyu_url": "https://www.ikyu.com/onsen/010100/",
             "zone_id": "SAP_HAKODATE",
-            "hotel_count": 20,
+            "hotel_count": 19,
             "min_night_hkd": 329
           },
           {
@@ -171218,7 +170034,7 @@
         "macro_id": "OKINAWA_RESORT",
         "macro_zh": "沖繩海景度假",
         "ikyu_url": "https://www.ikyu.com/okinawa/",
-        "hotel_count": 30,
+        "hotel_count": 29,
         "populated_areas_count": 3,
         "min_night_hkd": 664,
         "areas": [
@@ -171229,7 +170045,7 @@
             "macro_zh": "沖繩海景度假",
             "ikyu_url": "https://www.ikyu.com/okinawa/36201002/",
             "zone_id": "OKA_ONNA",
-            "hotel_count": 10,
+            "hotel_count": 9,
             "min_night_hkd": 844
           },
           {
@@ -171258,7 +170074,7 @@
         "macro_id": "CITY_STAY",
         "macro_zh": "市區樞紐酒店",
         "ikyu_url": "https://www.ikyu.com/",
-        "hotel_count": 200,
+        "hotel_count": 198,
         "populated_areas_count": 8,
         "min_night_hkd": 318,
         "areas": [
@@ -171269,7 +170085,7 @@
             "macro_zh": "市區樞紐酒店",
             "ikyu_url": "https://www.ikyu.com/tokyo/140000/",
             "zone_id": "TYO_CITY",
-            "hotel_count": 35,
+            "hotel_count": 33,
             "min_night_hkd": 435
           },
           {
@@ -171393,7 +170209,7 @@
         "macro_zh": "關東・箱根・伊豆",
         "ikyu_url": "https://www.ikyu.com/onsen/220130/",
         "zone_id": "TYO_ATAMI",
-        "hotel_count": 17,
+        "hotel_count": 15,
         "min_night_hkd": 1027
       },
       {
@@ -171443,7 +170259,7 @@
         "macro_zh": "近畿",
         "ikyu_url": "https://www.ikyu.com/onsen/250020/",
         "zone_id": "KYO_BIWAKO",
-        "hotel_count": 14,
+        "hotel_count": 15,
         "min_night_hkd": 659
       },
       {
@@ -171463,7 +170279,7 @@
         "macro_zh": "關東・箱根・伊豆",
         "ikyu_url": "https://www.ikyu.com/onsen/100010/",
         "zone_id": "TYO_IKAHO_MINAKAMI",
-        "hotel_count": 18,
+        "hotel_count": 17,
         "min_night_hkd": 781
       },
       {
@@ -171493,7 +170309,7 @@
         "macro_zh": "甲信越 (長野・山梨・新潟)",
         "ikyu_url": "https://www.ikyu.com/onsen/190010/",
         "zone_id": "TYO_FUJI",
-        "hotel_count": 14,
+        "hotel_count": 13,
         "min_night_hkd": 897
       },
       {
@@ -171533,7 +170349,7 @@
         "macro_zh": "甲信越 (長野・山梨・新潟)",
         "ikyu_url": "https://www.ikyu.com/onsen/200020/",
         "zone_id": "NGN_SUWA",
-        "hotel_count": 22,
+        "hotel_count": 21,
         "min_night_hkd": 944
       },
       {
@@ -171793,7 +170609,7 @@
         "macro_zh": "北海道",
         "ikyu_url": "https://www.ikyu.com/onsen/010100/",
         "zone_id": "SAP_HAKODATE",
-        "hotel_count": 20,
+        "hotel_count": 19,
         "min_night_hkd": 329
       },
       {
@@ -171813,7 +170629,7 @@
         "macro_zh": "沖繩海景度假",
         "ikyu_url": "https://www.ikyu.com/okinawa/36201002/",
         "zone_id": "OKA_ONNA",
-        "hotel_count": 10,
+        "hotel_count": 9,
         "min_night_hkd": 844
       },
       {
@@ -171843,7 +170659,7 @@
         "macro_zh": "市區樞紐酒店",
         "ikyu_url": "https://www.ikyu.com/tokyo/140000/",
         "zone_id": "TYO_CITY",
-        "hotel_count": 35,
+        "hotel_count": 33,
         "min_night_hkd": 435
       },
       {

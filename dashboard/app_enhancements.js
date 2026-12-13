@@ -5,6 +5,7 @@
   const MEAL_META = {
     two_meals: ["🍱 一泊二食", "tag tag-onsen"],
     breakfast: ["🥐 包早餐", "tag tag-good"],
+    dinner_only: ["🍽️ 包晚餐", "tag tag-onsen"],
     room_only: ["🛏️ 素泊無餐", "tag tag-city"],
   };
 
@@ -50,9 +51,11 @@
     if (byId("brand-updated-at") && rm.flights_scraped_at_hkt) byId("brand-updated-at").textContent = rm.flights_scraped_at_hkt;
   }
 
-  const NEG_MEAL_RE = /(?:朝食なし|夕食なし|食事なし|お食事なし|朝食無(?!料)|食事無(?!料)|朝食はつきません|朝食別|素泊まり|素泊り|素泊)/g;
+  const NEG_MEAL_RE = /(?:朝食なし|夕食なし|食事なし|お食事なし|朝食無(?!料)|夕食無(?!料)|食事無(?!料)|朝食はつきません|朝食別|素泊まり|素泊り|素泊)/g;
+  const NEG_MEAL_TEST_RE = /(?:朝食なし|夕食なし|食事なし|お食事なし|朝食無(?!料)|夕食無(?!料)|食事無(?!料)|朝食はつきません|朝食別|素泊まり|素泊り|素泊)/;
   const TWO_MEAL_RE = /(?:夕朝食|朝夕食|朝・夕|夕・朝|朝夕付|朝夕あり|2食|二食|懐石|会席|ディナー|オールインクルーシブ)/;
   const BF_POS_RE = /(?:朝のみ|朝食無料|朝食付|朝食あり|朝食込|朝食バイキング|朝食ビュッフェ|モーニング|朝食)/;
+  const DINNER_ONLY_RE = /(?:夕のみ|夕食のみ|夕食付|夕食あり|1泊夕食|一泊夕食)/;
 
   function classifyMeal(roomType) {
     const rt = String(roomType || "").normalize("NFKC");
@@ -61,7 +64,8 @@
       const clean = txt.replace(NEG_MEAL_RE, "");
       if (TWO_MEAL_RE.test(clean)) return "two_meals";
       if (BF_POS_RE.test(clean)) return "breakfast";
-      if (txt === head && /(?:食事なし|お食事なし|朝食なし|素泊)/.test(head)) return "room_only";
+      if (DINNER_ONLY_RE.test(clean)) return "dinner_only";
+      if (txt === head && NEG_MEAL_TEST_RE.test(head)) return "room_only";
     }
     return "room_only";
   }

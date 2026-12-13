@@ -66,6 +66,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #B83227;outline-offset:2p
 .ld-txt{min-width:0}.ld-ja{font-size:12px;font-weight:700;color:#0F172A;line-height:1.3}.ld-sub{font-size:11px;color:#334155;margin-top:2px}
 .legend-pill{position:fixed;right:12px;bottom:24px;z-index:480;max-width:calc(100vw - 24px);background:rgba(15,23,42,.95);color:#F8FAFC;font-size:11px;font-weight:700;line-height:1.4;padding:6px 11px;border-radius:999px}
 .leaflet-top.leaflet-left{top:auto;bottom:68px;left:auto;right:12px}
+.leaflet-control-zoom a{width:44px!important;height:44px!important;line-height:44px!important;font-size:20px!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (max-width:640px){
   .top-bar{top:6px;left:6px;right:6px;gap:5px}
@@ -301,9 +302,13 @@ _JS = r"""
   }
 
   function syncListDrawer() {
-    byId("list-drawer").hidden = !st.showList;
+    const ld = byId("list-drawer"), tb = document.querySelector(".top-bar");
+    if (st.showList && tb) ld.style.top = `${Math.ceil(tb.getBoundingClientRect().bottom) + 8}px`;
+    if (st.showList && window.innerWidth <= 640) byId("detail-card").hidden = true;
+    ld.hidden = !st.showList;
     byId("btn-list").classList.toggle("on", st.showList);
   }
+  window.addEventListener("resize", () => { if (st.showList) syncListDrawer(); });
 
   document.querySelectorAll(".bm-btn[data-bm]").forEach((b) => b.addEventListener("click", () => setBasemap(b.dataset.bm)));
   document.querySelectorAll(".flt-btn[data-flt]").forEach((b) => b.addEventListener("click", () => setFilter(b.dataset.flt, true)));
@@ -372,7 +377,7 @@ def write_standalone_ski_map(
 <style>{leaflet_css}\n{_CSS}</style>
 </head>
 <body>
-<main id="map" role="region" aria-label="名古屋以北 28 大滑雪場與溫泉酒店 Google Map"></main>
+<main id="map" aria-label="名古屋以北 28 大滑雪場與溫泉酒店 Google Map"></main>
 <header class="top-bar">
   <div class="bar-row">
     <div class="pill-card">

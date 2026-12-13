@@ -1,14 +1,12 @@
-/* Offline-first PWA Service Worker with network-only bypass for live deals JSON and API calls. */
-const CACHE_NAME = "jp-family-deals-v9";
+/* Offline-first PWA Service Worker with network-only bypass for /ski-map, KML, and API calls. */
+const CACHE_NAME = "jp-family-deals-v10";
 const PRECACHE_URLS = ["/", "/manifest.webmanifest", "/icon.svg"];
 
 function isLiveBypassUrl(rawUrl, pathname) {
   return (
-    pathname.includes("deals_live.json") ||
     pathname.includes("ski-map") ||
     pathname.endsWith(".kml") ||
     pathname.includes("/api/") ||
-    rawUrl.includes("deals_live.json") ||
     rawUrl.includes("/api/")
   );
 }

@@ -131,7 +131,7 @@ def _load_blocked_hotel_images() -> tuple[set[str], set[str]]:
             urls.update(str(p["url"]).split("?")[0] for p in (rec.get("photos") or []) if isinstance(p, dict) and p.get("url"))
             if rec.get("photo_url"):
                 urls.add(str(rec["photo_url"]).split("?")[0])
-    for fn in ("hotels_rakuten.json", "hotels_ikyu.json", "hotels_jtb.json", "hotels_jalan.json", "hotels_booking.json"):
+    for fn in ("hotels_rakuten.json", "hotels_ikyu.json", "hotels_jtb.json", "hotels_jalan.json"):
         if (DATA_DIR / fn).is_file():
             for d in load_json(DATA_DIR / fn).get("deals") or []:
                 if d.get("photo_url"):

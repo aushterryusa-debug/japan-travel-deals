@@ -3,9 +3,8 @@
 from __future__ import annotations
 
 from html import escape
-import re
+import re, unicodedata
 from typing import Any
-import unicodedata
 from urllib.parse import quote
 
 from analysis.hotel_deduper import period_bucket
@@ -51,9 +50,10 @@ def _source_meta(src: Any) -> tuple[str, str, str]:
     return SOURCE_META.get(str(src or ""), ("樂天旅遊日本站", "tag tag-navy", "去樂天旅遊睇房"))
 
 
-_NEG_MEAL_RE = re.compile(r"(?:朝食なし|夕食なし|食事なし|お食事なし|朝食無(?!料)|食事無(?!料)|朝食はつきません|朝食別|素泊まり|素泊り|素泊)")
+_NEG_MEAL_RE = re.compile(r"(?:朝食なし|夕食なし|食事なし|お食事なし|朝食無(?!料)|夕食無(?!料)|食事無(?!料)|朝食はつきません|朝食別|素泊まり|素泊り|素泊)")
 _TWO_MEAL_RE = re.compile(r"(?:夕朝食|朝夕食|朝・夕|夕・朝|朝夕付|朝夕あり|2食|二食|懐石|会席|ディナー|オールインクルーシブ)")
 _BF_POS_RE = re.compile(r"(?:朝のみ|朝食無料|朝食付|朝食あり|朝食込|朝食バイキング|朝食ビュッフェ|モーニング|朝食)")
+_DINNER_ONLY_RE = re.compile(r"(?:夕のみ|夕食のみ|夕食付|夕食あり|1泊夕食|一泊夕食)")
 
 
 def _meal_badge_html(room_type: Any) -> str:
@@ -61,12 +61,10 @@ def _meal_badge_html(room_type: Any) -> str:
     head = rt.split("|", 1)[0]
     for txt in (head, rt):
         clean = _NEG_MEAL_RE.sub("", txt)
-        if _TWO_MEAL_RE.search(clean):
-            return '<span class="tag tag-onsen">🍱 一泊二食</span>'
-        if _BF_POS_RE.search(clean):
-            return '<span class="tag tag-good">🥐 包早餐</span>'
-        if txt is head and any(k in head for k in ("食事なし", "お食事なし", "朝食なし", "素泊")):
-            return '<span class="tag tag-city">🛏️ 素泊無餐</span>'
+        if _TWO_MEAL_RE.search(clean): return '<span class="tag tag-onsen">🍱 一泊二食</span>'
+        if _BF_POS_RE.search(clean): return '<span class="tag tag-good">🥐 包早餐</span>'
+        if _DINNER_ONLY_RE.search(clean): return '<span class="tag tag-onsen">🍽️ 包晚餐</span>'
+        if txt is head and _NEG_MEAL_RE.search(head): return '<span class="tag tag-city">🛏️ 素泊無餐</span>'
     return '<span class="tag tag-city">🛏️ 素泊無餐</span>'
 
 
@@ -99,10 +97,13 @@ def _hotel_fallback_urls(hotel: dict[str, Any]) -> tuple[str, bool, str, str]:
     return off_url, off_direct, b_url, gh_url
 
 
+def _ext_a(href: str, label: str, cls: str = "btn-secondary") -> str:
+    return f'<a href="{escape(href, quote=True)}" target="_blank" rel="noopener noreferrer" class="{cls}">{escape(label)}</a>'
+
+
 def _gm_transit_btn(hotel: dict[str, Any], label: str = "Google Maps 公共交通") -> str:
-    tr = hotel.get("transit") or {}
-    url = str(tr.get("google_maps_transit_url") or tr.get("google_maps_url") or "")
-    return f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">{escape(label)}</a>' if url else ""
+    url = str((hotel.get("transit") or {}).get("google_maps_transit_url") or (hotel.get("transit") or {}).get("google_maps_url") or "")
+    return _ext_a(url, label) if url else ""
 
 
 def _hotel_actions_html(hotel: dict[str, Any]) -> str:
@@ -111,20 +112,15 @@ def _hotel_actions_html(hotel: dict[str, Any]) -> str:
     ota_quotes = sorted((q for q in (hotel.get("ota_best_quotes") or []) if isinstance(q, dict) and q.get("booking_url")), key=lambda q: float(q.get("per_night_hkd") or 1e9))
     prim_lbl = f"{h_btn} ({_hkd(hotel['per_night_hkd'])}/晚) ↗" if len(ota_quotes) > 1 else h_btn
     prim_pb = str(hotel.get("period_bucket") or period_bucket(str(hotel.get("checkin") or "")))
-    btns = [f'<a href="{escape(str(hotel["booking_url"]), quote=True)}" target="_blank" rel="noopener noreferrer" class="btn-primary">{escape(prim_lbl)}</a>']
-    has_booking_ota = prim_src == "Booking.com"
+    btns = [_ext_a(str(hotel["booking_url"]), prim_lbl, "btn-primary")]
     for q in ota_quotes:
         q_src = str(q.get("primary_source") or "")
         if q_src and q_src != prim_src:
-            has_booking_ota = has_booking_ota or (q_src == "Booking.com")
             short, q_pb = OTA_SHORT.get(q_src, q_src), str(q.get("period_bucket") or period_bucket(str(q.get("checkin") or "")))
             q_txt = f"{short} ({PERIOD_SHORT_ZH.get(q_pb, q_pb)} {_hkd(q.get('per_night_hkd') or 0)}/晚) ↗" if q_pb != prim_pb else f"{short} {_hkd(q.get('per_night_hkd') or 0)}/晚 ↗"
-            btns.append(f'<a href="{escape(str(q["booking_url"]), quote=True)}" target="_blank" rel="noopener noreferrer" class="btn-ota">{escape(q_txt)}</a>')
+            btns.append(_ext_a(str(q["booking_url"]), q_txt, "btn-ota"))
     off_url, off_direct, b_url, gh_url = _hotel_fallback_urls(hotel)
-    btns.append(f'<a href="{escape(off_url, quote=True)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">{"公式HP 酒店官網" if off_direct else "搜尋公式HP 酒店官網"}</a>')
-    if not has_booking_ota:
-        btns.append(f'<a href="{escape(b_url, quote=True)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">Booking.com 格價</a>')
-    btns.append(f'<a href="{escape(gh_url, quote=True)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">Google Hotels 比價</a>')
+    btns.extend([_ext_a(off_url, "公式HP 酒店官網" if off_direct else "搜尋公式HP 酒店官網"), _ext_a(b_url, "Booking.com 格價"), _ext_a(gh_url, "Google Hotels 比價")])
     return "".join(btns) + _gm_transit_btn(hotel)
 
 
@@ -184,28 +180,30 @@ def _flight_btns_html(flight: dict[str, Any], primary: bool) -> str:
         seg = (f" HKG→{out_gw}" if idx == 0 else f" {out_gw}→{flight.get('outbound_dest')}") if (len(out_parts) >= 2 and out_gw) else (f" 去程(HKG→{flight.get('outbound_dest')})" if (len(out_parts) == 1 and flight.get("return_airline") != flight.get("outbound_airline")) else "")
         lbl = f"去 {brand} 訂{seg}" if seg else f"去 {brand} 官網直訂"
         if (href, lbl) not in used:
-            used.add((href, lbl))
-            btns.append(f'<a href="{escape(href, quote=True)}" target="_blank" rel="noopener noreferrer" class="{cls1 if not btns else "btn-secondary"}">{escape(lbl)}</a>')
+            used.add((href, lbl)); btns.append(_ext_a(href, lbl, cls1 if not btns else "btn-secondary"))
     ret_parts = [p.strip() for p in re.split(r"\s*\+\s*", str(flight.get("return_airline") or "")) if p.strip()]
     ret_gw = (flight.get("return_layover_airports") or [""])[0]
-    same_rt = len(ret_parts) == 1 and len(out_parts) == 1 and ret_parts[0] == out_parts[0] and flight.get("outbound_dest") == flight.get("return_origin")
-    if not same_rt:
+    if not (len(ret_parts) == 1 and len(out_parts) == 1 and ret_parts[0] == out_parts[0] and flight.get("outbound_dest") == flight.get("return_origin")):
         for idx, part in enumerate(ret_parts):
             brand, href = _airline_brand_and_url(part, str(flight.get("return_official_airline_url") or "").strip() if len(ret_parts) == 1 else "")
             seg = (f" {flight.get('return_origin')}→{ret_gw}" if idx == 0 else f" {ret_gw}→HKG") if (len(ret_parts) >= 2 and ret_gw) else f" 回程({flight.get('return_origin')}→HKG)"
             lbl = f"去 {brand} 訂{seg}"
             if (href, lbl) not in used:
-                used.add((href, lbl))
-                btns.append(f'<a href="{escape(href, quote=True)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">{escape(lbl)}</a>')
-    ret_bk = str(flight.get("return_booking_url") or "").strip()
-    has_split_ret = ret_bk.startswith("http") and ret_bk != gf_href and ret_bk != str(flight.get("booking_url") or "").strip()
-    btns.append(f'<a href="{escape(gf_href, quote=True)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">{"Google Flights 查去程" if has_split_ret else "Google Flights 核實"}</a>')
-    if has_split_ret:
-        r_lbl = "Google Flights 查回程" if "google.com/travel/flights" in ret_bk else "Kayak 查回程"
-        btns.append(f'<a href="{escape(ret_bk, quote=True)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">{r_lbl}</a>')
-    bk = str(flight.get("booking_url") or flight.get("outbound_booking_url") or "").strip()
-    if bk.startswith("http") and "google.com/travel/flights" not in bk and bk != gf_href:
-        btns.append(f'<a href="{escape(bk, quote=True)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">Kayak 一線比價</a>')
+                used.add((href, lbl)); btns.append(_ext_a(href, lbl))
+    out1, ret_bk = str(flight.get("outbound_booking_url") or "").strip(), str(flight.get("return_booking_url") or "").strip()
+    bk = str(flight.get("booking_url") or out1 or "").strip()
+    out2 = str(flight.get("outbound_second_url") or "").strip() or (gf_href if (out1.startswith("http") and out1 != gf_href and "google.com/travel/flights" in gf_href) else "")
+    go_href = out1 if (out1.startswith("http") and "google.com/travel/flights" in out1 and out1 != gf_href) else gf_href
+    ret2 = str(flight.get("return_second_url") or "").strip()
+    has_split_ret = ret_bk.startswith("http") and ret_bk != go_href and ret_bk != bk
+    has_out2 = out2.startswith("http") and out2 != go_href and out2 != ret_bk
+    has_ret2 = ret2.startswith("http") and ret2 != go_href and ret2 != ret_bk and ret2 != out2
+    extra: list[tuple[str, str]] = [(go_href, "Google Flights 查去程第1段" if has_out2 else ("Google Flights 查去程" if has_split_ret else "Google Flights 核實"))]
+    if has_out2: extra.append((out2, "Google Flights 查去程第2段"))
+    if has_split_ret: extra.append((ret_bk, ("Google Flights 查回程第1段" if has_ret2 else "Google Flights 查回程") if "google.com/travel/flights" in ret_bk else "Kayak 查回程"))
+    if has_ret2: extra.append((ret2, "Google Flights 查回程第2段"))
+    if bk.startswith("http") and "google.com/travel/flights" not in bk and bk != go_href: extra.append((bk, "Kayak 一線比價"))
+    btns.extend(_ext_a(u, lbl) for u, lbl in extra)
     return "".join(btns)
 
 
@@ -430,10 +428,7 @@ def render_ssr_yurucamp(spots: list[dict[str, Any]], spot_media: dict[str, Any] 
 def render_ssr_coupons(rakuten_data: dict[str, Any]) -> tuple[str, str]:
     """Render coupons and expired proof block for SSR fallback."""
     cards = [
-        f'<article class="coupon-card"><div><div class="card-head"><span class="code-box">{escape(str(c.get("code", "")))}</span>'
-        f'<span class="tag tag-good">{escape(str(c.get("discount", "")))}</span></div><h3 class="card-title">{escape(str(c.get("title", "")))}</h3>'
-        f'<p class="card-meta">有效期：{escape(str(c.get("validity", "")))}</p><p class="card-meta">適用範圍：{escape(str(c.get("scope", "")))}</p></div>'
-        f'<div class="card-actions"><a href="{escape(str(c.get("source_url", "#")), quote=True)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">前往領取優惠</a></div></article>'
+        f'<article class="coupon-card"><div><div class="card-head"><span class="code-box">{escape(str(c.get("code", "")))}</span><span class="tag tag-good">{escape(str(c.get("discount", "")))}</span></div><h3 class="card-title">{escape(str(c.get("title", "")))}</h3><p class="card-meta">有效期：{escape(str(c.get("validity", "")))}</p><p class="card-meta">適用範圍：{escape(str(c.get("scope", "")))}</p></div><div class="card-actions"><a href="{escape(str(c.get("source_url", "#")), quote=True)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">前往領取優惠</a></div></article>'
         for c in rakuten_data.get("active_alternative_coupons", [])
     ]
     proof = "<p><strong>RTTIGER2610 (網上流傳減 NT$1,200 優惠碼)</strong>：已登入樂天旅遊實測，全球港台站回傳 <code>此優惠券序號已過期 (HTTP 410 CouponExpiredException)</code>；日本國內站結帳頁無文字輸入欄，領券頁亦只接受 14 或 16 位元代碼，確認已拉閘失效。</p><p><strong>titiger2026</strong>：實測國際站與日本站均回傳無效代碼 (<code>HTTP 404</code>)，目前請直接改用上方有效優惠券、一休.com 即時扣分或各官網直訂價。</p>"

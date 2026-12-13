@@ -304,7 +304,7 @@ SCENIC_TAG_RULES: tuple[tuple[tuple[str, ...], str], ...] = (
     (("石和", "下部", "甲府", "信玄の湯", "甲府湯村"), "石和・下部溫泉"),
     (("越後湯沢", "月岡", "岩室", "弥彦", "苗場", "新潟"), "越後湯澤・月岡溫泉"),
     (("軽井沢", "小諸", "星野"), "輕井澤・小諸溫泉"), (("上諏訪", "下諏訪", "諏訪", "蓼科", "白樺湖", "八ヶ岳"), "上諏訪・蓼科・白樺湖溫泉"),
-    (("昼神", "早太郎", "駒ヶ根", "阿智"), "昼神・早太郎溫泉"),
+    (("昼神", "早太郎", "駒ヶ根", "阿智", "茶臼山"), "昼神・早太郎溫泉"),
     (("高山", "飛騨", "飛驒", "奥飛騨", "平湯", "新穂高", "白川郷"), "飛驒高山・奧飛驒溫泉"),
     (("松本", "美ヶ原", "美ケ原", "浅間", "白骨", "上高地"), "松本・美ヶ原・白骨溫泉"),
     (("湯田中", "渋温泉", "野沢", "別所", "戸倉", "志賀", "田沢"), "湯田中渋・別所溫泉"), (("白馬", "大町", "安曇野", "穂高"), "白馬・安曇野溫泉"),
@@ -327,5 +327,5 @@ def resolve_scenic_area(stay_type: str, default_tag: str, text: str) -> str:
     """Resolve Chinese/Japanese scenic tag from hotel name and area text."""
     if stay_type == "city":
         return "市區"
-    norm = unicodedata.normalize("NFKC", text).replace("伊東園ホテルズ", "").replace("伊東園ホテル", "").replace("伊東園", "")
+    norm = unicodedata.normalize("NFKC", text).replace("伊東園ホテルズ", "").replace("伊東園ホテル", "").replace("伊東園", "").replace("伊勢湾岸", "")
     return next((tag for keywords, tag in SCENIC_TAG_RULES if any(k in norm for k in keywords)), default_tag)

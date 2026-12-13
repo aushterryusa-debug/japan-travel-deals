@@ -309,7 +309,7 @@ def _pair_tw_hub_pair(t_outs: list[dict[str, Any]], t_rets: list[dict[str, Any]]
     for co in t_outs:
         for dr in d_rets:
             if co["true_4pax_hkd"] + dr["true_4pax_hkd"] <= max_tot and co["date"] < ret:
-                _emit(co, dr, def_tt, bool(co["is_sleep"]), "台灣過夜玩多日分段" if co["is_sleep"] else "台灣順暢轉機分段", (co["booking_url"], co["first_url"], dr["booking_url"], co["second_url"], ""))
+                _emit(co, dr, def_tt, bool(co["is_sleep"]), "台灣過夜玩多日分段" if co["is_sleep"] else "台灣順暢轉機分段", (co["first_url"], co["first_url"], dr["booking_url"], co["second_url"], ""))
     for do in d_outs:
         for cr in t_rets:
             if do["true_4pax_hkd"] + cr["true_4pax_hkd"] <= max_tot and cr["date"] > dep:
@@ -319,7 +319,7 @@ def _pair_tw_hub_pair(t_outs: list[dict[str, Any]], t_rets: list[dict[str, Any]]
             if co["true_4pax_hkd"] + cr["true_4pax_hkd"] <= max_tot and (date.fromisoformat(cr["date"]) - date.fromisoformat(co["date"])).days >= 3:
                 is_slp = bool(co["is_sleep"] or cr["is_sleep"])
                 tt = "round_trip" if (same_hub and co["leg"]["airline_display"] == cr["leg"]["airline_display"] and "+" not in co["leg"]["airline_display"]) else def_tt
-                _emit(co, cr, tt, is_slp, "雙程台灣轉機/過夜玩多日" if is_slp else "雙程台灣順暢轉機", (co["booking_url"], co["first_url"], cr["first_url"], co["second_url"], cr["second_url"]))
+                _emit(co, cr, tt, is_slp, "雙程台灣轉機/過夜玩多日" if is_slp else "雙程台灣順暢轉機", (co["first_url"], co["first_url"], cr["first_url"], co["second_url"], cr["second_url"]))
     return out
 
 def _build_taiwan_splits(store: dict[str, Any], windows: list[tuple[str, str, str]], scraped_at: str) -> list[dict[str, Any]]:

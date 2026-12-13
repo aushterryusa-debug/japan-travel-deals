@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T08:29:40.931337+00:00",
+  "generated_at": "2026-12-13T08:55:05.380353+00:00",
   "window_start": "2026-12-01",
   "window_end": "2027-02-21",
   "origin": "HKG",
@@ -49,18 +49,18 @@
   "summary": {
     "total_packages": 540,
     "flights_count": 1034,
-    "hotels_count": 827,
+    "hotels_count": 819,
     "nearest_window_count": 0,
     "exact_or_contained_count": 516,
     "partial_overlap_count": 24,
     "rakuten_hotels_count": 291,
-    "ikyu_hotels_count": 207,
-    "jtb_hotels_count": 177,
-    "jalan_hotels_count": 152,
+    "ikyu_hotels_count": 206,
+    "jtb_hotels_count": 173,
+    "jalan_hotels_count": 149,
     "booking_hotels_count": 0,
-    "onsen_hotels_count": 627,
-    "city_hotels_count": 200,
-    "multi_ota_hotels_count": 85,
+    "onsen_hotels_count": 621,
+    "city_hotels_count": 198,
+    "multi_ota_hotels_count": 93,
     "ikyu_packages_count": 136,
     "jtb_packages_count": 52,
     "jalan_packages_count": 128,
@@ -96,9 +96,9 @@
   "ikyu_taxonomy": {
     "base_url": "https://www.ikyu.com/onsen/",
     "source_url": "https://www.ikyu.com/onsen/",
-    "total_unique_hotels": 827,
-    "total_onsen_hotels": 627,
-    "total_city_hotels": 200,
+    "total_unique_hotels": 819,
+    "total_onsen_hotels": 621,
+    "total_city_hotels": 198,
     "total_onsen_subareas_defined": 49,
     "populated_onsen_subareas": 49,
     "macros": [
@@ -106,7 +106,7 @@
         "macro_id": "KANTO_IZU",
         "macro_zh": "關東・箱根・伊豆",
         "ikyu_url": "https://www.ikyu.com/onsen/000030/",
-        "hotel_count": 154,
+        "hotel_count": 151,
         "populated_areas_count": 13,
         "min_night_hkd": 526,
         "areas": [
@@ -157,7 +157,7 @@
             "macro_zh": "關東・箱根・伊豆",
             "ikyu_url": "https://www.ikyu.com/onsen/220130/",
             "zone_id": "TYO_ATAMI",
-            "hotel_count": 17,
+            "hotel_count": 15,
             "min_night_hkd": 1027
           },
           {
@@ -217,7 +217,7 @@
             "macro_zh": "關東・箱根・伊豆",
             "ikyu_url": "https://www.ikyu.com/onsen/100010/",
             "zone_id": "TYO_IKAHO_MINAKAMI",
-            "hotel_count": 18,
+            "hotel_count": 17,
             "min_night_hkd": 781
           },
           {
@@ -246,7 +246,7 @@
         "macro_id": "KOSHINETSU",
         "macro_zh": "甲信越 (長野・山梨・新潟)",
         "ikyu_url": "https://www.ikyu.com/onsen/000040/",
-        "hotel_count": 113,
+        "hotel_count": 111,
         "populated_areas_count": 9,
         "min_night_hkd": 659,
         "areas": [
@@ -257,7 +257,7 @@
             "macro_zh": "甲信越 (長野・山梨・新潟)",
             "ikyu_url": "https://www.ikyu.com/onsen/190010/",
             "zone_id": "TYO_FUJI",
-            "hotel_count": 14,
+            "hotel_count": 13,
             "min_night_hkd": 897
           },
           {
@@ -287,7 +287,7 @@
             "macro_zh": "甲信越 (長野・山梨・新潟)",
             "ikyu_url": "https://www.ikyu.com/onsen/200020/",
             "zone_id": "NGN_SUWA",
-            "hotel_count": 22,
+            "hotel_count": 21,
             "min_night_hkd": 944
           },
           {
@@ -416,7 +416,7 @@
         "macro_id": "KINKI",
         "macro_zh": "近畿",
         "ikyu_url": "https://www.ikyu.com/onsen/000060/",
-        "hotel_count": 97,
+        "hotel_count": 98,
         "populated_areas_count": 8,
         "min_night_hkd": 531,
         "areas": [
@@ -427,7 +427,7 @@
             "macro_zh": "近畿",
             "ikyu_url": "https://www.ikyu.com/onsen/250020/",
             "zone_id": "KYO_BIWAKO",
-            "hotel_count": 14,
+            "hotel_count": 15,
             "min_night_hkd": 659
           },
           {
@@ -576,7 +576,7 @@
         "macro_id": "HOKKAIDO",
         "macro_zh": "北海道",
         "ikyu_url": "https://www.ikyu.com/onsen/000010/",
-        "hotel_count": 65,
+        "hotel_count": 64,
         "populated_areas_count": 4,
         "min_night_hkd": 329,
         "areas": [
@@ -607,7 +607,7 @@
             "macro_zh": "北海道",
             "ikyu_url": "https://www.ikyu.com/onsen/010100/",
             "zone_id": "SAP_HAKODATE",
-            "hotel_count": 20,
+            "hotel_count": 19,
             "min_night_hkd": 329
           },
           {
@@ -626,7 +626,7 @@
         "macro_id": "OKINAWA_RESORT",
         "macro_zh": "沖繩海景度假",
         "ikyu_url": "https://www.ikyu.com/okinawa/",
-        "hotel_count": 30,
+        "hotel_count": 29,
         "populated_areas_count": 3,
         "min_night_hkd": 664,
         "areas": [
@@ -637,7 +637,7 @@
             "macro_zh": "沖繩海景度假",
             "ikyu_url": "https://www.ikyu.com/okinawa/36201002/",
             "zone_id": "OKA_ONNA",
-            "hotel_count": 10,
+            "hotel_count": 9,
             "min_night_hkd": 844
           },
           {
@@ -666,7 +666,7 @@
         "macro_id": "CITY_STAY",
         "macro_zh": "市區樞紐酒店",
         "ikyu_url": "https://www.ikyu.com/",
-        "hotel_count": 200,
+        "hotel_count": 198,
         "populated_areas_count": 8,
         "min_night_hkd": 318,
         "areas": [
@@ -677,7 +677,7 @@
             "macro_zh": "市區樞紐酒店",
             "ikyu_url": "https://www.ikyu.com/tokyo/140000/",
             "zone_id": "TYO_CITY",
-            "hotel_count": 35,
+            "hotel_count": 33,
             "min_night_hkd": 435
           },
           {
@@ -801,7 +801,7 @@
         "macro_zh": "關東・箱根・伊豆",
         "ikyu_url": "https://www.ikyu.com/onsen/220130/",
         "zone_id": "TYO_ATAMI",
-        "hotel_count": 17,
+        "hotel_count": 15,
         "min_night_hkd": 1027
       },
       {
@@ -851,7 +851,7 @@
         "macro_zh": "近畿",
         "ikyu_url": "https://www.ikyu.com/onsen/250020/",
         "zone_id": "KYO_BIWAKO",
-        "hotel_count": 14,
+        "hotel_count": 15,
         "min_night_hkd": 659
       },
       {
@@ -871,7 +871,7 @@
         "macro_zh": "關東・箱根・伊豆",
         "ikyu_url": "https://www.ikyu.com/onsen/100010/",
         "zone_id": "TYO_IKAHO_MINAKAMI",
-        "hotel_count": 18,
+        "hotel_count": 17,
         "min_night_hkd": 781
       },
       {
@@ -901,7 +901,7 @@
         "macro_zh": "甲信越 (長野・山梨・新潟)",
         "ikyu_url": "https://www.ikyu.com/onsen/190010/",
         "zone_id": "TYO_FUJI",
-        "hotel_count": 14,
+        "hotel_count": 13,
         "min_night_hkd": 897
       },
       {
@@ -941,7 +941,7 @@
         "macro_zh": "甲信越 (長野・山梨・新潟)",
         "ikyu_url": "https://www.ikyu.com/onsen/200020/",
         "zone_id": "NGN_SUWA",
-        "hotel_count": 22,
+        "hotel_count": 21,
         "min_night_hkd": 944
       },
       {
@@ -1201,7 +1201,7 @@
         "macro_zh": "北海道",
         "ikyu_url": "https://www.ikyu.com/onsen/010100/",
         "zone_id": "SAP_HAKODATE",
-        "hotel_count": 20,
+        "hotel_count": 19,
         "min_night_hkd": 329
       },
       {
@@ -1221,7 +1221,7 @@
         "macro_zh": "沖繩海景度假",
         "ikyu_url": "https://www.ikyu.com/okinawa/36201002/",
         "zone_id": "OKA_ONNA",
-        "hotel_count": 10,
+        "hotel_count": 9,
         "min_night_hkd": 844
       },
       {
@@ -1251,7 +1251,7 @@
         "macro_zh": "市區樞紐酒店",
         "ikyu_url": "https://www.ikyu.com/tokyo/140000/",
         "zone_id": "TYO_CITY",
-        "hotel_count": 35,
+        "hotel_count": 33,
         "min_night_hkd": 435
       },
       {
@@ -1415,7 +1415,7 @@
           "from_airport_route_zh": "羽田單軌約 30 分 · 成田 Skyliner/N'EX 約 55 分",
           "last_mile_zh": "鐵路沿線步行 4-9 分鐘",
           "transit_tier": "easy",
-          "hotel_count": 35,
+          "hotel_count": 33,
           "min_night_hkd": 435,
           "filter_city": "Tokyo",
           "filter_query": "",
@@ -1461,7 +1461,7 @@
           "from_airport_route_zh": "羽田經品川轉新幹線約 75 分 · 成田約 115 分",
           "last_mile_zh": "熱海站接駁車或短程的士約 8 分鐘",
           "transit_tier": "easy",
-          "hotel_count": 18,
+          "hotel_count": 16,
           "min_night_hkd": 1027,
           "filter_city": "Tokyo",
           "filter_query": "熱海",
@@ -1597,7 +1597,7 @@
           "from_airport_route_zh": "成田/羽田直通或經新宿高速巴士",
           "last_mile_zh": "河口湖站免費接駁車或短程的士",
           "transit_tier": "moderate",
-          "hotel_count": 15,
+          "hotel_count": 14,
           "min_night_hkd": 897,
           "filter_city": "Tokyo",
           "filter_query": "河口湖",
@@ -1825,7 +1825,7 @@
           "from_airport_route_zh": "KIX 經京都轉 JR 琵琶湖線/湖西線約 100 分",
           "last_mile_zh": "車站免費接駁巴士 5-10 分鐘",
           "transit_tier": "easy",
-          "hotel_count": 15,
+          "hotel_count": 16,
           "min_night_hkd": 659,
           "filter_city": "Kyoto",
           "filter_query": "琵琶湖",
@@ -3195,7 +3195,7 @@
           "from_airport_route_zh": "OKA 搭機場利木津巴士約 40 分直達門口",
           "last_mile_zh": "無火車，利木津巴士直停門口或短的 12 分鐘",
           "transit_tier": "easy",
-          "hotel_count": 11,
+          "hotel_count": 10,
           "min_night_hkd": 1039,
           "filter_city": "Okinawa (Naha)",
           "filter_query": "北谷",
@@ -3513,7 +3513,7 @@
           "from_airport_route_zh": "NGO 搭名鐵 28 分到名鐵名古屋轉高速巴約 135 分直達",
           "last_mile_zh": "昼神溫泉巴士站步行或旅館免費送迎 3-8 分鐘",
           "transit_tier": "moderate",
-          "hotel_count": 9,
+          "hotel_count": 10,
           "min_night_hkd": 944,
           "filter_city": "Nagano",
           "filter_query": "昼神",
@@ -3649,7 +3649,7 @@
           "from_airport_route_zh": "TYO 轉あずさ到茅野站或 NGO 經塩尻到茅野轉送迎巴",
           "last_mile_zh": "JR 茅野站預約免費接駁巴士 25-35 分直達溫泉旅館",
           "transit_tier": "moderate",
-          "hotel_count": 22,
+          "hotel_count": 21,
           "min_night_hkd": 659,
           "filter_city": "Nagano",
           "filter_query": "蓼科",
@@ -3717,7 +3717,7 @@
           "from_airport_route_zh": "NGO 搭名鐵轉 JR 特急しなの直達松本站",
           "last_mile_zh": "松本站搭巴士或旅館免費送迎 15-20 分鐘",
           "transit_tier": "moderate",
-          "hotel_count": 16,
+          "hotel_count": 15,
           "min_night_hkd": 762,
           "filter_city": "Nagano",
           "filter_query": "美ヶ原",
@@ -3989,7 +3989,7 @@
           "from_airport_route_zh": "HND/NRT 經東京/上野轉上越新幹線或特急約 165 分",
           "last_mile_zh": "渋川/水上/中之条站搭路線巴 20-40 分或旅館預約送迎",
           "transit_tier": "moderate",
-          "hotel_count": 18,
+          "hotel_count": 17,
           "min_night_hkd": 781,
           "filter_city": "Tokyo",
           "filter_query": "伊香保",
@@ -5225,7 +5225,7 @@
           "from_airport_route_zh": "CTS 經南千歲搭 JR 特急北斗約 3 小時 15 分到函館",
           "last_mile_zh": "函館市電「湯の川温泉」站步行 3-8 分鐘",
           "transit_tier": "long",
-          "hotel_count": 20,
+          "hotel_count": 19,
           "min_night_hkd": 329,
           "filter_city": "Sapporo",
           "filter_query": "函館",
@@ -5610,7 +5610,7 @@
           "from_airport_route_zh": "羽田單軌約 30 分 · 成田 Skyliner/N'EX 約 55 分",
           "last_mile_zh": "鐵路沿線步行 4-9 分鐘",
           "transit_tier": "easy",
-          "hotel_count": 35,
+          "hotel_count": 33,
           "min_night_hkd": 435,
           "filter_city": "Tokyo",
           "filter_query": "",
@@ -5656,7 +5656,7 @@
           "from_airport_route_zh": "羽田經品川轉新幹線約 75 分 · 成田約 115 分",
           "last_mile_zh": "熱海站接駁車或短程的士約 8 分鐘",
           "transit_tier": "easy",
-          "hotel_count": 18,
+          "hotel_count": 16,
           "min_night_hkd": 1027,
           "filter_city": "Tokyo",
           "filter_query": "熱海",
@@ -5792,7 +5792,7 @@
           "from_airport_route_zh": "成田/羽田直通或經新宿高速巴士",
           "last_mile_zh": "河口湖站免費接駁車或短程的士",
           "transit_tier": "moderate",
-          "hotel_count": 15,
+          "hotel_count": 14,
           "min_night_hkd": 897,
           "filter_city": "Tokyo",
           "filter_query": "河口湖",
@@ -5928,7 +5928,7 @@
           "from_airport_route_zh": "HND/NRT 經東京/上野轉上越新幹線或特急約 165 分",
           "last_mile_zh": "渋川/水上/中之条站搭路線巴 20-40 分或旅館預約送迎",
           "transit_tier": "moderate",
-          "hotel_count": 18,
+          "hotel_count": 17,
           "min_night_hkd": 781,
           "filter_city": "Tokyo",
           "filter_query": "伊香保",
@@ -7064,7 +7064,7 @@
           "from_airport_route_zh": "KIX 經京都轉 JR 琵琶湖線/湖西線約 100 分",
           "last_mile_zh": "車站免費接駁巴士 5-10 分鐘",
           "transit_tier": "easy",
-          "hotel_count": 15,
+          "hotel_count": 16,
           "min_night_hkd": 659,
           "filter_city": "Kyoto",
           "filter_query": "琵琶湖",
@@ -8471,7 +8471,7 @@
           "from_airport_route_zh": "羽田單軌約 30 分 · 成田 Skyliner/N'EX 約 55 分",
           "last_mile_zh": "鐵路沿線步行 4-9 分鐘",
           "transit_tier": "easy",
-          "hotel_count": 35,
+          "hotel_count": 33,
           "min_night_hkd": 435,
           "filter_city": "Tokyo",
           "filter_query": "",
@@ -8615,7 +8615,7 @@
           "from_airport_route_zh": "NGO 搭名鐵 28 分到名鐵名古屋轉高速巴約 135 分直達",
           "last_mile_zh": "昼神溫泉巴士站步行或旅館免費送迎 3-8 分鐘",
           "transit_tier": "moderate",
-          "hotel_count": 9,
+          "hotel_count": 10,
           "min_night_hkd": 944,
           "filter_city": "Nagano",
           "filter_query": "昼神",
@@ -8751,7 +8751,7 @@
           "from_airport_route_zh": "TYO 轉あずさ到茅野站或 NGO 經塩尻到茅野轉送迎巴",
           "last_mile_zh": "JR 茅野站預約免費接駁巴士 25-35 分直達溫泉旅館",
           "transit_tier": "moderate",
-          "hotel_count": 22,
+          "hotel_count": 21,
           "min_night_hkd": 659,
           "filter_city": "Nagano",
           "filter_query": "蓼科",
@@ -8819,7 +8819,7 @@
           "from_airport_route_zh": "NGO 搭名鐵轉 JR 特急しなの直達松本站",
           "last_mile_zh": "松本站搭巴士或旅館免費送迎 15-20 分鐘",
           "transit_tier": "moderate",
-          "hotel_count": 16,
+          "hotel_count": 15,
           "min_night_hkd": 762,
           "filter_city": "Nagano",
           "filter_query": "美ヶ原",
@@ -10232,7 +10232,7 @@
           "from_airport_route_zh": "CTS 經南千歲搭 JR 特急北斗約 3 小時 15 分到函館",
           "last_mile_zh": "函館市電「湯の川温泉」站步行 3-8 分鐘",
           "transit_tier": "long",
-          "hotel_count": 20,
+          "hotel_count": 19,
           "min_night_hkd": 329,
           "filter_city": "Sapporo",
           "filter_query": "函館",
@@ -10544,7 +10544,7 @@
           "from_airport_route_zh": "OKA 搭機場利木津巴士約 40 分直達門口",
           "last_mile_zh": "無火車，利木津巴士直停門口或短的 12 分鐘",
           "transit_tier": "easy",
-          "hotel_count": 11,
+          "hotel_count": 10,
           "min_night_hkd": 1039,
           "filter_city": "Okinawa (Naha)",
           "filter_query": "北谷",
@@ -11171,7 +11171,7 @@
         1
       ],
       "flight_id": "FLT-NRT-20270114-RT-003",
-      "hotel1_id": "HTL-TOK-20270114-289",
+      "hotel1_id": "HTL-TOK-20261214-179",
       "hotel2_id": "HTL-TOK-20270114-066",
       "hotel3_id": "HTL-IKYU-TOK-20270114-002",
       "zone1_label": "熱海/伊豆溫泉",
@@ -11182,7 +11182,7 @@
       "airport_in_zh": "羽田經品川轉新幹線約 75 分 · 成田約 115 分",
       "airport_out_zh": "羽田單軌約 30 分 · 成田 Skyliner/N'EX 約 55 分",
       "max_leg_mins": 95,
-      "route_score": 79.2
+      "route_score": 80.1
     },
     {
       "route_id": "RT3-TYO_KUSATSU_IKAHO-20270114-20270119",
@@ -12026,35 +12026,6 @@
       "route_score": 60.3
     },
     {
-      "route_id": "RT3-NGO_MATSUMOTO_KARUIZAWA_TYO-20261214-20261219",
-      "region": "NAGANO",
-      "city": "Tokyo",
-      "title_zh": "【名古屋入·東京走】松本美ヶ原溫泉 -> 輕井澤高原溫泉 (Outlet) -> 東京市區",
-      "is_ngo_tyo": true,
-      "period_key": "DEC_OFF:2026-12-14:2026-12-19",
-      "outbound_date": "2026-12-14",
-      "return_date": "2026-12-19",
-      "total_nights": 5,
-      "default_splits": [
-        2,
-        2,
-        1
-      ],
-      "flight_id": "FLT-NGO-20261214-OJ-173",
-      "hotel1_id": "HTL-NGN-20261214-020",
-      "hotel2_id": "HTL-NGN-20261214-099",
-      "hotel3_id": "HTL-TOK-20261214-063",
-      "zone1_label": "松本淺間/美ヶ原溫泉",
-      "zone2_label": "輕井澤/小諸溫泉",
-      "zone3_label": "東京市區",
-      "leg12_transit_zh": "松本搭 JR 特急しなの 52 分到長野站，轉北陸新幹線 30 分到輕井澤 (全程約 95-105 分)",
-      "leg23_transit_zh": "輕井澤搭北陸新幹線 65 分鐘一程直達東京站 / 上野",
-      "airport_in_zh": "NGO 搭名鐵轉 JR 特急しなの直達松本站",
-      "airport_out_zh": "羽田單軌約 30 分 · 成田 Skyliner/N'EX 約 55 分",
-      "max_leg_mins": 125,
-      "route_score": 60.0
-    },
-    {
       "route_id": "RT3-KIX_BIWAKO_ARIMA-20270215-20270220",
       "region": "KANSAI",
       "city": "Osaka",
@@ -12128,7 +12099,7 @@
         1
       ],
       "flight_id": "FLT-NGO-20261214-OJ-173",
-      "hotel1_id": "HTL-NGN-20261214-095",
+      "hotel1_id": "HTL-NGN-20261214-020",
       "hotel2_id": "HTL-NGN-20270204-027",
       "hotel3_id": "HTL-TOK-20261214-063",
       "zone1_label": "阿智村·昼神溫泉",
@@ -12139,7 +12110,7 @@
       "airport_in_zh": "NGO 搭名鐵 28 分到名鐵名古屋轉高速巴約 135 分直達",
       "airport_out_zh": "羽田單軌約 30 分 · 成田 Skyliner/N'EX 約 55 分",
       "max_leg_mins": 145,
-      "route_score": 59.3
+      "route_score": 59.4
     },
     {
       "route_id": "RT3-FUK_YUFUIN_BEPPU-20261223-20270102",
@@ -12548,6 +12519,35 @@
       "route_score": 55.5
     },
     {
+      "route_id": "RT3-NGO_MATSUMOTO_KARUIZAWA_TYO-20261214-20261219",
+      "region": "NAGANO",
+      "city": "Tokyo",
+      "title_zh": "【名古屋入·東京走】松本美ヶ原溫泉 -> 輕井澤高原溫泉 (Outlet) -> 東京市區",
+      "is_ngo_tyo": true,
+      "period_key": "DEC_OFF:2026-12-14:2026-12-19",
+      "outbound_date": "2026-12-14",
+      "return_date": "2026-12-19",
+      "total_nights": 5,
+      "default_splits": [
+        2,
+        2,
+        1
+      ],
+      "flight_id": "FLT-NGO-20261214-OJ-173",
+      "hotel1_id": "HTL-JTB-NGN-20261214-078",
+      "hotel2_id": "HTL-NGN-20261214-099",
+      "hotel3_id": "HTL-TOK-20261214-063",
+      "zone1_label": "松本淺間/美ヶ原溫泉",
+      "zone2_label": "輕井澤/小諸溫泉",
+      "zone3_label": "東京市區",
+      "leg12_transit_zh": "松本搭 JR 特急しなの 52 分到長野站，轉北陸新幹線 30 分到輕井澤 (全程約 95-105 分)",
+      "leg23_transit_zh": "輕井澤搭北陸新幹線 65 分鐘一程直達東京站 / 上野",
+      "airport_in_zh": "NGO 搭名鐵轉 JR 特急しなの直達松本站",
+      "airport_out_zh": "羽田單軌約 30 分 · 成田 Skyliner/N'EX 約 55 分",
+      "max_leg_mins": 125,
+      "route_score": 55.4
+    },
+    {
       "route_id": "RT3-CTS_JOZANKEI_OTARU-20261223-20270102",
       "region": "HOKKAIDO",
       "city": "Sapporo",
@@ -12575,6 +12575,35 @@
       "airport_out_zh": "CTS 搭 JR 快速 Airport 37 分直達札幌",
       "max_leg_mins": 60,
       "route_score": 54.6
+    },
+    {
+      "route_id": "RT3-TYO_ATAMI_HAKONE-20270113-20270119",
+      "region": "TOKYO",
+      "city": "Tokyo",
+      "title_zh": "熱海海景溫泉 -> 箱根溫泉 -> 東京市區",
+      "is_ngo_tyo": false,
+      "period_key": "JAN_DIP:2027-01-13:2027-01-19",
+      "outbound_date": "2027-01-13",
+      "return_date": "2027-01-19",
+      "total_nights": 6,
+      "default_splits": [
+        2,
+        2,
+        2
+      ],
+      "flight_id": "FLT-NRT-20270113-MIX-442",
+      "hotel1_id": "HTL-TOK-20261214-179",
+      "hotel2_id": "HTL-TOK-20270114-066",
+      "hotel3_id": "HTL-IKYU-TOK-20270114-002",
+      "zone1_label": "熱海/伊豆溫泉",
+      "zone2_label": "箱根溫泉",
+      "zone3_label": "東京市區",
+      "leg12_transit_zh": "熱海搭 JR 到小田原轉箱根登山鐵道約 40 分鐘",
+      "leg23_transit_zh": "箱根湯本搭小田急浪漫特快 85 分鐘直返新宿",
+      "airport_in_zh": "羽田經品川轉新幹線約 75 分 · 成田約 115 分",
+      "airport_out_zh": "羽田單軌約 30 分 · 成田 Skyliner/N'EX 約 55 分",
+      "max_leg_mins": 95,
+      "route_score": 54.4
     },
     {
       "route_id": "RT3-KIX_ARIMA_KOBE-20270215-20270220",
@@ -12720,35 +12749,6 @@
       "airport_out_zh": "羽田單軌約 30 分 · 成田 Skyliner/N'EX 約 55 分",
       "max_leg_mins": 160,
       "route_score": 53.8
-    },
-    {
-      "route_id": "RT3-TYO_ATAMI_HAKONE-20270113-20270119",
-      "region": "TOKYO",
-      "city": "Tokyo",
-      "title_zh": "熱海海景溫泉 -> 箱根溫泉 -> 東京市區",
-      "is_ngo_tyo": false,
-      "period_key": "JAN_DIP:2027-01-13:2027-01-19",
-      "outbound_date": "2027-01-13",
-      "return_date": "2027-01-19",
-      "total_nights": 6,
-      "default_splits": [
-        2,
-        2,
-        2
-      ],
-      "flight_id": "FLT-NRT-20270113-MIX-442",
-      "hotel1_id": "HTL-TOK-20270114-289",
-      "hotel2_id": "HTL-TOK-20270114-066",
-      "hotel3_id": "HTL-IKYU-TOK-20270114-002",
-      "zone1_label": "熱海/伊豆溫泉",
-      "zone2_label": "箱根溫泉",
-      "zone3_label": "東京市區",
-      "leg12_transit_zh": "熱海搭 JR 到小田原轉箱根登山鐵道約 40 分鐘",
-      "leg23_transit_zh": "箱根湯本搭小田急浪漫特快 85 分鐘直返新宿",
-      "airport_in_zh": "羽田經品川轉新幹線約 75 分 · 成田約 115 分",
-      "airport_out_zh": "羽田單軌約 30 分 · 成田 Skyliner/N'EX 約 55 分",
-      "max_leg_mins": 95,
-      "route_score": 53.6
     },
     {
       "route_id": "RT3-NGO_MATSUMOTO_KARUIZAWA_TYO-20270214-20270220",
@@ -14752,35 +14752,6 @@
       "route_score": 42.9
     },
     {
-      "route_id": "RT3-TYO_ATAMI_HAKONE-20261219-20261230",
-      "region": "TOKYO",
-      "city": "Tokyo",
-      "title_zh": "熱海海景溫泉 -> 箱根溫泉 -> 東京市區",
-      "is_ngo_tyo": false,
-      "period_key": "DEC_OFF:2026-12-19:2026-12-30",
-      "outbound_date": "2026-12-19",
-      "return_date": "2026-12-30",
-      "total_nights": 11,
-      "default_splits": [
-        3,
-        3,
-        5
-      ],
-      "flight_id": "FLT-NRT-20261219-MIX-1009",
-      "hotel1_id": "HTL-TOK-20261214-076",
-      "hotel2_id": "HTL-TOK-20261214-078",
-      "hotel3_id": "HTL-TOK-20261214-063",
-      "zone1_label": "熱海/伊豆溫泉",
-      "zone2_label": "箱根溫泉",
-      "zone3_label": "東京市區",
-      "leg12_transit_zh": "熱海搭 JR 到小田原轉箱根登山鐵道約 40 分鐘",
-      "leg23_transit_zh": "箱根湯本搭小田急浪漫特快 85 分鐘直返新宿",
-      "airport_in_zh": "羽田經品川轉新幹線約 75 分 · 成田約 115 分",
-      "airport_out_zh": "羽田單軌約 30 分 · 成田 Skyliner/N'EX 約 55 分",
-      "max_leg_mins": 95,
-      "route_score": 42.8
-    },
-    {
       "route_id": "RT3-TYO_KUSATSU_IKAHO-20261222-20270101",
       "region": "TOKYO",
       "city": "Tokyo",
@@ -14868,6 +14839,35 @@
       "route_score": 41.7
     },
     {
+      "route_id": "RT3-TYO_ITO_SHIMODA-20261219-20261230",
+      "region": "TOKYO",
+      "city": "Tokyo",
+      "title_zh": "伊東・伊豆高原 -> 下田/南伊豆溫泉 -> 東京市區",
+      "is_ngo_tyo": false,
+      "period_key": "XMAS:2026-12-19:2026-12-30",
+      "outbound_date": "2026-12-19",
+      "return_date": "2026-12-30",
+      "total_nights": 11,
+      "default_splits": [
+        3,
+        3,
+        5
+      ],
+      "flight_id": "FLT-NRT-20261219-MIX-1009",
+      "hotel1_id": "HTL-TOK-20261223-122",
+      "hotel2_id": "HTL-TOK-20261223-065",
+      "hotel3_id": "HTL-IKYU-TOK-20270215-012",
+      "zone1_label": "伊東・伊豆高原溫泉",
+      "zone2_label": "下田・稻取・南伊豆溫泉",
+      "zone3_label": "東京市區",
+      "leg12_transit_zh": "伊東/伊豆高原搭伊豆急行線海景電車約 55 分直達伊豆急下田",
+      "leg23_transit_zh": "伊豆急下田搭 JR 特急踊り子約 160 分一程直返東京站",
+      "airport_in_zh": "HND 經品川轉特急踊り子約 130 分 / NRT 經東京約 160 分",
+      "airport_out_zh": "羽田單軌約 30 分 · 成田 Skyliner/N'EX 約 55 分",
+      "max_leg_mins": 160,
+      "route_score": 41.4
+    },
+    {
       "route_id": "RT3-OKA_NAGO_ONNA-20261222-20270101",
       "region": "OKINAWA",
       "city": "Okinawa (Naha)",
@@ -14895,64 +14895,6 @@
       "airport_out_zh": "OKA 搭單軌電車 11-16 分直達縣廳前/牧志/旭橋",
       "max_leg_mins": 105,
       "route_score": 41.0
-    },
-    {
-      "route_id": "RT3-TYO_FUJI_HAKONE-20261219-20261230",
-      "region": "TOKYO",
-      "city": "Tokyo",
-      "title_zh": "河口湖富士山溫泉 -> 箱根溫泉 -> 東京市區",
-      "is_ngo_tyo": false,
-      "period_key": "DEC_OFF:2026-12-19:2026-12-30",
-      "outbound_date": "2026-12-19",
-      "return_date": "2026-12-30",
-      "total_nights": 11,
-      "default_splits": [
-        3,
-        3,
-        5
-      ],
-      "flight_id": "FLT-NRT-20261219-MIX-1009",
-      "hotel1_id": "HTL-TOK-20261214-212",
-      "hotel2_id": "HTL-TOK-20261214-078",
-      "hotel3_id": "HTL-TOK-20261214-063",
-      "zone1_label": "河口湖富士山",
-      "zone2_label": "箱根溫泉",
-      "zone3_label": "東京市區",
-      "leg12_transit_zh": "河口湖搭富士急路線巴士經御殿場約 90 分鐘到箱根",
-      "leg23_transit_zh": "箱根湯本搭小田急浪漫特快 85 分鐘直返新宿",
-      "airport_in_zh": "成田/羽田直通或經新宿高速巴士",
-      "airport_out_zh": "羽田單軌約 30 分 · 成田 Skyliner/N'EX 約 55 分",
-      "max_leg_mins": 115,
-      "route_score": 40.8
-    },
-    {
-      "route_id": "RT3-TYO_KUSATSU_IKAHO-20261219-20261230",
-      "region": "TOKYO",
-      "city": "Tokyo",
-      "title_zh": "草津溫泉 (湯畑) -> 伊香保/水上溫泉 -> 東京市區",
-      "is_ngo_tyo": false,
-      "period_key": "DEC_OFF:2026-12-19:2026-12-30",
-      "outbound_date": "2026-12-19",
-      "return_date": "2026-12-30",
-      "total_nights": 11,
-      "default_splits": [
-        3,
-        3,
-        5
-      ],
-      "flight_id": "FLT-NRT-20261219-MIX-1009",
-      "hotel1_id": "HTL-TOK-20261214-081",
-      "hotel2_id": "HTL-TOK-20261214-070",
-      "hotel3_id": "HTL-TOK-20261214-063",
-      "zone1_label": "草津溫泉",
-      "zone2_label": "伊香保・四萬・水上溫泉",
-      "zone3_label": "東京市區",
-      "leg12_transit_zh": "草津溫泉巴士總站搭 JR 巴士+JR 吾妻線約 95 分到渋川/伊香保",
-      "leg23_transit_zh": "渋川搭 JR 特急或高崎轉上越新幹線約 85-110 分直返上野/東京",
-      "airport_in_zh": "HND/NRT 經東京/上野轉 JR 特急 + JR 巴士約 3.5 小時",
-      "airport_out_zh": "羽田單軌約 30 分 · 成田 Skyliner/N'EX 約 55 分",
-      "max_leg_mins": 175,
-      "route_score": 40.3
     },
     {
       "route_id": "RT3-TYO_FUJI_HAKONE-20261223-20270101",
@@ -15071,35 +15013,6 @@
       "route_score": 38.5
     },
     {
-      "route_id": "RT3-TYO_ITO_SHIMODA-20261219-20261230",
-      "region": "TOKYO",
-      "city": "Tokyo",
-      "title_zh": "伊東・伊豆高原 -> 下田/南伊豆溫泉 -> 東京市區",
-      "is_ngo_tyo": false,
-      "period_key": "DEC_OFF:2026-12-19:2026-12-30",
-      "outbound_date": "2026-12-19",
-      "return_date": "2026-12-30",
-      "total_nights": 11,
-      "default_splits": [
-        3,
-        3,
-        5
-      ],
-      "flight_id": "FLT-NRT-20261219-MIX-1009",
-      "hotel1_id": "HTL-TOK-20261214-283",
-      "hotel2_id": "HTL-TOK-20261214-207",
-      "hotel3_id": "HTL-TOK-20261214-063",
-      "zone1_label": "伊東・伊豆高原溫泉",
-      "zone2_label": "下田・稻取・南伊豆溫泉",
-      "zone3_label": "東京市區",
-      "leg12_transit_zh": "伊東/伊豆高原搭伊豆急行線海景電車約 55 分直達伊豆急下田",
-      "leg23_transit_zh": "伊豆急下田搭 JR 特急踊り子約 160 分一程直返東京站",
-      "airport_in_zh": "HND 經品川轉特急踊り子約 130 分 / NRT 經東京約 160 分",
-      "airport_out_zh": "羽田單軌約 30 分 · 成田 Skyliner/N'EX 約 55 分",
-      "max_leg_mins": 160,
-      "route_score": 38.5
-    },
-    {
       "route_id": "RT3-TYO_ATAMI_HAKONE-20261223-20270103",
       "region": "TOKYO",
       "city": "Tokyo",
@@ -15156,6 +15069,35 @@
       "airport_out_zh": "KIX 搭南海 Rapi:t 38 分到難波 / HARUKA 50 分",
       "max_leg_mins": 60,
       "route_score": 37.8
+    },
+    {
+      "route_id": "RT3-TYO_FUJI_HAKONE-20261219-20261230",
+      "region": "TOKYO",
+      "city": "Tokyo",
+      "title_zh": "河口湖富士山溫泉 -> 箱根溫泉 -> 東京市區",
+      "is_ngo_tyo": false,
+      "period_key": "XMAS:2026-12-19:2026-12-30",
+      "outbound_date": "2026-12-19",
+      "return_date": "2026-12-30",
+      "total_nights": 11,
+      "default_splits": [
+        3,
+        3,
+        5
+      ],
+      "flight_id": "FLT-NRT-20261219-MIX-1009",
+      "hotel1_id": "HTL-TOK-20261223-127",
+      "hotel2_id": "HTL-TOK-20261214-080",
+      "hotel3_id": "HTL-IKYU-TOK-20270215-012",
+      "zone1_label": "河口湖富士山",
+      "zone2_label": "箱根溫泉",
+      "zone3_label": "東京市區",
+      "leg12_transit_zh": "河口湖搭富士急路線巴士經御殿場約 90 分鐘到箱根",
+      "leg23_transit_zh": "箱根湯本搭小田急浪漫特快 85 分鐘直返新宿",
+      "airport_in_zh": "成田/羽田直通或經新宿高速巴士",
+      "airport_out_zh": "羽田單軌約 30 分 · 成田 Skyliner/N'EX 約 55 分",
+      "max_leg_mins": 115,
+      "route_score": 37.5
     },
     {
       "route_id": "RT3-TYO_KUSATSU_IKAHO-20261223-20270103",
@@ -15330,6 +15272,64 @@
       "airport_out_zh": "羽田單軌約 30 分 · 成田 Skyliner/N'EX 約 55 分",
       "max_leg_mins": 175,
       "route_score": 32.3
+    },
+    {
+      "route_id": "RT3-TYO_ATAMI_HAKONE-20261219-20261230",
+      "region": "TOKYO",
+      "city": "Tokyo",
+      "title_zh": "熱海海景溫泉 -> 箱根溫泉 -> 東京市區",
+      "is_ngo_tyo": false,
+      "period_key": "XMAS:2026-12-19:2026-12-30",
+      "outbound_date": "2026-12-19",
+      "return_date": "2026-12-30",
+      "total_nights": 11,
+      "default_splits": [
+        3,
+        3,
+        5
+      ],
+      "flight_id": "FLT-NRT-20261219-MIX-1009",
+      "hotel1_id": "HTL-IKYU-TOK-20261223-156",
+      "hotel2_id": "HTL-TOK-20261214-080",
+      "hotel3_id": "HTL-IKYU-TOK-20270215-012",
+      "zone1_label": "熱海/伊豆溫泉",
+      "zone2_label": "箱根溫泉",
+      "zone3_label": "東京市區",
+      "leg12_transit_zh": "熱海搭 JR 到小田原轉箱根登山鐵道約 40 分鐘",
+      "leg23_transit_zh": "箱根湯本搭小田急浪漫特快 85 分鐘直返新宿",
+      "airport_in_zh": "羽田經品川轉新幹線約 75 分 · 成田約 115 分",
+      "airport_out_zh": "羽田單軌約 30 分 · 成田 Skyliner/N'EX 約 55 分",
+      "max_leg_mins": 95,
+      "route_score": 31.2
+    },
+    {
+      "route_id": "RT3-TYO_KUSATSU_IKAHO-20261219-20261230",
+      "region": "TOKYO",
+      "city": "Tokyo",
+      "title_zh": "草津溫泉 (湯畑) -> 伊香保/水上溫泉 -> 東京市區",
+      "is_ngo_tyo": false,
+      "period_key": "XMAS:2026-12-19:2026-12-30",
+      "outbound_date": "2026-12-19",
+      "return_date": "2026-12-30",
+      "total_nights": 11,
+      "default_splits": [
+        3,
+        3,
+        5
+      ],
+      "flight_id": "FLT-NRT-20261219-MIX-1009",
+      "hotel1_id": "HTL-IKYU-TOK-20261223-110",
+      "hotel2_id": "HTL-TOK-20261223-208",
+      "hotel3_id": "HTL-IKYU-TOK-20270215-012",
+      "zone1_label": "草津溫泉",
+      "zone2_label": "伊香保・四萬・水上溫泉",
+      "zone3_label": "東京市區",
+      "leg12_transit_zh": "草津溫泉巴士總站搭 JR 巴士+JR 吾妻線約 95 分到渋川/伊香保",
+      "leg23_transit_zh": "渋川搭 JR 特急或高崎轉上越新幹線約 85-110 分直返上野/東京",
+      "airport_in_zh": "HND/NRT 經東京/上野轉 JR 特急 + JR 巴士約 3.5 小時",
+      "airport_out_zh": "羽田單軌約 30 分 · 成田 Skyliner/N'EX 約 55 分",
+      "max_leg_mins": 175,
+      "route_score": 30.3
     }
   ],
   "yuru_camp_spots": [
@@ -23530,7 +23530,7 @@
       },
       "hotel": {
         "deal_id": "HTL-IKYU-TOK-20270114-018",
-        "canonical_id": "HTL-TYO-96F3966B",
+        "canonical_id": "HTL-TYO-61AB8B24",
         "primary_source": "Ikyu.com",
         "stay_type": "city",
         "scenic_area": "市區",
@@ -24582,7 +24582,7 @@
       },
       "hotel": {
         "deal_id": "HTL-IKYU-TOK-20270114-018",
-        "canonical_id": "HTL-TYO-96F3966B",
+        "canonical_id": "HTL-TYO-61AB8B24",
         "primary_source": "Ikyu.com",
         "stay_type": "city",
         "scenic_area": "市區",
@@ -41309,7 +41309,7 @@
       },
       "hotel": {
         "deal_id": "HTL-OSA-20270114-198",
-        "canonical_id": "HTL-OSA-6F6236E0",
+        "canonical_id": "HTL-OSA-7A9000C7",
         "primary_source": "Rakuten Travel JP",
         "stay_type": "onsen_scenic",
         "scenic_area": "南紀白濱・勝浦溫泉",
@@ -58793,6 +58793,7 @@
         "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E7%A6%8F%E5%B2%A1%20FUK%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-01-19%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "return_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202027-01-20%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.hkexpress.com/zh-hk/",
         "return_official_airline_url": "https://www.tigerairtw.com/zh-hk",
         "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
@@ -74452,6 +74453,7 @@
         "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E7%A6%8F%E5%B2%A1%20FUK%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-01-19%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "return_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202027-01-20%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.hkexpress.com/zh-hk/",
         "return_official_airline_url": "https://www.tigerairtw.com/zh-hk",
         "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
@@ -76060,6 +76062,7 @@
         "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E7%A6%8F%E5%B2%A1%20FUK%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-01-19%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "return_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202027-01-20%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.hkexpress.com/zh-hk/",
         "return_official_airline_url": "https://www.tigerairtw.com/zh-hk",
         "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
@@ -76855,6 +76858,7 @@
         "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E7%A6%8F%E5%B2%A1%20FUK%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-01-19%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "return_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202027-01-20%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.hkexpress.com/zh-hk/",
         "return_official_airline_url": "https://www.tigerairtw.com/zh-hk",
         "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
@@ -77124,6 +77128,7 @@
         "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E7%A6%8F%E5%B2%A1%20FUK%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-01-19%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "return_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202027-01-20%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.hkexpress.com/zh-hk/",
         "return_official_airline_url": "https://www.tigerairtw.com/zh-hk",
         "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
@@ -77654,6 +77659,7 @@
         "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E7%A6%8F%E5%B2%A1%20FUK%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-01-19%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "return_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202027-01-20%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.hkexpress.com/zh-hk/",
         "return_official_airline_url": "https://www.tigerairtw.com/zh-hk",
         "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
@@ -79260,6 +79266,7 @@
         "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E7%A6%8F%E5%B2%A1%20FUK%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-01-19%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "return_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202027-01-20%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.hkexpress.com/zh-hk/",
         "return_official_airline_url": "https://www.tigerairtw.com/zh-hk",
         "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
@@ -79786,6 +79793,7 @@
         "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E7%A6%8F%E5%B2%A1%20FUK%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-01-19%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "return_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202027-01-20%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.hkexpress.com/zh-hk/",
         "return_official_airline_url": "https://www.tigerairtw.com/zh-hk",
         "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
@@ -80055,6 +80063,7 @@
         "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E7%A6%8F%E5%B2%A1%20FUK%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-01-19%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "return_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202027-01-20%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.hkexpress.com/zh-hk/",
         "return_official_airline_url": "https://www.tigerairtw.com/zh-hk",
         "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
@@ -80324,6 +80333,7 @@
         "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E7%A6%8F%E5%B2%A1%20FUK%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-01-19%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "return_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202027-01-20%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.hkexpress.com/zh-hk/",
         "return_official_airline_url": "https://www.tigerairtw.com/zh-hk",
         "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
@@ -81924,6 +81934,7 @@
         "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%9D%B1%E4%BA%AC%E6%88%90%E7%94%B0%20NRT%202026-12-22%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%9D%B1%E4%BA%AC%E6%88%90%E7%94%B0%20NRT%202026-12-22%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-01-02%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "return_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202027-01-03%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.jetstar.com/hk/zh/home",
         "return_official_airline_url": "https://www.flypeach.com/hk",
         "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%9D%B1%E4%BA%AC%E6%88%90%E7%94%B0%20NRT%202026-12-22%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
@@ -84067,12 +84078,13 @@
         "discount_vs_median_pct": 22.6,
         "deep_value_score": 62.5,
         "source_name": "Google Flights HK (台灣過夜玩多日分段 · STARLUX Airlines + Peach + HK Express)",
-        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202027-02-16%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-02-15%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-02-15%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E6%B2%96%E7%B9%A9%20OKA%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202027-02-20%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "outbound_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202027-02-16%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.flypeach.com/hk",
         "return_official_airline_url": "https://www.hkexpress.com/zh-hk/",
-        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202027-02-16%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-02-15%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "price_verified": "gf_ow_exact_sum",
         "outbound_leg": {
           "origin": "HKG",
@@ -84600,6 +84612,7 @@
         "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E7%A6%8F%E5%B2%A1%20FUK%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-01-19%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "return_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202027-01-20%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.hkexpress.com/zh-hk/",
         "return_official_airline_url": "https://www.tigerairtw.com/zh-hk",
         "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
@@ -84866,12 +84879,13 @@
         "discount_vs_median_pct": 22.6,
         "deep_value_score": 62.5,
         "source_name": "Google Flights HK (台灣過夜玩多日分段 · STARLUX Airlines + Peach + HK Express)",
-        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202027-02-16%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-02-15%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-02-15%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E6%B2%96%E7%B9%A9%20OKA%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202027-02-20%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "outbound_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202027-02-16%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.flypeach.com/hk",
         "return_official_airline_url": "https://www.hkexpress.com/zh-hk/",
-        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202027-02-16%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-02-15%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "price_verified": "gf_ow_exact_sum",
         "outbound_leg": {
           "origin": "HKG",
@@ -86473,6 +86487,7 @@
         "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%9D%B1%E4%BA%AC%E6%88%90%E7%94%B0%20NRT%202026-12-22%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%9D%B1%E4%BA%AC%E6%88%90%E7%94%B0%20NRT%202026-12-22%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-01-02%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "return_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202027-01-03%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.jetstar.com/hk/zh/home",
         "return_official_airline_url": "https://www.flypeach.com/hk",
         "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%9D%B1%E4%BA%AC%E6%88%90%E7%94%B0%20NRT%202026-12-22%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
@@ -87015,6 +87030,7 @@
         "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E7%A6%8F%E5%B2%A1%20FUK%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-01-19%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "return_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202027-01-20%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.hkexpress.com/zh-hk/",
         "return_official_airline_url": "https://www.tigerairtw.com/zh-hk",
         "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E7%A6%8F%E5%B2%A1%20FUK%202027-01-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
@@ -88063,6 +88079,7 @@
         "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%9D%B1%E4%BA%AC%E6%88%90%E7%94%B0%20NRT%202026-12-22%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%9D%B1%E4%BA%AC%E6%88%90%E7%94%B0%20NRT%202026-12-22%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-01-02%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "return_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202027-01-03%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.jetstar.com/hk/zh/home",
         "return_official_airline_url": "https://www.flypeach.com/hk",
         "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%9D%B1%E4%BA%AC%E6%88%90%E7%94%B0%20NRT%202026-12-22%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
@@ -88605,6 +88622,7 @@
         "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%9D%B1%E4%BA%AC%E6%88%90%E7%94%B0%20NRT%202026-12-22%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%9D%B1%E4%BA%AC%E6%88%90%E7%94%B0%20NRT%202026-12-22%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-01-02%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "return_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202027-01-03%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.jetstar.com/hk/zh/home",
         "return_official_airline_url": "https://www.flypeach.com/hk",
         "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%9D%B1%E4%BA%AC%E6%88%90%E7%94%B0%20NRT%202026-12-22%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
@@ -89143,6 +89161,7 @@
         "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%9D%B1%E4%BA%AC%E6%88%90%E7%94%B0%20NRT%202026-12-22%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%9D%B1%E4%BA%AC%E6%88%90%E7%94%B0%20NRT%202026-12-22%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-01-02%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "return_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202027-01-03%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.jetstar.com/hk/zh/home",
         "return_official_airline_url": "https://www.flypeach.com/hk",
         "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%9D%B1%E4%BA%AC%E6%88%90%E7%94%B0%20NRT%202026-12-22%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
@@ -89929,12 +89948,13 @@
         "discount_vs_median_pct": 22.6,
         "deep_value_score": 62.5,
         "source_name": "Google Flights HK (台灣過夜玩多日分段 · STARLUX Airlines + Peach + HK Express)",
-        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202027-02-16%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-02-15%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-02-15%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E6%B2%96%E7%B9%A9%20OKA%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202027-02-20%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "outbound_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202027-02-16%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.flypeach.com/hk",
         "return_official_airline_url": "https://www.hkexpress.com/zh-hk/",
-        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202027-02-16%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-02-15%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "price_verified": "gf_ow_exact_sum",
         "outbound_leg": {
           "origin": "HKG",
@@ -91789,6 +91809,7 @@
         "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%9D%B1%E4%BA%AC%E6%88%90%E7%94%B0%20NRT%202026-12-22%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%9D%B1%E4%BA%AC%E6%88%90%E7%94%B0%20NRT%202026-12-22%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-01-02%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "return_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202027-01-03%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.jetstar.com/hk/zh/home",
         "return_official_airline_url": "https://www.flypeach.com/hk",
         "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%9D%B1%E4%BA%AC%E6%88%90%E7%94%B0%20NRT%202026-12-22%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
@@ -97255,271 +97276,6 @@
       "rank": 295
     },
     {
-      "package_id": "PKG-TYO-FLT-NRT-20261214-OJ-088-HTL-JTB-TOK-20261214-061",
-      "city": "Tokyo",
-      "matched_hub_leg": "ngo_tyo_open_jaw",
-      "hub_match_note": "NRT 入 · NGO 走 順路跨區線，串連 Tokyo 免走回頭路。",
-      "package_value_score": 65.3,
-      "date_alignment": {
-        "overlap_nights": 5,
-        "checkin_offset_days": 0,
-        "checkout_offset_days": 0,
-        "window_gap_days": 0,
-        "status": "exact_overlap",
-        "label": "Exact 5-night full stay",
-        "date_gap_days": 0,
-        "date_alignment_note": "Exact full stay: flight 2026-12-14..2026-12-19 matches hotel 2026-12-14..2026-12-19 (5 nights)."
-      },
-      "pricing": {
-        "flight_base_hkd": 11459.0,
-        "flight_baggage_est_hkd": 1680.0,
-        "flight_true_hkd": 13139.0,
-        "hotel_rakuten_base_hkd": 6699.07,
-        "hotel_rakuten_base_jpy": 138000,
-        "hotel_net_jpy": 138000,
-        "hotel_post_coupon_hkd": 6699.07,
-        "hotel_coupon_savings_hkd": 0.0,
-        "combined_base_no_bag_hkd": 18158.07,
-        "combined_true_hkd": 19838.07,
-        "combined_base_no_bag_jpy": 374054,
-        "combined_true_jpy": 408662,
-        "flight_vs_median_savings_hkd": 3716.0,
-        "hotel_vs_benchmark_savings_hkd": -2792.98,
-        "combined_benchmark_hkd": 20761.09,
-        "combined_benchmark_savings_hkd": 923.02,
-        "combined_benchmark_savings_pct": 4.4
-      },
-      "flight": {
-        "deal_id": "FLT-NRT-20261214-OJ-088",
-        "trip_type": "split_open_jaw",
-        "origin": "HKG",
-        "outbound_dest": "NRT",
-        "return_origin": "NGO",
-        "outbound_date": "2026-12-14",
-        "return_date": "2026-12-19",
-        "outbound_arrival_date": "2026-12-14",
-        "return_arrival_date": "2026-12-19",
-        "nights": 5,
-        "period_tag": "mid_dec_offpeak",
-        "outbound_airline": "HK Express",
-        "return_airline": "HK Express",
-        "outbound_operating_airline": "HK Express",
-        "return_operating_airline": "HK Express",
-        "is_codeshare": false,
-        "outbound_is_codeshare": false,
-        "return_is_codeshare": false,
-        "outbound_flight_numbers": "UO650",
-        "return_flight_numbers": "UO681",
-        "outbound_dep_time": "14:00",
-        "outbound_arr_time": "19:05",
-        "outbound_arr_day_offset": 0,
-        "return_dep_time": "15:25",
-        "return_arr_time": "19:15",
-        "return_arr_day_offset": 0,
-        "outbound_stops": 0,
-        "return_stops": 0,
-        "outbound_duration": "4h 05m",
-        "return_duration": "4h 50m",
-        "outbound_layover_airports": [],
-        "return_layover_airports": [],
-        "outbound_layover_zh": "直航",
-        "return_layover_zh": "直航",
-        "max_layover_mins": 0,
-        "layover_zh": "來回直航",
-        "transit_category": "direct",
-        "taiwan_sleepover": false,
-        "return_next_day_arrival": false,
-        "long_layover_trap": false,
-        "school_safe_arrival": true,
-        "school_safe_jan3": true,
-        "ota_provider": "HK Express",
-        "baggage_included": false,
-        "baggage_note_zh": "未包寄艙 (計埋家庭2件20kg估算 +HK$1,680)",
-        "baggage_detail": "Separate OW tickets: outbound bag=excluded, return bag=excluded (2x20kg family bag estimate: HKD 1680).",
-        "est_family_baggage_addon_hkd": 1680,
-        "total_4pax_base_hkd": 11459,
-        "true_total_4pax_hkd": 13139,
-        "route_median_4pax_hkd": 16855.0,
-        "discount_vs_median_pct": 22.0,
-        "deep_value_score": 71.6,
-        "source_name": "Google Flights HK (live OW split: HK Express + HK Express)",
-        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%9D%B1%E4%BA%AC%E6%88%90%E7%94%B0%20NRT%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
-        "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%9D%B1%E4%BA%AC%E6%88%90%E7%94%B0%20NRT%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
-        "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202026-12-19%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
-        "official_airline_url": "https://www.hkexpress.com/zh-hk/",
-        "return_official_airline_url": "https://www.hkexpress.com/zh-hk/",
-        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%9D%B1%E4%BA%AC%E6%88%90%E7%94%B0%20NRT%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
-        "price_verified": "",
-        "outbound_leg": {
-          "origin": "HKG",
-          "dest": "NRT",
-          "airline": "HK Express",
-          "airline_display": "HK Express",
-          "primary_code": "UO",
-          "is_self_transfer": false,
-          "marketing_airline": "HK Express",
-          "operating_airline": "HK Express",
-          "is_codeshare": false,
-          "is_lcc_operated": true,
-          "all_fsc_operated": false,
-          "flight_numbers": "UO650",
-          "dep_date": "2026-12-14",
-          "dep_time": "14:00",
-          "arr_date": "2026-12-14",
-          "arr_time": "19:05",
-          "arr_day_offset": 0,
-          "duration": "4h 05m",
-          "stops": 0,
-          "layover_airports": [],
-          "max_layover_mins": 0,
-          "layover_zh": "直航",
-          "baggage_included": false,
-          "baggage_addon_hkd": 840,
-          "ota_provider": "HK Express"
-        },
-        "return_leg": {
-          "origin": "NGO",
-          "dest": "HKG",
-          "airline": "HK Express",
-          "airline_display": "HK Express",
-          "primary_code": "UO",
-          "is_self_transfer": false,
-          "marketing_airline": "HK Express",
-          "operating_airline": "HK Express",
-          "is_codeshare": false,
-          "is_lcc_operated": true,
-          "all_fsc_operated": false,
-          "flight_numbers": "UO681",
-          "dep_date": "2026-12-19",
-          "dep_time": "15:25",
-          "arr_date": "2026-12-19",
-          "arr_time": "19:15",
-          "arr_day_offset": 0,
-          "duration": "4h 50m",
-          "stops": 0,
-          "layover_airports": [],
-          "max_layover_mins": 0,
-          "layover_zh": "直航",
-          "baggage_included": false,
-          "baggage_addon_hkd": 840,
-          "ota_provider": "HK Express"
-        },
-        "scraped_at": "2026-12-13T06:00:05+00:00"
-      },
-      "hotel": {
-        "deal_id": "HTL-JTB-TOK-20261214-061",
-        "canonical_id": "HTL-TYO-A3CF3E50",
-        "primary_source": "JTB Japan",
-        "stay_type": "onsen_scenic",
-        "scenic_area": "熱海溫泉",
-        "hotel_name": "リゾーピア熱海",
-        "city": "Tokyo",
-        "area": "熱海",
-        "ikyu_macro_id": "KANTO_IZU",
-        "ikyu_macro_zh": "關東・箱根・伊豆",
-        "ikyu_area_id": "atami",
-        "ikyu_area_zh": "熱海・伊豆山溫泉",
-        "ikyu_onsen_url": "https://www.ikyu.com/onsen/220130/",
-        "checkin": "2026-12-14",
-        "checkout": "2026-12-19",
-        "nights": 5,
-        "period": "mid_dec_offpeak",
-        "period_bucket": "DEC_OFF",
-        "room_type": "スタンダード和洋室 禁煙 6畳+洋間24.78平米 食事なし | 【直前割★】観光帰り・お仕事終わりに!お食事なしの気軽に熱海ステイ♪ 《素泊まり》",
-        "child_policy_note": "Explicitly priced for 2A+2C on JTB Japan (roomassign=m2a2: 2 adults + 2 elementary childA with bed/meal for ages 10 & 7; max 4 pax) (adult JPY 34,500/pax vs 4-pax total JPY 138,000).",
-        "list_total_jpy": 138000,
-        "net_jpy": 138000,
-        "list_total_hkd": 6699.07,
-        "rakuten_total_jpy": 138000,
-        "rakuten_total_hkd": 6699.07,
-        "per_night_hkd": 1339.81,
-        "coupon_applied": "JTB Japan Online Direct Rate",
-        "post_coupon_total_hkd": 6699.07,
-        "benchmark_source": "Rakuten JP city-period 2A+2C median",
-        "benchmark_total_hkd": 3906.09,
-        "savings_vs_benchmark_pct": -71.5,
-        "deep_value_score": 36.5,
-        "rating": 4.0,
-        "review_count": 83,
-        "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/4329076/plan/?godate=20261214&staynight=5&room=1&roomassign=m2a2&planlistsort=low",
-        "official_website_url": "https://www.google.com/search?hl=ja&q=%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%94%E3%82%A2%E7%86%B1%E6%B5%B7+%E5%85%AC%E5%BC%8F",
-        "official_website_direct": false,
-        "google_hotels_url": "https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%94%E3%82%A2%E7%86%B1%E6%B5%B7+2026-12-14+2026-12-19",
-        "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%94%E3%82%A2%E7%86%B1%E6%B5%B7&checkin=2026-12-14&checkout=2026-12-19&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
-        "jalan_url": "",
-        "transit": {
-          "region_id": "TOKYO",
-          "zone_id": "TYO_ATAMI",
-          "zone_label_zh": "熱海/伊豆溫泉",
-          "lat": 35.1037,
-          "lng": 139.0777,
-          "from_city_mins": 55,
-          "from_airport_mins": 110,
-          "from_city_route_zh": "東京站搭東海道新幹線 45 分直達熱海",
-          "from_airport_route_zh": "羽田經品川轉新幹線約 75 分 · 成田約 115 分",
-          "last_mile_zh": "熱海站接駁車或短程的士約 8 分鐘",
-          "transit_tier": "easy",
-          "penalty_pts": 0.0,
-          "transit_badge_zh": "免自駕 · 市區約55分",
-          "car_free_friendly": true,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%94%E3%82%A2%E7%86%B1%E6%B5%B7",
-          "nearest_station_zh": "JR 熱海站",
-          "step1_trunk_zh": "東京站搭東海道新幹線 45 分直達熱海",
-          "step2_local_zh": "無需支線轉乘 (新幹線直達熱海站)",
-          "step3_last_mile_zh": "熱海站接駁車或短程的士約 8 分鐘",
-          "last_mile_type": "walk",
-          "google_maps_transit_url": "https://www.google.com/maps/dir/?api=1&origin=Tokyo+Station&destination=%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%94%E3%82%A2%E7%86%B1%E6%B5%B7&travelmode=transit",
-          "navitime_url": "https://japantravel.navitime.com/en/area/jp/route/",
-          "navitime_hint_zh": "NAVITIME 輸入起點「Tokyo」-> 終點「Atami」查最新 JR / 巴士時刻表"
-        },
-        "photo_url": "https://dom.jtb.co.jp/yado/photo2/ll/4/4329076/43290761300000031.jpg",
-        "photos": [
-          {
-            "url": "https://dom.jtb.co.jp/yado/photo2/ll/4/4329076/43290761300000031.jpg",
-            "caption_zh": "リゾーピア熱海 | お風呂"
-          },
-          {
-            "url": "https://dom.jtb.co.jp/yado/photo2/LL/4/4329076/43290761000000258.jpg",
-            "caption_zh": "リゾーピア熱海 | 外観"
-          },
-          {
-            "url": "https://dom.jtb.co.jp/yado/photo2/LL/4/4329076/43290761300000036.jpg",
-            "caption_zh": "リゾーピア熱海 | レストラン"
-          },
-          {
-            "url": "https://dom.jtb.co.jp/yado/photo2/LL/4/4329076/43290761000000368.jpg",
-            "caption_zh": "リゾーピア熱海 | 溫泉與設施實景"
-          },
-          {
-            "url": "https://dom.jtb.co.jp/yado/photo2/LL/4/4329076/43290761000000393.jpg",
-            "caption_zh": "リゾーピア熱海 | 溫泉與設施實景"
-          }
-        ],
-        "nearby_spots": [
-          {
-            "name_zh": "來宮神社 (大楠神木)",
-            "tag_zh": "能量神社",
-            "access_zh": "JR 來宮站步行約 5 分鐘",
-            "maps_url": "https://www.google.com/maps/search/?api=1&query=Kinomiya+Shrine+Atami"
-          },
-          {
-            "name_zh": "熱海城 · 錦浦絕景",
-            "tag_zh": "展望名城",
-            "access_zh": "熱海站搭湯遊巴約 15 分鐘",
-            "maps_url": "https://www.google.com/maps/search/?api=1&query=Atami+Castle+Shizuoka"
-          },
-          {
-            "name_zh": "MOA 美術館",
-            "tag_zh": "海景藝術",
-            "access_zh": "熱海站搭巴士約 7 分鐘",
-            "maps_url": "https://www.google.com/maps/search/?api=1&query=MOA+Museum+of+Art+Atami"
-          }
-        ],
-        "primary_deal_id": "HTL-JTB-TOK-20261214-061"
-      },
-      "rank": 296
-    },
-    {
       "package_id": "PKG-OSA-FLT-KIX-20270114-OJ-001-HTL-JLN-OSA-20270114-139",
       "city": "Osaka",
       "matched_hub_leg": "outbound_hub",
@@ -97782,7 +97538,7 @@
         ],
         "primary_deal_id": "HTL-JLN-OSA-20270114-139"
       },
-      "rank": 297
+      "rank": 296
     },
     {
       "package_id": "PKG-FUK-FLT-FUK-20261223-RT-114-HTL-JLN-FUK-20261223-042",
@@ -98047,7 +97803,7 @@
         ],
         "primary_deal_id": "HTL-JLN-FUK-20261223-042"
       },
-      "rank": 298
+      "rank": 297
     },
     {
       "package_id": "PKG-KYO-FLT-TAK-20261223-RT-201-HTL-JLN-KYO-20261223-026",
@@ -98308,7 +98064,7 @@
         ],
         "primary_deal_id": "HTL-JLN-KYO-20261223-026"
       },
-      "rank": 299
+      "rank": 298
     },
     {
       "package_id": "PKG-NGO-FLT-NGO-20261214-MIX-277-HTL-KYO-20261214-295",
@@ -98401,12 +98157,13 @@
         "discount_vs_median_pct": 10.6,
         "deep_value_score": 46.0,
         "source_name": "Google Flights HK (台灣順暢轉機分段 · HK Express + Tigerair Taiwan + HK Express)",
-        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%AB%98%E9%9B%84%20KHH%20%E5%8E%BB%20%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E9%AB%98%E9%9B%84%20KHH%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E9%AB%98%E9%9B%84%20KHH%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202026-12-19%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "outbound_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%AB%98%E9%9B%84%20KHH%20%E5%8E%BB%20%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.tigerairtw.com/zh-hk",
         "return_official_airline_url": "https://www.hkexpress.com/zh-hk/",
-        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%AB%98%E9%9B%84%20KHH%20%E5%8E%BB%20%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E9%AB%98%E9%9B%84%20KHH%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "price_verified": "gf_ow_exact_sum",
         "outbound_leg": {
           "origin": "HKG",
@@ -98575,7 +98332,7 @@
         ],
         "primary_deal_id": "HTL-KYO-20270204-012"
       },
-      "rank": 300
+      "rank": 299
     },
     {
       "package_id": "PKG-KYO-FLT-KIX-20261222-RT-054-HTL-JTB-KYO-20261223-047",
@@ -98848,7 +98605,7 @@
         ],
         "primary_deal_id": "HTL-JTB-KYO-20261223-047"
       },
-      "rank": 301
+      "rank": 300
     },
     {
       "package_id": "PKG-NGN-FLT-NGO-20270215-OJ-055-HTL-IKYU-NGN-20270215-255",
@@ -99113,7 +98870,7 @@
         ],
         "primary_deal_id": "HTL-JTB-NGN-20270204-045"
       },
-      "rank": 302
+      "rank": 301
     },
     {
       "package_id": "PKG-KYO-FLT-TAK-20261223-RT-201-HTL-IKYU-KYO-20261223-016",
@@ -99378,7 +99135,7 @@
         ],
         "primary_deal_id": "HTL-IKYU-KYO-20261223-016"
       },
-      "rank": 303
+      "rank": 302
     },
     {
       "package_id": "PKG-NGN-FLT-NRT-20261214-OJ-088-HTL-JTB-NGN-20261214-040",
@@ -99643,7 +99400,7 @@
         ],
         "primary_deal_id": "HTL-NGN-20270204-225"
       },
-      "rank": 304
+      "rank": 303
     },
     {
       "package_id": "PKG-NGN-FLT-NGO-20261214-MIX-277-HTL-NGN-20261214-025",
@@ -99736,12 +99493,13 @@
         "discount_vs_median_pct": 10.6,
         "deep_value_score": 46.0,
         "source_name": "Google Flights HK (台灣順暢轉機分段 · HK Express + Tigerair Taiwan + HK Express)",
-        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%AB%98%E9%9B%84%20KHH%20%E5%8E%BB%20%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E9%AB%98%E9%9B%84%20KHH%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E9%AB%98%E9%9B%84%20KHH%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202026-12-19%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "outbound_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%AB%98%E9%9B%84%20KHH%20%E5%8E%BB%20%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.tigerairtw.com/zh-hk",
         "return_official_airline_url": "https://www.hkexpress.com/zh-hk/",
-        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%AB%98%E9%9B%84%20KHH%20%E5%8E%BB%20%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E9%AB%98%E9%9B%84%20KHH%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "price_verified": "gf_ow_exact_sum",
         "outbound_leg": {
           "origin": "HKG",
@@ -99912,7 +99670,7 @@
         ],
         "primary_deal_id": "HTL-NGN-20261214-025"
       },
-      "rank": 305
+      "rank": 304
     },
     {
       "package_id": "PKG-NGO-FLT-NGO-20261214-MIX-277-HTL-NAG-20261214-100",
@@ -100005,12 +99763,13 @@
         "discount_vs_median_pct": 10.6,
         "deep_value_score": 46.0,
         "source_name": "Google Flights HK (台灣順暢轉機分段 · HK Express + Tigerair Taiwan + HK Express)",
-        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%AB%98%E9%9B%84%20KHH%20%E5%8E%BB%20%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E9%AB%98%E9%9B%84%20KHH%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E9%AB%98%E9%9B%84%20KHH%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202026-12-19%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "outbound_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%AB%98%E9%9B%84%20KHH%20%E5%8E%BB%20%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.tigerairtw.com/zh-hk",
         "return_official_airline_url": "https://www.hkexpress.com/zh-hk/",
-        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%AB%98%E9%9B%84%20KHH%20%E5%8E%BB%20%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E9%AB%98%E9%9B%84%20KHH%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "price_verified": "gf_ow_exact_sum",
         "outbound_leg": {
           "origin": "HKG",
@@ -100187,7 +99946,7 @@
         ],
         "primary_deal_id": "HTL-NAG-20261214-100"
       },
-      "rank": 306
+      "rank": 305
     },
     {
       "package_id": "PKG-NGO-FLT-NGO-20261223-OJ-453-HTL-JLN-NGO-20261223-006",
@@ -100454,7 +100213,7 @@
         ],
         "primary_deal_id": "HTL-NAG-20261223-028"
       },
-      "rank": 307
+      "rank": 306
     },
     {
       "package_id": "PKG-KYO-FLT-KIX-20261220-OJ-166-HTL-JLN-KYO-20261223-026",
@@ -100715,7 +100474,7 @@
         ],
         "primary_deal_id": "HTL-JLN-KYO-20261223-026"
       },
-      "rank": 308
+      "rank": 307
     },
     {
       "package_id": "PKG-NGO-FLT-NGO-20261214-MIX-277-HTL-NAG-20261214-194",
@@ -100808,12 +100567,13 @@
         "discount_vs_median_pct": 10.6,
         "deep_value_score": 46.0,
         "source_name": "Google Flights HK (台灣順暢轉機分段 · HK Express + Tigerair Taiwan + HK Express)",
-        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%AB%98%E9%9B%84%20KHH%20%E5%8E%BB%20%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E9%AB%98%E9%9B%84%20KHH%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E9%AB%98%E9%9B%84%20KHH%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202026-12-19%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "outbound_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%AB%98%E9%9B%84%20KHH%20%E5%8E%BB%20%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.tigerairtw.com/zh-hk",
         "return_official_airline_url": "https://www.hkexpress.com/zh-hk/",
-        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%AB%98%E9%9B%84%20KHH%20%E5%8E%BB%20%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E9%AB%98%E9%9B%84%20KHH%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "price_verified": "gf_ow_exact_sum",
         "outbound_leg": {
           "origin": "HKG",
@@ -100990,7 +100750,7 @@
         ],
         "primary_deal_id": "HTL-NAG-20261214-194"
       },
-      "rank": 309
+      "rank": 308
     },
     {
       "package_id": "PKG-FUK-FLT-FUK-20261223-RT-142-HTL-IKYU-FUK-20261223-031",
@@ -101255,7 +101015,7 @@
         ],
         "primary_deal_id": "HTL-IKYU-FUK-20261223-031"
       },
-      "rank": 310
+      "rank": 309
     },
     {
       "package_id": "PKG-NGO-FLT-NGO-20261222-OJ-195-HTL-KYO-20261223-304",
@@ -101518,7 +101278,7 @@
         ],
         "primary_deal_id": "HTL-KYO-20270204-012"
       },
-      "rank": 311
+      "rank": 310
     },
     {
       "package_id": "PKG-NGO-FLT-KIX-20261220-OJ-166-HTL-JLN-NGO-20261223-024",
@@ -101781,7 +101541,7 @@
         ],
         "primary_deal_id": "HTL-JLN-NGO-20261223-024"
       },
-      "rank": 312
+      "rank": 311
     },
     {
       "package_id": "PKG-NGO-FLT-NRT-20261214-OJ-088-HTL-JTB-NAG-20261214-018",
@@ -102052,7 +101812,7 @@
         ],
         "primary_deal_id": "HTL-JTB-NAG-20261214-018"
       },
-      "rank": 313
+      "rank": 312
     },
     {
       "package_id": "PKG-KYO-FLT-KIX-20261220-OJ-166-HTL-IKYU-KYO-20261223-016",
@@ -102317,7 +102077,7 @@
         ],
         "primary_deal_id": "HTL-IKYU-KYO-20261223-016"
       },
-      "rank": 314
+      "rank": 313
     },
     {
       "package_id": "PKG-OKA-FLT-OKA-20261214-MIX-369-HTL-OKA-20261214-108",
@@ -102413,6 +102173,7 @@
         "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E6%B2%96%E7%B9%A9%20OKA%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202026-12-19%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "return_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202026-12-20%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.hkexpress.com/zh-hk/",
         "return_official_airline_url": "https://www.flypeach.com/hk",
         "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
@@ -102586,7 +102347,7 @@
         ],
         "primary_deal_id": "HTL-OKA-20261214-108"
       },
-      "rank": 315
+      "rank": 314
     },
     {
       "package_id": "PKG-NGO-FLT-NRT-20261214-OJ-088-HTL-JTB-NAG-20261214-063",
@@ -102857,7 +102618,7 @@
         ],
         "primary_deal_id": "HTL-JTB-NAG-20261214-063"
       },
-      "rank": 316
+      "rank": 315
     },
     {
       "package_id": "PKG-NGO-FLT-NRT-20261214-OJ-088-HTL-JTB-NAG-20261214-062",
@@ -103128,7 +102889,7 @@
         ],
         "primary_deal_id": "HTL-JTB-NAG-20261214-062"
       },
-      "rank": 317
+      "rank": 316
     },
     {
       "package_id": "PKG-TYO-FLT-NRT-20261214-OJ-088-HTL-JTB-TOK-20261214-054",
@@ -103393,7 +103154,7 @@
         ],
         "primary_deal_id": "HTL-JTB-TOK-20261214-054"
       },
-      "rank": 318
+      "rank": 317
     },
     {
       "package_id": "PKG-KYO-FLT-TAK-20261223-RT-201-HTL-KYO-20261223-298",
@@ -103646,7 +103407,7 @@
         ],
         "primary_deal_id": "HTL-KYO-20261214-089"
       },
-      "rank": 319
+      "rank": 318
     },
     {
       "package_id": "PKG-NGO-FLT-NGO-20261214-MIX-277-HTL-KYO-20261214-265",
@@ -103739,12 +103500,13 @@
         "discount_vs_median_pct": 10.6,
         "deep_value_score": 46.0,
         "source_name": "Google Flights HK (台灣順暢轉機分段 · HK Express + Tigerair Taiwan + HK Express)",
-        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%AB%98%E9%9B%84%20KHH%20%E5%8E%BB%20%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E9%AB%98%E9%9B%84%20KHH%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E9%AB%98%E9%9B%84%20KHH%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202026-12-19%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "outbound_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%AB%98%E9%9B%84%20KHH%20%E5%8E%BB%20%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.tigerairtw.com/zh-hk",
         "return_official_airline_url": "https://www.hkexpress.com/zh-hk/",
-        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%AB%98%E9%9B%84%20KHH%20%E5%8E%BB%20%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E9%AB%98%E9%9B%84%20KHH%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "price_verified": "gf_ow_exact_sum",
         "outbound_leg": {
           "origin": "HKG",
@@ -103917,7 +103679,7 @@
         ],
         "primary_deal_id": "HTL-IKYU-KYO-20261223-096"
       },
-      "rank": 320
+      "rank": 319
     },
     {
       "package_id": "PKG-NGO-FLT-NGO-20261214-MIX-277-HTL-NAG-20261214-154",
@@ -104010,12 +103772,13 @@
         "discount_vs_median_pct": 10.6,
         "deep_value_score": 46.0,
         "source_name": "Google Flights HK (台灣順暢轉機分段 · HK Express + Tigerair Taiwan + HK Express)",
-        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%AB%98%E9%9B%84%20KHH%20%E5%8E%BB%20%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E9%AB%98%E9%9B%84%20KHH%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E9%AB%98%E9%9B%84%20KHH%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202026-12-19%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "outbound_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%AB%98%E9%9B%84%20KHH%20%E5%8E%BB%20%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.tigerairtw.com/zh-hk",
         "return_official_airline_url": "https://www.hkexpress.com/zh-hk/",
-        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%AB%98%E9%9B%84%20KHH%20%E5%8E%BB%20%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E9%AB%98%E9%9B%84%20KHH%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "price_verified": "gf_ow_exact_sum",
         "outbound_leg": {
           "origin": "HKG",
@@ -104192,7 +103955,7 @@
         ],
         "primary_deal_id": "HTL-NAG-20261214-154"
       },
-      "rank": 321
+      "rank": 320
     },
     {
       "package_id": "PKG-NGO-FLT-NGO-20261223-OJ-453-HTL-JLN-NGO-20261229-005",
@@ -104463,7 +104226,7 @@
         ],
         "primary_deal_id": "HTL-JLN-NGO-20261229-005"
       },
-      "rank": 322
+      "rank": 321
     },
     {
       "package_id": "PKG-NGO-FLT-NGO-20261223-OJ-453-HTL-JLN-NGO-20261223-009",
@@ -104730,7 +104493,7 @@
         ],
         "primary_deal_id": "HTL-JLN-NGO-20261223-009"
       },
-      "rank": 323
+      "rank": 322
     },
     {
       "package_id": "PKG-NGO-FLT-NGO-20261223-OJ-453-HTL-JLN-NGO-20261223-010",
@@ -104997,7 +104760,7 @@
         ],
         "primary_deal_id": "HTL-JLN-NGO-20261223-010"
       },
-      "rank": 324
+      "rank": 323
     },
     {
       "package_id": "PKG-TYO-FLT-NRT-20261214-OJ-088-HTL-JTB-TOK-20261214-065",
@@ -105262,7 +105025,7 @@
         ],
         "primary_deal_id": "HTL-JTB-TOK-20261214-065"
       },
-      "rank": 325
+      "rank": 324
     },
     {
       "package_id": "PKG-OKA-FLT-OKA-20261214-MIX-369-HTL-OKA-20261214-040",
@@ -105358,6 +105121,7 @@
         "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E6%B2%96%E7%B9%A9%20OKA%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202026-12-19%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "return_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202026-12-20%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.hkexpress.com/zh-hk/",
         "return_official_airline_url": "https://www.flypeach.com/hk",
         "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
@@ -105531,7 +105295,7 @@
         ],
         "primary_deal_id": "HTL-OKA-20261214-040"
       },
-      "rank": 326
+      "rank": 325
     },
     {
       "package_id": "PKG-NGO-FLT-NGO-20261222-OJ-195-HTL-KYO-20261223-142",
@@ -105798,7 +105562,7 @@
         ],
         "primary_deal_id": "HTL-KYO-20261223-142"
       },
-      "rank": 327
+      "rank": 326
     },
     {
       "package_id": "PKG-KYO-FLT-KIX-20261220-OJ-166-HTL-KYO-20261223-298",
@@ -106051,7 +105815,7 @@
         ],
         "primary_deal_id": "HTL-KYO-20261214-089"
       },
-      "rank": 328
+      "rank": 327
     },
     {
       "package_id": "PKG-OKA-FLT-OKA-20261214-MIX-369-HTL-OKA-20261214-320",
@@ -106147,6 +105911,7 @@
         "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E6%B2%96%E7%B9%A9%20OKA%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202026-12-19%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "return_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202026-12-20%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.hkexpress.com/zh-hk/",
         "return_official_airline_url": "https://www.flypeach.com/hk",
         "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
@@ -106320,7 +106085,7 @@
         ],
         "primary_deal_id": "HTL-OKA-20270114-162"
       },
-      "rank": 329
+      "rank": 328
     },
     {
       "package_id": "PKG-OSA-FLT-KIX-20270114-OJ-001-HTL-JLN-OSA-20270114-153",
@@ -106585,7 +106350,7 @@
         ],
         "primary_deal_id": "HTL-JLN-OSA-20270114-153"
       },
-      "rank": 330
+      "rank": 329
     },
     {
       "package_id": "PKG-NGN-FLT-NGO-20261222-OJ-195-HTL-NGN-20261223-269",
@@ -106849,6 +106614,271 @@
           }
         ],
         "primary_deal_id": "HTL-NGN-20261223-269"
+      },
+      "rank": 330
+    },
+    {
+      "package_id": "PKG-NGN-FLT-NRT-20261214-OJ-088-HTL-JTB-NGN-20261214-064",
+      "city": "Nagano",
+      "matched_hub_leg": "ngo_tyo_open_jaw",
+      "hub_match_note": "NRT 入 · NGO 走 順路跨區線，串連 Nagano 免走回頭路。",
+      "package_value_score": 63.3,
+      "date_alignment": {
+        "overlap_nights": 5,
+        "checkin_offset_days": 0,
+        "checkout_offset_days": 0,
+        "window_gap_days": 0,
+        "status": "exact_overlap",
+        "label": "Exact 5-night full stay",
+        "date_gap_days": 0,
+        "date_alignment_note": "Exact full stay: flight 2026-12-14..2026-12-19 matches hotel 2026-12-14..2026-12-19 (5 nights)."
+      },
+      "pricing": {
+        "flight_base_hkd": 11459.0,
+        "flight_baggage_est_hkd": 1680.0,
+        "flight_true_hkd": 13139.0,
+        "hotel_rakuten_base_hkd": 8703.94,
+        "hotel_rakuten_base_jpy": 179300,
+        "hotel_net_jpy": 179300,
+        "hotel_post_coupon_hkd": 8703.94,
+        "hotel_coupon_savings_hkd": 0.0,
+        "combined_base_no_bag_hkd": 20162.94,
+        "combined_true_hkd": 21842.94,
+        "combined_base_no_bag_jpy": 415354,
+        "combined_true_jpy": 449962,
+        "flight_vs_median_savings_hkd": 3716.0,
+        "hotel_vs_benchmark_savings_hkd": -4546.51,
+        "combined_benchmark_hkd": 21012.43,
+        "combined_benchmark_savings_hkd": -830.51,
+        "combined_benchmark_savings_pct": -4.0
+      },
+      "flight": {
+        "deal_id": "FLT-NRT-20261214-OJ-088",
+        "trip_type": "split_open_jaw",
+        "origin": "HKG",
+        "outbound_dest": "NRT",
+        "return_origin": "NGO",
+        "outbound_date": "2026-12-14",
+        "return_date": "2026-12-19",
+        "outbound_arrival_date": "2026-12-14",
+        "return_arrival_date": "2026-12-19",
+        "nights": 5,
+        "period_tag": "mid_dec_offpeak",
+        "outbound_airline": "HK Express",
+        "return_airline": "HK Express",
+        "outbound_operating_airline": "HK Express",
+        "return_operating_airline": "HK Express",
+        "is_codeshare": false,
+        "outbound_is_codeshare": false,
+        "return_is_codeshare": false,
+        "outbound_flight_numbers": "UO650",
+        "return_flight_numbers": "UO681",
+        "outbound_dep_time": "14:00",
+        "outbound_arr_time": "19:05",
+        "outbound_arr_day_offset": 0,
+        "return_dep_time": "15:25",
+        "return_arr_time": "19:15",
+        "return_arr_day_offset": 0,
+        "outbound_stops": 0,
+        "return_stops": 0,
+        "outbound_duration": "4h 05m",
+        "return_duration": "4h 50m",
+        "outbound_layover_airports": [],
+        "return_layover_airports": [],
+        "outbound_layover_zh": "直航",
+        "return_layover_zh": "直航",
+        "max_layover_mins": 0,
+        "layover_zh": "來回直航",
+        "transit_category": "direct",
+        "taiwan_sleepover": false,
+        "return_next_day_arrival": false,
+        "long_layover_trap": false,
+        "school_safe_arrival": true,
+        "school_safe_jan3": true,
+        "ota_provider": "HK Express",
+        "baggage_included": false,
+        "baggage_note_zh": "未包寄艙 (計埋家庭2件20kg估算 +HK$1,680)",
+        "baggage_detail": "Separate OW tickets: outbound bag=excluded, return bag=excluded (2x20kg family bag estimate: HKD 1680).",
+        "est_family_baggage_addon_hkd": 1680,
+        "total_4pax_base_hkd": 11459,
+        "true_total_4pax_hkd": 13139,
+        "route_median_4pax_hkd": 16855.0,
+        "discount_vs_median_pct": 22.0,
+        "deep_value_score": 71.6,
+        "source_name": "Google Flights HK (live OW split: HK Express + HK Express)",
+        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%9D%B1%E4%BA%AC%E6%88%90%E7%94%B0%20NRT%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%9D%B1%E4%BA%AC%E6%88%90%E7%94%B0%20NRT%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%90%8D%E5%8F%A4%E5%B1%8B%20NGO%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202026-12-19%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "official_airline_url": "https://www.hkexpress.com/zh-hk/",
+        "return_official_airline_url": "https://www.hkexpress.com/zh-hk/",
+        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%9D%B1%E4%BA%AC%E6%88%90%E7%94%B0%20NRT%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "price_verified": "",
+        "outbound_leg": {
+          "origin": "HKG",
+          "dest": "NRT",
+          "airline": "HK Express",
+          "airline_display": "HK Express",
+          "primary_code": "UO",
+          "is_self_transfer": false,
+          "marketing_airline": "HK Express",
+          "operating_airline": "HK Express",
+          "is_codeshare": false,
+          "is_lcc_operated": true,
+          "all_fsc_operated": false,
+          "flight_numbers": "UO650",
+          "dep_date": "2026-12-14",
+          "dep_time": "14:00",
+          "arr_date": "2026-12-14",
+          "arr_time": "19:05",
+          "arr_day_offset": 0,
+          "duration": "4h 05m",
+          "stops": 0,
+          "layover_airports": [],
+          "max_layover_mins": 0,
+          "layover_zh": "直航",
+          "baggage_included": false,
+          "baggage_addon_hkd": 840,
+          "ota_provider": "HK Express"
+        },
+        "return_leg": {
+          "origin": "NGO",
+          "dest": "HKG",
+          "airline": "HK Express",
+          "airline_display": "HK Express",
+          "primary_code": "UO",
+          "is_self_transfer": false,
+          "marketing_airline": "HK Express",
+          "operating_airline": "HK Express",
+          "is_codeshare": false,
+          "is_lcc_operated": true,
+          "all_fsc_operated": false,
+          "flight_numbers": "UO681",
+          "dep_date": "2026-12-19",
+          "dep_time": "15:25",
+          "arr_date": "2026-12-19",
+          "arr_time": "19:15",
+          "arr_day_offset": 0,
+          "duration": "4h 50m",
+          "stops": 0,
+          "layover_airports": [],
+          "max_layover_mins": 0,
+          "layover_zh": "直航",
+          "baggage_included": false,
+          "baggage_addon_hkd": 840,
+          "ota_provider": "HK Express"
+        },
+        "scraped_at": "2026-12-13T06:00:05+00:00"
+      },
+      "hotel": {
+        "deal_id": "HTL-JTB-NGN-20261214-064",
+        "canonical_id": "HTL-NGN-0A1A3ED3",
+        "primary_source": "JTB Japan",
+        "stay_type": "onsen_scenic",
+        "scenic_area": "上諏訪・蓼科・白樺湖溫泉",
+        "hotel_name": "浜の湯",
+        "city": "Nagano",
+        "area": "上諏訪",
+        "ikyu_macro_id": "KOSHINETSU",
+        "ikyu_macro_zh": "甲信越 (長野・山梨・新潟)",
+        "ikyu_area_id": "suwa_tateshina",
+        "ikyu_area_zh": "上諏訪・蓼科・白樺湖溫泉",
+        "ikyu_onsen_url": "https://www.ikyu.com/onsen/200020/",
+        "checkin": "2026-12-14",
+        "checkout": "2026-12-19",
+        "nights": 5,
+        "period": "mid_dec_offpeak",
+        "period_bucket": "DEC_OFF",
+        "room_type": "【和室】10畳+広縁/~5名(眺望なし) 10畳+踏込2畳 朝食のみ | 【朝食付プラン】-お布団敷きセルフでお得に温泉満喫-",
+        "child_policy_note": "Explicitly priced for 2A+2C on JTB Japan (roomassign=m2a2: 2 adults + 2 elementary childA with bed/meal for ages 10 & 7; max 5 pax) (adult JPY 50,050/pax vs 4-pax total JPY 179,300).",
+        "list_total_jpy": 179300,
+        "net_jpy": 179300,
+        "list_total_hkd": 8703.94,
+        "rakuten_total_jpy": 179300,
+        "rakuten_total_hkd": 8703.94,
+        "per_night_hkd": 1740.79,
+        "coupon_applied": "JTB Japan Online Direct Rate (朝食のみ)",
+        "post_coupon_total_hkd": 8703.94,
+        "benchmark_source": "Rakuten JP city-period 2A+2C median",
+        "benchmark_total_hkd": 4157.43,
+        "savings_vs_benchmark_pct": -109.4,
+        "deep_value_score": 36.4,
+        "rating": 4.33,
+        "review_count": 107,
+        "booking_url": "https://www.jtb.co.jp/kokunai-hotel/htl/5184016/plan/?godate=20261214&staynight=5&room=1&roomassign=m2a2&planlistsort=low",
+        "official_website_url": "https://www.hamanoyu.co.jp/",
+        "official_website_direct": true,
+        "google_hotels_url": "https://www.google.com/travel/hotels?hl=zh-HK&curr=HKD&q=%E6%B5%9C%E3%81%AE%E6%B9%AF+%E4%B8%8A%E8%AB%8F%E8%A8%AA+2026-12-14+2026-12-19",
+        "booking_com_url": "https://www.booking.com/searchresults.zh-tw.html?ss=%E6%B5%9C%E3%81%AE%E6%B9%AF+%E4%B8%8A%E8%AB%8F%E8%A8%AA&checkin=2026-12-14&checkout=2026-12-19&group_adults=2&group_children=2&age=10&age=7&no_rooms=1&selected_currency=HKD",
+        "jalan_url": "",
+        "transit": {
+          "region_id": "NAGANO",
+          "zone_id": "NGN_TATESHINA",
+          "zone_label_zh": "蓼科/白樺湖溫泉",
+          "lat": 36.0825,
+          "lng": 138.261,
+          "from_city_mins": 145,
+          "from_airport_mins": 190,
+          "from_city_route_zh": "新宿搭 JR 特急あずさ 122 分到茅野站轉旅館送迎巴 25-35 分",
+          "from_airport_route_zh": "TYO 轉あずさ到茅野站或 NGO 經塩尻到茅野轉送迎巴",
+          "last_mile_zh": "JR 茅野站預約免費接駁巴士 25-35 分直達溫泉旅館",
+          "transit_tier": "moderate",
+          "penalty_pts": 2.0,
+          "transit_badge_zh": "火車/直通巴 · 市區約145分",
+          "car_free_friendly": true,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E6%B5%9C%E3%81%AE%E6%B9%AF+%E8%93%BC%E7%A7%91",
+          "nearest_station_zh": "JR 茅野站",
+          "step1_trunk_zh": "新宿搭 JR 特急あずさ 122 分到茅野站轉旅館送迎巴 25-35 分",
+          "step2_local_zh": "新宿特急あずさ直達茅野站後轉旅館送迎巴",
+          "step3_last_mile_zh": "JR 茅野站預約免費接駁巴士 25-35 分直達溫泉旅館",
+          "last_mile_type": "shuttle",
+          "google_maps_transit_url": "https://www.google.com/maps/dir/?api=1&origin=Shinjuku+Station&destination=%E6%B5%9C%E3%81%AE%E6%B9%AF+%E8%93%BC%E7%A7%91&travelmode=transit",
+          "navitime_url": "https://japantravel.navitime.com/en/area/jp/route/",
+          "navitime_hint_zh": "NAVITIME 輸入起點「Shinjuku」-> 終點「Chino」查最新 JR / 巴士時刻表"
+        },
+        "photo_url": "https://dom.jtb.co.jp/yado/photo2/LL/5/5184016/51840164000000200.jpg",
+        "photos": [
+          {
+            "url": "https://dom.jtb.co.jp/yado/photo2/LL/5/5184016/51840164000000200.jpg",
+            "caption_zh": "浜の湯 | 大浴場"
+          },
+          {
+            "url": "https://dom.jtb.co.jp/yado/photo2/LL/5/5184016/51840161300000184.jpg",
+            "caption_zh": "浜の湯 | 外観"
+          },
+          {
+            "url": "https://dom.jtb.co.jp/yado/photo2/LL/5/5184016/51840164000000157.jpg",
+            "caption_zh": "浜の湯 | 溫泉與設施實景"
+          },
+          {
+            "url": "https://dom.jtb.co.jp/yado/photo2/LL/5/5184016/51840164000000005.jpg",
+            "caption_zh": "浜の湯 | 溫泉與設施實景"
+          },
+          {
+            "url": "https://dom.jtb.co.jp/yado/photo2/LL/5/5184016/51840164000000322.jpg",
+            "caption_zh": "浜の湯 | 溫泉與設施實景"
+          }
+        ],
+        "nearby_spots": [
+          {
+            "name_zh": "白樺湖 · 池之平家庭樂園",
+            "tag_zh": "親子雪樂園",
+            "access_zh": "JR 茅野站巴士直達白樺湖區",
+            "maps_url": "https://www.google.com/maps/search/?api=1&query=Lake+Shirakaba+Chino"
+          },
+          {
+            "name_zh": "御射鹿池",
+            "tag_zh": "鏡面名池",
+            "access_zh": "奧蓼科溫泉步行或旅館接駁",
+            "maps_url": "https://www.google.com/maps/search/?api=1&query=Mishaka+Pond+Chino"
+          },
+          {
+            "name_zh": "北八岳空中纜車 (坪庭)",
+            "tag_zh": "雪原纜車",
+            "access_zh": "茅野站搭巴士約 60 分鐘",
+            "maps_url": "https://www.google.com/maps/search/?api=1&query=Kita-Yatsugatake+Ropeway"
+          }
+        ],
+        "primary_deal_id": "HTL-JTB-NGN-20261214-064"
       },
       "rank": 331
     },
@@ -107482,6 +107512,7 @@
         "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E6%B2%96%E7%B9%A9%20OKA%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202026-12-19%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "return_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202026-12-20%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.hkexpress.com/zh-hk/",
         "return_official_airline_url": "https://www.flypeach.com/hk",
         "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
@@ -110649,12 +110680,13 @@
         "discount_vs_median_pct": 22.6,
         "deep_value_score": 62.5,
         "source_name": "Google Flights HK (台灣過夜玩多日分段 · STARLUX Airlines + Peach + HK Express)",
-        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202027-02-16%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-02-15%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-02-15%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E6%B2%96%E7%B9%A9%20OKA%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202027-02-20%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "outbound_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202027-02-16%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.flypeach.com/hk",
         "return_official_airline_url": "https://www.hkexpress.com/zh-hk/",
-        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202027-02-16%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-02-15%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "price_verified": "gf_ow_exact_sum",
         "outbound_leg": {
           "origin": "HKG",
@@ -112251,12 +112283,13 @@
         "discount_vs_median_pct": 22.6,
         "deep_value_score": 62.5,
         "source_name": "Google Flights HK (台灣過夜玩多日分段 · STARLUX Airlines + Peach + HK Express)",
-        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202027-02-16%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-02-15%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-02-15%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E6%B2%96%E7%B9%A9%20OKA%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202027-02-20%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "outbound_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202027-02-16%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.flypeach.com/hk",
         "return_official_airline_url": "https://www.hkexpress.com/zh-hk/",
-        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202027-02-16%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-02-15%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "price_verified": "gf_ow_exact_sum",
         "outbound_leg": {
           "origin": "HKG",
@@ -113311,12 +113344,13 @@
         "discount_vs_median_pct": 22.6,
         "deep_value_score": 62.5,
         "source_name": "Google Flights HK (台灣過夜玩多日分段 · STARLUX Airlines + Peach + HK Express)",
-        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202027-02-16%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-02-15%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-02-15%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E6%B2%96%E7%B9%A9%20OKA%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202027-02-20%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "outbound_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202027-02-16%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.flypeach.com/hk",
         "return_official_airline_url": "https://www.hkexpress.com/zh-hk/",
-        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202027-02-16%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-02-15%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "price_verified": "gf_ow_exact_sum",
         "outbound_leg": {
           "origin": "HKG",
@@ -114378,6 +114412,7 @@
         "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E6%B2%96%E7%B9%A9%20OKA%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202026-12-19%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "return_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202026-12-20%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.hkexpress.com/zh-hk/",
         "return_official_airline_url": "https://www.flypeach.com/hk",
         "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
@@ -116517,12 +116552,13 @@
         "discount_vs_median_pct": 22.6,
         "deep_value_score": 62.5,
         "source_name": "Google Flights HK (台灣過夜玩多日分段 · STARLUX Airlines + Peach + HK Express)",
-        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202027-02-16%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-02-15%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-02-15%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E6%B2%96%E7%B9%A9%20OKA%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202027-02-20%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "outbound_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202027-02-16%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.flypeach.com/hk",
         "return_official_airline_url": "https://www.hkexpress.com/zh-hk/",
-        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202027-02-16%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-02-15%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "price_verified": "gf_ow_exact_sum",
         "outbound_leg": {
           "origin": "HKG",
@@ -117328,12 +117364,13 @@
         "discount_vs_median_pct": 22.6,
         "deep_value_score": 62.5,
         "source_name": "Google Flights HK (台灣過夜玩多日分段 · STARLUX Airlines + Peach + HK Express)",
-        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202027-02-16%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-02-15%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-02-15%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E6%B2%96%E7%B9%A9%20OKA%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202027-02-20%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "outbound_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202027-02-16%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.flypeach.com/hk",
         "return_official_airline_url": "https://www.hkexpress.com/zh-hk/",
-        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202027-02-16%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-02-15%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "price_verified": "gf_ow_exact_sum",
         "outbound_leg": {
           "origin": "HKG",
@@ -118920,12 +118957,13 @@
         "discount_vs_median_pct": 22.6,
         "deep_value_score": 62.5,
         "source_name": "Google Flights HK (台灣過夜玩多日分段 · STARLUX Airlines + Peach + HK Express)",
-        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202027-02-16%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-02-15%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-02-15%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E6%B2%96%E7%B9%A9%20OKA%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202027-02-20%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "outbound_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202027-02-16%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.flypeach.com/hk",
         "return_official_airline_url": "https://www.hkexpress.com/zh-hk/",
-        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202027-02-16%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202027-02-15%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "price_verified": "gf_ow_exact_sum",
         "outbound_leg": {
           "origin": "HKG",
@@ -134554,7 +134592,7 @@
             "maps_url": "https://www.google.com/maps/search/?api=1&query=Kita-Yatsugatake+Ropeway"
           }
         ],
-        "primary_deal_id": "HTL-JTB-NGN-20261214-142"
+        "primary_deal_id": "HTL-IKYU-NGN-20261223-113"
       },
       "rank": 435
     },
@@ -134985,7 +135023,7 @@
       },
       "hotel": {
         "deal_id": "HTL-IKYU-OKA-20261223-118",
-        "canonical_id": "HTL-OKA-56D1EEC7",
+        "canonical_id": "HTL-OKA-7AB7DD2D",
         "primary_source": "Ikyu.com",
         "stay_type": "onsen_scenic",
         "scenic_area": "讀谷・北谷海景度假村",
@@ -135092,7 +135130,7 @@
             "maps_url": "https://www.google.com/maps/search/?api=1&query=Tropical+Beach+Ginowan"
           }
         ],
-        "primary_deal_id": "HTL-IKYU-OKA-20261223-118"
+        "primary_deal_id": "HTL-JTB-OKA-20270204-092"
       },
       "rank": 437
     },
@@ -135461,6 +135499,7 @@
         "booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "outbound_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "return_booking_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E6%B2%96%E7%B9%A9%20OKA%20%E5%8E%BB%20%E5%8F%B0%E5%8C%97%20TPE%202026-12-19%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
+        "return_second_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E5%8F%B0%E5%8C%97%20TPE%20%E5%8E%BB%20%E9%A6%99%E6%B8%AF%202026-12-20%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
         "official_airline_url": "https://www.hkexpress.com/zh-hk/",
         "return_official_airline_url": "https://www.flypeach.com/hk",
         "google_flights_url": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=%E9%A6%99%E6%B8%AF%20%E5%8E%BB%20%E6%B2%96%E7%B9%A9%20OKA%202026-12-14%20%E5%96%AE%E7%A8%8B%202%E4%BD%8D%E6%88%90%E4%BA%BA%202%E4%BD%8D%E5%85%92%E7%AB%A5",
@@ -142574,7 +142613,7 @@
             "maps_url": "https://www.google.com/maps/search/?api=1&query=Kiyosumi+Garden+Tokyo"
           }
         ],
-        "primary_deal_id": "HTL-JTB-TOK-20270204-010"
+        "primary_deal_id": "HTL-IKYU-TOK-20270114-018"
       },
       "rank": 465
     },
@@ -157150,7 +157189,7 @@
       },
       "hotel": {
         "deal_id": "HTL-JTB-NGN-20270204-031",
-        "canonical_id": "HTL-NGN-1D6EEA16",
+        "canonical_id": "HTL-NGN-6739EDD4",
         "primary_source": "JTB Japan",
         "stay_type": "onsen_scenic",
         "scenic_area": "昼神・早太郎溫泉",

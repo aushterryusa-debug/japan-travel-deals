@@ -101,7 +101,7 @@
       if (reg === "NGO_TYO" && !r.is_ngo_tyo) return false;
       if (reg !== "ALL" && reg !== "NGO_TYO" && r.region !== reg) return false;
       if (maxLeg !== "ALL" && Number(r.max_leg_mins) > Number(maxLeg)) return false;
-      return ctx.matchFlightPeriod({ outbound_date: r.outbound_date, return_date: r.return_date }, period);
+      return ctx.matchFlightPeriod(f || { outbound_date: r.outbound_date, return_date: r.return_date }, period);
     });
     if (reg === "ALL" && period === "ALL" && maxLeg === "ALL" && ctx.byId("nav-count-routes")) ctx.byId("nav-count-routes").textContent = String(list.length);
     ctx.byId("routes-summary-text").textContent = `找到 ${list.length} 個「雙溫泉 ＋ 市區」免自駕 3 站行程 (點選下方按鈕即自動帶入對應入住日期)`;
@@ -286,8 +286,7 @@
       if (ctx.byId(id)) ctx.byId(id).addEventListener("change", () => renderMultiRoutes(ctx));
     });
     ctx.byId("routes-reset").addEventListener("click", () => {
-      ["route-region", "route-period", "route-max-leg"].forEach((id) => { ctx.byId(id).value = "ALL"; });
-      if (ctx.byId("route-flt-budget")) ctx.byId("route-flt-budget").value = "17000";
+      ["route-region", "route-period", "route-max-leg", "route-flt-budget"].forEach((id) => { if (ctx.byId(id)) ctx.byId(id).value = "ALL"; });
       ctx.byId("route-split").value = "even";
       renderMultiRoutes(ctx);
     });

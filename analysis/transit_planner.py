@@ -354,7 +354,7 @@ def build_multi_onsen_routes(flights: list[dict[str, Any]], hotels: list[dict[st
     for f in flights:
         dest, ret_org = str(f.get("outbound_dest") or ""), str(f.get("return_origin") or "")
         dep_d, ret_d = str(f.get("outbound_date") or ""), str(f.get("return_date") or "")
-        bucket = _period_bucket(dep_d)
+        bucket = "XMAS" if str(f.get("period_tag") or "").startswith("xmas_") else _period_bucket(dep_d)
         ret_key = f"{bucket}:{dep_d}:{ret_d}"
         prev = best_flt_by_pair.get((dest, ret_org, ret_key))
         if prev is None or _route_flt_rank(f) > _route_flt_rank(prev):

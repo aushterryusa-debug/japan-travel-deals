@@ -294,7 +294,7 @@
         el("div", null, [
           stayPhotoNode(base, base.hotel_name, false),
           el("div", { className: "card-head" }, [el("span", { className: srcCls, textContent: srcLbl }), el("span", { className: "tag", textContent: `評分 ${base.rating} (${base.review_count}則)` })]),
-          el("div", { className: "tag-row" }, hotelTags(base, false)),
+          el("div", { className: "tag-row" }, hotelTags(active === base ? base : { ...base, room_type: active.room_type }, false)),
           el("h3", { className: "card-title", textContent: base.hotel_name }),
           el("p", { className: "card-meta", textContent: `${locLabel(base.city, base)} · 入住 ${active.checkin} 至 ${active.checkout} (${active.nights}晚)` }),
           el("p", { className: "card-meta", textContent: cleanRoomShort(active.room_type) }),
